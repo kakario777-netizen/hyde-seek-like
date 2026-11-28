@@ -325,7 +325,7 @@ const ENEMIES := {
 		"moves": [{"t": "atk", "v": 10, "n": "창대 치기"}, {"t": "def", "v": 8, "n": "창 겨누기"}, {"t": "atk", "v": 11, "n": "오랏줄 던지기"}],
 		"heavy": {"t": "atk", "v": 19, "n": "창 찌르기"}},
 	"dogyeol": {"name": "포도대장 윤도결", "sprite": "jongsagwan_battle", "hp": 64, "coin": 8, "charge": 3, "boss": true,
-		"moves": [{"t": "atk", "v": 10, "n": "오랏줄 던지기"}, {"t": "def", "v": 9, "n": "칼집으로 막기"}, {"t": "atk", "v": 12, "n": "육모방망이"}],
+		"moves": [{"t": "atk", "v": 10, "n": "오랏줄 던지기"}, {"t": "def", "v": 9, "n": "칼집으로 막기"}, {"t": "atk", "v": 12, "n": "칼등으로 내리치기"}],
 		"heavy": {"t": "atk", "v": 20, "n": "포도청 체포술"}},
 	"shadow_s": {"name": "검은 사내", "sprite": "shadow", "hp": 78, "coin": 6, "charge": 3, "boss": true,
 		"moves": [{"t": "atk", "v": 12, "n": "검은 손아귀"}, {"t": "def", "v": 10, "n": "그림자 두르기"}, {"t": "atk", "v": 13, "n": "어둠 찢기"}],
