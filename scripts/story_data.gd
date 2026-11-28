@@ -1662,7 +1662,7 @@ const C9_PODO := [
 ]
 
 const C9_SPAR_PRE := [
-	{"bg": "podocheong", "who": "", "text": "순찰을 마친 저녁, 포도청 마당.\n윤도결이 육모방망이를 들고 서 있었다."},
+	{"bg": "podocheong", "who": "", "text": "순찰을 마친 저녁, 포도청 마당.\n윤도결이 환도를 들고 서 있었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "오늘 수련의 마지막이다. 나를 한 번이라도 쓰러뜨려 봐라."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…청안파 시절처럼 해도 되겠나?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "그래야 가르칠 맛이 나지."},
