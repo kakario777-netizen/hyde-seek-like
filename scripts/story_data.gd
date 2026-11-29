@@ -446,7 +446,7 @@ const CH4_INTRO := [
 const C4_STREAM := [
 	{"bg": "stream", "who": "", "pose": "hero_disguise", "text": "그날 밤, 장맛비가 억수같이 쏟아졌다.\n불어난 청계천에 한 아이가 휩쓸려 가고 있었다."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "안 돼!"},
-	{"who": "", "pose": "hero_disguise_surprised", "text": "{alias}는 망설임 없이 물에 뛰어들었다.\n아이를 둑으로 밀어 올린 순간, 거센 물살이 {alias}를 삼켰다."},
+	{"who": "", "pose": "hero_disguise_surprised", "text": "{alias}는 약초 바구니를 둑에 내던지고 망설임 없이 물에 뛰어들었다.\n아이를 둑으로 밀어 올린 순간, 거센 물살이 {alias}를 삼켰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "패랭이…! 그 약초꾼이다!!"},
 	{"who": "", "pose": "jongsagwan", "text": "윤도결이 망설임 없이 뒤따라 뛰어들었다.\n흙탕물 속에서 겨우 소매 끝을 붙잡았다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "잡았다…! 조금만 버텨라!"},
@@ -469,7 +469,7 @@ const C4_STREAM := [
 	{"who": "", "pose": "jongsagwan_blush", "text": "그날 이후, 윤도결은 {name}를 볼 때마다 남몰래 가슴께를 누르곤 했다."},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "(…진정해라, 윤도결. 심장이 왜 이리 시끄러운 거냐.)"},
 	{"who": "", "text": "(윤도결이 몰래 뒤를 봐주기로 했다. 다음 전투 시작 시 막기 10)", "guard": 10},
-	{"bg": "den2_night", "who": "", "text": "흠뻑 젖은 채 소굴로 돌아오자,\n아이들을 다 피신시킨 서휘가 기다리고 있었다."},
+	{"bg": "den2_night", "who": "", "text": "흠뻑 젖은 채, 둑에 두었던 약초 바구니를 끌어안고 소굴로 돌아오자,\n아이들을 다 피신시킨 서휘가 기다리고 있었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…물에 빠진 생쥐 꼴이군. 무슨 일 있었나?"},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "아, 아무것도 아니에요!\n비, 비가 너무 와서…"},
 	{"bg": "ferry", "who": "", "text": "보름 남짓 지나, 마침내 장맛비가 그쳤다.\n마포 나루에서 서해로 나가는 첫 배가 닻을 올렸다."},
