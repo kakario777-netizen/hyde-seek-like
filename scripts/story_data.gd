@@ -1204,7 +1204,10 @@ const C4_MASK2_FLEE := [
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 숨 참아요! 만다라화 연기예요!"},
 	{"who": "", "text": "그 순간 서휘가 {alias}를 등 뒤로 확 끌어당겨 감쌌다.\n{alias}는 서휘의 소매에 얼굴이 묻혔고, 연기는 서휘가 정면으로 뒤집어썼다."},
 	{"who": "", "text": "연기가 걷혔을 때, 백운은 이미 자욱한 안개 속으로 사라진 뒤였다."},
-	{"who": "서휘", "pic": "seohwi", "text": "콜록… 고약한 냄새군.\n…별거 아니다. 쫓자. 놈의 소굴이 이 골짜기에 있다."},
+	{"who": "서휘", "pic": "seohwi", "text": "콜록… 고약한 냄새군."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘! 방금 그거 들이마셨죠?\n어지럽진 않아요? 눈 좀 봐요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…괜찮다. 잠깐 매웠을 뿐이야.\n그보다 놈이 달아났다. 쫓자. 놈의 소굴이 이 골짜기에 있다."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…괜찮다니 다행이지만. 만다라화는 늦게 도는 독인데.)"},
 ]
 
 const C5_SHADOW := [
@@ -1859,23 +1862,30 @@ const C4_CASTLE := [
 	{"who": "", "text": "다래의 고향, 조용하던 산골 마을 위로—\n붉은 기와를 네 겹으로 올린 거대한 성이 우뚝 솟아 있었다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…장부에 적힌 은 수천 냥이 다 저기로 들어갔군.\n청심보명단으로 번 돈으로 제 성을 쌓다니."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "마을 사람들 말로는 사 층 꼭대기에 '백 노인'이 산대요.\n…층마다 지키는 자들이 있다고."},
-	{"who": "서휘", "pic": "seohwi", "text": "한 층씩 올라가자."},
+	{"who": "", "text": "서휘가 잠시 말없이 눈가를 꾹 눌렀다."},
+	{"who": "서휘", "pic": "seohwi", "text": "…한 층씩 올라가자."},
 ]
 
 ## 성문 앞: 만다라화 연기에 홀린 서휘와의 대결
 const C4_GATE_PRE := [
 	{"bg": "castle", "who": "", "text": "성문 앞 돌계단. 앞서 걷던 서휘가 갑자기 비틀거렸다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘…? 괜찮아요?"},
-	{"who": "", "text": "돌아선 서휘의 푸른 눈이 초점 없이 흐려져 있었다."},
+	{"who": "", "text": "돌아선 서휘의 푸른 눈이 초점 없이 흐려져 있었다.\n칼자루를 쥔 손끝이 가늘게 떨리고 있었다."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…대대장님께… 가지 마라…\n아무도… 못 지나간다…"},
-	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(아까 그 연기…! 나를 감싸느라 서휘가 대신 들이마셨어.)\n정신 차려요, 서휘! …어쩔 수 없어. 먼저 멈춰 세워야 해!"},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(아까 그 연기…! 나를 감싸느라 서휘가 대신 들이마셨어.\n만다라화가 이제야 돈 거야.)"},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 저예요! 의원이에요! 정신 차려요!"},
+	{"who": "서휘", "pic": "seohwi_battle", "text": "…의원…? …아니… 대대장님의… 길을… 막는 자…"},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "…어쩔 수 없어. 먼저 멈춰 세워야 해!\n조금만 참아요, 서휘. 금방 깨워 줄게요!"},
 ]
 
 const C4_GATE_POST := [
 	{"who": "", "text": "서휘가 무릎을 꿇자, {alias}는 재빨리 침을 놓고\n해독환을 입에 넣어 주었다."},
+	{"who": "", "text": "한참 뒤, 흐릿하던 푸른 눈에 천천히 빛이 돌아왔다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…내가… 너한테 칼을 겨눈 건가."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "백운 할아버지 약 탓이에요. 서휘 잘못 아니에요."},
-	{"who": "서휘", "pic": "seohwi", "text": "…저 안엔 이런 약이 가득하겠군.\n의원, 냄새가 이상하면 바로 말해라. 이번엔 나도 코를 막을 테니."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "…그리고 아까, 저 대신 연기 맞아 줘서 고마워요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…흥. 의원이 쓰러지면 누가 날 고치나."},
+	{"who": "서휘", "pic": "seohwi", "text": "…저 안엔 이런 약이 가득하겠군.\n의원, 냄새가 이상하면 바로 말해라. 이번엔 나도 숨부터 참을 테니."},
 	{"who": "", "text": "【목표】\n백운의 성 네 층을 차례로 올라\n꼭대기 천수각에 닿아라."},
 ]
 
