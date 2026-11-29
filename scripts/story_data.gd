@@ -448,7 +448,7 @@ const C4_STREAM := [
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "안 돼!"},
 	{"who": "", "pose": "hero_disguise_surprised", "text": "{alias}는 망설임 없이 물에 뛰어들었다.\n아이를 둑으로 밀어 올린 순간, 거센 물살이 {alias}를 삼켰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "패랭이…! 그 약초꾼이다!!"},
-	{"who": "", "pose": "jongsagwan", "text": "철릭을 벗어 던진 윤도결이 뒤따라 뛰어들었다.\n흙탕물 속에서 겨우 소매 끝을 붙잡았다."},
+	{"who": "", "pose": "jongsagwan", "text": "윤도결이 망설임 없이 뒤따라 뛰어들었다.\n흙탕물 속에서 겨우 소매 끝을 붙잡았다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "잡았다…! 조금만 버텨라!"},
 	{"who": "", "pose": "jongsagwan", "text": "한참 뒤, 둑 위로 끌어올린 {alias}의 얼굴은 하얗게 질려 있었다.\n입술은 파랗고, 가슴은 움직이지 않았다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "이봐! 눈 떠! …숨을 안 쉬어."},
@@ -472,6 +472,9 @@ const C4_STREAM := [
 	{"bg": "den2_night", "who": "", "text": "흠뻑 젖은 채 소굴로 돌아오자,\n아이들을 다 피신시킨 서휘가 기다리고 있었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…물에 빠진 생쥐 꼴이군. 무슨 일 있었나?"},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "아, 아무것도 아니에요!\n비, 비가 너무 와서…"},
+	{"bg": "ferry", "who": "", "text": "보름 남짓 지나, 마침내 장맛비가 그쳤다.\n마포 나루에서 서해로 나가는 첫 배가 닻을 올렸다."},
+	{"who": "서휘", "pose": "seohwi", "text": "드디어 뜨는군.\n군산 포구 객주부터 뒤진다. 대대장 은자가 흘러간 곳이니까."},
+	{"bg": "gunsan_port", "who": "", "text": "며칠 뒤, 배는 군산 포구에 닿았다."},
 ]
 
 const C4_CLUE := [
