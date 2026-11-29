@@ -31,7 +31,7 @@ const CHAPTERS := {
 			{"map": "s3_2", "goal": "약 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH"},
 			{"map": "s3_3", "goal": "서휘가 기다리는\n남산 아래 공터로 가라.", "name": "남산 아래 결투", "after": "C3_GLOOM"},
 			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
-		"goal_text": "청계천 다리 밑, 왈패 소굴로 돌아왔다.\n안쪽 방에서 낮은 목소리가 새어 나온다…", "goal_title": "왈패 소굴", "goal_pic": "", "goal_bg": "den"},
+		"goal_text": "광통교 아래 새 소굴.\n안쪽 방에서 낮은 목소리가 새어 나온다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
 	4: {"title": "제4장  대대장", "goal": "천수각", "intro": "CH4_INTRO", "end": "CH4_END",
 		"stages": [{"map": "s4_0", "goal": "서휘와 함께 성 밖 병든 마을을 돌며\n앓는 이들을 살펴라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "성 밖 병든 마을", "after": "C4_PLAGUE", "ally": "seohwi"},
 			{"map": "s4_h", "goal": "장마가 오기 전에\n아이들 약에 쓸 약초를 모아라.", "name": "아이들 약초 캐기", "after": "C4_RAINY", "ally": "", "errand": ["도라지", "감초", "금은화"]},
