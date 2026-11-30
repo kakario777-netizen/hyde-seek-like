@@ -771,12 +771,12 @@ const C7_YANJING_POST := [
 
 const C7_SEA_PRE := [
 	{"who": "", "bg": "deck", "music": "dread_shadow", "text": "광주를 떠난 지 스무 날, 천축 앞바다.\n해 질 녘 수평선 끝에서 검은 돛 하나가 다가오고 있었다."},
-	{"who": "얀", "pic": "redhair_sailor", "text": "의원님, 저 배… 깃발 없어요.\n계속 따라와요!"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의원님, 저 배… 깃발 없어요.\n계속 따라와요!"},
 	{"who": "선장", "pic": "dutch_captain", "text": "해적선이다! 모두 갑판으로!\n(선장이 칼을 뽑아 들고 고래고래 소리친다.)"},
 	{"who": "", "text": "쇠갈고리가 뱃전에 철컥 걸리더니,\n칼을 문 사내들이 하나둘 갑판 위로 기어올랐다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "선실엔 아직 기운을 못 차린 선원들이 있어요.\n여기서 막아야 해요!"},
 	{"who": "선장", "pic": "dutch_captain", "text": "다친 놈들은 자네가 맡게!\n(선장이 선실 문을 가리키더니, 제 칼로 해적들을 가리켰다.)"},
-	{"who": "얀", "pic": "redhair_sailor", "text": "다친 사람은 의원님이, 해적은 우리가!\n그 말이에요!"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "다친 사람은 의원님이, 해적은 우리가!\n그 말이에요!"},
 ]
 
 const C7_PORT_PRE := [
@@ -831,7 +831,7 @@ const C7_CANARY_PRE := [
 	{"who": "", "bg": "canary_island", "text": "배가 물과 식량을 싣느라 화산섬 카나리아에 닻을 내렸다.\n섬 한가운데 눈 덮인 봉우리가 구름 위로 솟아 있었다."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "의원님! 큰일!\n섬 사탕수수밭 사람들… 열병으로 많이 쓰러졌대요!"},
 	{"who": "선장", "pic": "dutch_captain", "text": "섬엔 약초 할멈 하나뿐이라더군. 게다가 해적 졸개들까지 창고를 털러 들어왔다네.\n(선장이 언덕 위 집을 가리키더니, 칼자루를 두드리며 얼굴을 찌푸렸다.)"},
-	{"who": "얀", "pic": "redhair_sailor", "text": "저 언덕에 약초 할머니 있대요.\n그리고… 해적도 왔대요. 조심!"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "저 언덕에 약초 할머니 있대요.\n그리고… 해적도 왔대요. 조심!"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "물 싣는 동안만이라도 다녀올게요.\n아픈 사람들을 두고 그냥 지나칠 순 없어요."},
 ]
 
