@@ -645,11 +645,11 @@ const C5_DOGYEOL := [
 ]
 
 const CH5_GOAL := [
-	{"who": "", "bg": "yakbang", "text": "그믐밤. 모든 것이 시작된 허 의원의 약방."},
+	{"who": "", "bg": "yakbang_ransacked", "text": "그믐밤. 모든 것이 시작된 허 의원의 약방."},
 	{"who": "검은 사내", "pic": "shadow", "text": "흐흐흐… 기다렸다, 꼬마야.\n백운 그 늙은이가 무너지니 이제 이 몸을 묶어 둘 것도 없지."},
 	{"who": "검은 사내", "pic": "shadow", "text": "그 환심단을 이리 내라. 그 약이 허가 놈을 깨우면, 나는 사라진다.\n…싫다. 나는 영원히 밤이고 싶다!"},
 	{"who": "{name}", "pic": "hero_angry", "text": "의원님은 저를 길에서 업어다 살려 주셨어요.\n이번엔 제가 의원님을 업고 돌아갈 차례예요!"},
-	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "포도대장 윤도결, 여기 있다!\n포졸들은 약방을 에워싸라! 한 놈도 빠져나가지 못하게!", "end": true},
+	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "포도대장 윤도결, 여기 있다!\n네 이놈, 허 의원의 몸에서 당장 나와라!", "end": true},
 ]
 
 const CH5_REUNION := [
