@@ -55,7 +55,7 @@ const CHAPTERS := {
 			{"map": "s5_3", "goal": "궁궐 담장 아래를 지나\n남은 약재를 모아라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "궁궐 담장 아래", "after": "C5_DOGYEOL"},
 			{"map": "s5_4", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol",
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
-			{"map": "s5_t", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
+			{"map": "s5_t", "hero_chibi": "hero", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
 				"talks": [{"who": "허 의원", "pic": "heo", "text": "{name|아}, 저 할멈 손톱을 봐라. 하얗게 질렸지?\n맥보다 손이 먼저 말해 줄 때가 있다.", "potion": 1},
 					{"who": "물장수", "pic": "muljangsu", "text": "허 의원님! 일어나셨구먼요!\n아이고, 이렇게 다시 뵈니… 우리 막내 기침 좀 봐 주시오.", "potion": 1},
 					{"who": "허 의원", "pic": "heo", "text": "약은 병에 쓰는 게 아니라 사람에게 쓰는 거다.\n같은 기침이라도, 저 사람이 오늘 무얼 먹었는지부터 물어라."},
@@ -653,18 +653,18 @@ const CH5_GOAL := [
 ]
 
 const CH5_REUNION := [
-	{"bg": "yakbang", "who": "", "text": "검은 사내가 무릎을 꿇은 순간, {name|은} 환심단을 그의 입에 밀어 넣었다."},
+	{"bg": "yakbang_ransacked", "who": "", "text": "검은 사내가 무릎을 꿇은 순간, {name|은} 환심단을 그의 입에 밀어 넣었다."},
 	{"who": "검은 사내", "pose": "shadow", "text": "크으윽…! 안 돼… 밤이… 밤이 끝난다…"},
 	{"who": "", "text": "검은 연기가 사내의 몸에서 빠져나와 새벽빛 속으로 흩어졌다.\n그리고 그 자리에, 지친 얼굴의 노인이 쓰러져 있었다."},
 	{"who": "허 의원", "pose": "heo", "text": "…{name|아}? 네가… 어찌 여기에…\n아아, 내가 무슨 짓을… 꿈이 아니었구나…"},
-	{"who": "{name}", "pose": "hero", "text": "의원님…! 괜찮아요. 이제 다 끝났어요.\n의원님 마음은 이제 의원님 거예요."},
+	{"who": "{name}", "pose": "hero_girl", "text": "의원님…! 괜찮아요. 이제 다 끝났어요.\n의원님 마음은 이제 의원님 거예요."},
 	{"bg": "yakbang_day", "music": "yakbang_day", "who": "", "text": "사흘 뒤 아침. 허 의원이 지팡이를 짚고 자리에서 일어났다."},
 	{"who": "허 의원", "pose": "heo", "text": "{name|아}, 마루에 좀 앉자.\n약초 다듬는 법을 잊어버렸을까 걱정이구나."},
 	{"who": "", "text": "둘은 약방 마루에 나란히 앉아, 예전처럼 감초와 당귀를 다듬었다.\n햇살이 따뜻했다."},
-	{"who": "{name}", "pose": "hero", "text": "의원님 손은 여전하시네요.\n저보다 빠르세요."},
+	{"who": "{name}", "pose": "hero_girl", "text": "의원님 손은 여전하시네요.\n저보다 빠르세요."},
 	{"who": "허 의원", "pose": "heo", "text": "허허, 네 손이 더 야무지다.\n…그래도 아직 못 가르친 게 하나 남았지."},
 	{"who": "허 의원", "pose": "heo", "text": "오늘은 나와 왕진을 다녀오자. 북촌 골목 끝, 내가 늘 돌보던 사람들이 있다.\n의원이 사람을 어떻게 보는지, 보여 주마."},
-	{"who": "{name}", "pose": "hero", "text": "…네! 얼른 왕진 보따리 챙길게요!"},
+	{"who": "{name}", "pose": "hero_girl", "text": "…네! 얼른 왕진 보따리 챙길게요!"},
 	{"who": "", "text": "【목표】\n허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라."},
 ]
 
@@ -672,7 +672,7 @@ const C5_LESSON_END := [
 	{"bg": "alley", "who": "", "text": "해 질 녘, 왕진을 마치고 돌아오는 골목길."},
 	{"who": "허 의원", "pose": "heo", "text": "오늘 본 것을 잊지 마라.\n병을 보기 전에 사람을 보거라. 약값보다 먼저, 그 사람의 하루를 물어보고."},
 	{"who": "허 의원", "pose": "heo", "text": "…이제 내가 가르칠 건 다 가르쳤다.\n너는 이미 나보다 나은 의원이다."},
-	{"who": "{name}", "pose": "hero", "text": "아니에요. 저는 아직 의원님한테 배울 게 산더미예요.\n내일도, 모레도요."},
+	{"who": "{name}", "pose": "hero_girl", "text": "아니에요. 저는 아직 의원님한테 배울 게 산더미예요.\n내일도, 모레도요."},
 	{"who": "허 의원", "pose": "heo", "text": "허허… 그래, 그래야지."},
 ]
 
@@ -1240,7 +1240,7 @@ const C5_SHADOW_FLEE := [
 ]
 
 const CH6F_INTRO := [
-	{"bg": "yakbang", "music": "lonely_night", "who": "", "text": "― 제6장 「작별」 ―"},
+	{"bg": "yakbang_calm", "music": "lonely_night", "who": "", "text": "― 제6장 「작별」 ―"},
 	{"who": "", "text": "허 의원의 사십구재가 지나도록, 약방 문은 굳게 닫혀 있었다.\n약을 달이려 화로 앞에 앉으면, 손이 떨려 약탕기를 쥘 수가 없었다."},
 	{"who": "{name}", "pose": "hero_sad", "text": "(의원님을 되돌렸는데… 결국 못 살렸어.\n내가 약을 달인다고, 뭐가 달라져…)"},
 	{"who": "다래", "pose": "friend_worried", "text": "{name|아}, 나야. 문 좀 열어 봐.\n…밥이라도 먹자. 응?"},
