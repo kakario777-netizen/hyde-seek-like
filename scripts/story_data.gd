@@ -743,6 +743,8 @@ const C7_YANJING_POST := [
 	{"who": "노인", "pic": "yanjing_elder", "text": "고맙소, 젊은 의원. 정말 고맙소…!\n(노인이 {alias}의 두 손을 붙잡고 연신 고개를 숙였다.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "(고마워하시는 건 알겠는데… 청나라 말은 하나도 모르겠어.)"},
 	{"who": "약재 상인", "pic": "cheong_merchant", "text": "(상인이 머쓱하게 뒷머리를 긁으며)\n…고맙다는구려. 하마터면 손주 약값을 몽땅 날릴 뻔했다고."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "아저씨… 조선말을 하시네요?"},
+	{"who": "약재 상인", "pic": "cheong_merchant", "text": "고려 인삼 장사만 이십 년이오. 의주 장사꾼들이랑 흥정하다 보니\n조선말이 늘었지. …가짜 붙이는 솜씨도 같이 늘었지만."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "손주가 어디가 아픈데요?\n제가 한번 봐 드릴게요. 그렇게 좀 전해 주세요."},
 	{"who": "노인", "pic": "yanjing_elder", "text": "우리 손주가 밤마다 기침이 멎질 않아서…\n(노인이 제 목을 감싸 쥐고 콜록콜록 기침하는 시늉을 했다.)"},
 	{"who": "약재 상인", "pic": "cheong_merchant", "text": "손주가 밤마다 기침을 달고 산다는구려."},
