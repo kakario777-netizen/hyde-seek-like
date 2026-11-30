@@ -637,7 +637,7 @@ const C5_HASUO := [
 
 const C5_DOGYEOL := [
 	{"who": "", "bg": "palace_night", "text": "궁궐 담장 아래, 달밤.\n순찰을 돌던 윤도결이 걸음을 멈췄다."},
-	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "{name}. 내일이 그믐밤이군.\n…나도 간다. 말리지 마라."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}. 내일이 그믐밤이군.\n…나도 간다. 말리지 마라."},
 	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "처음엔 너를 흉악범으로 쫓았고, 도망자라며 칼까지 겨눴지.\n…물에서 너를 건져 낸 그날부터는, 네 얼굴만 떠오르더군."},
 	{"who": "{name}", "pic": "hero", "text": "포도대장 나리…",
 		"choices": [{"text": "\"같이 가요. 든든할 거예요.\"", "set": "c5_together"}, {"text": "\"나리는 꼭 살아 돌아오셔야 해요.\"", "set": ""}]},
