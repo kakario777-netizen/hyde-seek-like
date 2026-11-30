@@ -780,9 +780,9 @@ const C7_SEA_PRE := [
 ]
 
 const C7_PORT_PRE := [
-	{"who": "", "bg": "port", "text": "광주 항구. 화란 상선이 짐을 싣기 위해 닻을 내렸다.\n열병에 걸린 선원들은 부두 곳곳에 내려져 누워 있었다."},
-	{"who": "선장", "pic": "dutch_captain", "text": "자, 약속한 대로일세.\n(선장이 누운 선원들을 턱짓으로 가리키더니, {alias}의 가슴을 손가락으로 톡 찔렀다.)"},
-	{"who": "{alias}", "pic": "hero_disguise", "text": "(다 고쳐 내라는 거구나.)\n맡겨 주세요!"},
+	{"who": "", "bg": "port", "text": "광주 항구. 화란 상선이 짐을 싣기 위해 닻을 내렸다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "흔들리는 배 안에선 열이 안 내려.\n앓는 분들은 땅에 내려서 돌봐야겠어."},
+	{"who": "", "text": "{alias|은} 선원들의 손을 빌려, 앓는 이들을 하나씩 부두 그늘로 옮겨 눕혔다."},
 ]
 
 const C7_PORT := [
