@@ -530,6 +530,15 @@ func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 			opts = opts.duplicate(); opts["ally"] = st[stage_idx]["ally"]
 		elif ch_cfg().has("stage_ally"):
 			opts = opts.duplicate(); opts["ally"] = ch_cfg()["stage_ally"]
+	# 만리길 큰 판에서 진 싸움: 그 칸에서 그 싸움부터 다시
+	if is_world_board() and world_board == null and board is BoardScreen and not retry_cb.is_valid():
+		var r_eid := enemy_id
+		var r_win := on_win
+		var r_opts := opts
+		retry_cb = func(): start_battle(r_eid, r_win, r_opts)
+		on_win = func():
+			retry_cb = Callable()
+			r_win.call()
 	b.enemy_id = enemy_id
 	b.on_win = on_win
 	b.opts = opts
@@ -848,6 +857,22 @@ func game_over(reason: String, pic := "") -> void:
 			hp = max_hp
 			stat_add("losses")
 			cb.call()
+			return
+		# 만리길 여정 맵(작은 맵)에서 쓰러짐: 큰 판 처음이 아니라 그 작은 맵 처음부터
+		if world_board and is_instance_valid(world_board) and not sub_stage.is_empty():
+			var sc: Dictionary = sub_stage
+			var vd: Callable = voyage_done
+			if current and current != board:
+				current.queue_free()
+			if board and is_instance_valid(board):
+				board.queue_free()
+			board = world_board
+			world_board = null
+			sub_stage = {}
+			current = null
+			hp = max_hp
+			stat_add("losses")
+			start_voyage(sc, vd)
 			return
 		if board and current != board:
 			current.queue_free()
