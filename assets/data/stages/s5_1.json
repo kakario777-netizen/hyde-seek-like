@@ -1,8 +1,8 @@
 {
  "id": "s5_1",
- "name": "내의원 약재 창고",
- "tile": "palace",
- "bg": "palace",
+ "name": "성 밖 마을 왕진",
+ "tile": "grass",
+ "bg": "village_outside",
  "turns": 20,
  "tiles": [
   {
