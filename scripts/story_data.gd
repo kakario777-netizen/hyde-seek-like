@@ -742,7 +742,7 @@ const C7_YANJING_POST := [
 	{"who": "약재 상인", "pic": "cheong_merchant", "text": "아이고, 내가 졌소, 졌어!"},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아픈 손주 약값으로 가짜를 파는 건, 약을 파는 게 아니라 사람을 해치는 거예요.\n다시는 가짜 팔지 마세요."},
 	{"who": "약재 상인", "pic": "cheong_merchant", "text": "…….\n(상인이 손에 든 가짜 인삼을 한참 내려다보았다.)"},
-	{"who": "약재 상인", "pic": "cheong_merchant", "text": "…그 말이 맞소. 나도 손주 키우는 처지에 몹쓸 짓을 했구려.\n다시는 가짜 인삼 안 팔겠소."},
+	{"who": "약재 상인", "pic": "cheong_merchant", "text": "…그 말이 맞소. 내가 몹쓸 짓을 했구려.\n다시는 가짜 인삼 안 팔겠소."},
 	{"who": "노인", "pic": "yanjing_elder", "text": "고맙소, 젊은 의원. 정말 고맙소…!\n(노인이 {alias}의 두 손을 붙잡고 연신 고개를 숙였다.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "(고마워하시는 건 알겠는데… 청나라 말은 하나도 모르겠어.)"},
 	{"who": "약재 상인", "pic": "cheong_merchant", "text": "(상인이 머쓱하게 뒷머리를 긁으며)\n…고맙다는구려. 하마터면 손주 약값을 몽땅 날릴 뻔했다고."},
