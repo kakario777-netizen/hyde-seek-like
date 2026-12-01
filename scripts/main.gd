@@ -1715,7 +1715,7 @@ const UPGRADE_COST := [0, 5, 10, 15, 20]   # ★1→★2 5냥 … ★4→★5 20
 const BREW_HERBS := 4
 const BREW_SMALL := 2
 const HERB_MAX := 12   # 약탕관에 보관할 수 있는 약초 수
-const BREWS := [{"key": "big", "name": "탕약", "lv": "3단계", "heal": 40, "cost": 6, "herbs": 4}]
+const BREWS := [{"key": "big", "name": "탕약", "lv": "3단계", "heal": 40, "cost": 3, "herbs": 4}]
 
 func show_brew(cb := Callable()) -> void:
 	var o := _overlay("약탕관")
@@ -1898,7 +1898,7 @@ const POTION_PRICE := 10
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
 	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 6, "icon": "herb", "desc": "약초 2개\n약탕관에서 탕약으로 달여요"},
-	{"id": "potion_big", "name": "탕약", "price": 15, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
+	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
 	{"id": "hat", "name": "삿갓 그늘", "price": 15, "icon": "debuff", "desc": "감시꾼에게\n한 번 들켜도 무사"},
