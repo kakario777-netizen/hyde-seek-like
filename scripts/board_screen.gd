@@ -592,8 +592,8 @@ func _fight_talk(eid: String) -> Array:
 	if str(cfg.get("ally_pic", "")).begins_with("seohwi"):
 		return [{"who": "서휘", "pic": "seohwi_dutch", "text": "또 해적이군.\n…내 뒤에 있어라."},
 			{"who": "{name}", "pic": "hero_adult_ribbon", "text": "이번엔 같이 싸워요.\n갈 때는 저 혼자서도 막아 냈다고요!"}]
-	return [{"who": "얀", "pic": "redhair_sailor_sad", "text": "해적이다!\n의원님, 선실로 숨어요!"},
-		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "다친 선원들이 저 안에 있어요.\n숨어 있을 수만은 없어요!"},
+	return [{"who": "얀", "pic": "redhair_sailor_sad", "text": "해적이다!\n의원님, 선실로 숨어요!\n(얀이 선실 문을 가리키며 {alias}의 소매를 잡아끌었다.)"},
+		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "다친 선원들이 저 안에 있어요.\n숨어 있을 수만은 없어요!\n(소매를 살며시 빼내고, 선실 문 앞을 막아섰다.)"},
 		{"who": "선장", "pic": "dutch_captain", "text": "칼 쥘 수 있는 놈은 다 갑판으로!\n(선장이 칼을 뽑아 들고 {alias}에게 고개를 끄덕였다.)"}]
 
 const ENEMY_LINES := {
