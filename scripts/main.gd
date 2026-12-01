@@ -1492,7 +1492,8 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		tag_placeholder(r, pic)
 		create_tween().tween_property(fig, "modulate:a", 1.0, 0.4)
 	var center: Container
-	if pt:   # 전신 인물이 나올 때만 대화창을 아래로, 아니면 가운데 (싸우기 직전 창은 그림 없이 가운데)
+	# 전신 인물이 나올 때, 또는 편지·회상 같은 한 장면 그림 위에서는 대화창을 아래로 (그림을 가리지 않게)
+	if pt or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"]:
 		# 그림이 있는 대화창은 화면 맨 아래에
 		var col := VBoxContainer.new()
 		col.alignment = BoxContainer.ALIGNMENT_END
