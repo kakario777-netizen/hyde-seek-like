@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7s92y2ehiifxs"
-path="res://.godot/imported/gangnyeong.jpg-e0053ffb565b150cbee8579212120438.ctex"
+uid="uid://bv04al1gyvfvo"
+path="res://.godot/imported/gangnyeong.jpg-9d7b9425d16f629862c1b3ae6e4eee78.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/bg/gangnyeong.jpg"
-dest_files=["res://.godot/imported/gangnyeong.jpg-e0053ffb565b150cbee8579212120438.ctex"]
+dest_files=["res://.godot/imported/gangnyeong.jpg-9d7b9425d16f629862c1b3ae6e4eee78.ctex"]
 
 [params]
 
