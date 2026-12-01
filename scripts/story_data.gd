@@ -1061,7 +1061,7 @@ const CH7_END := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원님 대신 배우러 왔다며. 빈손으로 돌려보낼 수는 없지."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그런데… 저는 화란 글자를 하나도 못 읽는걸요.\n이걸 어떻게 공부하죠?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "그래서 내가 있는 거다.\n…겨울은 길다."},
-	{"bg": "dutch_child_room", "music": "lonely_night", "who": "", "text": "그날 밤부터, 다락방 작은 탁자 위에 등잔 하나가 늦도록 꺼지지 않았다."},
+	{"bg": "dutch_child_room", "who": "", "text": "그날 밤부터, 다락방 작은 탁자 위에 등잔 하나가 늦도록 꺼지지 않았다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "이건 '하르트'. 심장이다.\n여기 이 그림 보이지? 피가 이 네 개의 방을 돌아 온몸으로 나간다고 적혀 있다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네 개의 방…! 의원님이 맥을 짚을 때마다\n'피는 쉬지 않고 돈다' 하셨는데, 이렇게 생긴 거였구나…"},
 	{"who": "", "text": "{alias|은} 서휘가 읽어 주는 말을 조선 글로 받아 적고,\n허 의원이 그토록 보고 싶어 했던 그림들은 제 손으로 옮겨 그렸다."},
