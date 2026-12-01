@@ -1533,9 +1533,10 @@ func _pick_herb(i: int) -> void:
 	main.stat_add("herbs")
 	if herbs_got == 1:
 		comp_say("herb")
-	main.herbs = mini(main.herbs + 1, main.HERB_MAX)   # 약탕관에는 12개까지
+	var before_h: int = main.herbs
+	main.herbs = mini(main.herbs + (2 if main.chapter >= 7 else 1), main.HERB_MAX)   # 7장부터 한 칸에 2개, 약탕관에는 12개까지
 	main.coins += 2
-	if main.herbs == main.BREW_HERBS:
+	if before_h < main.BREW_HERBS and main.herbs >= main.BREW_HERBS:
 		_brew_hint()
 	main.sfx("item")
 	var tw := create_tween().set_parallel()

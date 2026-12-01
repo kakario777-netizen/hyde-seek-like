@@ -495,7 +495,7 @@ func _drink(big: bool) -> void:
 	else:
 		main.potions_small -= 1
 	var before: int = main.hp
-	main.hp = min(main.max_hp, main.hp + (40 if big else 20))
+	main.hp = min(main.max_hp, main.hp + (main.potion_heal() if big else 20))
 	main.sfx("potion")
 	_float_text("+%d" % (main.hp - before), Vector2(size.x / 2, size.y * 0.62), Color("8fd0a0"))
 	if poison_turns > 0:

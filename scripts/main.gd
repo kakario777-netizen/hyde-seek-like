@@ -54,7 +54,10 @@ func _process(delta: float) -> void:
 static func fmt_time(sec: float) -> String:
 	var m := int(sec) / 60
 	return "%d시간 %d분" % [m / 60, m % 60] if m >= 60 else "%d분" % m
-var potions := 2        # 진한 탕약(3단계, 체력 회복 +40)
+var potions := 2        # 탕약(약병) — 최대 체력의 60% 회복 (최소 40)
+
+func potion_heal() -> int:
+	return maxi(40, roundi(max_hp * 0.6))
 var potions_small := 0  # 묽은 탕약(2단계, 체력 회복 +20)
 var herbs := 0          # 약초 주머니 (맵에서 주운 약초가 계속 쌓임)
 var deck: Array = []
@@ -1765,7 +1768,7 @@ func show_brew(cb := Callable()) -> void:
 			cb.call()
 	for br in BREWS:
 		var need: int = int(br["herbs"])
-		var b := make_button(("%s 달이기 (체력 %d 회복)\n약초 %d개 사용" % [br["name"], br["heal"], need]) + ("" if int(br["cost"]) == 0 else " · %d냥" % br["cost"]), 26)
+		var b := make_button(("%s 달이기 (체력 %d 회복)\n약초 %d개 사용" % [br["name"], potion_heal(), need]) + ("" if int(br["cost"]) == 0 else " · %d냥" % br["cost"]), 26)
 		b.set_meta("need", need)
 		b.custom_minimum_size = Vector2(0, 104)
 		vb.add_child(b)
@@ -1899,7 +1902,7 @@ const POTION_PRICE := 10
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
 	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 12, "icon": "herb", "desc": "약초 4개\n약탕관에서 탕약 한 병을 달여요"},
-	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
+	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n최대 체력의 60% 회복"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
 	{"id": "hat", "name": "삿갓 그늘", "price": 15, "icon": "debuff", "desc": "감시꾼에게\n한 번 들켜도 무사"},
@@ -1957,7 +1960,7 @@ func show_goods(cb := Callable()) -> void:
 					potions -= 1
 				else:
 					potions_small -= 1
-				hp = mini(max_hp, hp + (40 if big else 20))
+				hp = mini(max_hp, hp + (potion_heal() if big else 20))
 				sfx("potion")
 				if current and current.has_method("_update_hud"):
 					current._update_hud()
