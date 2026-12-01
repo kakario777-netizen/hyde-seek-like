@@ -631,7 +631,6 @@ const TITLES := [
 	["꺾이지 않는 의원", "쓰러진 전투 1~3번으로 끝내기"],
 	["칠전팔기 의원", "쓰러진 전투 10번 이상으로 끝내기"],
 	["내의원 탕약 장인", "탕약 30첩 이상 달이기"],
-	["진한 탕약의 대가", "진한 탕약을 묽은 탕약보다 많이 달이기"],
 	["팔도 약초꾼", "약초 150뿌리 이상 모으기"],
 	["한양 제일 알뜰 의원", "모은 엽전의 절반 이상 남기기"],
 	["통 큰 의원", "모은 엽전의 90% 이상 쓰기"],
@@ -667,7 +666,6 @@ func _title_ok(name: String) -> bool:
 		"꺾이지 않는 의원": return lost >= 1 and lost <= 3
 		"칠전팔기 의원": return lost >= 10
 		"내의원 탕약 장인": return bs + bb >= 30
-		"진한 탕약의 대가": return bb > bs and bb > 0
 		"팔도 약초꾼": return int(stats.get("herbs", 0)) >= 150
 		"한양 제일 알뜰 의원": return cin > 0 and cout * 2 <= cin
 		"통 큰 의원": return cin > 0 and cout * 10 >= cin * 9
@@ -803,7 +801,6 @@ func show_records(cb: Callable) -> void:
 	var t := "━━ 한양 숨바꼭질 · 완 ━━\n%s\n\n" % hero_name
 	t += "플레이 시간   %s\n" % fmt_time(play_sec)
 	t += "달인 탕약   %d첩\n" % (int(stats.get("brew_small", 0)) + int(stats.get("brew_big", 0)))
-	t += "  묽은 탕약 %d첩  ·  진한 탕약 %d첩\n" % [int(stats.get("brew_small", 0)), int(stats.get("brew_big", 0))]
 	t += "모은 약초   %d뿌리\n" % int(stats.get("herbs", 0))
 	t += "모은 엽전   %d냥\n" % int(stats.get("coin_in", 0))
 	t += "쓴 엽전   %d냥\n" % int(stats.get("coin_out", 0))
@@ -1718,8 +1715,7 @@ const UPGRADE_COST := [0, 5, 10, 15, 20]   # ★1→★2 5냥 … ★4→★5 20
 const BREW_HERBS := 4
 const BREW_SMALL := 2
 const HERB_MAX := 12   # 약탕관에 보관할 수 있는 약초 수
-const BREWS := [{"key": "small", "name": "묽은 탕약", "lv": "2단계", "heal": 20, "cost": 3, "herbs": 2},
-	{"key": "big", "name": "진한 탕약", "lv": "3단계", "heal": 40, "cost": 6, "herbs": 4}]
+const BREWS := [{"key": "big", "name": "탕약", "lv": "3단계", "heal": 40, "cost": 6, "herbs": 4}]
 
 func show_brew(cb := Callable()) -> void:
 	var o := _overlay("약탕관")
@@ -1759,7 +1755,7 @@ func show_brew(cb := Callable()) -> void:
 	vb.add_child(msg)
 	var btns: Array = []
 	var refresh := func():
-		info.text = "가진 약초 %d개 · 엽전 %d냥\n묽은 탕약 %d병 · 진한 탕약 %d병" % [herbs, coins, potions_small, potions]
+		info.text = "가진 약초 %d개 · 엽전 %d냥\n탕약(약병) %d병" % [herbs, coins, potions]
 		for k in cells.size():
 			cells[k].modulate = Color(1, 1, 1, 1) if k < herbs else Color(0.3, 0.3, 0.3, 0.35)
 		for b in btns:
@@ -1901,8 +1897,8 @@ const POTION_PRICE := 10
 
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
-	{"id": "potion_small", "name": "묽은 탕약", "price": 8, "icon": "potion", "desc": "약병 1개\n체력 회복 +20"},
-	{"id": "potion_big", "name": "진한 탕약", "price": 14, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
+	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 6, "icon": "herb", "desc": "약초 2개\n약탕관에서 탕약으로 달여요"},
+	{"id": "potion_big", "name": "탕약", "price": 20, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
 	{"id": "hat", "name": "삿갓 그늘", "price": 15, "icon": "debuff", "desc": "감시꾼에게\n한 번 들켜도 무사"},
@@ -1928,12 +1924,10 @@ func show_goods(cb := Callable()) -> void:
 	vb.add_child(_note("탕약은 [마시기]로 바로 마실 수 있고, 다른 물건은 필요할 때 저절로 쓰입니다.\n체력 %d/%d" % [hp, max_hp]))
 	var any := false
 	for g in SHOP_GOODS:
-		if g["id"] == "ginseng":
-			continue   # 인삼은 사는 즉시 먹음
+		if g["id"] in ["ginseng", "herb_bundle"]:
+			continue   # 인삼은 사는 즉시 먹고, 약초 꾸러미는 약탕관에 바로 들어감
 		var n := goods_count(g["id"])
-		if g["id"] == "potion_small":
-			n = potions_small   # 약탕관에서 달인 것·이야기에서 받은 것까지 모두
-		elif g["id"] == "potion_big":
+		if g["id"] == "potion_big":
 			n = potions
 		var pc := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
@@ -1951,7 +1945,7 @@ func show_goods(cb := Callable()) -> void:
 		col.add_child(make_label(g["name"], 26, RED if n > 0 else INK_SOFT))
 		col.add_child(make_label(str(g["desc"]).replace("\n", " "), 20, INK_SOFT))
 		row.add_child(make_label("×%d" % n, 32, INK if n > 0 else INK_SOFT))
-		if g["id"] in ["potion_small", "potion_big"] and n > 0:
+		if g["id"] == "potion_big" and n > 0:
 			var big: bool = g["id"] == "potion_big"
 			var drink := make_button("마시기", 22)
 			drink.custom_minimum_size = Vector2(104, 60)
@@ -2005,7 +1999,7 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 	var have := make_label("", 21, INK_SOFT)
 	var have_n := func() -> int:
 		match g["id"]:
-			"potion_small": return potions_small
+			"herb_bundle": return herbs
 			"potion_big": return potions
 			"ginseng": return -1
 		return goods_count(g["id"])
@@ -2031,14 +2025,18 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 			msg.text = "백 년 묵은 산삼은 이번 장에 이미 샀습니다."
 			msg.add_theme_color_override("font_color", RED)
 			return
+		if g["id"] == "herb_bundle" and herbs + 2 > HERB_MAX:
+			msg.text = "약탕관에 약초 둘 자리가 없습니다. (최대 %d개)" % HERB_MAX
+			msg.add_theme_color_override("font_color", RED)
+			return
 		coins -= int(g["price"])
 		sfx("coin")
-		if g["id"] == "potion_small":
-			potions_small += 1
-			msg.text = "묽은 탕약을 샀습니다! (묽은 %d · 진한 %d)" % [potions_small, potions]
+		if g["id"] == "herb_bundle":
+			herbs += 2
+			msg.text = "약초 꾸러미를 샀습니다! 약탕관에 약초 %d개" % herbs
 		elif g["id"] == "potion_big":
 			potions += 1
-			msg.text = "진한 탕약을 샀습니다! (묽은 %d · 진한 %d)" % [potions_small, potions]
+			msg.text = "탕약을 샀습니다! (약병 %d)" % potions
 		elif g["id"] == "ginseng":
 			flags["ginseng_ch"] = chapter
 			max_hp += 5; hp += 5
@@ -2163,7 +2161,8 @@ func load_game(slot: String) -> void:
 	hero_name = d.get("hero_name", "연이"); alias_name = d.get("alias_name", "")
 	max_hp = int(d.get("max_hp", 40)); hp = int(d.get("hp", max_hp))
 	coins = int(d.get("coins", 0)); potions = int(d.get("potions", 2))
-	potions_small = int(d.get("potions_small", 0)); herbs = mini(int(d.get("herbs", 0)), HERB_MAX)
+	potions += int(d.get("potions_small", 0)); potions_small = 0   # 묽은 탕약은 없어짐: 남은 것은 약병으로
+	herbs = mini(int(d.get("herbs", 0)), HERB_MAX)
 	chapter = int(d.get("chapter", 1)); flags = d.get("flags", {})
 	track_stats = true
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장

@@ -1169,7 +1169,7 @@ func _update_hud() -> void:
 			marks.append("✓" if k < done else "○")
 		errand_lbl.text = "치료  %s  (%d/%d)" % [" ".join(marks), done, tot]
 	if brew_btn:
-		brew_btn.modulate = Color(1.25, 1.15, 0.8) if main.herbs >= main.BREW_SMALL else Color.WHITE
+		brew_btn.modulate = Color(1.25, 1.15, 0.8) if main.herbs >= main.BREW_HERBS else Color.WHITE
 
 func _build_tray() -> void:
 	tray = PanelContainer.new()
@@ -1361,7 +1361,7 @@ func _play(steps: int, chosen: Button) -> void:
 
 ## 약초가 넉넉해지면 약탕관 버튼을 반짝이며 알려 줌
 func _brew_hint() -> void:
-	var l: Label = main.ink_text(main.make_label("진한 탕약까지 달일 수 있어요!" if main.herbs >= main.BREW_HERBS else "묽은 탕약을 달일 수 있어요!", 30, main.GOLD, true), 8)
+	var l: Label = main.ink_text(main.make_label("탕약을 달일 수 있어요!", 30, main.GOLD, true), 8)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# 메뉴 버튼 줄 바로 아래, 반투명 띠 위에 (지도와 겹쳐도 잘 보이게)
 	var band := PanelContainer.new()
@@ -1535,7 +1535,7 @@ func _pick_herb(i: int) -> void:
 		comp_say("herb")
 	main.herbs = mini(main.herbs + 1, main.HERB_MAX)   # 약탕관에는 12개까지
 	main.coins += 2
-	if main.herbs == main.BREW_SMALL or main.herbs == main.BREW_HERBS:
+	if main.herbs == main.BREW_HERBS:
 		_brew_hint()
 	main.sfx("item")
 	var tw := create_tween().set_parallel()
