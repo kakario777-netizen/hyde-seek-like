@@ -1715,7 +1715,7 @@ const UPGRADE_COST := [0, 5, 10, 15, 20]   # ★1→★2 5냥 … ★4→★5 20
 const BREW_HERBS := 4
 const BREW_SMALL := 2
 const HERB_MAX := 12   # 약탕관에 보관할 수 있는 약초 수
-const BREWS := [{"key": "big", "name": "탕약", "lv": "3단계", "heal": 40, "cost": 3, "herbs": 4}]
+const BREWS := [{"key": "big", "name": "탕약", "lv": "3단계", "heal": 40, "cost": 0, "herbs": 4}]
 
 func show_brew(cb := Callable()) -> void:
 	var o := _overlay("약탕관")
@@ -1764,7 +1764,7 @@ func show_brew(cb := Callable()) -> void:
 			cb.call()
 	for br in BREWS:
 		var need: int = int(br["herbs"])
-		var b := make_button("%s 달이기 (체력 %d 회복)\n약초 %d개 사용 · %d냥" % [br["name"], br["heal"], need, br["cost"]], 26)
+		var b := make_button(("%s 달이기 (체력 %d 회복)\n약초 %d개 사용" % [br["name"], br["heal"], need]) + ("" if int(br["cost"]) == 0 else " · %d냥" % br["cost"]), 26)
 		b.set_meta("need", need)
 		b.custom_minimum_size = Vector2(0, 104)
 		vb.add_child(b)
@@ -1897,7 +1897,7 @@ const POTION_PRICE := 10
 
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
-	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 6, "icon": "herb", "desc": "약초 2개\n약탕관에서 탕약으로 달여요"},
+	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 12, "icon": "herb", "desc": "약초 4개\n약탕관에서 탕약 한 병을 달여요"},
 	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n체력 회복 +40"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
@@ -2025,14 +2025,14 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 			msg.text = "백 년 묵은 산삼은 이번 장에 이미 샀습니다."
 			msg.add_theme_color_override("font_color", RED)
 			return
-		if g["id"] == "herb_bundle" and herbs + 2 > HERB_MAX:
+		if g["id"] == "herb_bundle" and herbs + 4 > HERB_MAX:
 			msg.text = "약탕관에 약초 둘 자리가 없습니다. (최대 %d개)" % HERB_MAX
 			msg.add_theme_color_override("font_color", RED)
 			return
 		coins -= int(g["price"])
 		sfx("coin")
 		if g["id"] == "herb_bundle":
-			herbs += 2
+			herbs += 4
 			msg.text = "약초 꾸러미를 샀습니다! 약탕관에 약초 %d개" % herbs
 		elif g["id"] == "potion_big":
 			potions += 1
