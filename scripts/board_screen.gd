@@ -673,6 +673,7 @@ func _dim_marker(i: int) -> void:
 		create_tween().tween_property(markers[i], "modulate", Color(0.7, 0.68, 0.65, 0.6), 0.4)
 
 func _end_turn() -> void:
+	main.last_dialog_bg = ""   # 앞 이야기(섬·항구)에서 본 장소 그림이 다음 큰 판 싸움 배경으로 남지 않게
 	_update_hud()
 	main.bgm("travel")
 	if days_left <= 0:
