@@ -973,7 +973,7 @@ func _treat_patient() -> void:
 		pic = ""
 	var forced: bool = _pt_forced()
 	var ch: Array = [{"text": "약초 1개로 탕약을 달여 준다" + ("" if main.herbs >= 1 else " (약초 없음)")},
-		{"text": "엽전 3냥으로 약을 사 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
+		{"text": "엽전 3냥으로 약재를 사서 탕약을 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
 		{"text": "물수건으로 열을 식히며 곁을 지킨다 (남은 시각 -1)" if forced else "갈 길이 바빠 지나친다"}]
 	main.popup_choices(text, ch, func(k: int):
 		if k == 0 and main.herbs >= 1:
@@ -983,7 +983,7 @@ func _treat_patient() -> void:
 		elif k == 1 and main.coins >= 3:
 			main.coins -= 3
 			_clear(at); main.sfx("good")
-			main.popup("시장에서 해열 약을 사다 먹였다.\n%s가 겨우 웃어 보였다.\n\n(엽전 -3냥)" % who, "다행이다", func(): _after_land(false), who, pic)
+			main.popup("근처 약재상에서 열 내리는 약재를 사 와 탕약을 달여 먹였다.\n%s가 겨우 웃어 보였다.\n\n(엽전 -3냥)" % who, "다행이다", func(): _after_land(false), who, pic)
 		elif k == 2 and forced:
 			turns_left = max(0, turns_left - 1)
 			_clear(at); main.sfx("good")
