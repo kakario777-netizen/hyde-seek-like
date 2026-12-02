@@ -1446,7 +1446,7 @@ const C9_SHIP := [
 	{"who": "", "pic": "hero_adult_ribbon", "text": "긴 머리를 붉은 댕기로 묶고 갑판으로 나서자,\n바닷바람에 머리칼과 댕기가 함께 흩날렸다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "……이, 이게 누구야?\n우리 선의가… 처자였단 말인가!"},
 	{"who": "", "text": "선장이 물고 있던 곰방대를 갑판에 툭 떨어뜨렸다."},
-	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의, 의원님이… 누나였어요?!\n석 달을 같은 배에서 지냈는데, 하나도 몰랐어요!"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의, 의원님이… 여자였어요?!\n석 달을 같은 배에서 지냈는데, 하나도 몰랐어요!"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "속여서 미안해요, 선장님, 얀.\n그땐 사내아이인 척해야만 했어요."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "…이제 숨을 일이 없으니까요.\n조선에는 {name}로 돌아가고 싶어서."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……"},
