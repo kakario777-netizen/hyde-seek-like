@@ -2,7 +2,7 @@
  "id": "s10_podo",
  "name": "포도청 가는 새벽길",
  "tile": "stone",
- "bg": "podocheong",
+ "bg": "jumak_street",
  "turns": 18,
  "tiles": [
   {
