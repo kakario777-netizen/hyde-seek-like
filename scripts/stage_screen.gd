@@ -1534,7 +1534,7 @@ func _pick_herb(i: int) -> void:
 	if herbs_got == 1:
 		comp_say("herb")
 	var before_h: int = main.herbs
-	main.herbs = mini(main.herbs + (2 if main.chapter >= 7 else 1), main.HERB_MAX)   # 7장부터 한 칸에 2개, 약탕관에는 12개까지
+	main.herbs = mini(main.herbs + 1, main.HERB_MAX)   # 한 칸에 1개, 약탕관에는 12개까지
 	main.coins += 2
 	if before_h < main.BREW_HERBS and main.herbs >= main.BREW_HERBS:
 		_brew_hint()
@@ -1869,6 +1869,15 @@ func _stage_clear() -> void:
 	if not main.sub_stage.is_empty():
 		main.popup(msg, "계속", func():
 			main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), "", "", data.get("bg", ""), true)
+		return
+	var ab0: Dictionary = stage_cfg.get("after_battle", {})
+	if stage_cfg.get("after_story", false) and not ab0.is_empty() and not last:
+		main.popup(msg, "계속", func():
+			main.dialog_chain(StoryData.lines(ab0["pre"]), func():
+				main.start_battle(ab0["battle"], func():
+					main.dialog_chain(StoryData.lines(ab0["post"]), func():
+						main.board = null
+						main.play_story(StoryData.lines(stage_cfg.get("after", "")), main.next_stage)), {"lose_ok": ab0.get("lose_ok", false), "comp_done": true})), "", "", data.get("bg", ""), true)
 		return
 	if stage_cfg.get("after_story", false):
 		main.popup(msg, "계속", func():
