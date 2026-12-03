@@ -116,8 +116,9 @@ const CHAPTERS := {
 			{"map": "s10_back", "goal": "다래와 함께\n궁으로 돌아가라.", "name": "궁으로 돌아가는 길", "after": "C10_BACKED", "after_story": true, "ally": "darae", "ally_chibi": "darae_travel"},
 			{"map": "s10_podo", "goal": "다래의 누명을 벗길 증거를 찾아\n새벽 포도청까지 가라.", "name": "포도청 가는 새벽길", "after": "C10_PODO", "after_story": true, "ally": "",
 				"foes": {"walpae": "masked_henchman", "pojol": "masked_henchman"}},
-			{"map": "s10_palace", "goal": "윤도결과 함께 밤의 궁궐에 잠입해\n단서를 찾아라.", "name": "밤의 궁궐 잠입", "after": "C10_CLUE", "after_story": true, "hero_chibi": "hero_adult_court",
-				"foes": {"walpae": "masked_henchman", "pojol": "masked_henchman"}, "ally": "dogyeol"},
+			{"map": "s10_palace", "goal": "윤도결과 함께 밤의 궁궐에 잠입해\n단서를 찾아라.", "name": "밤의 궁궐 잠입", "after": "", "hero_chibi": "hero_adult_court",
+				"foes": {"walpae": "masked_henchman", "pojol": "masked_henchman"}, "ally": "dogyeol",
+				"after_battle": {"battle": "jeong_shadow1", "pre": "C10_JEONG1_PRE", "post": "C10_JEONG1_END"}},
 			{"map": "s10_ferry", "goal": "홀로 마포 나루로 가서\n청 상선을 찾아 용뇌를 구하라.", "name": "마포 나루 청 상선", "after": "C10_FERRY", "after_story": true, "ally": "",
 				"foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
 			{"map": "s10_ginseng", "goal": "마포 장터 약재전을 돌며 진짜 고려 인삼 다섯 뿌리를 구해\n청 상선으로 돌아와라.", "name": "마포 장터 인삼 구하기", "after": "C10_YONGNOE2", "after_story": true, "ally": "",
@@ -159,6 +160,7 @@ static func lines(key: String) -> Array:
 		"C10_FERRY": return C10_YONGNOE
 		"C10_YONGNOE2": return C10_YONGNOE2
 		"C10_PODO": return C10_PODO_RET
+		"C10_JEONG1_END": return C10_JEONG1_POST + C10_CLUE
 		"C10_CURE_WED": return C10_CURE + C10_CHOICE + C10_WED
 		"CHAPTER1_END": return GameData.CHAPTER1_END
 		"C1_ROAD": return GameData.STORY1 + GameData.STORY2
