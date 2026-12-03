@@ -1901,7 +1901,7 @@ const POTION_PRICE := 10
 
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
-	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 12, "icon": "herb", "desc": "약초 2개\n약탕관에서 탕약 한 병을 달여요"},
+	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 6, "icon": "herb", "desc": "약초 2개\n약탕관에서 탕약 한 병을 달여요"},
 	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n최대 체력의 60% 회복"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
