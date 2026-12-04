@@ -365,7 +365,11 @@ const C3_TRUTH := [
 	{"if": "c3_pretend", "who": "{alias}", "pic": "hero_disguise_sad", "text": "(…몰래 그 붉은 씨앗과 가루를 빼고 감초만 넣자. 그거라도 해야 해.)"},
 	{"if": "c3_refuse", "who": "{alias}", "pic": "hero_disguise_sad", "text": "(…그래도 빚어야 한다면, 붉은 씨앗은 빼자. 감초만 넣는 거야.)"},
 	{"who": "", "text": "다음 날도, 그다음 날도 사람들은 청심보명단을 사러 줄을 섰다."},
-	{"who": "", "bg": "namsan_night", "text": "며칠 뒤 밤, 서휘가 남산 아래 공터로 {alias}를 불러냈다."},
+	{"who": "", "bg": "den2_night", "text": "며칠 뒤 밤, 소굴."},
+	{"who": "밤톨", "pose": "bamtol", "text": "꼬마 의원! 서휘 형님이 남산 아래 공터로 오래."},
+	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "이 밤에? 무슨 일인데?"},
+	{"who": "밤톨", "pose": "bamtol_scared", "text": "몰라. 혼자 오랬어.\n…근데 형님 얼굴이 엄청 굳어 있던데. 꼬마 의원, 뭐 잘못했어?"},
+	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(혹시… 약에서 붉은 씨앗을 뺀 걸 알아챈 걸까.)"},
 	{"who": "", "text": "【목표】\n서휘가 기다리는\n남산 아래 공터로 가라."},
 ]
 
