@@ -360,7 +360,7 @@ const C3_TRUTH := [
 	{"who": "서휘", "pic": "seohwi", "text": "…독이라고? 그 어른이 주신 거다.\n그럴 리가…"},
 	{"who": "서휘", "pic": "seohwi", "text": "…아니. 사실 이상하긴 했다. 한 번 먹은 놈들이 자꾸 다시 찾아왔으니까.\n모른 척했던 걸지도 모르지."},
 	{"who": "서휘", "pic": "seohwi", "text": "하지만 이 약값으로 내가 거둔 아이들이 겨울을 난다.\n그 어른께 직접 여쭤볼 때까지만… 며칠만 더 빚어 다오.",
-		"choices": [{"text": "\"…알겠어.\" 일단 따르는 척한다", "set": "c3_pretend"}, {"text": "\"싫어. 차라리 날 때려.\"", "set": "c3_refuse"}]},
+		"choices": [{"text": "\"…알겠어요.\" 일단 따르는 척한다", "set": "c3_pretend"}, {"text": "\"싫어요. 차라리 절 때려요.\"", "set": "c3_refuse"}]},
 	{"if": "c3_refuse", "who": "서휘", "pic": "seohwi", "text": "…그 눈빛. 정말 싫군.\n오늘은 넘어가지. 하지만 약은 내일도 나간다. 아이들 밥줄이니까."},
 	{"if": "c3_pretend", "who": "{alias}", "pic": "hero_disguise_sad", "text": "(…몰래 그 붉은 씨앗과 가루를 빼고 감초만 넣자. 그거라도 해야 해.)"},
 	{"if": "c3_refuse", "who": "{alias}", "pic": "hero_disguise_sad", "text": "(…그래도 빚어야 한다면, 붉은 씨앗은 빼자. 감초만 넣는 거야.)"},
@@ -377,7 +377,7 @@ const C3_BOSS := [
 	{"who": "서휘", "pic": "seohwi_battle", "text": "왔군. 그 어른께 여쭤봤다. 독이 아니라더군.\n네가 약을 망쳐 놓고 핑계를 댄 거라고. …덕분에 손님이 반으로 줄었다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그 사람 말만 믿는 거예요?\n아이들이 그 약 먹고 어떻게 되는지 직접 보고도요?"},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…내가 믿을 사람은 그 어른뿐이다.\n증명하고 싶으면 실력으로 해 봐라."},
-	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "좋아요. 내가 이기면 그 사람 말 말고, 제 말을 믿어 줘요!"},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "좋아요. 제가 이기면 그 사람 말 말고, 제 말을 믿어 줘요!"},
 ]
 const C3_BOSS_WIN := [
 	{"who": "서휘", "pic": "seohwi", "text": "…하. 처음 왔을 때랑은 딴사람이로군.\n…네 눈은 거짓말하는 눈이 아니야. 그 어른께 다시 물어봤자 같은 대답일 거다."},
