@@ -278,7 +278,7 @@ const ENEMIES := {
 	"seohwi3": {"name": "청안 서휘", "sprite": "seohwi_battle", "hp": 64, "coin": 8, "charge": 3, "boss": true,
 		"moves": [{"t": "atk", "v": 12, "n": "정권 찌르기"}, {"t": "def", "v": 10, "n": "흘려 막기"}, {"t": "atk", "v": 13, "n": "돌려차기"}],
 		"heavy": {"t": "atk", "v": 22, "n": "청안 연격"}},
-	"seohwi2": {"name": "청안 서휘", "sprite": "seohwi_battle", "hp": 58, "coin": 10, "charge": 3, "boss": true,
+	"seohwi2": {"name": "청안 서휘", "sprite": "seohwi_battle", "map_sprite": "seohwi", "hp": 58, "coin": 10, "charge": 3, "boss": true,
 		"moves": [{"t": "atk", "v": 11, "n": "정권 찌르기"}, {"t": "def", "v": 9, "n": "흘려 막기"}, {"t": "atk", "v": 13, "n": "돌려차기"}],
 		"heavy": {"t": "atk", "v": 21, "n": "청안 연격"}},
 	"baegun": {"name": "대대장 백운", "sprite": "baegun_boss", "hp": 100, "coin": 30, "charge": 3, "boss": true,
