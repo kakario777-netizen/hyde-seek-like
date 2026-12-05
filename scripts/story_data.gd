@@ -37,6 +37,7 @@ const CHAPTERS := {
 			{"map": "s4_h", "goal": "장마가 오기 전에\n아이들 약에 쓸 약초를 모아라.", "name": "아이들 약초 캐기", "after": "C4_RAINY", "ally": "", "errand": ["도라지", "감초", "금은화"]},
 			{"map": "s4_1", "goal": "쏟아지는 비를 뚫고 청계천을 지나\n소굴로 돌아가라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "비 오는 청계천", "after": "C4_STREAM", "ally": ""},
 			{"map": "s4_2", "goal": "서휘와 함께 군산 포구를 뒤져\n대대장의 돈이 흘러간 흔적을 찾아라.", "name": "군산 포구 뒤지기", "after": "C4_CLUE", "ally": "seohwi"},
+			{"map": "s4_p", "goal": "화엄골 아래 산기슭을 돌며\n감초·녹두·박하를 모두 구해라.", "name": "화엄골 아래 약초 캐기", "after": "C4_PREP", "ally": "seohwi", "errand": ["감초", "녹두", "박하"]},
 			{"map": "s4_3", "goal": "서휘와 함께\n지리산 화엄골, 백운의 성 앞까지 가라.", "name": "화엄골 가는 길", "after": "C4_CASTLE", "ally": "seohwi",
 				"after_battle": {"battle": "seohwi3", "pre": "C4_GATE_PRE", "post": "C4_GATE_POST"}},
 			{"map": "s4_f1", "goal": "백운의 성 1층 창고를 지나\n위층으로 오르는 계단을 찾아라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 창고", "after": "C4_F1", "ally": "seohwi"},
@@ -503,6 +504,23 @@ const C4_CLUE := [
 	{"who": "서휘", "pic": "seohwi", "text": "'청심보명단 대금, 은 삼백 냥. 화엄골 백(白) 노인 앞.'\n…화엄골. 다래라는 아이의 고향 아닌가?"},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "화엄골 백 노인… 역시 백운 할아버지예요.\n돈이 다래 고향으로 흘러가고 있었어요."},
 	{"who": "서휘", "pic": "seohwi", "text": "백 노인이 그 할아버지인지는 아직 모른다.\n하지만 각오는 해 두는 게 좋겠군."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 이대로 가면 안 돼요.\n할아버지는 약을 누구보다 잘 아세요. 맨손으로 갔다간 독에 먼저 당할 거예요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…무슨 약이 필요한데?"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "독을 삼키거나 들이마셨을 때 먹일 해독환, 독한 연기를 막을 박하 적신 천,\n그리고 붙잡힌 사람들이 있으면 먹일 탕약이요."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "감초랑 녹두, 박하…\n화엄골 가는 산기슭이면 다 있을 거예요."},
+	{"who": "서휘", "pic": "seohwi", "text": "좋다. 약초는 같이 캐자. 망은 내가 보지."},
+	{"who": "", "text": "【목표】\n화엄골 아래 산기슭을 돌며\n감초·녹두·박하를 모두 구해라."},
+]
+
+const C4_PREP := [
+	{"bg": "jumak_street", "who": "", "text": "화엄골 아래 작은 산골 주막.\n{alias}는 마당 한쪽에 약탕관을 걸고, 해 질 녘부터 밤새 불을 지폈다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "감초랑 녹두를 진하게 달여 졸이면… 해독환.\n독을 삼켰거나 들이마셨을 때 한 알씩."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "박하 달인 물에 무명천을 적셔 말려 두면,\n독한 연기를 바로 들이마시지 않게 막아 줘요."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "남은 감초로는 탕약도 넉넉히.\n성 안에 붙잡힌 사람이 있으면 바로 먹여야 하니까."},
+	{"who": "서휘", "pic": "seohwi", "text": "…밤새 안 잘 셈이냐."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "할아버지는 약으로 싸우는 분이잖아요.\n그러니까 저도 약으로 준비해야죠."},
+	{"who": "", "text": "새벽녘, 무명 주머니 가득 해독환이 담기고,\n박하 냄새 밴 천 두 장이 나란히 말라 갔다."},
+	{"who": "", "potion": 2, "text": "(해독환과 박하 천을 챙겼다. 약병 +2)"},
 ]
 
 const CH4_GOAL := [
@@ -1237,7 +1255,7 @@ const C4_MASK1_FLEE := [
 ]
 
 const C4_MASK2 := [
-	{"bg": "mungyeong_pass", "who": "", "text": "지리산 어귀, 화엄골로 드는 산길."},
+	{"bg": "jiri_foothill", "who": "", "text": "지리산 어귀, 화엄골로 드는 산길."},
 	{"who": "백운", "pic": "baegun_boss", "text": "질긴 아이들이로구나. 여기서 돌아가거라.\n이 산은 너희가 들어올 곳이 아니다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 산은 다래의 고향이에요!\n할아버지가 그 고향에 뭘 숨겼는지, 제 눈으로 볼 거예요. 비켜 주세요!"},
 ]
@@ -1955,7 +1973,7 @@ const C4_GATE_PRE := [
 ]
 
 const C4_GATE_POST := [
-	{"who": "", "text": "서휘가 무릎을 꿇자, {alias}는 재빨리 침을 놓고\n해독환을 입에 넣어 주었다."},
+	{"who": "", "text": "서휘가 무릎을 꿇자, {alias}는 재빨리 침을 놓고\n주막에서 밤새 빚어 둔 해독환을 입에 넣어 주었다."},
 	{"who": "", "text": "한참 뒤, 흐릿하던 푸른 눈에 천천히 빛이 돌아왔다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…내가… 너한테 칼을 겨눈 건가."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "백운 할아버지 약 탓이에요. 서휘 잘못 아니에요."},
@@ -1998,7 +2016,8 @@ const C4_F2_PRE := [
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아래층 공방 사람들 봤어요?\n저 독 때문에 사람들이 미쳐 가고 있다고요!"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "약쟁이가 미치든 말든 내 알 바냐.\n노인네가 은을 주면 지키고, 안 주면 떠나면 그만이다."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "이번엔 회랑 가득 독안개까지 깔아 뒀다.\n숨 한 번 잘못 쉬면 그걸로 끝이야."},
-	{"who": "서휘", "pic": "seohwi_battle", "text": "…의원, 숨은 짧게. 오래 끌지 말자."},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "서휘, 이거요! 박하 적신 천이에요.\n코랑 입을 가려요!"},
+	{"who": "서휘", "pic": "seohwi_battle", "text": "…이걸 위해 밤을 샌 거였군.\n그래도 숨은 짧게. 오래 끌지 말자."},
 ]
 
 const C4_F2_POST := [
@@ -2031,7 +2050,7 @@ const C4_F3 := [
 	{"bg": "corridor", "who": "", "text": "공방 안쪽, 쇠사슬에 묶인 마을 사람들이\n붉은 씨앗을 맷돌에 갈아 반짝이는 붉은 가루를 만들고 있었다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 사람들, 다 화엄골 마을 사람들이에요…!\n약을 미끼로 붙잡아 두고 일을 시킨 거예요."},
 	{"who": "서휘", "pic": "seohwi", "text": "…내가 건넨 그 붉은 가루가,\n여기서 이 사람들 손으로 만들어지고 있었군."},
-	{"who": "", "text": "{alias}는 사슬을 풀고, 가지고 있던 해독 약재로 사람들의 손목을 짚어 가며 약을 먹였다."},
+	{"who": "", "text": "{alias}는 사슬을 풀고, 미리 달여 온 탕약과 해독환으로 사람들의 손목을 짚어 가며 약을 먹였다."},
 	{"who": "마을 노인", "text": "고맙소, 젊은 의원…\n백 노인이 저리 변하기 전엔, 이 골짜기 사람들을 공짜로 고쳐 주던 분이었는데…"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…약보다 독을 먼저 알아보라던 할아버지. 그 가르침은 진짜였는데…)"},
 	{"who": "", "coin": 6, "potion": 1, "text": "(풀려난 사람들이 엽전과 약병을 건넸다)"},
@@ -2198,7 +2217,7 @@ const ALL := {
 	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
-	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
+	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
 	"CH5_INTRO": CH5_INTRO, "CH5_PALACE": CH5_PALACE, "CH5_SUMMON": CH5_SUMMON, "CH5_REUNION": CH5_REUNION, "C5_LESSON_END": C5_LESSON_END, "C5_HEAL": C5_HEAL, "C5_SEOHWI": C5_SEOHWI, "C5_HASUO": C5_HASUO,
 	"CH6_INTRO": CH6_INTRO, "C6_STORM": C6_STORM, "C7_FERRY": C7_FERRY, "C7_YANJING_PRE": C7_YANJING_PRE, "C7_YANJING_POST": C7_YANJING_POST, "C7_PORT_PRE": C7_PORT_PRE, "C7_SEA_PRE": C7_SEA_PRE, "C7_PORT": C7_PORT, "C7_ISLAND": C7_ISLAND, "C7_ISLAND_PRE": C7_ISLAND_PRE, "C7_CANARY_PRE": C7_CANARY_PRE, "C7_CANARY": C7_CANARY, "C9_CANARY_RET": C9_CANARY_RET, "C7_PIRATE_PRE": C7_PIRATE_PRE, "C7_PIRATE_POST": C7_PIRATE_POST, "CH6_END": CH6_END,
 	"CH7_INTRO": CH7_INTRO, "C7_MEET": C7_MEET, "C7_MID": C7_MID, "C7_NIGHT_B": C7_NIGHT_B, "C7_NIGHT": C7_NIGHT, "CH7_END": CH7_END, "EPILOGUE": EPILOGUE, "C5_DOGYEOL": C5_DOGYEOL, "CH5_GOAL": CH5_GOAL, "CH5_END": CH5_END,
