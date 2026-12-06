@@ -336,7 +336,7 @@ const ENEMIES := {
 		"moves": [{"t": "atk", "v": 12, "n": "검은 손아귀"}, {"t": "def", "v": 10, "n": "그림자 두르기"}, {"t": "atk", "v": 13, "n": "어둠 찢기"}],
 		"heavy": {"t": "atk", "v": 23, "n": "밤의 웃음"}},
 	"baegun_mask": {"name": "삿갓 노인", "sprite": "baegun_boss", "hp": 72, "coin": 12, "charge": 3, "boss": true,
-		"moves": [{"t": "atk", "v": 8, "n": "독침 날리기", "poison": 3}, {"t": "def", "v": 10, "n": "연막약"}, {"t": "atk", "v": 13, "n": "소매 속 독분 뿌리기"}],
+		"moves": [{"t": "atk", "v": 8, "n": "독침 날리기", "poison": 3}, {"t": "def", "v": 10, "n": "연막약"}, {"t": "atk", "v": 13, "n": "삿갓 날리기"}],
 		"heavy": {"t": "atk", "v": 17, "n": "흑심 독무", "poison": 3}},
 	"gatekeeper": {"name": "성 문지기", "sprite": "gatekeeper", "hp": 52, "coin": 8, "charge": 3,
 		"moves": [{"t": "atk", "v": 11, "n": "철퇴 휘두르기"}, {"t": "def", "v": 10, "n": "대문 막기"}, {"t": "atk", "v": 12, "n": "어깨로 들이받기"}],
