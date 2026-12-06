@@ -537,7 +537,7 @@ const CH4_GOAL := [
 	{"who": "백운", "pose": "baegun_boss", "text": "흥. 양귀 새끼는 결국 양귀 새끼구나.\n다리 밑에서 썩게 내버려 둘 걸 그랬어."},
 	{"who": "서휘", "pose": "seohwi", "text": "…그 말, 오늘이 마지막이다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "…다래가 얼마나 할아버지를 자랑스러워했는데.\n이제 할아버지를 막을 거예요!"},
-	{"who": "백운", "pic": "baegun_boss", "text": "허가 놈 제자답게, 독을 먼저 알아보는 눈은 있구나.\n그 눈으로 이 늙은이를 막아 보거라.", "end": true},
+	{"who": "백운", "pic": "baegun_boss", "text": "흐흐… 약보다 독을 먼저 알아보라 했더니, 이제야 알아본 게냐.\n한참 늦었구나. 어디, 그 잘난 눈으로 이 늙은이를 막아 보거라.", "end": true},
 ]
 
 const CH4_END := [
