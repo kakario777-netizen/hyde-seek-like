@@ -1774,8 +1774,9 @@ const BLOCK_REPLY := {
 	"merchant_gang": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그냥 지나가는 길이에요. 비켜 주세요!\n(손을 내저으며 길 저편을 가리켰다.)"},
 		{"who": "패거리", "pic": "merchant_gang", "text": "흐흐, 여긴 우리 구역이다. 지나가려면 엽전부터 내놔라!\n(패거리가 손가락으로 엽전 세는 시늉을 하고는 몽둥이를 툭툭 쳤다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(돈을 내놓으라는 거구나… 줄 순 없어!)"}],
-	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "역병 도는 마을에 약을 가져가는 길이에요. 비켜요!"},
-		{"who": "뱃사람", "pic": "haejeok_young", "text": "약이라고? 그럼 더 값나가겠군. 내놔라!"}],
+	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "역병 도는 마을에 약을 가져가는 길이에요. 비켜요!\n(약 보따리를 끌어안고 마을 쪽을 가리켰다.)"},
+		{"who": "뱃사람", "pic": "haejeok_young", "text": "약이라고? 그럼 더 값나가겠군. 내놔라!\n(사내가 히죽거리며 약 보따리를 낚아채려 손을 뻗었다.)"},
+		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(말은 못 알아듣겠지만… 보따리를 뺏으려는 거야!)"}],
 }
 
 ## 배 갑판 맵(바다 위)일 때
@@ -1791,11 +1792,12 @@ func _deck_ev(ev: Dictionary) -> Dictionary:
 	return e
 
 const SEA_BLOCK_LINES := {
-	"haejeok": "갈고리를 건 해적 졸개들이 갑판으로 기어올랐다!\n\"배에 실린 건 전부 우리 거다!\"",
+	"haejeok": "갈고리를 건 해적 졸개들이 갑판으로 기어올랐다!\n\"배에 실린 건 전부 우리 거다!\"\n(졸개들이 짐칸을 가리키며 칼을 휘둘렀다.)",
 }
 const SEA_BLOCK_REPLY := {
-	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 배엔 다친 선원들뿐이에요. 물러가요!"},
-		{"who": "해적", "pic": "haejeok_young", "text": "흐흐, 다친 놈들 짐도 짐이지. 갑판째 털어 주마!"}],
+	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 배엔 다친 선원들뿐이에요. 물러가요!\n(선실 문 앞을 막아서며 팔을 크게 내저었다.)"},
+		{"who": "해적", "pic": "haejeok_young", "text": "흐흐, 다친 놈들 짐도 짐이지. 갑판째 털어 주마!\n(해적이 짐칸을 가리키며 갈고리를 빙빙 돌렸다.)"},
+		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(무슨 말인지는 몰라도… 물러설 생각이 없구나!)"}],
 }
 
 const BLOCK_LINES := {
@@ -1804,7 +1806,7 @@ const BLOCK_LINES := {
 	"rival": "흑룡파 왈패들이 몰려왔다!\n\"청안파 꼬마 의원이 너냐?\"",
 	"sanjeok": "산적이 뛰쳐나왔다!\n\"가진 것 다 내놓고 가라!\"",
 	"mob": "청심보명단에 중독된 사내가 달려든다!\n\"약… 약을 내놔…!\"",
-	"haejeok": "칼을 찬 뱃사람 무리가 길을 막았다!\n\"이방인, 가진 걸 내놔라!\"",
+	"haejeok": "칼을 찬 뱃사람 무리가 길을 막았다!\n\"이방인, 가진 걸 내놔라!\"\n(사내들이 손바닥을 내밀며 봇짐을 가리켰다.)",
 	"rat": "역병을 옮기는 쥐떼가 우르르 몰려왔다!",
 	"qing_soldier": "청나라 군졸이 창을 가로막고 길을 막아섰다!\n\"멈춰라! 거기 조선 놈, 그 봇짐을 풀어 봐라!\"\n(군졸이 창끝으로 봇짐을 툭툭 가리켰다.)",
 	"merchant_gang": "험상궂은 패거리가 길을 막아섰다!\n\"어이, 이방인! 그냥은 못 지나간다!\"\n(패거리가 히죽거리며 손바닥을 내밀었다.)",
