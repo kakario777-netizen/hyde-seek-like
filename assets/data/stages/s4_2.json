@@ -187,10 +187,7 @@
   {
    "x": -19,
    "y": -16,
-   "type": "boss",
-   "battle": "baegun_mask",
-   "pre": "C4_MASK1",
-   "post": "C4_MASK1_FLEE"
+   "type": "empty"
   },
   {
    "x": -20,

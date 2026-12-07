@@ -1915,6 +1915,10 @@ func _stage_clear() -> void:
 			var ab: Dictionary = stage_cfg.get("after_battle", {})
 			if ab.is_empty():
 				main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")), main.next_stage)
+			elif ab.get("after_last", false):   # 끝 칸: 싸우기 전 이야기 → 싸움 → 싸운 뒤 이야기 → 맵 뒤 이야기
+				main.dialog_chain(StoryData.lines(ab["pre"]), func():
+					main.start_battle(ab["battle"], func():
+						main.dialog_chain(StoryData.lines(ab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.next_stage), {"lose_ok": ab.get("lose_ok", false), "comp_done": true}))
 			else:
 				main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")) + StoryData.lines(ab["pre"]), func():
 					main.start_battle(ab["battle"], func():

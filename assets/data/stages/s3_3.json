@@ -184,10 +184,7 @@
   {
    "x": -20,
    "y": -15,
-   "type": "boss",
-   "battle": "seohwi2",
-   "pre": "C3_BOSS",
-   "post": "C3_BOSS_WIN"
+   "type": "empty"
   },
   {
    "x": -21,
