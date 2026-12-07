@@ -1613,7 +1613,7 @@ func _resolve() -> void:
 					l2["who"] = e["name"]; l2["pic"] = e["sprite"]
 				if not disg and not podo:
 					l2["who"] = l2["who"].replace("{alias}", "{name}")
-					l2["pic"] = l2["pic"].replace("hero_disguise", "hero")
+					l2["pic"] = l2["pic"].replace("hero_disguise", "hero_girl" if main.hero_pose() == "hero_girl" else "hero")
 				talk.append(l2)
 			var fight := func():
 				main.start_battle(eid, func():

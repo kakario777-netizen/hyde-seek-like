@@ -973,6 +973,9 @@ func hero_pose() -> String:
 		return "hero_adult"
 	if chapter in DISGUISED:
 		return "hero_disguise"
+	var st: Array = ch_cfg().get("stages", [])
+	if sub_stage.is_empty() and stage_idx < st.size() and str(st[stage_idx].get("hero_chibi", "")) == "hero":
+		return "hero_girl"   # 맵에서 평상복으로 다니는 길이면 대화 그림도 평상복
 	return "hero"   # 5장은 illust()가 의녀 옷 그림으로 바꿔 준다
 
 ## 한양 땅에 다시 발을 디딘 뒤(마지막 장 도착 장면부터) 어른 모습
