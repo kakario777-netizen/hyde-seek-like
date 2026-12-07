@@ -53,6 +53,10 @@ func _ready() -> void:
 	else:
 		var stages: Array = cfg["stages"]
 		stage_cfg = stages[clampi(main.stage_idx, 0, stages.size() - 1)]
+	main.stage_rain = bool(stage_cfg.get("rain", false))   # 비 오는 맵: 빗줄기 효과
+	main.raining = main.stage_rain
+	if main.stage_rain:
+		call_deferred("add_child", main.make_rain())
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/stages/%s.json" % stage_cfg["map"]))
 	tiles = data["tiles"]
 	guards = data["guards"]

@@ -7,6 +7,7 @@ var on_done: Callable
 
 var idx := -1
 var bg: TextureRect
+var rain_fx: Control
 var portrait: TextureRect
 var name_tag: PanelContainer
 var name_lbl: Label
@@ -52,6 +53,9 @@ func _ready() -> void:
 	box.offset_left = 8; box.offset_right = -8
 	box.offset_top = -BOX_H; box.offset_bottom = -16
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rain_fx = main.make_rain()   # 비 오는 장면: 인물 위, 대화창 아래
+	rain_fx.visible = false
+	add_child(rain_fx)
 	add_child(box)
 	# 대사 4줄이 딱 들어가게 위아래 여백을 줄인다
 	var bs: StyleBoxTexture = main.panel_style()
@@ -256,6 +260,9 @@ func _next() -> void:
 		_show_pose(line.get("pose", line.get("pic", "")))
 	elif who == "":
 		_show_pose("")
+	if line.has("rain"):
+		main.raining = bool(line["rain"])
+	rain_fx.visible = main.raining
 	main.line_music(line)
 	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, 640.0, 4)
 	if cur_bg in SCENE_ILLUST:   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다

@@ -21,6 +21,11 @@ const STEP_WORD := ["", "한", "두", "세", "네", "다섯", "여섯"]
 
 # 진행 상태
 var hero_name := "연이"
+var raining := false      # 지금 대화·장면에 비가 내리는가 (대사의 "rain" 키로 켜고 끔)
+var stage_rain := false   # 지금 맵이 비 오는 맵인가
+
+func make_rain() -> Control:
+	return load("res://scripts/rain_fx.gd").new()
 var max_hp := 50
 var hp := 50
 ## 엽전: 들어오고 나간 양을 엔딩 기록용으로 함께 센다 (불러오기·새 게임 중에는 세지 않음)
@@ -424,6 +429,8 @@ func make_deck(ids: Array) -> Array:
 	return d
 
 func play_story(lines: Array, on_done: Callable) -> void:
+	raining = false
+	stage_rain = false
 	var s := StoryScreen.new()
 	s.lines = lines
 	s.on_done = on_done
@@ -1046,6 +1053,8 @@ func line_music(line: Dictionary) -> void:
 		bgm(SCENE_MUSIC[p])
 
 func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
+	if i == 0:
+		raining = stage_rain
 	while i < lines.size():
 		var ln: Dictionary = lines[i]
 		if ln.has("if") and not flags.has(ln["if"]):
@@ -1057,6 +1066,7 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 		if chain_music != "" and audio and audio.current_bgm != chain_music and audio.current_bgm in SCENE_MUSIC.values() + ["sad_farewell", "heart_flutter", "lonely_night", "yakbang_day", "darae_cheer"]:
 			bgm(chain_music)   # 대화가 끝나면 원래 배경음으로
 		chain_music = ""
+		raining = stage_rain
 		if cb.is_valid():
 			cb.call()
 		return
@@ -1071,6 +1081,8 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 				lines.insert(i + k, parts[k])
 			line = lines[i]
 	var nbg: String = line.get("bg", bg)
+	if line.has("rain"):
+		raining = bool(line["rain"])
 	if line.has("bg"):
 		last_dialog_bg = line["bg"]   # 싸우기 직전 대화 장소 = 전투 배경
 	apply_line_effects(line)
@@ -1497,6 +1509,8 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		layer.add_child(fig)
 		tag_placeholder(r, pic)
 		create_tween().tween_property(fig, "modulate:a", 1.0, 0.4)
+	if raining and bt:
+		layer.add_child(make_rain())
 	var center: Container
 	# 전신 인물이 나올 때, 또는 편지·회상 같은 한 장면 그림 위에서는 대화창을 아래로 (그림을 가리지 않게)
 	if pt or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"]:

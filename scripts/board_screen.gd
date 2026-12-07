@@ -41,6 +41,7 @@ var hud: PanelContainer
 var tray: PanelContainer
 
 func _ready() -> void:
+	main.stage_rain = false
 	cfg = main.board_cfg()
 	days_left = int(cfg.get("days", DAY_LIMIT))
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % cfg.get("board", "board1")))
