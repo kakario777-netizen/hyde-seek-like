@@ -57,7 +57,7 @@ const CHAPTERS := {
 			{"map": "s5_n", "hero_chibi": "hero", "goal": "서휘와 함께\n남산 절벽 바위틈까지 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "남산 절벽 하수오 찾기", "after": "C5_HASUO", "ally": "seohwi"},
 			{"map": "s5_3", "hero_chibi": "hero", "goal": "장터를 돌며 남은 약재를 모아\n내의원 약재 창고로 가져가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "장터에서 남은 약재 모으기", "after": "",
 				"after_battle": {"battle": "shadow_s", "pre": "C5_SHADOW", "post": "C5_SHADOW_END"}},
-			{"map": "s5_4", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol",
+			{"map": "s5_4", "hero_chibi": "hero", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol",
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
 			{"map": "s5_t", "hero_chibi": "hero", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
 				"talks": [{"who": "허 의원", "pic": "heo", "text": "{name|아}, 저 할멈 손톱을 봐라. 하얗게 질렸지?\n맥보다 손이 먼저 말해 줄 때가 있다.", "potion": 1},
@@ -702,10 +702,10 @@ const C5_DOGYEOL := [
 ]
 
 const CH5_GOAL := [
-	{"who": "", "bg": "yakbang_ransacked", "text": "그믐밤. 모든 것이 시작된 허 의원의 약방."},
+	{"who": "", "bg": "yakbang_calm", "text": "그믐밤. 모든 것이 시작된 허 의원의 약방."},
 	{"who": "검은 사내", "pic": "shadow", "text": "흐흐흐… 기다렸다, 꼬마야.\n백운 그 늙은이가 무너지니 이제 이 몸을 묶어 둘 것도 없지."},
 	{"who": "검은 사내", "pic": "shadow", "text": "그 환심단을 이리 내라. 그 약이 허가 놈을 깨우면, 나는 사라진다.\n…싫다. 나는 영원히 밤이고 싶다!"},
-	{"who": "{name}", "pic": "hero_angry", "text": "의원님은 저를 길에서 업어다 살려 주셨어요.\n이번엔 제가 의원님을 업고 돌아갈 차례예요!"},
+	{"who": "{name}", "pic": "hero_girl_angry", "text": "의원님은 저를 길에서 업어다 살려 주셨어요.\n이번엔 제가 의원님을 업고 돌아갈 차례예요!"},
 	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "포도대장 윤도결, 여기 있다!\n네 이놈, 허 의원의 몸에서 당장 나와라!", "end": true},
 ]
 

@@ -2,7 +2,7 @@
  "id": "s5_4",
  "name": "허 의원 약방으로",
  "tile": "stone",
- "bg": "yakbang",
+ "bg": "yakbang_calm",
  "turns": 22,
  "tiles": [
   {
