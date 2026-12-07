@@ -64,7 +64,7 @@ const CHAPTERS := {
 					{"who": "물장수", "pic": "muljangsu", "text": "허 의원님! 일어나셨구먼요!\n아이고, 이렇게 다시 뵈니… 우리 막내 기침 좀 봐 주시오.", "potion": 1},
 					{"who": "허 의원", "pic": "heo", "text": "약은 병에 쓰는 게 아니라 사람에게 쓰는 거다.\n같은 기침이라도, 저 사람이 오늘 무얼 먹었는지부터 물어라."},
 					{"who": "주막 주모", "pic": "jumo", "text": "의원님, 약값은 다음 장에 꼭…\n아이고, 또 안 받으신다고요? 이 은혜를 어찌…", "potion": 1}]}],
-		"goal_text": "노을 진 골목 끝에 약방 대문이 보인다.\n허 의원의 걸음이 조금씩 느려졌다.", "goal_title": "허 의원 약방", "goal_pic": "", "goal_bg": "yakbang"},
+		"goal_text": "노을 진 골목 끝에 약방 대문이 보인다.\n허 의원의 걸음이 조금씩 느려졌다.", "goal_title": "허 의원 약방", "goal_pic": "", "goal_bg": "yakbang_calm"},
 	6: {"title": "제6장  작별", "goal": "산마루 약초밭", "intro": "CH6F_INTRO", "end": "CH6F_END", "stage_ally": "darae",
 		"stages": [{"map": "s6_r", "goal": "비 내리는 밤길을 걸어라.", "name": "비 내리는 밤길", "after": "C6_RAIN", "after_story": true, "ally": "seohwi", "quiet_ally": true, "foes": {"walpae": "walpae", "pojol": "walpae"}},
 			{"map": "s6_2", "goal": "다래와 함께 북한산에 올라 약초를 가르치며\n산마루 약초밭까지 가라.", "name": "산마루 약초밭으로", "after": "C6_HILL", "after_story": true},
@@ -734,7 +734,7 @@ const C5_LESSON_END := [
 ]
 
 const CH5_END := [
-	{"bg": "byeolchae", "music": "sad_farewell", "who": "", "text": "그날 이후, 허 의원의 몸은 하루가 다르게 약해져 갔다.\n마루에 나와 앉는 날이 줄더니, 이윽고 자리에서 일어나지 못하게 되었다."},
+	{"bg": "yakbang_calm", "music": "sad_farewell", "who": "", "text": "그날 이후, 허 의원의 몸은 하루가 다르게 약해져 갔다.\n마루에 나와 앉는 날이 줄더니, 이윽고 자리에서 일어나지 못하게 되었다."},
 	{"who": "", "text": "흑심단에 너무 오래 상한 몸이었다.\n{name|은} 밤낮으로 약을 달였지만, 그 약도 점점 넘기지 못했다."},
 	{"who": "허 의원", "pose": "heo", "text": "울지 마라, {name|아}.\n마음속 검은 것을 떼어 내려다 오히려 그것에 먹혔구나. 검은 것도 내 마음이었는데…"},
 	{"who": "허 의원", "pose": "heo", "text": "길가에 쓰러져 있던 일곱 살 아이가… 이렇게 훌륭한 의원이 되었구나.\n네가 나를 되찾아 주었다. 그거면… 됐다."},
