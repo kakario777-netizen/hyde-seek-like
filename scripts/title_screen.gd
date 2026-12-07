@@ -36,7 +36,7 @@ func _ready() -> void:
 	if pick != "" and main.backdrop(pick):
 		bg.texture = main.backdrop(pick)
 	else:
-		bg.texture = main.backdrop("title") if main.backdrop("title") else load("res://assets/ui/board_map.jpg")
+		bg.texture = main.backdrop("sungnyemun") if main.backdrop("sungnyemun") else load("res://assets/ui/board_map.jpg")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

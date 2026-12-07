@@ -754,7 +754,7 @@ const CH5_END := [
 
 # ── 제6장 「만리길」 (세계 지도) ─────────────────────────
 const CH6_INTRO := [
-	{"bg": "title", "who": "", "text": "― 제7장 「만리길」 ―"},
+	{"bg": "sungnyemun", "who": "", "text": "― 제7장 「만리길」 ―"},
 	{"who": "", "pose": "hero_disguise", "text": "의주에서 압록강을 건너, 청나라 등주 포구로.\n그리고 배를 타고 남쪽 바다로, 더 서쪽으로."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "의원님, 보고 계세요?\n세상엔 우리가 모르는 약초도, 우리가 모르는 병도 이렇게 많아요."},
 	{"who": "", "text": "【목표】\n바닷길을 따라 서쪽 끝 나라, 화란(和蘭)까지 가라.\n길에서 만나는 아픈 이들을 돌보며.", "end": true},
@@ -1845,7 +1845,7 @@ const C9_SHOP := [
 ]
 
 const CH9_INTRO := [
-	{"bg": "title", "who": "", "text": "― 마지막 장 「한양의 봄」 ―"},
+	{"bg": "sungnyemun", "who": "", "text": "― 마지막 장 「한양의 봄」 ―"},
 	{"who": "", "text": "몇 해가 흘렀다.\n열다섯 살 소녀는 어느덧 단아한 아가씨가 되어 있었다."},
 	{"bg": "jangteo", "who": "", "pose": "hero_adult", "text": "산을 내려온 {name|은}\n서휘와 함께 한양 숭례문을 들어섰다."},
 	{"music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "{name|아}아아!!\n진짜… 진짜 너야? 바보, 편지라도 좀 하지! 보고 싶었단 말이야!"},
