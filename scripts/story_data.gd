@@ -68,7 +68,7 @@ const CHAPTERS := {
 			{"map": "s6_p", "hero_chibi": "hero", "goal": "윤도결을 따라 인왕산 숲길을 올라\n그가 아끼는 숨은 계곡까지 가라.", "name": "인왕산 숲길", "ally": "dogyeol", "foes": {"walpae": "walpae", "pojol": "walpae"},
 				"talks": [{"who": "나무꾼", "text": "아이고, 포도대장 나리 아니십니까. 오늘은 혼자가 아니시구먼요.\n…두 분 참 잘 어울리십니다, 허허."},
 					{"who": "윤도결", "pic": "jongsagwan_blush", "text": "…걸음이 빠르군. 천천히 가자.\n오늘은 쫓을 사람도 없으니."}]}],
-		"goal_text": "숲을 빠져나오자, 작은 폭포가 쏟아지는 맑은 소가 나타났다.\n윤도결만 아는 숨은 계곡이었다.", "goal_title": "숨은 계곡", "goal_pic": "", "goal_bg": "spring_path"},
+		"goal_text": "숲을 빠져나오자, 작은 폭포가 쏟아지는 맑은 소가 나타났다.\n윤도결만 아는 숨은 계곡이었다.", "goal_title": "숨은 계곡", "goal_pic": "", "goal_bg": "dogyeol_valley"},
 	7: {"title": "제7장  만리길", "world": true, "board": "board6", "days": 36, "goal": "화란", "intro": "CH6_INTRO", "end": "CH6_END",
 		"goal_text": "멀리 바닷가에 풍차가 보인다.\n서쪽 끝 나라, 화란에 닿았다!", "goal_title": "화란", "goal_pic": "", "goal_bg": "holland"},
 	8: {"title": "제8장  화란의 봄", "goal": "풍차 언덕", "intro": "CH7_INTRO", "end": "CH7_END", "stage_ally": "seohwi",
@@ -1426,7 +1426,7 @@ const C6_HILL := [
 ]
 
 const CH6F_END := [
-	{"bg": "spring_path", "music": "heart_flutter", "who": "", "text": "작은 폭포 소리가 골짜기를 채웠다. 물가의 진달래가 맑은 소 위로 꽃잎을 떨구었다."},
+	{"bg": "dogyeol_valley", "music": "heart_flutter", "who": "", "text": "작은 폭포 소리가 골짜기를 채웠다. 물가의 진달래가 맑은 소 위로 꽃잎을 떨구었다."},
 	{"who": "{name}", "pose": "hero_surprised", "text": "여기… 정말 예뻐요. 나리한테 이런 곳이 있었네요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "포도청 일이 버거운 날, 억울한 사람을 잡아 놓고 잠 못 이룬 날…\n여기 와서 물소리를 들었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…네 뒤를 쫓던 그 몇 달 동안에도, 몇 번이나 왔었지.\n누군가를 데려온 건 오늘이 처음이다."},
@@ -1448,7 +1448,7 @@ const CH6F_END := [
 	{"who": "{name}", "pose": "hero", "text": "…네, 나리. 꼭 돌아올게요.\n그때는 제가 또 도시락 쌀게요. 이번보다 더 맛있게."},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "…약속이다. 잊지 마라."},
 	{"who": "", "text": "해가 인왕산 너머로 넘어갈 때까지,\n둘은 너럭바위에서 쉽게 일어나지 못했다."},
-	{"bg": "title", "music": "sad_farewell", "who": "", "text": "떠나는 날 새벽, 숭례문 앞."},
+	{"bg": "sungnyemun", "music": "sad_farewell", "who": "", "text": "떠나는 날 새벽, 숭례문 앞."},
 	{"who": "다래", "pose": "darae_court", "text": "{name|아}! 나 다 나았어!\n…근데 너희 둘이서만 맛있는 거 먹었다며?"},
 	{"who": "{name}", "pose": "hero_court", "text": "네 몫 남겨 오려고 했는데…\n나리가 다 드셨어."},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "…남기면 서운해한다고 해서."},
