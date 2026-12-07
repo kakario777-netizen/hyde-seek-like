@@ -73,9 +73,9 @@ const CHAPTERS := {
 					{"who": "윤도결", "pic": "jongsagwan_blush", "text": "…걸음이 빠르군. 천천히 가자.\n오늘은 쫓을 사람도 없으니."}]}],
 		"goal_text": "숲을 빠져나오자, 작은 폭포가 쏟아지는 맑은 소가 나타났다.\n윤도결만 아는 숨은 계곡이었다.", "goal_title": "숨은 계곡", "goal_pic": "", "goal_bg": "dogyeol_valley"},
 	7: {"title": "제7장  만리길", "world": true, "board": "board6", "days": 36, "goal": "화란", "intro": "CH6_INTRO", "end": "CH6_END",
-		"goal_text": "멀리 바닷가에 풍차가 보인다.\n서쪽 끝 나라, 화란에 닿았다!", "goal_title": "화란", "goal_pic": "", "goal_bg": "holland"},
+		"goal_text": "멀리 바닷가에 풍차가 보인다.\n서쪽 끝 나라, 화란에 닿았다!", "goal_title": "화란", "goal_pic": "", "goal_bg": "holland_coast"},
 	8: {"title": "제8장  화란의 봄", "goal": "풍차 언덕", "intro": "CH7_INTRO", "end": "CH7_END", "stage_ally": "seohwi",
-		"stages": [{"map": "s7_c", "goal": "해안길을 따라 북쪽으로 걸어\n바닷가 작은 마을을 찾아가라.", "name": "화란 해안길", "after": "C7_MEET", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
+		"stages": [{"map": "s7_c", "goal": "배를 댄 포구에서 해안길을 따라\n바닷가 작은 마을로 가라.", "name": "화란 해안길", "after": "C7_MEET", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
 			{"map": "s7_1", "goal": "역병 도는 마을을 돌며\n앓는 사람들을 치료하라.", "name": "역병 도는 마을", "after": "C7_MID", "patients": 3},
 			{"map": "s7_r", "goal": "학교에서 다락방까지 이어진 골목을 지나며\n역병을 옮기는 쥐 떼를 소탕하라.", "name": "쥐 떼 소탕, 다락방 가는 길", "after": "C7_NIGHT", "ally": ""},
 			{"map": "s7_s", "name": "학교 가는 밤길", "after": "C7_NIGHT_B", "ally": "", "patients": 2},
@@ -973,12 +973,12 @@ const CH6_END := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "(아이들 상처를 싸맬 때마다 그 손이 떠오른다.\n고약을 바르며 '가만있어 봐요' 하던 목소리도.)"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "(…어의가 되었으니 이제 궁 밖으로 나올 일도 없겠지.\n바보 같군. 다시 볼 수 없는 사람을 이렇게 그리워하다니.)"},
 	{"who": "", "text": "그 무렵 마을엔 역병이 번지기 시작했고, 서휘는 매일 밤 앓는 아이들 곁을 지켰다.\n…바다 건너에서 한 척의 배가 다가오고 있다는 것도 모른 채."},
-	{"bg": "holland", "who": "", "text": "마침내 화란 항구.\n석 달의 뱃길 끝에, 붉은 벽돌 집들과 풍차가 눈앞에 펼쳐졌다."},
+	{"bg": "holland_coast", "who": "", "text": "마침내 화란 바닷가.\n석 달의 뱃길 끝에, 풍차가 늘어선 해안이 눈앞에 펼쳐졌다."},
 	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의원님, 정말 내리시는 거예요?\n우리 배 선의로 계속 있으면 안 돼요?"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "미안해요, 얀. 찾아야 할 사람이 있어요.\n…돛대에서 떨어지지 말고, 물은 꼭 끓여 마셔요."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "히잉… 알았어요.\n꼭 다시 만나요, 의원님!"},
-	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 북쪽 해안을 가리키며 손가락 셋을 펴 보였다.)\n조선의 의원, 자네 덕에 이번 뱃길에선 한 명도 잃지 않았네.\n그 바닷가 마을은 해안길을 따라 북쪽으로 사흘이오."},
-	{"who": "얀", "pic": "redhair_sailor", "text": "저 바닷가 길로… 북쪽, 사흘이래요!"},
+	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 해안 너머 풍차 쪽을 가리키고는, 선원들에게 배를 그리 대라고 손짓했다.)\n조선의 의원, 자네 덕에 이번 뱃길에선 한 명도 잃지 않았네.\n그 바닷가 마을 바로 앞 포구에 배를 대 주겠네."},
+	{"who": "얀", "pic": "redhair_sailor", "text": "저기 풍차 보이는 마을 바로 앞에 배를 대 준대요!\n내려서 해안길만 조금 걸으면 된대요."},
 	{"who": "선장", "pic": "dutch_captain", "text": "약속한 삯에, 내 마음을 조금 얹었네. 받아 두게.\n(선장이 묵직한 돈주머니와 약병 두 개를 {alias}의 품에 안겼다.)"},
 	{"who": "", "coin": 25, "potion": 2, "text": "(선장의 품삯: 엽전 +25냥, 약병 +2)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "선장님, 그동안 정말 감사했습니다.\n모두 건강하세요."},
@@ -988,11 +988,11 @@ const CH6_END := [
 # ── 제7장 「화란의 봄」 ─────────────────────────────────
 const CH7_INTRO := [
 	{"bg": "holland_coast", "who": "", "text": "― 제8장 「화란의 봄」 ―"},
-	{"who": "", "text": "【목표】\n해안길을 따라 북쪽으로 걸어\n바닷가 작은 마을을 찾아가라."},
+	{"who": "", "text": "【목표】\n배를 댄 포구에서 해안길을 따라\n바닷가 작은 마을로 가라."},
 ]
 
 const C7_MEET := [
-	{"bg": "holland", "who": "", "text": "사흘을 걸어 닿은, 화란 바닷가의 작은 마을.\n풍차는 멈춰 있었고, 집집마다 문에 흰 십자가가 그려져 있었다."},
+	{"bg": "holland", "who": "", "text": "해안길 끝에서 닿은, 화란 바닷가의 작은 마을.\n풍차는 멈춰 있었고, 집집마다 문에 흰 십자가가 그려져 있었다."},
 	{"who": "", "text": "역병이었다. 아이들부터 쓰러지고 있었다."},
 	{"who": "???", "pic": "seohwi_dutch", "text": "…거기 서 있는 동양 청년, 혹시 길을 잃었소?\n이 마을엔 지금 들어오면 안 되오."},
 	{"who": "", "text": "낯선 나라의 옷, 그러나 낯익은 금빛 머리칼과 동그란 애체."},
