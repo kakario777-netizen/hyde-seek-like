@@ -1881,6 +1881,13 @@ func _stage_clear() -> void:
 				eparts.append(lab)
 		msg += "\n구한 약재: %s" % " · ".join(eparts)
 	if not main.sub_stage.is_empty():
+		var sab: Dictionary = stage_cfg.get("after_battle", {})
+		if not sab.is_empty():   # 여정 맵 끝: 이야기 → 싸움 → 이야기
+			main.popup(msg, "계속", func():
+				main.dialog_chain(StoryData.lines(sab["pre"]), func():
+					main.start_battle(sab["battle"], func():
+						main.dialog_chain(StoryData.lines(sab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), {"lose_ok": sab.get("lose_ok", false), "comp_done": true})), "", "", data.get("bg", ""), true)
+			return
 		main.popup(msg, "계속", func():
 			main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), "", "", data.get("bg", ""), true)
 		return

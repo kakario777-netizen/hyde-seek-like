@@ -53,7 +53,12 @@
       "text": "(노점상이 말린 감초 한 묶음을 내밀더니,\n손을 내저으며 값은 필요 없다는 시늉을 했다.)",
       "potion": 1
      }
-    ]
+    ],
+    "after_battle": {
+     "battle": "cheong_merchant",
+     "pre": "C7_YANJING_PRE",
+     "post": "C7_YANJING_POST"
+    }
    }
   },
   {

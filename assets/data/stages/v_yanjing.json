@@ -165,10 +165,7 @@
   {
    "x": -18,
    "y": -13,
-   "type": "boss",
-   "battle": "cheong_merchant",
-   "pre": "C7_YANJING_PRE",
-   "post": "C7_YANJING_POST"
+   "type": "empty"
   },
   {
    "x": -18,
