@@ -13,20 +13,20 @@
    "y": 0.3192,
    "name": "압록강",
    "type": "voyage",
-   "pre_text": "의주에 닿았다.\n강 건너 청나라 관문까지, 국경 군졸들의 눈을 피해 나루로 가야 한다.",
+   "pre_text": "의주에 닿았다.\n압록강 나루까지 가는 강변길엔\n나그네 봇짐을 노리는 도적들이 들끓는다.",
    "stage": {
     "map": "v_ferry",
     "name": "압록강 나루",
     "bg": "ferry",
     "after": "C7_FERRY",
     "foes": {
-     "walpae": "qing_soldier",
-     "pojol": "qing_soldier"
+     "walpae": "sanjeok",
+     "pojol": "sanjeok"
     },
     "talks": [
      {
       "who": "나루 사공",
-      "text": "강 건너가 청나라 땅이오. 군졸들 눈에 띄지 않게 조심하시오.\n…뱃삯은 됐소. 먼 길 가는 의원 양반한테 받을 순 없지.",
+      "text": "강 건너가 청나라 땅이오. 요즘 강변에 도적이 들끓으니 봇짐 단단히 챙기시오.\n…뱃삯은 됐소. 먼 길 가는 의원 양반한테 받을 순 없지.",
       "potion": 1
      }
     ]
