@@ -22,7 +22,14 @@
     "foes": {
      "walpae": "qing_soldier",
      "pojol": "qing_soldier"
-    }
+    },
+    "talks": [
+     {
+      "who": "나루 사공",
+      "text": "강 건너가 청나라 땅이오. 군졸들 눈에 띄지 않게 조심하시오.\n…뱃삯은 됐소. 먼 길 가는 의원 양반한테 받을 순 없지.",
+      "potion": 1
+     }
+    ]
    }
   },
   {
@@ -39,7 +46,14 @@
     "foes": {
      "walpae": "merchant_gang",
      "pojol": "merchant_gang"
-    }
+    },
+    "talks": [
+     {
+      "who": "약재 노점상",
+      "text": "(노점상이 말린 감초 한 묶음을 내밀더니,\n손을 내저으며 값은 필요 없다는 시늉을 했다.)",
+      "potion": 1
+     }
+    ]
    }
   },
   {

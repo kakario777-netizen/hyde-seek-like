@@ -1768,6 +1768,10 @@ const BLOCK_REPLY := {
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(들켰다…! 소리 지르기 전에 막아야 해!)"}],
 	"masked_henchman": [{"who": "{name}", "pic": "hero_adult_tense", "text": "정 의관이 보낸 사람이군요. 비켜요, 대비마마를 살려야 해요!"},
 		{"who": "복면 하수인", "pic": "masked_henchman", "text": "살아서 궁 밖으로 나갈 생각은 버려라."}],
+	"qing_soldier": [{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저는 의원이에요.\n바다 건너 의술을 배우러 가는 길이에요."},
+		{"who": "청나라 군졸", "pic": "qing_soldier", "text": "의원이든 장사치든 상관없다!\n통행첩 없이 강을 넘는 조선 사람은 모조리 잡아들이라는 명이다!"}],
+	"merchant_gang": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그냥 지나가는 길이에요.\n자릿세라니, 그런 게 어디 있어요?"},
+		{"who": "패거리", "pic": "merchant_gang", "text": "여긴 우리 구역이다. 숨만 쉬어도 자릿세지!\n안 내겠다면 그 보따리라도 털어 가마!"}],
 	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "역병 도는 마을에 약을 가져가는 길이에요. 비켜요!"},
 		{"who": "뱃사람", "pic": "haejeok_young", "text": "약이라고? 그럼 더 값나가겠군. 내놔라!"}],
 }
@@ -1800,6 +1804,8 @@ const BLOCK_LINES := {
 	"mob": "청심보명단에 중독된 사내가 달려든다!\n\"약… 약을 내놔…!\"",
 	"haejeok": "칼을 찬 뱃사람 무리가 길을 막았다!\n\"이방인, 가진 걸 내놔라!\"",
 	"rat": "역병을 옮기는 쥐떼가 우르르 몰려왔다!",
+	"qing_soldier": "청나라 국경 군졸이 창을 겨누며 막아섰다!\n\"통행첩도 없는 조선 사람이 어딜 몰래 건너려는 게냐!\"",
+	"merchant_gang": "험상궂은 패거리가 길을 막아섰다!\n\"어이, 이방인! 여기 지나가려면 자릿세부터 내라!\"",
 	"masked_guard": "복면 쓴 호위꾼이 어둠 속에서 길을 막아섰다!",
 	"masked_henchman": "검은 복면의 사내가 처마 그림자에서 뛰어내렸다!\n\"정 의관 나리 일을 엿보는 쥐새끼가 너냐.\"",
 }
