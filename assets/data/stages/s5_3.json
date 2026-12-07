@@ -1,8 +1,8 @@
 {
  "id": "s5_3",
- "name": "궁궐 담장 아래",
- "tile": "palace",
- "bg": "palace",
+ "name": "장터에서 남은 약재 모으기",
+ "tile": "stone",
+ "bg": "jangteo",
  "turns": 21,
  "tiles": [
   {
@@ -180,10 +180,7 @@
   {
    "x": -17,
    "y": -17,
-   "type": "boss",
-   "battle": "shadow_s",
-   "pre": "C5_SHADOW",
-   "post": "C5_SHADOW_FLEE"
+   "type": "empty"
   },
   {
    "x": -17,

@@ -55,7 +55,8 @@ const CHAPTERS := {
 				"talks": [{"who": "다래", "pic": "darae_court", "text": "{name|아}, 저 집 할머니도 같은 증상이래!\n약 보따리 이리 줘, 내가 들게.", "potion": 1}]},
 			{"map": "s5_2", "hero_chibi": "hero", "goal": "종로 약재상을 돌며\n필요한 약재를 구해 와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "종로에서 약재 구하기", "after": "C5_SEOHWI"},
 			{"map": "s5_n", "hero_chibi": "hero", "goal": "서휘와 함께\n남산 절벽 바위틈까지 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "남산 절벽 하수오 찾기", "after": "C5_HASUO", "ally": "seohwi"},
-			{"map": "s5_3", "goal": "궁궐 담장 아래를 지나\n남은 약재를 모아라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "궁궐 담장 아래", "after": "C5_DOGYEOL"},
+			{"map": "s5_3", "hero_chibi": "hero", "goal": "장터를 돌며 남은 약재를 모아\n내의원 약재 창고로 가져가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "장터에서 남은 약재 모으기", "after": "",
+				"after_battle": {"battle": "shadow_s", "pre": "C5_SHADOW", "post": "C5_SHADOW_END"}},
 			{"map": "s5_4", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol",
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
 			{"map": "s5_t", "hero_chibi": "hero", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
@@ -168,6 +169,7 @@ static func lines(key: String) -> Array:
 		"C10_YONGNOE2": return C10_YONGNOE2
 		"C10_PODO": return C10_PODO_RET
 		"C10_JEONG1_END": return C10_JEONG1_POST + C10_CLUE
+		"C5_SHADOW_END": return C5_SHADOW_FLEE + C5_DOGYEOL
 		"C10_CURE_WED": return C10_CURE + C10_CHOICE + C10_WED
 		"CHAPTER1_END": return GameData.CHAPTER1_END
 		"C1_ROAD": return GameData.STORY1 + GameData.STORY2
@@ -692,10 +694,9 @@ const C5_HASUO := [
 ]
 
 const C5_DOGYEOL := [
-	{"who": "", "bg": "palace_night", "text": "궁궐 담장 아래, 달밤.\n순찰을 돌던 윤도결이 걸음을 멈췄다."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}. 내일이 그믐밤이군.\n…나도 간다. 말리지 마라."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}. 내일이 그믐밤이군.\n…놈이 무슨 수를 쓸지 모른다. 마음 단단히 먹고 가자."},
 	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "처음엔 너를 흉악범으로 쫓았고, 도망자라며 칼까지 겨눴지.\n…물에서 너를 건져 낸 그날부터는, 네 얼굴만 떠오르더군."},
-	{"who": "{name}", "pic": "hero", "text": "포도대장 나리…",
+	{"who": "{name}", "pic": "hero_girl", "text": "포도대장 나리…",
 		"choices": [{"text": "\"같이 가요. 든든할 거예요.\"", "set": "c5_together"}, {"text": "\"나리는 꼭 살아 돌아오셔야 해요.\"", "set": ""}]},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…그 말이면 충분하다."},
 ]
@@ -1291,14 +1292,14 @@ const C4_MASK2_FLEE := [
 ]
 
 const C5_SHADOW := [
-	{"bg": "palace_night", "who": "", "text": "궁궐 담장 아래, 달빛이 끊긴 골목.\n약재 보따리를 안고 돌아가던 길, 등 뒤에서 낮은 웃음소리가 들렸다."},
+	{"bg": "palace_night", "who": "", "text": "궁궐 담장 아래, 달빛이 끊긴 길.\n장에서 구한 약재 보따리를 안고 내의원 약재 창고로 돌아가던 길, 등 뒤에서 낮은 웃음소리가 들렸다."},
 	{"who": "검은 사내", "pic": "shadow", "text": "어의가 되었다지? 출세했구나, 꼬마야."},
-	{"who": "{name}", "pic": "hero", "text": "(이 목소리… 의원님…?)"},
+	{"who": "{name}", "pic": "hero_girl", "text": "(이 목소리… 의원님…?)"},
 	{"who": "검은 사내", "pic": "shadow", "text": "그 보따리에서 냄새가 난다. 환심단… 허가 놈을 깨우려는 약이로구나.\n역겹다. 당장 버려라!"},
-	{"who": "{name}", "pic": "hero_angry", "text": "의원님 몸을 빌려서 사람들을 해친 건 당신이잖아요."},
+	{"who": "{name}", "pic": "hero_girl_angry", "text": "의원님 몸을 빌려서 사람들을 해친 건 당신이잖아요."},
 	{"who": "검은 사내", "pic": "shadow", "text": "해쳤다? 허가 놈이 평생 눌러 두던 걸 내가 꺼내 준 것뿐이다.\n그 늙은이도 속으로는 지쳐 있었던 게야."},
-	{"who": "{name}", "pic": "hero_angry", "text": "거짓말! 의원님은 지친 사람한테 먼저 손 내미는 분이에요."},
-	{"who": "{name}", "pic": "hero_angry", "text": "버릴 거면 처음부터 만들지도 않았어!\n이 약으로 반드시 의원님을 되찾을 거야!"},
+	{"who": "{name}", "pic": "hero_girl_angry", "text": "거짓말! 의원님은 지친 사람한테 먼저 손 내미는 분이에요."},
+	{"who": "{name}", "pic": "hero_girl_angry", "text": "버릴 거면 처음부터 만들지도 않았어!\n이 약으로 반드시 의원님을 되찾을 거야!"},
 	{"who": "검은 사내", "pic": "shadow", "text": "흐흐… 그럼 그 약을 쥔 손부터 꺾어 주마!"},
 ]
 
@@ -1308,14 +1309,14 @@ const C5_SHADOW_FLEE := [
 	{"who": "", "text": "사내는 담을 넘어 달아났다.\n담벼락엔 붉은 손톱자국이 길게 남아 있었다."},
 	{"who": "", "text": "횃불을 든 윤도결이 골목 끝에서 달려왔다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}! …다친 데는 없나? 손등이 긁혔잖아."},
-	{"who": "{name}", "pic": "hero", "text": "괜찮아요, 나리. 살짝 스친 거예요."},
+	{"who": "{name}", "pic": "hero_girl", "text": "괜찮아요, 나리. 살짝 스친 거예요."},
 	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "괜찮긴. 혼자 그놈 앞에 서 있는 걸 보고 심장이 멎는 줄 알았다.\n…다음엔 반드시 날 먼저 불러라."},
-	{"who": "{name}", "pic": "hero", "text": "나리, 그 사내가 달아나면서\n그믐밤에 의원님 약방으로 오라고 했어요."},
+	{"who": "{name}", "pic": "hero_girl", "text": "나리, 그 사내가 달아나면서\n그믐밤에 의원님 약방으로 오라고 했어요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "그믐밤, 약방이라…\n놈이 판 함정일 수도 있다."},
-	{"who": "{name}", "pic": "hero", "text": "그래도 가야 해요.\n의원님을 되찾을 마지막 기회예요."},
+	{"who": "{name}", "pic": "hero_girl", "text": "그래도 가야 해요.\n의원님을 되찾을 마지막 기회예요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…말린다고 들을 너였으면,\n애초에 여기까지 오지도 않았겠지."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "좋다. 그믐밤까지 포졸들을 약방 골목에 숨겨 두겠다.\n대신 약속해라. 혼자 먼저 뛰어들지 않겠다고."},
-	{"who": "{name}", "pic": "hero", "text": "…네, 약속할게요."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "좋다. 그믐밤엔 나와 함께 가자.\n대신 약속해라. 혼자 먼저 뛰어들지 않겠다고."},
+	{"who": "{name}", "pic": "hero_girl", "text": "…네, 약속할게요."},
 ]
 
 const CH6F_INTRO := [
