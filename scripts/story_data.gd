@@ -694,8 +694,8 @@ const C5_HASUO := [
 ]
 
 const C5_DOGYEOL := [
-	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}. 내일이 그믐밤이군.\n…놈이 무슨 수를 쓸지 모른다. 마음 단단히 먹고 가자."},
-	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "처음엔 너를 흉악범으로 쫓았고, 도망자라며 칼까지 겨눴지.\n…물에서 너를 건져 낸 그날부터는, 네 얼굴만 떠오르더군."},
+	{"who": "", "text": "윤도결이 말없이 {name}의 약재 보따리를 받아 들었다.\n내의원 약재 창고까지, 둘은 나란히 걸었다."},
+	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "…그믐밤엔 내가 네 앞에 서겠다.\n그놈 손톱이 다시는 네게 닿지 못하게."},
 	{"who": "{name}", "pic": "hero_girl", "text": "포도대장 나리…",
 		"choices": [{"text": "\"같이 가요. 든든할 거예요.\"", "set": "c5_together"}, {"text": "\"나리는 꼭 살아 돌아오셔야 해요.\"", "set": ""}]},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…그 말이면 충분하다."},
