@@ -1775,7 +1775,7 @@ const BLOCK_REPLY := {
 		{"who": "패거리", "pic": "merchant_gang", "text": "흐흐, 여긴 우리 구역이다. 지나가려면 엽전부터 내놔라!\n(패거리가 손가락으로 엽전 세는 시늉을 하고는 몽둥이를 툭툭 쳤다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(돈을 내놓으라는 거구나… 줄 순 없어!)"}],
 	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "역병 도는 마을에 약을 가져가는 길이에요. 비켜요!\n(약 보따리를 끌어안고 마을 쪽을 가리켰다.)"},
-		{"who": "뱃사람", "pic": "haejeok_young", "text": "약이라고? 그럼 더 값나가겠군. 내놔라!\n(사내가 히죽거리며 약 보따리를 낚아채려 손을 뻗었다.)"},
+		{"who": "뱃사람", "pic": "haejeok_young", "text": "흐흐, 그 보따리에 든 거 전부 내놔라!\n(사내가 히죽거리며 약 보따리를 낚아채려 손을 뻗었다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(말은 못 알아듣겠지만… 보따리를 뺏으려는 거야!)"}],
 }
 
