@@ -1612,8 +1612,14 @@ func _talk_at(i: int) -> Dictionary:
 		if t["type"] == "shop":
 			used["yakjae"] = true
 	var k := 0
+	# 한양 맵에선 가끔 순라꾼이 말 거는 사람으로 한 명 끼어든다
+	var sunra: bool = not stage_cfg.has("talks") and not stage_cfg.has("me_name") and _in_hanyang() and randf() < 0.4
 	for j in tiles.size():
 		if tiles[j]["type"] != "talk":
+			continue
+		if sunra and k == 0:
+			_talk_cache[j] = SUNRA_TALKS.pick_random()
+			k += 1
 			continue
 		var base: int = main.stage_idx * 3 + k
 		var pick: Dictionary = pool[base % pool.size()]
@@ -1771,6 +1777,17 @@ func _shake() -> void:
 	tw.tween_property(token, "position:x", token.position.x, 0.05)
 
 ## 좋은 일·나쁜 일 고르기: 서휘가 주인공인 맵에서는 다래·의원님 이야기를 빼고
+## 한양 도성 안 맵인지 (장터·골목·청계천·남산·경복궁 길·포도청·궁궐 등)
+func _in_hanyang() -> bool:
+	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
+	return b in ["jangteo", "jumak_street", "alley", "stream", "namsan_night", "gyeongbok_road", "podocheong", "palace_night", "yakbang_calm"]
+
+const SUNRA_TALKS := [
+	{"who": "순라꾼", "pic": "sunra", "text": "해 떨어지면 인경이 울리오.\n그 전에 볼일 마치고 들어가시오.", "coin": 1},
+	{"who": "순라꾼", "pic": "sunra", "text": "요즘 밤마다 골목에 수상한 그림자가 돈다오.\n혼자 다니지 말고 조심하시오.", "coin": 1},
+	{"who": "순라꾼", "pic": "sunra", "text": "순찰 돌다 길에서 주운 약초 주머니요.\n약 다루는 사람한테 주는 게 낫겠소.", "potion": 1},
+]
+
 ## 화란 땅 맵인지 (8장 전부, 마지막 장의 화란 맵들)
 func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
