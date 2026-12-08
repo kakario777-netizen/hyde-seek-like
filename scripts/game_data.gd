@@ -262,7 +262,7 @@ const ENEMIES := {
 	"walpae": {"name": "종로 왈패", "sprite": "walpae", "hp": 26, "coin": 3, "charge": 3,
 		"moves": [{"t": "atk", "v": 9, "n": "주먹질"}, {"t": "def", "v": 6, "n": "버티기"}, {"t": "atk", "v": 10, "n": "발길질"}],
 		"heavy": {"t": "atk", "v": 16, "n": "몽둥이 내려치기"}},
-	"sanjeok": {"name": "산적", "sprite": "walpae", "hp": 30, "coin": 5, "charge": 3,
+	"sanjeok": {"name": "산적", "sprite": "sanjeok", "hp": 30, "coin": 5, "charge": 3,
 		"moves": [{"t": "atk", "v": 10, "n": "몽둥이질"}, {"t": "atk", "v": 8, "n": "멱살잡이"}, {"t": "def", "v": 7, "n": "버티기"}],
 		"heavy": {"t": "atk", "v": 17, "n": "통나무 휘두르기"}},
 	"rival": {"name": "흑룡파 왈패", "sprite": "gatekeeper", "hp": 30, "coin": 4, "charge": 3,
