@@ -1452,17 +1452,9 @@ func card_button(entry: Dictionary, w := 162, h := 270) -> Button:
 	vb.add_child(ds)
 	return b
 
+## 행보 상소: 두루마리 그림 한 장에 발자국·걸음 수·行步 낙관이 다 그려져 있다
 func step_card(v: int, w := 196, h := 270) -> Button:
-	var b := _sangso_button("sangso", w, h)
-	var vb := _card_box(b)
-	var t := make_label("행 보", 18, RED)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(t)
-	vb.add_child(_center(tex_rect(icon("step"), Vector2(92, 92))))
-	var n := make_label("%s 걸음" % STEP_WORD[v], 38, INK, true)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(n)
-	return b
+	return _sangso_button("haengbo_%d" % clampi(v, 1, 6), w, h)
 
 # ── 겹창 ────────────────────────────────────────────────
 ## bg: 뒤에 깔 배경 그림 이름, pic: 위쪽에 세울 인물 일러스트 이름
