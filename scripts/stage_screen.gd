@@ -21,6 +21,7 @@ var pos := 0
 var turns_left := 10
 var busy := false
 var cleared := {}
+var holes_fought := 0   # 쥐굴 맵: 쥐 떼와 싸운 굴 수
 var guards_done := {}
 var brew_btn: Button = null
 var herbs_got := 0
@@ -466,8 +467,8 @@ func _make_tile_ent(i: int) -> void:
 			else:
 				root.add_child(_badge("talk", Vector2(-24, -28), Color("f3e6c8")))
 		"patient":
-			if _pt_forced():   # 그림 없이 칸 표시만: 약탕기 (칸은 주황빛으로 칠함)
-				root.add_child(_badge("yak", Vector2(-24, -28), Color("f3e6c8")))
+			if _pt_forced():   # 그림 없이 칸 표시만: 약탕기 (쥐굴 맵은 쥐굴, 칸은 주황빛으로 칠함)
+				root.add_child(_badge("rathole" if _holes() else "yak", Vector2(-24, -28), Color("f3e6c8")))
 			else:
 				var pspr := _sprite(_patient_pic(i), 160)
 				root.add_child(pspr)
@@ -964,6 +965,9 @@ func _patient_pic(i: int) -> String:
 
 ## 화란: 앓는 마을 사람 칸 — 약초나 엽전으로 치료하거나, 지나치면 역병이 번진다
 func _treat_patient() -> void:
+	if _holes():
+		_rat_hole()
+		return
 	var at := pos
 	comp_say("patient")   # 동행(화란의 서휘 등)이 환자 말을 옮겨 준다
 	var man: bool = at % 2 == 0
@@ -1175,7 +1179,7 @@ func _update_hud() -> void:
 		var marks := []
 		for k in tot:
 			marks.append("✓" if k < done else "○")
-		errand_lbl.text = "치료  %s  (%d/%d)" % [" ".join(marks), done, tot]
+		errand_lbl.text = ("쥐굴 막기  %s  (%d/%d)" if _holes() else "치료  %s  (%d/%d)") % [" ".join(marks), done, tot]
 	if brew_btn:
 		brew_btn.modulate = Color(1.25, 1.15, 0.8) if main.herbs >= main.BREW_HERBS else Color.WHITE
 
@@ -1280,6 +1284,39 @@ func _deal() -> void:
 ## 환자 돌보는 맵: 환자는 그림 없이 약탕기 칸으로, 길을 막아 꼭 치료하게
 func _pt_forced() -> bool:
 	return int(stage_cfg.get("patients", 0)) > 0
+
+func _holes() -> bool:
+	return stage_cfg.get("holes", false)
+
+## 쥐굴 맵: 굴 앞에 서면 (앞의 세 굴은) 쥐 떼와 싸운 뒤 막는다
+func _rat_hole() -> void:
+	var at := pos
+	if holes_fought < int(stage_cfg.get("hole_fights", 3)):
+		main.sfx("alarm")
+		main.popup("골목 담벼락 밑에 시커먼 쥐굴이 뚫려 있다.\n다가서자 굴 안에서 찍찍거리는 소리가 쏟아져 나왔다!\n\n붉은 눈의 쥐 떼가 굴 밖으로 몰려나온다.", "맞서 싸운다", func():
+			main.start_battle("rat", func():
+				holes_fought += 1
+				_plug_hole(at, "쥐 떼를 몰아내자, 굴 안이 조용해졌다.\n이제 굴을 막을 차례다."))), "쥐굴", GameData.ENEMIES["rat"]["sprite"])
+	else:
+		_plug_hole(at, "골목 끝 담벼락 밑에 또 하나의 쥐굴이 있다.\n귀를 대 보니 안은 조용하다. 쥐들은 모두 빠져나간 모양이다.\n쥐들이 돌아오기 전에 막아야 한다.")
+
+func _plug_hole(at: int, text: String) -> void:
+	var ch: Array = [{"text": "짚과 흙을 이겨 굴을 꽉 메운다 (남은 시각 -1)"},
+		{"text": "약초 1개를 태워 연기를 불어넣고 굴을 막는다" + ("" if main.herbs >= 1 else " (약초 없음)")}]
+	main.popup_choices(text, ch, func(k: int):
+		var how := ""
+		if k == 1 and main.herbs >= 1:
+			main.herbs -= 1
+			how = "약초를 태운 매운 연기를 굴 안 깊이 불어넣고,\n돌멩이와 흙으로 입구를 단단히 막았다.\n\n(약초 -1)"
+		else:
+			turns_left = max(0, turns_left - 1)
+			how = "짚과 흙을 물에 이겨 굴 입구를 꽉 메우고,\n발로 꾹꾹 다져 놓았다.\n\n(남은 시각 -1)"
+		_clear(at); main.sfx("good")
+		var done := 0
+		for i in tiles.size():
+			if tiles[i]["type"] == "patient" and cleared.has(i):
+				done += 1
+		main.popup("%s\n\n쥐굴을 막았다! (%d/%d)" % [how, done, _pt_total()], "좋아", func(): _after_land(false), "쥐굴"))
 
 func _pt_total() -> int:
 	var n := 0

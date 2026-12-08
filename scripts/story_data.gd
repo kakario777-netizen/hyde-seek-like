@@ -77,7 +77,7 @@ const CHAPTERS := {
 	8: {"title": "제8장  화란의 봄", "goal": "풍차 언덕", "intro": "CH7_INTRO", "end": "CH7_END", "stage_ally": "seohwi",
 		"stages": [{"map": "s7_c", "goal": "배를 댄 포구에서 해안길을 따라\n바닷가 작은 마을로 가라.", "name": "화란 해안길", "after": "C7_MEET", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
 			{"map": "s7_1", "goal": "역병 도는 마을을 돌며\n앓는 사람들을 치료하라.", "name": "역병 도는 마을", "after": "C7_MID", "patients": 3},
-			{"map": "s7_r", "goal": "학교에서 다락방까지 이어진 골목을 지나며\n역병을 옮기는 쥐 떼를 소탕하라.", "name": "쥐 떼 소탕, 다락방 가는 길", "after": "C7_NIGHT", "ally": ""},
+			{"map": "s7_r", "goal": "학교에서 다락방까지 이어진 골목을 지나며\n쥐굴 네 곳을 모두 막아라.", "name": "쥐굴 막기, 다락방 가는 길", "after": "C7_NIGHT", "ally": "", "patients": 4, "holes": true, "hole_fights": 3},
 			{"map": "s7_s", "name": "학교 가는 밤길", "after": "C7_NIGHT_B", "ally": "", "patients": 2},
 			{"map": "s7_2", "goal": "서휘와 함께 마을 골목을 돌며\n앓는 마을 사람들을 돌봐라.", "name": "마을 골목 왕진", "after": "C7_SICK", "patients": 3},
 			{"map": "s7_m", "goal": "서휘와 함께 언덕을 올라\n멈춘 풍차의 풍차지기를 찾아가라.", "name": "풍차 언덕 가는 길", "after": "C7_SICK_B"},
@@ -1081,7 +1081,7 @@ const C7_MID := [
 	{"bg": "dutch_classroom", "who": "", "text": "해가 지고 교실을 정리하는데, 마룻바닥 밑에서 찍찍거리는 소리가 쏟아져 나왔다.\n붉은 눈의 쥐 떼가 이부자리 사이로 줄지어 달렸다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "역병은 쥐가 옮겨요! 약만 달여서는 끝이 없어.\n서휘는 환자들 곁을 지켜요. 쥐는 제가 잡을게요!"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…조심해라. 놈들 굴은 학교 뒤 골목을 따라 마을 쪽으로 이어져 있다."},
-	{"who": "", "text": "【목표】\n학교에서 다락방까지 이어진 골목을 지나며\n역병을 옮기는 쥐 떼를 소탕하라."},
+	{"who": "", "text": "【목표】\n학교에서 다락방까지 이어진 골목을 지나며\n쥐굴 네 곳을 모두 막아라."},
 ]
 
 ## 쥐 떼를 소탕하며 다락방에 닿은 밤
