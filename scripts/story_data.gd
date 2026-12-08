@@ -1810,6 +1810,11 @@ const C9_DORAJI := [
 	{"who": "다래", "pose": "darae_casual", "text": "—기침과 가래에 좋아. 쓴맛도 덜하고.\n…나도 다 외웠거든?"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야. 이 도라지, 약방 다시 열면\n약장 첫 칸에 넣자."},
 	{"who": "다래", "pose": "darae_casual", "text": "좋아! 그럼 그 칸 이름은\n'삼 년 기다린 칸'이다?"},
+	{"who": "다래", "pose": "darae_casual", "text": "…근데 {name|아}, 잊은 거 없지?\n화란 다녀오면 나랑 맛있는 거 먹기로 한 약속!"},
+	{"who": "{name}", "pose": "hero_adult", "text": "잊을 리가 있어? 그래서 새벽에 다 싸 왔지.\n화란 빵집 아저씨가 싸 준 치즈랑 비스킷, 그리고 네가 좋아하는 약과."},
+	{"who": "", "text": "둘은 도라지꽃 옆에 나란히 앉아 보자기를 풀었다.\n발아래로 봄볕에 반짝이는 한양이 내려다보였다."},
+	{"who": "다래", "pose": "darae_casual", "text": "(치즈를 한 입 베어 물고) …뭐야 이거, 꼬릿한데 맛있어!\n삼 년 기다린 보람이 있네."},
+	{"who": "다래", "pose": "darae_casual", "text": "다음엔 내가 살게. 국밥 말고 진짜 비싼 걸로!"},
 	{"who": "", "text": "(다래와 캔 도라지로 약을 달였다: 약병 +2)", "potion": 2},
 ]
 
@@ -1916,6 +1921,11 @@ const C9_MEM := [
 
 const CH9_END := [
 	{"ifnot": "wed_dogyeol", "bg": "new_home", "who": "", "text": "남산 아래 볕 잘 드는 언덕.\n혼례 전 여름 내내 서휘가 손수 고쳐 둔 작은 한옥이 둘을 기다리고 있었다."},
+	{"if": "wed_dogyeol", "bg": "dogyeol_valley", "music": "heart_flutter", "who": "", "text": "추억 길 끝에서 윤도결이 걸음을 인왕산 쪽으로 돌렸다.\n떠나기 전날 둘이 도시락을 나눠 먹던, 그 숨은 계곡이었다."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "네가 화란에 있는 동안, 가끔 혼자 여기 왔다.\n이 바위에 앉아서… 네가 돌아오는 날을 셌지."},
+	{"if": "wed_dogyeol", "who": "{name}", "pose": "hero_adult", "text": "나리 혼자만 알던 곳이라면서요."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_blush", "text": "이제 둘이 아는 곳이다.\n그리고 다음엔… 셋이 될지도 모르고."},
+	{"if": "wed_dogyeol", "who": "", "text": "계곡물 소리 사이로, 윤도결의 귀가 또 붉어졌다."},
 	{"if": "wed_dogyeol", "bg": "new_home", "who": "", "text": "남산 아래 볕 잘 드는 언덕.\n혼례 전 여름 내내 윤도결이 손수 고쳐 둔 작은 한옥이 둘을 기다리고 있었다."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…떠돌던 놈한테 돌아올 집이 생겼군.\n마당 약초밭도, 아이들 뛰놀 자리도 다 마련해 뒀다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "포도청에서 반 각이면 닿는 자리다.\n…비번 날마다 와서 마당 약초밭도 일궈 뒀다."},
