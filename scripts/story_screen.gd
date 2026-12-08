@@ -268,7 +268,7 @@ func _next() -> void:
 	if cur_bg in SCENE_ILLUST:   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
-	elif last_pose == "":   # 인물 그림 없는 해설·대사는 화면 가운데에
+	elif (who == "" or (line.has("pic") and str(line["pic"]) == "")) and last_pose == "":   # 인물 없는 해설, 그림을 일부러 뺀 대사(pic "")만 화면 가운데에
 		box.anchor_top = 0.5; box.anchor_bottom = 0.5
 		# 자동 줄바꿈까지 센 실제 줄 수에 맞춘 높이 (글이 넘쳐 넘김 ▼와 겹치지 않게)
 		var lh: float = text_lbl.get_theme_font("font").get_height(33) + 8.0
