@@ -1293,12 +1293,12 @@ func _rat_hole() -> void:
 	var at := pos
 	if holes_fought < int(stage_cfg.get("hole_fights", 3)):
 		main.sfx("alarm")
-		main.popup("골목 담벼락 밑에 시커먼 쥐굴이 뚫려 있다.\n다가서자 굴 안에서 찍찍거리는 소리가 쏟아져 나왔다!\n\n붉은 눈의 쥐 떼가 굴 밖으로 몰려나온다.", "맞서 싸운다", func():
+		main.popup("골목 담벼락 밑에 시커먼 쥐굴이 뚫려 있다.\n다가서자 굴 안에서 찍찍거리는 소리가\n쏟아져 나왔다! 붉은 눈의 쥐 떼가\n굴 밖으로 몰려나온다.", "맞서 싸운다", func():
 			main.start_battle("rat", func():
 				holes_fought += 1
 				_plug_hole(at, "쥐 떼를 몰아내자, 굴 안이 조용해졌다.\n이제 굴을 막을 차례다.")), "쥐굴", GameData.ENEMIES["rat"]["sprite"])
 	else:
-		_plug_hole(at, "골목 끝 담벼락 밑에 또 하나의 쥐굴이 있다.\n귀를 대 보니 안은 조용하다. 쥐들은 모두 빠져나간 모양이다.\n쥐들이 돌아오기 전에 막아야 한다.")
+		_plug_hole(at, "골목 끝 담벼락 밑에 또 하나의 쥐굴이 있다.\n귀를 대 보니 안은 조용하다.\n쥐들은 모두 빠져나간 모양이다.\n쥐들이 돌아오기 전에 막아야 한다.")
 
 func _plug_hole(at: int, text: String) -> void:
 	var ch: Array = [{"text": "짚과 흙을 이겨 굴을 꽉 메운다 (남은 시각 -1)"},
