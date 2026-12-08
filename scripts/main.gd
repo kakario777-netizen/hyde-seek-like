@@ -569,7 +569,7 @@ func rest_event(bg := "") -> Dictionary:
 	elif chapter == 7 or bg in ["yanjing"]:
 		ev["title"] = "객잔"; ev.erase("pic")
 		ev["text"] = "길가 객잔에서 하룻밤 묵어 갔다.\n낯선 땅의 따뜻한 국수에 기운이 돈다.\n\n(체력 회복 +20)"
-	elif chapter == 8 or bg in ["holland"]:
+	elif chapter == 8 or bg in ["holland", "holland_coast", "holland_port", "dutch_mill_hut"]:   # 화란 땅 (마지막 장 첫 맵들 포함)
 		ev["title"] = "여관"; ev.erase("pic")
 		ev["text"] = "풍차 옆 작은 여관에서 하룻밤 묵어 갔다.\n따끈한 빵과 수프에 기운이 돈다.\n\n(체력 회복 +20)"
 	elif bg in ["castle", "vault", "corridor", "cheonsugak"]:
