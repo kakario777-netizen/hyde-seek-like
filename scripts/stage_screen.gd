@@ -1715,12 +1715,12 @@ func _resolve() -> void:
 				main.popup("길섶에서 약초 주머니를 주웠다!\n곧 약병 하나로 달여 냈다.\n\n(약병 +1)", "챙긴다", func(): _after_land(false), "약초")
 			return
 		"buff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_BUFFS if _on_deck() else GameData.BUFFS))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
 		"debuff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_DEBUFFS if _on_deck() else GameData.DEBUFFS))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
 		"trap":
 			comp_say("trap")
-			_clear(pos); _apply_event(_deck_ev(main.pick_event(GameData.SEA_TRAPS if _on_deck() else GameData.TRAPS))); return
+			_clear(pos); _apply_event(_deck_ev(main.pick_event(GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)))); return
 		"rest":
 			_clear(pos); _apply_event(main.rest_event(data.get("bg", ""))); return
 		"shop":
@@ -1771,6 +1771,11 @@ func _shake() -> void:
 	tw.tween_property(token, "position:x", token.position.x, 0.05)
 
 ## 좋은 일·나쁜 일 고르기: 서휘가 주인공인 맵에서는 다래·의원님 이야기를 빼고
+## 화란 땅 맵인지 (8장 전부, 마지막 장의 화란 맵들)
+func _in_holland() -> bool:
+	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
+	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
+
 func _pick_ev(pool: Array) -> Dictionary:
 	if not stage_cfg.has("me_name"):
 		return main.pick_event(pool)
