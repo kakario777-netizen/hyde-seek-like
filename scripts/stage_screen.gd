@@ -1603,6 +1603,10 @@ func _talk_at(i: int) -> Dictionary:
 	if _talk_cache.has(i):
 		return _talk_cache[i]
 	var pool: Array = stage_cfg["talks"] if stage_cfg.has("talks") else (PODO_TALKS if stage_cfg.has("me_name") else StoryData.talks(main.chapter))
+	if main.companion() != "seohwi" and not stage_cfg.has("me_name"):   # 서휘가 다른 곳에 있는 맵엔 서휘가 서 있지 않게
+		var p2: Array = pool.filter(func(t): return t.get("who", "") != "서휘")
+		if not p2.is_empty():
+			pool = p2
 	var used := {}
 	for t in tiles:
 		if t["type"] == "shop":
