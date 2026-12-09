@@ -1476,14 +1476,22 @@ func _pick_errand(i: int) -> void:
 	var prices: Dictionary = stage_cfg.get("errand_price", {})
 	var nm := str(tiles[i]["errand"])
 	if prices.has(nm) and n:
-		var pay: int = mini(int(prices[nm]), main.coins)
+		var price: int = int(prices[nm])
+		var pay: int = mini(price, main.coins)
 		main.coins -= pay
-		var pl: Label = main.make_label("%s 값 -%d냥" % [nm, pay], 24, main.GOLD, true)
-		pl.position = n.position + Vector2(-40, -40)
+		_update_hud()
+		var msg := "%s 값 -%d냥" % [nm, pay]
+		if pay < price:
+			msg += "\n(모자란 %d냥은 외상)" % (price - pay)
+		var pl: Label = main.make_label(msg, 28, main.GOLD, true)
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pl.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.03))
+		pl.add_theme_constant_override("outline_size", 8)
+		pl.position = n.position + Vector2(-70, -60)
 		ent_nodes[i].add_child(pl)
 		var ptw := create_tween().set_parallel()
-		ptw.tween_property(pl, "position:y", pl.position.y - 70, 1.2)
-		ptw.tween_property(pl, "modulate:a", 0.0, 1.2).set_delay(0.5)
+		ptw.tween_property(pl, "position:y", pl.position.y - 60, 3.0)
+		ptw.tween_property(pl, "modulate:a", 0.0, 0.8).set_delay(2.4)
 		ptw.chain().tween_callback(pl.queue_free)
 	if n:
 		var tw := create_tween().set_parallel()
