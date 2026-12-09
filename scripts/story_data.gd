@@ -2644,8 +2644,8 @@ const C10_JEONG_PRE := [
 	{"who": "정 의관", "pose": "jeong_shadow", "text": "포도대장의 칼 따위로 나를 벨 수 있을 것 같으냐?\n내의원 창고에서 본 꼴을 벌써 잊었구나."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "나리, 칼로는 안 돼요.\n저 몸에 든 검은 기운은 약으로 꺼야 해요."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "이번엔 달라요. 의원님의 약과, 백운 선생님의 해독법이\n이 한 알에 다 들어 있어요."},
-	{"who": "윤도결", "pose": "jongsagwan", "text": "…알았다. 놈은 네가 맡아라.\n누구도 끼어들지 못하게, 문은 내가 지킨다."},
-	{"who": "{name}", "pose": "hero_adult_tense", "text": "네, 나리.\n…이번이 마지막이에요!"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…네 약을 믿는다.\n뒤는 내가 받친다. 쓰러져도 혼자 두지 않아."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "정 의관님. 의원님이 남기신 검은 약,\n오늘 여기서 제 손으로 끝낼게요!"},
 ]
 
 const C10_JEONG_POST := [
