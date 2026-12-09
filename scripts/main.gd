@@ -1272,6 +1272,9 @@ func illust(name: String) -> Texture2D:
 			name = cn
 		elif ResourceLoader.exists("res://assets/chars/hero_court.png"):
 			name = "hero_court"
+	# 마포 장터에서 윤도결에게 매화 뒤꽂이를 받은 뒤로는 뒤꽂이를 꽂은 그림
+	if flags.has("pin") and name.begins_with("hero_adult") and not name.ends_with("_pin") and ResourceLoader.exists("res://assets/chars/%s_pin.png" % name):
+		name += "_pin"
 	var p := "res://assets/chars/%s.png" % name
 	if not ResourceLoader.exists(p) and CHAR_FALLBACK.has(name):
 		p = "res://assets/chars/%s.png" % CHAR_FALLBACK[name]

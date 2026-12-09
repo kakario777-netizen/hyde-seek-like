@@ -2120,7 +2120,7 @@ const MAPO_MARKET_TALK := [
 	{"who": "{name}", "pic": "hero_adult", "text": "나, 나리? 지금 그럴 때가…"},
 	{"who": "", "pic": "", "text": "윤도결은 대답 없이 분홍 매화가 새겨진 뒤꽂이 하나를 집어 값을 치렀다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
-	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다."},
+	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다.", "flag": "pin"},
 	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n해 지기 전에 다섯 뿌리를 다 구해야 한다."},
 ]
