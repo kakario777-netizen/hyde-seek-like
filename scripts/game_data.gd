@@ -331,7 +331,7 @@ const ENEMIES := {
 	"qing_soldier": {"name": "청나라 군졸", "sprite": "qing_soldier", "hp": 34, "coin": 5, "charge": 3,
 		"moves": [{"t": "atk", "v": 11, "n": "창 찌르기"}, {"t": "def", "v": 8, "n": "창대로 막기"}, {"t": "atk", "v": 12, "n": "창대 휘두르기"}],
 		"heavy": {"t": "atk", "v": 19, "n": "국경 수비 돌격"}},
-	"mapo_thug": {"name": "나루패", "sprite": "mapo_thug", "hp": 34, "coin": 6, "charge": 3,
+	"mapo_thug": {"name": "마포왈패", "sprite": "mapo_thug", "hp": 34, "coin": 6, "charge": 3,
 		"moves": [{"t": "atk", "v": 12, "n": "짐 갈고리 휘두르기"}, {"t": "def", "v": 8, "n": "궤짝 뒤로 숨기"}, {"t": "atk", "v": 13, "n": "밧줄 후려치기"}],
 		"heavy": {"t": "atk", "v": 20, "n": "짐더미 무너뜨리기"}},
 	"masked_guard": {"name": "복면 호위꾼", "sprite": "masked_henchman", "hp": 26, "coin": 3, "charge": 3,
