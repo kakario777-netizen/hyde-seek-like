@@ -2091,7 +2091,7 @@ func _ginseng_pick(n: int, total: int) -> void:
 					bb.disabled = true
 				main.sfx("good")
 				result.add_theme_color_override("font_color", Color("2f6b2f"))
-				result.text = "약재전 주인: \"허, 제대로 골랐구려!\""
+				result.text = "약재전 주인: \"…쳇, 눈썰미 하나는 매섭구려.\"\n(약재전 주인이 멋쩍게 웃으며 진짜 인삼을 내밀었다)"
 				var hint: Label = main.make_label("(화면을 누르면 넘어갑니다)", 22, main.INK_SOFT)
 				hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				vb.add_child(hint)
@@ -2108,7 +2108,7 @@ func _ginseng_pick(n: int, total: int) -> void:
 				main.hp = maxi(1, main.hp - 3)
 				_update_hud()
 				result.add_theme_color_override("font_color", main.RED)
-				result.text = ("약재전 주인: \"허허, 그건 도라지요.\"" if kind == "doraji" else "약재전 주인: \"허허, 그건 잔뿌리를 붙인 거요.\"") + "\n윤도결: \"…다시 잘 봐라. 서두르지 말고.\" (체력 -3)")
+				result.text = "약재전 주인: \"허허, 눈이 높으시구려! 그걸로 싸 드리리까?\"\n윤도결: \"…" + ("뿌리가 너무 매끈하다. 도라지 아니냐?" if kind == "doraji" else "다리 이음새가 이상하다. 붙인 것 같은데.") + "\" (체력 -3)")
 	await ginseng_picked
 
 const MAPO_MARKET_TALK := [
@@ -2122,7 +2122,7 @@ const MAPO_MARKET_TALK := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
 	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다."},
 	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n인삼 고르러 왔지, 구경하러 온 게 아니다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n해 지기 전에 다섯 뿌리를 다 구해야 한다."},
 ]
 
 func _ginseng_thanks(n: int) -> Array:
