@@ -1465,6 +1465,9 @@ func _pick_errand(i: int) -> void:
 	if not tiles[i].has("errand") or _errand_taken(i):
 		return
 	if stage_cfg.get("errand_pick", false):   # 마포 장터: 진짜 인삼을 골라내야 얻는다
+		if errand_names.is_empty():   # 첫 약재전 앞: 장터 구경 + 윤도결의 뒤꽂이
+			main.dialog_chain(MAPO_MARKET_TALK, func(): ginseng_picked.emit())
+			await ginseng_picked
 		await _ginseng_pick(errand_names.size() + 1, stage_cfg.get("errand", []).size())
 	errand_names.append(str(tiles[i]["errand"]))
 	main.sfx("item")
@@ -2088,10 +2091,17 @@ func _ginseng_pick(n: int, total: int) -> void:
 					bb.disabled = true
 				main.sfx("good")
 				result.add_theme_color_override("font_color", Color("2f6b2f"))
-				result.text = "약재전 주인: \"허, 제대로 골랐구려!\"\n윤도결: \"값은 내가 치르겠소.\" (엽전 꾸러미를 내려놓았다)"
-				await get_tree().create_timer(1.6).timeout
-				layer.queue_free()
-				ginseng_picked.emit()
+				result.text = "약재전 주인: \"허, 제대로 골랐구려!\""
+				var hint: Label = main.make_label("(화면을 누르면 넘어갑니다)", 22, main.INK_SOFT)
+				hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				vb.add_child(hint)
+				var tap := Button.new()
+				tap.flat = true
+				tap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				layer.add_child(tap)
+				tap.pressed.connect(func():
+					layer.queue_free()
+					main.dialog_chain(_ginseng_thanks(n), func(): ginseng_picked.emit()))
 			else:
 				b.disabled = true
 				tr.modulate = Color(1, 1, 1, 0.4)
@@ -2100,3 +2110,30 @@ func _ginseng_pick(n: int, total: int) -> void:
 				result.add_theme_color_override("font_color", main.RED)
 				result.text = ("약재전 주인: \"허허, 그건 도라지요.\"" if kind == "doraji" else "약재전 주인: \"허허, 그건 잔뿌리를 붙인 거요.\"") + "\n윤도결: \"…다시 잘 봐라. 서두르지 말고.\" (체력 -3)")
 	await ginseng_picked
+
+const MAPO_MARKET_TALK := [
+	{"who": "", "pic": "", "text": "마포 장터는 뱃사람과 장사꾼들로 북적였다.\n생선 비린내와 소금 냄새 사이로, 어디선가 약재 달이는 냄새가 섞여 났다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "인삼 파는 약재전이 이 골목에만 다섯이다.\n…가짜도 그만큼 많겠지."},
+	{"who": "{name}", "pic": "hero_adult", "text": "걱정 마세요, 나리.\n허 의원님 약방에서 어릴 때부터 만져 본 게 인삼이에요."},
+	{"who": "", "pic": "", "text": "약재전으로 가는 길목, 장신구를 늘어놓은 방물 좌판 앞에서\n윤도결이 걸음을 멈췄다."},
+	{"who": "방물장수", "pic": "", "text": "나리, 아씨께 하나 골라 드리시구려.\n한양 바닥에서 이만한 꽃 뒤꽂이 보기 어렵소."},
+	{"who": "{name}", "pic": "hero_adult", "text": "나, 나리? 지금 그럴 때가…"},
+	{"who": "", "pic": "", "text": "윤도결은 대답 없이 분홍 매화가 새겨진 뒤꽂이 하나를 집어 값을 치렀다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
+	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다."},
+	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n인삼 고르러 왔지, 구경하러 온 게 아니다."},
+]
+
+func _ginseng_thanks(n: int) -> Array:
+	var pay := [{"who": "윤도결", "pic": "jongsagwan", "text": "값은 내가 치르겠소."},
+		{"who": "", "pic": "", "text": "윤도결이 엽전 꾸러미를 내려놓았다. (고려 인삼 %d뿌리째)" % n}]
+	var sets := [
+		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n이 은혜는 꼭 갚을게요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "대비마마 약이다. 갚을 것 없다."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "나리, 번번이 고마워요.\n약값이 만만치 않을 텐데…"},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "포도대장 녹봉이 그리 박하진 않다.\n너는 인삼만 잘 골라라."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "또 고마워요, 나리.\n벌써 몇 번째인지 모르겠네요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "세지 마라. …다음 집으로 가자."}],
+	]
+	return pay + sets[0 if n == 1 else (1 + (n % 2))]
