@@ -268,7 +268,7 @@ func _at_sea(i: int) -> bool:
 		elif nm == "화란": holland = k
 	if yj < 0 or holland < 0:
 		return false
-	var shore := yj + (1 if holland > yj else -1)
+	var shore := yj + (1 if holland > yj else 0)   # 돌아오는 길: 등주 포구에 닿는 순간까지 배, 등주부터 걸어서
 	return i > min(shore, holland) and i < max(shore, holland)
 
 func _set_ship(ship: bool, pop: bool) -> void:
@@ -506,8 +506,13 @@ func _resolve() -> void:
 			var pool: Array = cfg.get("talks", StoryData.talks(main.chapter))
 			if _at_sea(pos):   # 바다 위에선 마을 사람 대신 배 안 사람들 (그림 없이)
 				pool = StoryData.SEA_TALKS + (StoryData.SEA_TALKS_HOME if main.chapter >= 9 else [])
-			var talk: Dictionary = pool[talk_idx % pool.size()]
+			var talk: Dictionary = pool[talk_idx % pool.size()].duplicate()
 			talk_idx += 1
+			if main.chapter >= 9 and _at_sea(pos):   # 돌아오는 길엔 화란말이 통하니 얀·선장의 몸짓 설명은 뺀다
+				var t2: String = str(talk["text"])
+				var cut := t2.rfind("\n(")
+				if cut >= 0 and t2.ends_with(")"):
+					talk["text"] = t2.substr(0, cut)
 			main.sfx("coin" if talk.has("coin") else "item")
 			main.talk_chain(talk, _end_turn)
 		"item":
