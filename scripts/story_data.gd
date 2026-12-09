@@ -2477,7 +2477,7 @@ const C10_EXILE := [
 ## 마포 나루: 등주 약재 상인에게 용뇌를 얻다
 const C10_YONGNOE := [
 	{"bg": "ferry", "music": "yakbang_day", "who": "", "text": "마포 나루. 붉은 돛을 단 청 상선 앞에서\n낯익은 사내가 짐을 부리고 있었다."},
-	{"who": "약재 상인", "pose": "cheong_merchant", "text": "아니, 또 만났구려! 등주에서 헤어진 지 얼마나 됐다고,\n한양에서 다 보는구먼."},
+	{"who": "약재 상인", "pose": "cheong_merchant", "text": "아니, 또 만났구려! 등주에서 헤어진 지 얼마나 됐다고,\n이 마포 나루에서 다 보는구먼."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "아는 사람이냐."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "등주에서 신세 진 약재 상인 어르신이에요.\n화란에서 돌아오는 길에 만났어요."},
 	{"who": "약재 상인", "pose": "cheong_merchant", "text": "(윤도결의 차림을 위아래로 훑어보며) 허허, 이쪽은 예사 나리가 아니구려.\n허리에 찬 환도며 눈빛이며… 관아 사람이오?"},
