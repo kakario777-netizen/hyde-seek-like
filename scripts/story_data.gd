@@ -2634,9 +2634,18 @@ const C10_CLUE := [
 
 const C10_JEONG_PRE := [
 	{"bg": "mapo_warehouse", "music": "dread_shadow", "who": "", "text": "청나라 글씨가 적힌 약재 궤짝이 쌓인 창고 안쪽.\n검게 그을린 약솥과 빚다 만 검은 환약들이 바닥에 널려 있었다."},
-	{"who": "{name}", "pose": "hero_adult_tense", "text": "여기서 흑심단을 빚었던 거야…!"},
-	{"who": "정 의관", "pose": "jeong_shadow", "text": "흐흐흐… 또 왔느냐, 어의 나리. 오늘도 포도대장을 달고 왔구나.\n남은 흑심단은 전부 내 배 속에 넣었다. 이번엔 끝장을 내주마!"},
-	{"who": "{name}", "pose": "hero_adult_tense", "text": "이번엔 달라요. 의원님의 약과, 백운 선생님의 해독법이 다 여기 있어요.\n나리, 마지막이에요!"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "장부에 적힌 그대로군.\n보름날 밤, 남은 흑심단을 여기서 모두 빚는다더니."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "닷새 내내 주막 창 너머로 보던 불빛이 이 약솥이었어요.\n…아직 따뜻해요. 방금 전까지 빚고 있었던 거예요."},
+	{"who": "", "text": "그때, 궤짝 그림자 속에서 쉰 웃음소리가 흘러나왔다."},
+	{"who": "정 의관", "pose": "jeong_shadow", "text": "흐흐흐… 닷새 동안 주막 창가에서 잘도 지켜보더구나.\n내가 모를 줄 알았느냐, 포도대장."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "알면서도 달아나지 않았다?"},
+	{"who": "정 의관", "pose": "jeong_shadow", "text": "달아나? 이 약이 다 빚어지길 기다렸을 뿐이다.\n남은 흑심단은 방금 전부 내 배 속에 넣었다. 이제 나를 막을 자는 없다!"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "대비마마를 쓰러뜨리고, 죄 없는 의녀를 옥에 가둔 값.\n오늘 다 치르게 해 주마."},
+	{"who": "정 의관", "pose": "jeong_shadow", "text": "포도대장의 칼 따위로 나를 벨 수 있을 것 같으냐?\n내의원 창고에서 본 꼴을 벌써 잊었구나."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "나리, 칼로는 안 돼요.\n저 몸에 든 검은 기운은 약으로 꺼야 해요."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "이번엔 달라요. 의원님의 약과, 백운 선생님의 해독법이\n이 한 알에 다 들어 있어요."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…알았다. 놈은 네가 맡아라.\n누구도 끼어들지 못하게, 문은 내가 지킨다."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "네, 나리.\n…이번이 마지막이에요!"},
 ]
 
 const C10_JEONG_POST := [
