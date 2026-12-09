@@ -9,7 +9,7 @@ class_name StoryData
 const CHAPTERS := {
 	1: {"title": "제1장  누명", "goal": "화엄골", "intro": "PROLOGUE", "end": "CHAPTER1_END",
 		"stages": [{"map": "s1_0", "goal": "운종가 약재상을 돌며\n당귀·감초·숙지황을 구해 약방으로 돌아가라.", "name": "운종가 약재 심부름", "after": "PROLOGUE_B", "after_story": true,
-				"errand": ["당귀", "감초", "숙지황"], "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1},
+				"errand": ["당귀", "감초", "숙지황"], "errand_price": {"당귀": 5, "감초": 3, "숙지황": 5}, "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1},
 			{"map": "s1_1", "goal": "다래와 함께 포졸들의 눈을 피해\n운종가를 지나 숭례문까지 가라.", "name": "한양 빠져나가기", "after": "C1_OUT", "after_story": true, "ally": "darae_flee"},
 			{"map": "s1_2", "goal": "뒤쫓는 그림자를 따돌리고\n지리산 화엄골의 백운 노인을 찾아가라.", "name": "화엄골 가는 길", "ally": "darae_flee"}],
 		"goal_text": "안개 낀 계곡 끝, 대숲 속 초당이 보인다.\n지리산 화엄골에 도착했다!", "goal_title": "화엄골", "goal_pic": "friend", "goal_bg": "byeolchae",

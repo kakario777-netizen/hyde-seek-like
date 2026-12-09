@@ -1467,6 +1467,19 @@ func _pick_errand(i: int) -> void:
 	errand_names.append(str(tiles[i]["errand"]))
 	main.sfx("item")
 	var n: Node = ent_nodes[i].get_node_or_null("Errand")
+	# 장터에서 사는 약재는 값을 치른다 (돈이 모자라면 있는 만큼만 — 나머지는 외상)
+	var prices: Dictionary = stage_cfg.get("errand_price", {})
+	var nm := str(tiles[i]["errand"])
+	if prices.has(nm) and n:
+		var pay: int = mini(int(prices[nm]), main.coins)
+		main.coins -= pay
+		var pl: Label = main.make_label("%s 값 -%d냥" % [nm, pay], 24, main.GOLD, true)
+		pl.position = n.position + Vector2(-40, -40)
+		ent_nodes[i].add_child(pl)
+		var ptw := create_tween().set_parallel()
+		ptw.tween_property(pl, "position:y", pl.position.y - 70, 1.2)
+		ptw.tween_property(pl, "modulate:a", 0.0, 1.2).set_delay(0.5)
+		ptw.chain().tween_callback(pl.queue_free)
 	if n:
 		var tw := create_tween().set_parallel()
 		tw.tween_property(n, "position:y", n.position.y - 60, 0.4)
