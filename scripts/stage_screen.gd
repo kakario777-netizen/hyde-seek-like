@@ -1483,16 +1483,7 @@ func _pick_errand(i: int) -> void:
 		var msg := "%s 값 -%d냥" % [nm, pay]
 		if pay < price:
 			msg += "\n(모자란 %d냥은 외상)" % (price - pay)
-		var pl: Label = main.make_label(msg, 28, main.GOLD, true)
-		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		pl.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.03))
-		pl.add_theme_constant_override("outline_size", 8)
-		pl.position = n.position + Vector2(-70, -60)
-		ent_nodes[i].add_child(pl)
-		var ptw := create_tween().set_parallel()
-		ptw.tween_property(pl, "position:y", pl.position.y - 60, 3.0)
-		ptw.tween_property(pl, "modulate:a", 0.0, 0.8).set_delay(2.4)
-		ptw.chain().tween_callback(pl.queue_free)
+		main._toast(msg, 2.6, "")
 	if n:
 		var tw := create_tween().set_parallel()
 		tw.tween_property(n, "position:y", n.position.y - 60, 0.4)

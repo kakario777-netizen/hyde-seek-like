@@ -2286,8 +2286,9 @@ func _menu_act(act: String) -> void:
 			phase = "title"
 			show_title()
 
-func _toast(text: String) -> void:
-	sfx("save", -10.0)
+func _toast(text: String, hold := 1.4, snd := "save") -> void:
+	if snd != "":
+		sfx(snd, -10.0)
 	var layer := CanvasLayer.new()
 	layer.layer = 20
 	add_child(layer)
@@ -2303,7 +2304,7 @@ func _toast(text: String) -> void:
 	p.modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)
-	tw.tween_interval(1.4)
+	tw.tween_interval(hold)
 	tw.tween_property(p, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(layer.queue_free)
 
