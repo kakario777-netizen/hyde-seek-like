@@ -1379,7 +1379,7 @@ func _play(steps: int, chosen: Button) -> void:
 			nxt = await _choose_way(nx)
 		pos = nxt
 		visited[pos] = true
-		_pick_errand(pos)
+		await _pick_errand(pos)
 		var target := tile_center(pos)
 		_focus(target, true, HOP_TIME + STEP_PAUSE)
 		if follower:
@@ -1464,6 +1464,8 @@ func _errand_taken(i: int) -> bool:
 func _pick_errand(i: int) -> void:
 	if not tiles[i].has("errand") or _errand_taken(i):
 		return
+	if stage_cfg.get("errand_pick", false):   # 마포 장터: 진짜 인삼을 골라내야 얻는다
+		await _ginseng_pick(errand_names.size() + 1, stage_cfg.get("errand", []).size())
 	errand_names.append(str(tiles[i]["errand"]))
 	main.sfx("item")
 	var n: Node = ent_nodes[i].get_node_or_null("Errand")
@@ -2033,3 +2035,68 @@ func _reach_goal() -> void:
 	else:
 		main.popup(cfg.get("goal_text", "목적지에 도착했다!"), "들어간다", main.chapter_clear,
 			cfg.get("goal_title", ""), cfg.get("goal_pic", ""), cfg.get("goal_bg", ""), true)
+
+
+## ── 마포 장터 인삼 고르기: 진짜 하나, 가짜 둘(도라지·붙인 인삼) ──
+const GINSENG_CLUES := {
+	"real": ["잔뿌리 끝까지 성함\n가로 주름 촘촘\n쌉싸름한 흙 향", "잔뿌리가 길고 가늚\n주름이 깊고 촘촘\n흙냄새 섞인 쓴 향", "뇌두 마디가 뚜렷\n잔뿌리 끝까지 성함\n쌉싸름한 향"],
+	"doraji": ["몸통이 매끈하고\n잔뿌리가 짧고 적음\n향이 거의 없음", "주름이 얕고 밋밋\n잔뿌리가 몇 가닥뿐\n풋내가 남", "몸통이 미끈함\n잔뿌리가 짧게 끊김\n인삼 향이 없음"],
+	"glued": ["다리 이음새에\n굳은 갈색 자국\n시큼한 아교 냄새", "한쪽 다리만\n색이 살짝 다름\n이음새가 거칠다", "다리 이음새가\n도톰하게 굳음\n비릿한 아교 냄새"],
+}
+signal ginseng_picked
+
+func _ginseng_pick(n: int, total: int) -> void:
+	var o: Array = main._overlay("마포 약재전 · 인삼 고르기 (%d/%d)" % [n, total])
+	var layer: CanvasLayer = o[0]
+	var vb: VBoxContainer = o[1]
+	var say: Label = main._note("약재전 주인: \"셋 중에 진짜 고려 인삼이 하나 있소.\n의원 양반 눈썰미 한번 봅시다.\"", main.INK)
+	vb.add_child(say)
+	var kinds := ["real", "doraji", "glued"]
+	kinds.shuffle()
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_child(row)
+	var result: Label = main._note("잔뿌리·몸통·향을 보고 진짜를 고르세요", main.INK_SOFT)
+	vb.add_child(result)
+	var btns: Array = []
+	for k in 3:
+		var kind: String = kinds[k]
+		var col := VBoxContainer.new()
+		col.custom_minimum_size = Vector2(196, 0)
+		col.add_theme_constant_override("separation", 6)
+		row.add_child(col)
+		var tr := TextureRect.new()
+		tr.texture = load("res://assets/ui/ginseng/ginseng_%s.png" % kind)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(196, 290)
+		col.add_child(tr)
+		var num: Label = main.make_label("%d번" % (k + 1), 28, main.INK, true)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(num)
+		var clue: Label = main.make_label(GINSENG_CLUES[kind].pick_random(), 19, main.INK_SOFT)
+		clue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		clue.custom_minimum_size = Vector2(196, 0)
+		col.add_child(clue)
+		var b: Button = main.make_button("%d번 고르기" % (k + 1), 24)
+		col.add_child(b)
+		btns.append(b)
+		b.pressed.connect(func():
+			if kind == "real":
+				for bb in btns:
+					bb.disabled = true
+				main.sfx("good")
+				result.add_theme_color_override("font_color", Color("2f6b2f"))
+				result.text = "약재전 주인: \"허, 제대로 골랐구려!\"\n윤도결: \"값은 내가 치르겠소.\" (엽전 꾸러미를 내려놓았다)"
+				await get_tree().create_timer(1.6).timeout
+				layer.queue_free()
+				ginseng_picked.emit()
+			else:
+				b.disabled = true
+				tr.modulate = Color(1, 1, 1, 0.4)
+				main.hp = maxi(1, main.hp - 3)
+				_update_hud()
+				result.add_theme_color_override("font_color", main.RED)
+				result.text = ("약재전 주인: \"허허, 그건 도라지요.\"" if kind == "doraji" else "약재전 주인: \"허허, 그건 잔뿌리를 붙인 거요.\"") + "\n윤도결: \"…다시 잘 봐라. 서두르지 말고.\" (체력 -3)")
+	await ginseng_picked
