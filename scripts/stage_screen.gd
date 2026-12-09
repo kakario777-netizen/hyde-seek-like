@@ -589,7 +589,14 @@ func _enemy_id(t: String) -> String:
 	# 포졸과 한편인 윤도결이 함께 다닐 때는 포졸과 싸우지 않는다
 	if e == "pojol" and main.companion() == "dogyeol":
 		e = "walpae"
+	# 산길 맵에는 장터 왈패 대신 산적이 나온다
+	if e in ["walpae", "rival"] and _in_mountain():
+		e = "sanjeok"
 	return e
+
+func _in_mountain() -> bool:
+	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
+	return b in ["mountain", "mungyeong_pass", "jiri_foothill", "namsan_cliff", "spring_path", "byeolchae"]
 
 ## 들어올 때마다 길 모양·사건·적 배치를 새로 섞는다 (저장하면 같은 배치로 이어짐)
 ## 칸 수는 그대로 두고, 길 2~3군데를 두 갈래로 갈라졌다 다시 합쳐지게 만든다.
