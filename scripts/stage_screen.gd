@@ -874,6 +874,19 @@ func _randomize_layout(s: int) -> void:
 		if _icon_clash(sl, icons, occupied):
 			continue
 		tiles[sl]["type"] = others[k2]; icons.append(sl); k2 += 1
+	# 쉬어 가는 칸(체력 회복)은 시작 근처에 두지 않는다 — 중간쯤~도착 근처로 옮긴다
+	var far: float = main_len * 0.45
+	for i in tiles.size():
+		if tiles[i]["type"] != "rest" or float(dist_start[i]) >= far:
+			continue
+		var cand: Array = []
+		for j in tiles.size():
+			if float(dist_start[j]) >= far and tiles[j]["type"] in ["buff", "debuff", "item", "trap", "spike"]:
+				cand.append(j)
+		if cand.is_empty():
+			continue
+		var j: int = cand[rng.randi() % cand.size()]
+		tiles[i]["type"] = tiles[j]["type"]; tiles[j]["type"] = "rest"
 	if rng.randi() % 2 == 1:   # 길을 좌우로 뒤집기
 		for t in tiles:
 			var x = t["x"]; t["x"] = t["y"]; t["y"] = x
