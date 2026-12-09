@@ -904,7 +904,7 @@ func _has_batchim(word: String) -> bool:
 
 ## "{name}", "{alias}", "{name|은}" 처럼 조사까지 맞춰 바꿔 준다
 func fmt(text: String) -> String:
-	const PAIRS := {"은": ["은", "는"], "이": ["이", "가"], "을": ["을", "를"], "과": ["과", "와"], "아": ["아", "야"], "이다": ["이다", "다"], "예요": ["이에요", "예요"]}
+	const PAIRS := {"은": ["은", "는"], "이": ["이", "가"], "을": ["을", "를"], "과": ["과", "와"], "아": ["아", "야"], "이다": ["이다", "다"], "예요": ["이에요", "예요"], "로": ["으로", "로"]}
 	var re := RegEx.new()
 	re.compile("\\{(name|alias)(?:\\|([^}]+))?\\}")
 	var out := text
@@ -913,6 +913,8 @@ func fmt(text: String) -> String:
 		var josa := ""
 		if m.get_string(2) != "" and PAIRS.has(m.get_string(2)):
 			josa = PAIRS[m.get_string(2)][0 if _has_batchim(word) else 1]
+			if m.get_string(2) == "로" and _has_batchim(word) and (word.unicode_at(word.length() - 1) - 0xAC00) % 28 == 8:
+				josa = "로"   # ㄹ 받침 뒤엔 '로' (예: 하늘로)
 		out = out.replace(m.get_string(0), word + josa)
 	return out
 
