@@ -1172,7 +1172,7 @@ func icon(name: String) -> Texture2D:
 	return load("res://assets/ui/icons/%s.png" % name)
 
 ## 맵 위에 서는 데포르메(SD) 그림. 없으면 null
-const CHIBI_OF := {"hero_adult": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
+const CHIBI_OF := {"hero_adult": "hero_adult", "hero_adult_sad": "hero_adult", "hero_adult_surprised": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
 	"seohwi": "seohwi_calm", "seohwi_battle": "seohwi", "seohwi_dutch": "seohwi_dutch", "seohwi_sad": "seohwi_calm", "seohwi_dutch_sad": "seohwi_dutch", "seohwi_return_sad": "seohwi_return", "jongsagwan": "dogyeol", "jongsagwan_battle": "dogyeol", "jongsagwan_blush": "dogyeol",
 	"heo": "heo", "heo_ill": "heo", "pojol_battle": "pojol", "friend_worried": "friend", "darae_court": "friend", "baegun_boss": "baegun_boss", "addict": "addict", "bamtol_happy": "bamtol", "bamtol_scared": "bamtol", "shadow": "shadow", "jumo": "jumo", "yakjae": "yakjae"}
 
@@ -1189,12 +1189,16 @@ func _ret(name: String) -> String:
 		return "seohwi_return"
 	if chapter >= 9 and name == "friend":
 		return "darae_adult"   # 돌아온 뒤의 다래는 어른 모습
-	if grown() and name in ["hero", "hero_sad"]:
-		return "hero_adult"   # 돌아온 뒤의 주인공은 어른 모습 (길막 대사 등에서 어린 그림이 섞이지 않게)
-	if grown() and name in ["hero_angry", "hero_surprised"]:
+	if grown() and name == "hero":
+		return "hero_adult"
+	if grown() and name == "hero_sad":
+		return "hero_adult_sad"
+	if grown() and name == "hero_surprised":
+		return "hero_adult_surprised"   # 돌아온 뒤의 주인공은 어른 모습 (길막 대사 등에서 어린 그림이 섞이지 않게)
+	if grown() and name == "hero_angry":
 		return "hero_adult_tense"
 	if chapter >= 9 and not grown() and name.begins_with("hero_adult"):   # 돌아오는 뱃길까지는 패랭이 벗은 남장 옷 그대로
-		return "hero_disguise_hair_surprised" if name == "hero_adult_tense" else "hero_disguise_hair"
+		return "hero_disguise_hair_surprised" if name in ["hero_adult_tense", "hero_adult_surprised"] else "hero_disguise_hair"
 	return name
 
 func chibi_only(name: String) -> Texture2D:
