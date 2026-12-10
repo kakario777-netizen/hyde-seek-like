@@ -98,7 +98,7 @@ const PROLOGUE_B := [
 	{"who": "주막 주모", "pose": "jumo", "text": "갚긴 뭘 갚아. 의원님이 우리한테 베푼 것만 해도\n평생 다 못 갚는다."},
 	{"who": "다래", "pose": "friend_worried", "text": "그런데 큰일이야. 벌써 종로 네거리마다 방이 붙었어.\n'약방 계집아이를 잡아 오면 상금 열 냥'이래…"},
 	{"who": "{name}", "pose": "hero_sad", "text": "의원님이 마지막으로 그러셨어.\n이 편지를 지리산 화엄골 백운 선생께 전하라고."},
-	{"who": "다래", "pose": "friend_worried", "text": "…백운? 화엄골의 백운 노인?\n그분, 우리 할아버지야!"},
+	{"who": "다래", "pose": "friend_surprised", "text": "…백운? 화엄골의 백운 노인?\n그분, 우리 할아버지야!"},
 	{"who": "{name}", "pose": "hero_surprised", "text": "정말?!"},
 	{"who": "다래", "pose": "friend", "text": "할아버지는 의원님의 스승님이셨대. 뭔가 아실 거야.\n나도 같이 갈게. 산길은 내가 훤하거든!"},
 	{"who": "{name}", "pose": "hero_angry", "text": "…응. 의원님을 찾고, 내 누명도 내 손으로 벗길 거야."},
