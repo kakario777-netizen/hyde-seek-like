@@ -511,8 +511,8 @@ func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 	# 싸움 직전 주머니 상태를 기억해 둔다 — 지고 "다시 하기"를 누르면 약병을 쓰기 전으로 되돌린다
 	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs}
 	var comp := companion()
-	if enemy_id == "shadow_s":
-		comp = ""   # 화엄골 대숲의 한밤: 주인공 혼자 검은 사내와 맞선다 (동행 대사 없음)
+	if enemy_id in ["shadow_s", "seohwi"]:
+		comp = ""   # 화엄골 대숲의 한밤 / 약방 서휘 첫 대결: 동행(다래)은 곁에 없다 (동행 대사 없음)
 	if comp != "" and not opts.get("comp_done", false) and not opts.has("me_name") and not quiet_ally():
 		var c: Dictionary = StoryData.COMPANION.get(comp, {})
 		opts = opts.duplicate(); opts["comp_done"] = true
