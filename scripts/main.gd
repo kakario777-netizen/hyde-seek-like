@@ -908,10 +908,37 @@ func alias() -> String:
 	return alias_name if alias_name != "" else hero_name.left(1) + "돌이"
 
 func _has_batchim(word: String) -> bool:
+	word = compose_hangul(word.strip_edges())
 	if word.is_empty():
 		return false
 	var c := word.unicode_at(word.length() - 1)
+	if c >= 0x11A8 and c <= 0x11C2:   # 낱자로 남은 받침
+		return true
+	if c >= 0x3131 and c <= 0x314E:   # 자판에서 따로 찍힌 자음(ㄱ~ㅎ)
+		return true
 	return c >= 0xAC00 and c <= 0xD7A3 and (c - 0xAC00) % 28 != 0
+
+## 폰 자판에 따라 '산'이 'ㅅ+ㅏ+ㄴ' 낱자로 들어오는 경우가 있어, 한 글자로 합친다
+func compose_hangul(t: String) -> String:
+	var out := ""
+	var i := 0
+	while i < t.length():
+		var c := t.unicode_at(i)
+		if c >= 0x1100 and c <= 0x1112 and i + 1 < t.length():
+			var v := t.unicode_at(i + 1)
+			if v >= 0x1161 and v <= 0x1175:
+				var code := 0xAC00 + ((c - 0x1100) * 21 + (v - 0x1161)) * 28
+				i += 2
+				if i < t.length():
+					var tt := t.unicode_at(i)
+					if tt >= 0x11A8 and tt <= 0x11C2:
+						code += tt - 0x11A7
+						i += 1
+				out += String.chr(code)
+				continue
+		out += String.chr(c)
+		i += 1
+	return out
 
 ## "{name}", "{alias}", "{name|은}" 처럼 조사까지 맞춰 바꿔 준다
 func fmt(text: String) -> String:
@@ -968,9 +995,9 @@ func ask_name(cb: Callable) -> void:
 		# 폰 자판에서 마지막 글자가 아직 조합 중이어도 입력을 확정시킨 뒤 읽는다
 		edit.release_focus(); edit2.release_focus()
 		DisplayServer.virtual_keyboard_hide()
-		var n := edit.text.strip_edges()
+		var n := compose_hangul(edit.text.strip_edges())
 		hero_name = n if n != "" else "연이"
-		var a2 := edit2.text.strip_edges()
+		var a2 := compose_hangul(edit2.text.strip_edges())
 		alias_name = a2 if a2 != "" and a2 != hero_name.left(1) + "돌이" else ""
 		if a2 != "" and touched["v"]:
 			alias_name = a2
@@ -2186,7 +2213,7 @@ func load_game(slot: String) -> void:
 		return
 	track_stats = false
 	play_sec = float(d.get("play_sec", 0.0)); stats = d.get("stats", {}); goods = d.get("goods", {})
-	hero_name = d.get("hero_name", "연이"); alias_name = d.get("alias_name", "")
+	hero_name = compose_hangul(str(d.get("hero_name", "연이")).strip_edges()); alias_name = compose_hangul(str(d.get("alias_name", "")).strip_edges())
 	max_hp = int(d.get("max_hp", 40)); hp = int(d.get("hp", max_hp))
 	coins = int(d.get("coins", 0)); potions = int(d.get("potions", 2))
 	potions += int(d.get("potions_small", 0)); potions_small = 0   # 묽은 탕약은 없어짐: 남은 것은 약병으로
