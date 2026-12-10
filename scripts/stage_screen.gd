@@ -222,6 +222,12 @@ func _guard_rect(g: Dictionary) -> Rect2:
 
 func _resolve_overlaps() -> void:
 	for _round in 80:
+		# 심부름 약재 팻말이 있는 칸에는 약초·사건 아이콘을 같이 두지 않는다 (같은 칸 안에서 겹쳐 보임)
+		for i in tiles.size():
+			if tiles[i].has("errand"):
+				tiles[i].erase("herb")
+				if tiles[i]["type"] in ["item", "buff", "debuff", "trap", "rest", "spike"]:
+					tiles[i]["type"] = "empty"
 		var ents := []   # [네모, 우선순위, 종류, 칸]
 		for i in tiles.size():
 			if i == pos:
