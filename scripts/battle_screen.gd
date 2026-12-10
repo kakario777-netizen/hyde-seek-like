@@ -61,6 +61,11 @@ func _ready() -> void:
 	if not boss and main.chapter > 1:
 		hk *= 1.0 + 0.15 * (main.chapter - 1)
 		dk *= 1.0 + 0.12 * (main.chapter - 1)
+	# 대장·보스는 장마다가 아니라 구간마다 한 계단씩만 세진다 (1~4장 그대로, 5~6장 한 계단, 7장부터 두 계단)
+	if boss:
+		var tier := 0 if main.chapter <= 4 else (1 if main.chapter <= 6 else 2)
+		hk *= [1.0, 1.10, 1.20][tier]
+		dk *= [1.0, 1.08, 1.15][tier]
 	if enemy_id != "darae":
 		enemy["hp"] = int(round(enemy["hp"] * hk))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
