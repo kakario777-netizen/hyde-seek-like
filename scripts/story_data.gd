@@ -83,7 +83,7 @@ const CHAPTERS := {
 			{"map": "s7_m", "goal": "서휘와 함께 언덕을 올라\n멈춘 풍차의 풍차지기를 찾아가라.", "name": "풍차 언덕 가는 길", "after": "C7_SICK_B"},
 			{"map": "s7_3", "goal": "서휘의 쪽지를 따라\n겨울 항구 창고까지 가라.", "name": "겨울 항구 가는 길", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}}],
 		"goal_text": "겨울 항구 창고 앞.\n서휘가 커다란 보따리를 안고 기다리고 있었다.", "goal_title": "겨울 항구", "goal_pic": "seohwi_dutch", "goal_bg": "holland_coast"},
-	9: {"title": "마지막 장  돌아오는 봄", "goal": "남산 아래 새집", "intro": "C9_LEAVE", "end": "CH9_END", "epilogue": "EPILOGUE", "stage_ally": "seohwi",
+	9: {"title": "제9장  돌아오는 봄", "goal": "남산 아래 새집", "intro": "C9_LEAVE", "end": "CH9_END", "epilogue": "EPILOGUE", "stage_ally": "seohwi",
 		"stages": [{"map": "s9_f", "goal": "서휘와 함께 봄 들판과 바닷가 모래언덕을 돌며\n약초를 모아라.", "name": "봄 들판 약초 캐기", "after": "C9_DUNE", "ally_pic": "seohwi_dutch", "errand": ["카밀레", "딱총나무꽃", "민들레"], "foes": {"walpae": "rat", "pojol": "rat"},
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님, 이 노란 꽃도 약초예요?\n우리 엄마는 민들레 잎을 빵에 얹어 먹던데!", "potion": 1},
 					{"who": "빵집 주인", "pic": "dutch_baker", "text": "약초 캐러 가시오? 이 빵 들고 가시오.\n들판 바람이 아직 차다오.", "potion": 1},
@@ -1492,7 +1492,7 @@ const CH6F_END := [
 
 # ── 마지막 장 앞머리: 귀향 ─────────────────────────────
 const C9_LEAVE := [
-	{"bg": "holland_port", "who": "", "text": "― 마지막 장 「돌아오는 봄」 ―"},
+	{"bg": "holland_port", "who": "", "text": "― 제9장 「돌아오는 봄」 ―"},
 	{"bg": "holland_port", "who": "", "text": "화란에서 맞는 두 번째 봄. 풍차 날개가 힘차게 돌고,\n마을 아이들이 튤립 꽃밭에서 뛰어놀았다."},
 	{"who": "", "text": "풍차 아래 언덕. 둘은 나란히 앉아 돌아가는 날개를 바라보았다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "있잖아요, 서휘. 한양에서 누명을 쓰고 쫓기던 때…\n세상에서 제일 불행한 아이가 나라고 생각했어요."},
@@ -1907,7 +1907,7 @@ const C9_SHOP := [
 ]
 
 const CH9_INTRO := [
-	{"bg": "sungnyemun", "who": "", "text": "― 마지막 장 「한양의 봄」 ―"},
+	{"bg": "sungnyemun", "who": "", "text": "― 제9장 「한양의 봄」 ―"},
 	{"who": "", "text": "몇 해가 흘렀다.\n열다섯 살 소녀는 어느덧 단아한 아가씨가 되어 있었다."},
 	{"bg": "jangteo", "who": "", "pose": "hero_adult", "text": "산을 내려온 {name|은}\n서휘와 함께 한양 숭례문을 들어섰다."},
 	{"music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "{name|아}아아!!\n진짜… 진짜 너야? 바보, 편지라도 좀 하지! 보고 싶었단 말이야!"},
