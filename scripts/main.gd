@@ -508,6 +508,8 @@ const FINAL_COMP := {
 }
 
 func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
+	# 싸움 직전 주머니 상태를 기억해 둔다 — 지고 "다시 하기"를 누르면 약병을 쓰기 전으로 되돌린다
+	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs}
 	var comp := companion()
 	if enemy_id == "shadow_s":
 		comp = ""   # 화엄골 대숲의 한밤: 주인공 혼자 검은 사내와 맞선다 (동행 대사 없음)
@@ -852,6 +854,7 @@ func _next_chapter() -> void:
 		show_title()
 
 var retry_cb := Callable()   # 장 끝 싸움처럼 맵 밖에서 진 경우: 그 싸움부터 다시
+var battle_snap := {}        # 싸움 직전의 약병·묽은 탕약·약초 수
 
 func game_over(reason: String, pic := "") -> void:
 	popup(reason + "\n\n다시 도전하시겠습니까?", "다시 하기", func():
@@ -862,6 +865,10 @@ func game_over(reason: String, pic := "") -> void:
 				current.queue_free()
 			current = null
 			hp = max_hp
+			if not battle_snap.is_empty():   # 이 싸움에서 쓴 약병은 되돌려 준다
+				potions = int(battle_snap["potions"])
+				potions_small = int(battle_snap["potions_small"])
+				herbs = int(battle_snap["herbs"])
 			stat_add("losses")
 			cb.call()
 			return
@@ -886,7 +893,11 @@ func game_over(reason: String, pic := "") -> void:
 		if board:
 			board.queue_free(); board = null
 		current = null
-		# 다시 하기: 최대 체력·엽전·약병·탕약·약초는 그대로 둔다
+		# 다시 하기: 최대 체력·엽전은 그대로, 마지막 싸움에서 쓴 약병·약초는 그 싸움 전으로 되돌린다
+		if not battle_snap.is_empty():
+			potions = maxi(potions, int(battle_snap["potions"]))
+			potions_small = maxi(potions_small, int(battle_snap["potions_small"]))
+			herbs = maxi(herbs, int(battle_snap["herbs"]))
 		stat_add("losses")
 		start_board(), "", pic, "", true)
 
