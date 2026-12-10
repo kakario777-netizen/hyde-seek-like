@@ -260,7 +260,7 @@ const CH2_END := [
 	{"who": "꼬마 왈패", "text": "…어? 하나도… 안 아파."},
 	{"who": "서휘", "pose": "seohwi", "text": "…약초꾼이 아니라, 의원이었군."},
 	{"who": "", "text": "그때, 대문 밖이 소란스러워졌다.\n담 그늘에 숨어 있던 다래가 왈패 둘에게 붙들려 끌려 들어왔다."},
-	{"who": "다래", "pose": "friend_worried", "text": "이거 놔! 놓으란 말이야! {alias}, 도와줘!"},
+	{"who": "다래", "pose": "friend_angry", "text": "이거 놔! 놓으란 말이야! {alias}, 도와줘!"},
 	{"who": "서휘", "pose": "seohwi", "text": "밖에서 망을 보던 동무였나. …거래를 하지. 내가 거두는 아이들 중엔 다친 놈, 병든 놈이 많다.\n네가 우리 소굴의 의원이 되어 준다면, 이 아가씨는 곱게 보내 주지."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "…거절하면요?"},
 	{"who": "서휘", "pose": "seohwi", "text": "거절할 리가 없지. 넌 저 아이를 버리고 갈 사람이 아니니까.",
@@ -559,9 +559,9 @@ const CH4_END := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "청심보명단을 퍼뜨린 노인, 아이들을 잡아다 판 흑룡파 두목.\n…오늘 한꺼번에 포도청으로 간다."},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "…대대장이 준 붉은 씨앗, 수상한 줄 알면서도 이 아이에게 건넨 게 나다.\n아이들 끼니에 눈이 멀어 끝까지 캐묻지 않았지. 나도 데려가라."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "알고 있었다. 네가 청안파 서휘라는 것쯤은.\n…하지만 잡을 놈은 따로 있었지. 오늘 네가 그놈을 잡았다."},
-	{"who": "다래", "pose": "friend_worried", "text": "할아버지?! …{alias}, 너…\n우리 할아버지한테 무슨 짓을 한 거야!"},
+	{"who": "다래", "pose": "friend_angry", "text": "할아버지?! …{alias}, 너…\n우리 할아버지한테 무슨 짓을 한 거야!"},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "다래야, 들어 봐. 할아버지가 청심보명단을…"},
-	{"who": "다래", "pose": "friend_worried", "text": "듣기 싫어! 너만 믿고 따라왔는데…\n결국 우리 할아버지를 포도청에 넘기려고 날 이용한 거잖아!", "end": true},
+	{"who": "다래", "pose": "friend_angry", "text": "듣기 싫어! 너만 믿고 따라왔는데…\n결국 우리 할아버지를 포도청에 넘기려고 날 이용한 거잖아!", "end": true},
 ]
 
 const CH4_AFTER_DUEL := [
@@ -1352,7 +1352,7 @@ const C6_RAIN := [
 	{"who": "{name}", "pose": "hero_sad", "text": "(…'병을 보기 전에 사람을 보거라.'\n의원님, 그 말씀… 아직 여기 있었네요.)"},
 	{"rain": false, "who": "", "text": "언제부턴가 빗방울이 머리 위에서 멎어 있었다. 서휘가 말없이 우산을 기울이고 있었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…거봐라. 네 손은 아직 의원의 손이다."},
-	{"who": "다래", "pose": "friend_worried", "text": "{name|아}! 찾았다…! 약방이 비어 있어서 얼마나 놀랐는지 알아?!"},
+	{"who": "다래", "pose": "friend_angry", "text": "{name|아}! 찾았다…! 약방이 비어 있어서 얼마나 놀랐는지 알아?!"},
 	{"who": "", "text": "등롱 불빛이 다가왔다. 순찰을 돌던 윤도결이었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "이 아이와 어미는 포도청이 집까지 데려다주겠다.\n…너는 오늘 할 일을 다 했다."},
 	{"who": "", "text": "{name|은} 그제야 소리 내어 울었다. 허 의원이 떠난 뒤 처음이었다.\n다래가 달려와 말없이 {name|을} 꼭 끌어안았다. 빗소리가 그칠 때까지, 오래도록."},
@@ -2213,7 +2213,7 @@ const C4_F4 := [
 	{"bg": "corridor", "who": "", "text": "그때, 아래층 계단에서 다급한 발소리가 들렸다."},
 	{"who": "다래", "pic": "friend_worried", "text": "{alias}! 여기 있었구나!\n마을 사람들이 그러는데 할아버지가 이 성에 붙잡혀 계신다고…"},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "다, 다래야…! 여긴 위험해. 아래에서 기다려."},
-	{"who": "다래", "pic": "friend_worried", "text": "싫어! 할아버지를 구하러 온 거야. 나도 갈 거야!"},
+	{"who": "다래", "pic": "friend_angry", "text": "싫어! 할아버지를 구하러 온 거야. 나도 갈 거야!"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…할아버지가 붙잡힌 게 아니라, 이 성의 주인이라고… 어떻게 말하지.)"},
 	{"who": "서휘", "pic": "seohwi", "text": "…의원. 말하지 않으면 더 큰 상처가 된다."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "…위에 올라가면, 다 보게 될 거예요."},
