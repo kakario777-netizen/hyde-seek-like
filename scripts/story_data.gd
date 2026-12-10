@@ -12,7 +12,7 @@ const CHAPTERS := {
 				"errand": ["당귀", "감초", "숙지황"], "errand_price": {"당귀": 5, "감초": 3, "숙지황": 5}, "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1},
 			{"map": "s1_1", "goal": "다래와 함께 포졸들의 눈을 피해\n운종가를 지나 숭례문까지 가라.", "name": "한양 빠져나가기", "after": "C1_OUT", "after_story": true, "ally": "darae_flee"},
 			{"map": "s1_2", "goal": "뒤쫓는 그림자를 따돌리고\n지리산 화엄골의 백운 노인을 찾아가라.", "name": "화엄골 가는 길", "ally": "darae_flee"}],
-		"goal_text": "안개 낀 계곡 끝, 대숲 속 초당이 보인다.\n지리산 화엄골에 도착했다!", "goal_title": "화엄골", "goal_pic": "friend", "goal_bg": "byeolchae",
+		"goal_text": "안개 낀 계곡 끝, 대숲 속 초당이 보인다.\n지리산 화엄골에 도착했다!", "goal_title": "화엄골", "goal_pic": "", "goal_bg": "byeolchae",
 		"end_battle": "shadow_s", "end_after": "CH1_AFTER_SHADOW"},
 	2: {"title": "제2장  남장", "goal": "한양 약방", "intro": "CH2_INTRO", "end": "CH2_END",
 		"stages": [{"map": "s2_1", "goal": "남장이 들키지 않게 조심하며\n고갯길 검문소를 피해 지나가라.", "name": "검문소 피해 가기", "after": "C2_DOGYEOL", "ally": "darae_disguise"},
@@ -147,15 +147,22 @@ static func talks(ch: int) -> Array:
 		return TALKS_EXTRA[ch]
 	return GameData.TALKS
 
+## PROLOGUE_B 에서 숭례문이 열리는 줄의 자리 (그 앞까지가 한양 탈출 전, 그 뒤가 성문 밖)
+static func _gate_idx() -> int:
+	for i in GameData.PROLOGUE_B.size():
+		if GameData.PROLOGUE_B[i].get("bg", "") == "sungnyemun" and i > 0:
+			return i
+	return GameData.PROLOGUE_B.size() - 1
+
 static func lines(key: String) -> Array:
 	match key:
 		"PROLOGUE": return GameData.PROLOGUE
 		"PROLOGUE_B":   # 누명·다래와 도망 → 목표: 한양 빠져나가기 (맵)
-			var pb: Array = GameData.PROLOGUE_B.slice(0, GameData.PROLOGUE_B.size() - 2)
+			var pb: Array = GameData.PROLOGUE_B.slice(0, _gate_idx())
 			return pb + [{"who": "", "text": "【목표】\n다래와 함께 포졸들의 눈을 피해\n운종가를 지나 숭례문까지 가라.", "end": true}]
-		"C1_OUT":   # 한양을 빠져나온 뒤 → 문경새재 주막 → 지리산 모닥불 → 목표 → 화엄골 가는 길 맵
+		"C1_OUT":   # 숭례문을 빠져나온 뒤(장꾼들 소문) → 문경새재 → 지리산 모닥불 → 목표 → 화엄골 가는 길 맵
 			var n: int = GameData.PROLOGUE_B.size()
-			return [GameData.PROLOGUE_B[n - 2]] + GameData.STORY1 + GameData.STORY2 + [GameData.PROLOGUE_B[n - 1]]
+			return GameData.PROLOGUE_B.slice(_gate_idx(), n - 1) + GameData.STORY1 + GameData.STORY2 + [GameData.PROLOGUE_B[n - 1]]
 		"C9_RETURN": return C9_ARRIVE
 		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 11) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 경복궁 광화문까지 가라."}]
 		"C9_PALACE_RET": return C9_KING + C9_DARAE + C9_CALL
