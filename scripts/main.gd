@@ -1259,6 +1259,7 @@ func fig_scale(name: String) -> float:
 	if name == "darae_adult": return 0.9
 	if name == "darae_casual": return 0.9
 	if name == "darae_court": return 0.88
+	if name == "friend": return 0.8   # 어린 다래 기본(뒷짐 지고 앞으로 숙인 모습): 머리가 커 보여 조금 줄임
 	if name.begins_with("friend") or name.begins_with("darae") or name == "jumo":
 		return 0.86
 	if name.begins_with("dutch_baker"): return 0.84
