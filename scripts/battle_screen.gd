@@ -683,7 +683,9 @@ func _float_text(t: String, at: Vector2, col: Color) -> void:
 	var l: Label = main.ink_text(main.make_label(t, 44, col, true), 12)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
-	l.position = at - Vector2(80, 0)
+	# 글자 길이와 상관없이 가운데 정렬 (긴 기술 이름이 한쪽으로 치우치지 않게), 화면 밖으로 나가지 않게
+	var w: float = l.get_minimum_size().x
+	l.position = Vector2(clampf(at.x - w / 2.0, 12.0, maxf(12.0, size.x - w - 12.0)), at.y)
 	var tw := create_tween()
 	tw.tween_property(l, "position:y", at.y - 100, 0.9)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.4)
