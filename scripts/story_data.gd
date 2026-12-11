@@ -972,9 +972,13 @@ const C7_PIRATE_PRE := [
 	{"who": "", "bg": "deck", "text": "뱃머리에 다다르자,\n붉은 두건을 쓴 거구의 사내가 앞을 가로막았다."},
 	{"who": "해적 두목", "pic": "pirate_captain", "text": "흐흐흐, 비단에 은화를 가득 실은 화란 배로구나.\n몽땅 내놓아라!\n(해적 두목이 칼끝으로 짐칸을 가리키며 누런 이를 드러냈다.)"},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 배엔 아픈 사람들이 타고 있어요.\n한 발짝도 못 지나가요!\n(선실 문 앞을 두 팔로 가로막고 섰다.)"},
+	{"who": "해적 두목", "pic": "pirate_captain", "text": "흐하! 꼬맹이 의원이 막겠다고?\n얘들아, 저놈부터 바다에 던져 버려라!"},
+	{"who": "얀", "pic": "redhair_sailor", "text": "의원님, 혼자 그러지 마요!\n저희도 칼 들 줄은 알아요!"},
+	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 칼을 뽑아 들며 무어라 외치자, 선원들이 일제히 갑판으로 뛰쳐나왔다.)"},
 ]
 
 const C7_PIRATE_POST := [
+	{"bg": "deck", "who": "해적 두목", "pic": "pirate_captain", "text": "크윽… 이 배는 왜 이리 독해…!\n물러나라! 다 물러나!"},
 	{"who": "", "bg": "deck", "text": "해적들은 바다로 뛰어들어 달아났다.\n{alias|은} 갑판 위에서 다친 선원들의 상처를 꿰매고 피를 멎게 했다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "동양 의원이 싸움까지 할 줄이야.\n(선장이 엄지를 치켜세우자, 선원들이 {alias|을} 둘러싸고 무어라 외쳤다.)"},
 	{"who": "얀", "pic": "redhair_sailor", "text": "다들… '우리 의원님'이래요!\n의원님 없었으면 우리 다 죽었어요!\n(얀이 환호하는 선원들을 가리키며 {alias}의 등을 팡팡 두드렸다.)"},
@@ -1264,7 +1268,7 @@ const C2_DG_FLEE := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "(패랭이 아래 그 눈… 검문소에서 본 눈이다.)"},
 	{"who": "", "text": "두 아이는 숨이 턱에 닿도록 달려, 어느 처마 밑에 주저앉았다."},
 	{"who": "다래", "pic": "friend_worried", "text": "하아, 하아… 고춧가루 챙기길 진짜 잘했다.\n근데 저 사람, 검문소에서 본 그 포도대장 맞지?"},
-	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "응… 날 알아본 것 같아.\n패랭이를 더 깊이 눌러써야겠어."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "응… 날 알아본 것 같아.\n이제부턴 정말 조심해야겠어."},
 ]
 
 const C3_DG_FIGHT := [
@@ -1325,9 +1329,11 @@ const C4_MASK1_FLEE := [
 ]
 
 const C4_MASK2 := [
-	{"bg": "jiri_foothill", "who": "", "text": "지리산 어귀, 화엄골로 드는 산길."},
+	{"bg": "jiri_foothill", "who": "", "text": "지리산 어귀, 화엄골로 드는 산길.\n안개 낀 바위 위에, 삿갓을 깊이 눌러쓴 노인이 길을 막고 서 있었다."},
+	{"who": "서휘", "pic": "seohwi_battle", "text": "…군산 포구에서 달아난 그 노인이군.\n여기까지 마중을 나왔나."},
 	{"who": "백운", "pic": "baegun_boss", "text": "질긴 아이들이로구나. 여기서 돌아가거라.\n이 산은 너희가 들어올 곳이 아니다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 산은 다래의 고향이에요!\n할아버지가 그 고향에 뭘 숨겼는지, 제 눈으로 볼 거예요. 비켜 주세요!"},
+	{"who": "백운", "pic": "baegun_boss", "text": "…말로는 안 되는 아이들이로구나.\n그렇다면 산이 무서운 줄, 몸으로 가르쳐 주마."},
 ]
 
 const C4_MASK2_FLEE := [
@@ -1661,12 +1667,15 @@ const C9_PIRATE_PRE := [
 	{"bg": "deck_night", "who": "", "text": "희망의 곶을 앞둔 밤, 검은 돛을 단 배가 다시 나타났다."},
 	{"who": "해적 두목", "pic": "pirate_captain", "text": "크하하! 두 해 전 내 배를 망신 준 동양 의원 놈 아니냐!\n이번엔 갑판째로 바다에 처넣어 주마!\n(해적 두목이 칼끝으로 {name|을} 가리키며 누런 이를 드러냈다.)"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…이 사람한테 손대는 순간, 네가 먼저 바다에 빠질 거다."},
+	{"who": "해적 두목", "pic": "pirate_captain", "text": "흐흐, 금발 기생오라비까지 달고 왔구먼.\n둘 다 상어 밥으로 만들어 주마!"},
 	{"who": "{name}", "pic": "hero_adult_tense", "text": "(두 해 전에도 이 사람을 이겼어.\n이번에도 질 수 없어…!)"},
 ]
 
 const C9_PIRATE_POST := [
 	{"who": "해적 두목", "pic": "pirate_captain", "text": "크윽… 두 해 전보다 더 독해졌구나…!\n후퇴다, 후퇴!\n(두목이 베인 팔을 감싸 쥐고, 부하들에게 배로 돌아가라고 손짓했다.)"},
 	{"who": "", "text": "해적선이 어둠 속으로 사라지고, 선원들의 환호가 갑판을 울렸다."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…두 해 전에 저놈을 혼자 막아 냈다고?\n너란 사람은, 볼수록 놀랍군."},
+	{"who": "{name}", "pic": "hero_adult", "text": "그때도 혼자는 아니었어요. 선원들이 다 같이 싸워 줬어요.\n…오늘은 서휘가 있었고요."},
 ]
 
 ## 폭풍 뒤 고백 → 돌아오는 길 회상 → 압록강 → 허 의원 묘 → 숭례문(CH9_INTRO 뒷부분)
@@ -1956,11 +1965,15 @@ const C9_PODO := [
 const C9_SPAR_PRE := [
 	{"bg": "podocheong", "who": "", "text": "순찰을 마친 저녁, 포도청 마당.\n윤도결이 환도를 들고 서 있었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "오늘 수련의 마지막이다. 나를 한 번이라도 쓰러뜨려 봐라."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…한 달 내내 맞기만 했으니,\n오늘은 좀 돌려드려도 되겠지."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "말은 늘었군. 칼끝도 늘었는지 보자."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…청안파 시절처럼 해도 되겠나?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "그래야 가르칠 맛이 나지."},
+	{"who": "", "text": "구경하던 포졸들이 마당 가장자리로 물러나 숨을 죽였다."},
 ]
 
 const C9_SPAR_POST := [
+	{"who": "", "text": "윤도결의 환도가 마당 흙바닥에 떨어졌다.\n잠깐의 정적 뒤, 포졸들 사이에서 함성이 터졌다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…후. 이제 내가 가르칠 게 없군.\n내일부터 너는 포졸이 아니라 내 부장이다."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…고맙소, 스승님."},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "스, 스승님은 무슨. …흠. 나쁘지 않군, 그 말."},
@@ -2192,10 +2205,17 @@ const C4_GATE_POST := [
 const C4_F1_PRE := [
 	{"bg": "vault", "who": "", "text": "성 1층, 대문 안쪽 창고.\n철퇴를 든 거구가 길을 막아섰다."},
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "백 노인 어르신 성에 쥐새끼가 둘 들어왔구나.\n여기서 돌아가면 다리 하나는 남겨 주마."},
+	{"who": "서휘", "pic": "seohwi_battle", "text": "흑룡파 철퇴잡이로군.\n이젠 노인네 성 문지기 노릇까지 하나."},
+	{"who": "성 문지기", "pic": "gatekeeper", "text": "은을 주는 데가 내 집이다.\n…거기 꼬맹이, 넌 또 뭐냐? 겁도 없이."},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "위층에 꼭 만나야 할 사람이 있어요.\n비켜 주세요!"},
+	{"who": "성 문지기", "pic": "gatekeeper", "text": "흐하하! 다리 하나로는 모자라겠군.\n둘 다 내놓고 가라!"},
 ]
 
 const C4_F1_POST := [
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "크윽… 위층 놈들은… 나보다 훨씬 독하다…"},
+	{"who": "서휘", "pic": "seohwi", "text": "위층이 더 독하다라. 반가운 소식이군.\n그만큼 노인네가 숨길 게 많다는 뜻이니."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "이 사람, 깨어나서 위층에 알리면 안 되잖아요.\n…묶어 둘게요."},
+	{"who": "", "text": "{alias|은} 문지기의 두 손목을 허리띠로 단단히 묶어 기둥에 붙들어 맸다."},
 ]
 
 const C4_F1 := [
@@ -2245,11 +2265,18 @@ const C4_F3_PRE := [
 	{"bg": "corridor", "who": "", "text": "성 2층, 쓴 약 냄새가 진동하는 공방.\n눈이 풀린 일꾼들이 비틀거리며 다가왔다."},
 	{"who": "중독된 일꾼", "pic": "addict", "text": "약… 약을 더… 노인 어르신이… 일하면 약을 준다고…"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(청심보명단… 내가 빚었던 그 약에 이 사람들이…)"},
+	{"who": "중독된 일꾼", "pic": "addict", "text": "비켜… 비켜라… 약을 받아야 해…!\n방해하면… 가만 안 둬…!"},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 저 사람들 눈… 동공이 다 풀렸어요.\n약 기운에 아픈 줄도 몰라요."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "의원, 다치지 않게 제압만 하자.\n저들도 당한 사람들이다."},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "네. 급소만 피해서… 잠깐 재우기만 해요."},
 ]
 
 const C4_F3_POST := [
 	{"who": "", "text": "일꾼들이 하나둘 쓰러지듯 주저앉았다."},
+	{"who": "중독된 일꾼", "pic": "addict", "text": "으윽… 약… 약을…"},
+	{"who": "서휘", "pic": "seohwi", "text": "정신만 잃었을 뿐이다. 숨은 고르군."},
+	{"who": "", "text": "그때, 공방 안쪽 깊은 곳에서\n드르륵, 드르륵… 맷돌 도는 소리가 들려왔다."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(안쪽에… 아직 사람들이 더 있어.)"},
 ]
 
 const C4_F3 := [
