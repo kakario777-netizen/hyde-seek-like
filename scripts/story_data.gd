@@ -411,14 +411,19 @@ const C3_TRUTH := [
 ]
 
 const C3_BOSS := [
+	{"bg": "namsan_night", "who": "", "text": "남산 아래 공터. 서휘가 등을 돌린 채 홀로 서 있었다."},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "왔군. 그 어른께 여쭤봤다. 독이 아니라더군.\n네가 약을 망쳐 놓고 핑계를 댄 거라고. …덕분에 손님이 반으로 줄었다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그 사람 말만 믿는 거예요?\n아이들이 그 약 먹고 어떻게 되는지 직접 보고도요?"},
+	{"who": "서휘", "pic": "seohwi_sad", "text": "그 어른은 다리 밑에서 굶어 죽어 가던 나를 거둬 준 분이다.\n…너는 그 어른을 몰라."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "알아요. 서휘가 그분을 얼마나 믿는지.\n그러니까 더 말하는 거예요. 그 약은… 사람을 해쳐요."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…내가 믿을 사람은 그 어른뿐이다.\n증명하고 싶으면 실력으로 해 봐라."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "좋아요. 제가 이기면 그 사람 말 말고, 제 말을 믿어 줘요!"},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…좋다. 네가 이기면, 네 말을 믿어 주지. 덤벼라."},
 ]
 const C3_BOSS_WIN := [
 	{"who": "서휘", "pic": "seohwi", "text": "…하. 처음 왔을 때랑은 딴사람이로군.\n…네 눈은 거짓말하는 눈이 아니야. 그 어른께 다시 물어봤자 같은 대답일 거다."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "그럼… 제 말, 믿어 주는 거예요?"},
+	{"who": "서휘", "pic": "seohwi", "text": "약속은 약속이다.\n…다만, 내 눈으로 확인하기 전까진 그 어른을 버리지 않는다."},
 	{"who": "서휘", "pic": "seohwi", "text": "며칠 뒤 밤, 그 어른이 소굴 안쪽 방에서 귀한 손님을 만난다더군.\n그날 내 눈으로 직접 보겠다. …너도 와라."},
 ]
 
@@ -1253,7 +1258,13 @@ const C2_DG_FIGHT := [
 
 const C2_DG_FLEE := [
 	{"who": "", "text": "그때, 골목 끝에서 순라꾼의 딱따기 소리가 울렸다. 윤도결의 눈길이 잠깐 그쪽으로 쏠렸다.\n그 틈에 {alias|은} 허리춤의 고춧가루 주머니를 힘껏 던졌다. 매운 연기가 골목을 덮었다.\n{alias|은} 다래의 손을 잡고 골목 저편으로 내달렸다."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "콜록… 고춧가루냐…!\n…놓쳤군. 저 녀석, 대체 정체가 뭐냐."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "콜록… 고춧가루냐…!"},
+	{"who": "포졸", "pic": "pojol", "text": "나리, 괜찮으십니까?\n당장 뒤쫓겠습니다요!"},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…됐다. 이 어둠에 골목을 뒤져 봐야 헛걸음이다.\n…놓쳤군. 저 녀석, 대체 정체가 뭐냐."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "(패랭이 아래 그 눈… 검문소에서 본 눈이다.)"},
+	{"who": "", "text": "두 아이는 숨이 턱에 닿도록 달려, 어느 처마 밑에 주저앉았다."},
+	{"who": "다래", "pic": "friend_worried", "text": "하아, 하아… 고춧가루 챙기길 진짜 잘했다.\n근데 저 사람, 검문소에서 본 그 포도대장 맞지?"},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "응… 날 알아본 것 같아.\n패랭이를 더 깊이 눌러써야겠어."},
 ]
 
 const C3_DG_FIGHT := [
@@ -1269,7 +1280,11 @@ const C3_DG_FIGHT := [
 
 const C3_DG_AFTER := [
 	{"who": "", "text": "{alias|은} 포졸들 사이를 빠져나가 다리 밑으로 몸을 날렸다."},
+	{"who": "포졸", "pic": "pojol", "text": "나리! 다리 밑으로 뛰어내렸습니다!\n물살이 셉니다요!"},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…물에 빠진 게 아니다.\n다리 기둥을 타고 저편으로 건너갔군."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "놓쳤군…\n도망자 주제에 발이 빠르구나. 다음엔 반드시 잡는다."},
+	{"who": "", "text": "다리 기둥 뒤. {alias|은} 젖은 약재 꾸러미를 꼭 끌어안고 숨을 죽였다."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(약재는… 다행히 무사해.\n아이들 약만큼은 꼭 지켜야 해.)"},
 ]
 
 const C3_SHADOW := [
@@ -1287,6 +1302,8 @@ const C3_SHADOW_FLEE := [
 	{"who": "", "text": "파루 종이 울리자, 사내는 몸을 비틀며 지붕 위로 뛰어올랐다."},
 	{"who": "검은 사내", "pic": "shadow", "text": "크흐흐… 아직 밤은 길다. 다음엔 놓치지 않으마!"},
 	{"who": "", "text": "검은 그림자는 기와지붕 너머로 사라졌다."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(의원님이 평생 미움을 감춰 왔다고…?\n아니야. 그럴 리 없어. 그건 저 그림자가 하는 거짓말이야.)"},
+	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "…기다려요, 의원님.\n그 몸에서 저걸 쫓아낼 방법, 반드시 찾아낼게요."},
 ]
 
 const C4_MASK1 := [
@@ -2281,7 +2298,7 @@ const C3_HK1_PRE := [
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "시끄럽다. 너희 같은 골목 꼬맹이들은 일할 데가 따로 있어."},
 	{"who": "아이", "text": "흑… 엄마… 무서워…"},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(다들 맨발이야… 새끼줄에 손목이 다 쓸렸어.)"},
-	{"who": "서휘", "pic": "seohwi", "text": "의원, 함부로 나서지 마라.\n흑룡파는 쇠사슬을 휘두르는 놈들이다."},
+	{"who": "서휘", "pic": "seohwi", "text": "의원, 함부로 나서지 마라.\n흑룡파 놈들은 철퇴를 휘두르고, 두목은 쇠사슬까지 쓴다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그래도 저대로 보고만 있을 순 없어요!"},
 	{"who": "서휘", "pic": "seohwi", "text": "…알았다. 내 뒤에 바짝 붙어라."},
 	{"who": "", "text": "서휘가 골목 한가운데로 걸어 나가자, 왈패들이 걸음을 멈췄다."},
