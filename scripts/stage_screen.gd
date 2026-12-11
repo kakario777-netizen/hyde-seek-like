@@ -2148,7 +2148,7 @@ func _ginseng_thanks(n: int) -> Array:
 		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n이 은혜는 꼭 갚을게요."},
 		 {"who": "윤도결", "pic": "jongsagwan", "text": "대비마마 약이다. 갚을 것 없다."}],
 		[{"who": "{name}", "pic": "hero_adult", "text": "나리, 번번이 고마워요.\n약값이 만만치 않을 텐데…"},
-		 {"who": "윤도결", "pic": "jongsagwan", "text": "포도대장 녹봉이 그리 박하진 않다.\n너는 인삼만 잘 골라라."}],
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "종사관 녹봉도 그리 박하진 않다.\n너는 인삼만 잘 골라라."}],
 		[{"who": "{name}", "pic": "hero_adult", "text": "또 고마워요, 나리.\n벌써 몇 번째인지 모르겠네요."},
 		 {"who": "윤도결", "pic": "jongsagwan", "text": "세지 마라. …다음 집으로 가자."}],
 	]
