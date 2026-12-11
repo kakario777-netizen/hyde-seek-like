@@ -979,7 +979,11 @@ const C7_PIRATE_PRE := [
 
 const C7_PIRATE_POST := [
 	{"bg": "deck", "who": "해적 두목", "pic": "pirate_captain", "text": "크윽… 이 배는 왜 이리 독해…!\n물러나라! 다 물러나!"},
-	{"who": "", "bg": "deck", "text": "해적들은 바다로 뛰어들어 달아났다.\n{alias|은} 갑판 위에서 다친 선원들의 상처를 꿰매고 피를 멎게 했다."},
+	{"who": "", "bg": "deck", "text": "해적들은 바다로 뛰어들어 달아났다."},
+	{"who": "얀", "pic": "redhair_sailor", "text": "가, 갔다…! 진짜 도망갔어요!\n우리가 해적을 쫓아냈다고요!"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "얀, 기뻐하는 건 이따가요!\n다친 사람부터 갑판 가운데로 옮겨 줘요. 피 많이 나는 사람 먼저!"},
+	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 고개를 끄덕이며 무어라 외치자,\n선원들이 부상자들을 하나둘 들어 옮겨 왔다.)"},
+	{"who": "", "text": "{alias|은} 갑판 위에 무릎을 꿇고,\n다친 선원들의 상처를 하나하나 꿰매고 피를 멎게 했다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "동양 의원이 싸움까지 할 줄이야.\n(선장이 엄지를 치켜세우자, 선원들이 {alias|을} 둘러싸고 무어라 외쳤다.)"},
 	{"who": "얀", "pic": "redhair_sailor", "text": "다들… '우리 의원님'이래요!\n의원님 없었으면 우리 다 죽었어요!\n(얀이 환호하는 선원들을 가리키며 {alias}의 등을 팡팡 두드렸다.)"},
 	{"who": "", "text": "(선원들의 믿음: 체력 회복 +5)", "heal": 5},
@@ -1333,7 +1337,7 @@ const C4_MASK2 := [
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…군산 포구에서 달아난 그 노인이군.\n여기까지 마중을 나왔나."},
 	{"who": "백운", "pic": "baegun_boss", "text": "질긴 아이들이로구나. 여기서 돌아가거라.\n이 산은 너희가 들어올 곳이 아니다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이 산은 다래의 고향이에요!\n할아버지가 그 고향에 뭘 숨겼는지, 제 눈으로 볼 거예요. 비켜 주세요!"},
-	{"who": "백운", "pic": "baegun_boss", "text": "…말로는 안 되는 아이들이로구나.\n그렇다면 산이 무서운 줄, 몸으로 가르쳐 주마."},
+	{"who": "백운", "pic": "baegun_boss", "text": "…말로는 안 되는 아이들이로구나.\n그렇다면 힘으로 돌려보내 주마."},
 ]
 
 const C4_MASK2_FLEE := [
@@ -1674,8 +1678,8 @@ const C9_PIRATE_PRE := [
 const C9_PIRATE_POST := [
 	{"who": "해적 두목", "pic": "pirate_captain", "text": "크윽… 두 해 전보다 더 독해졌구나…!\n후퇴다, 후퇴!\n(두목이 베인 팔을 감싸 쥐고, 부하들에게 배로 돌아가라고 손짓했다.)"},
 	{"who": "", "text": "해적선이 어둠 속으로 사라지고, 선원들의 환호가 갑판을 울렸다."},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "…두 해 전에 저놈을 혼자 막아 냈다고?\n너란 사람은, 볼수록 놀랍군."},
-	{"who": "{name}", "pic": "hero_adult", "text": "그때도 혼자는 아니었어요. 선원들이 다 같이 싸워 줬어요.\n…오늘은 서휘가 있었고요."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…두 해 전에도 저놈이랑 싸웠다고?\n그런 얘긴 한 번도 안 했잖나."},
+	{"who": "{name}", "pic": "hero_adult", "text": "화란 가는 배에서요. 그땐 얀이랑 선원들이 다 같이 싸워 줬어요.\n…오늘은 서휘가 있었고요."},
 ]
 
 ## 폭풍 뒤 고백 → 돌아오는 길 회상 → 압록강 → 허 의원 묘 → 숭례문(CH9_INTRO 뒷부분)
@@ -2276,7 +2280,7 @@ const C4_F3_POST := [
 	{"who": "중독된 일꾼", "pic": "addict", "text": "으윽… 약… 약을…"},
 	{"who": "서휘", "pic": "seohwi", "text": "정신만 잃었을 뿐이다. 숨은 고르군."},
 	{"who": "", "text": "그때, 공방 안쪽 깊은 곳에서\n드르륵, 드르륵… 맷돌 도는 소리가 들려왔다."},
-	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(안쪽에… 아직 사람들이 더 있어.)"},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 저 소리… 안쪽에 아직 사람들이 더 있어요!"},
 ]
 
 const C4_F3 := [
