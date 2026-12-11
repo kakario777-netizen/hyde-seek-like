@@ -1967,8 +1967,11 @@ const C9_PODO := [
 	{"who": "", "text": "엿판을 주워 담던 서휘가 고개를 들다, 사람들 틈의 {name|과} 눈이 마주쳤다.\n서휘는 헛기침을 하고 얼른 고개를 돌렸다. 귀 끝이 빨갰다."},
 	{"who": "", "text": "그날 밤, 서휘는 멍든 팔을 하고 약방 문을 두드렸다."},
 	{"bg": "yakbang_calm", "who": "{name}", "pose": "hero_adult", "text": "또 맞았어요? 한 달 내내 멍투성이네.\n…이리 와요. 고약 붙여 줄게요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…낮에, 장터에 있었지. 다 봤나."},
+	{"who": "{name}", "pose": "hero_adult", "text": "봤죠. 금발 포졸 나리가 아이들 좌판 지키는 거.\n…귀까지 빨개져서 고개 돌리는 것도요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…그건 잊어라."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "오늘은 맞기만 한 게 아니다. 처음으로… 누굴 지켰다.\n도망치지 않고. 네가 늘 하던 것처럼."},
-	{"who": "{name}", "pose": "hero_adult", "text": "…알아요. 장터에서 다 봤는걸요. 금발 포졸 나리가 아이들 좌판을 지키는 거.\n자랑스러워요, 서휘."},
+	{"who": "{name}", "pose": "hero_adult", "text": "…알아요. 자랑스러워요, 서휘."},
 ]
 
 const C9_SPAR_PRE := [
