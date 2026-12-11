@@ -336,7 +336,7 @@ const C3_BREW := [
 	{"who": "밤톨", "pose": "bamtol", "text": "꼬마 의원! 큰일 났어! 소굴 앞에 사람들이 줄을 섰어!"},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "줄이요? 무슨 일로…?"},
 	{"who": "밤톨", "pose": "bamtol", "text": "다들 청심보명단 달래! 운종가 짐꾼 아저씨가\n그거 먹고 하루 종일 쌀가마를 져도 끄떡없었대."},
-	{"who": "짐꾼", "text": "꼬마 의원님이시오? 그 금빛 환약 좀 더 주시오.\n엽전은 넉넉히 내리다."},
+	{"who": "짐꾼", "pose": "addict_well", "text": "꼬마 의원님이시오? 그 금빛 환약 좀 더 주시오.\n엽전은 넉넉히 내리다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(내가 만든 약을 이렇게 많은 사람이 기다리다니…)"},
 	{"who": "서휘", "pose": "seohwi", "text": "약재는 얼마나 남았나."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "인삼이랑 황기는 벌써 바닥났어요.\n붉은 씨앗도 조금밖에 안 남았고요."},
