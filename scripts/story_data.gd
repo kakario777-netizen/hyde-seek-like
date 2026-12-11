@@ -979,7 +979,7 @@ const C7_PIRATE_PRE := [
 
 const C7_PIRATE_POST := [
 	{"bg": "deck", "who": "해적 두목", "pic": "pirate_captain", "text": "크윽… 이 배는 왜 이리 독해…!\n물러나라! 다 물러나!"},
-	{"who": "", "bg": "deck", "text": "해적들은 바다로 뛰어들어 달아났다."},
+	{"who": "", "bg": "deck", "text": "해적들은 밧줄을 타고 허겁지겁 자기네 배로 건너가 달아났다."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "가, 갔다…! 진짜 도망갔어요!\n우리가 해적을 쫓아냈다고요!"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "얀, 기뻐하는 건 이따가요!\n다친 사람부터 갑판 가운데로 옮겨 줘요. 피 많이 나는 사람 먼저!"},
 	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 고개를 끄덕이며 무어라 외치자,\n선원들이 부상자들을 하나둘 들어 옮겨 왔다.)"},
