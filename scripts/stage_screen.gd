@@ -2136,7 +2136,7 @@ const MAPO_MARKET_TALK := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
 	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다.", "flag": "pin"},
 	{"who": "", "pic": "", "text": "한 걸음 물러나 {name|을} 바라보던 윤도결의 입가에,\n늘 굳게 다물려 있던 그 입가에 아주 엷은 미소가 스쳤다."},
-	{"who": "윤도결", "pic": "jongsagwan_smile", "text": "…잘 어울린다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…잘 어울린다."},
 	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n해 지기 전에 다섯 뿌리를 다 구해야 한다."},
 ]
