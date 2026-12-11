@@ -1128,7 +1128,7 @@ func _build_hud() -> void:
 	hud.add_child(vb)
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	title_lbl = main.make_label(cfg.get("title", ""), 30, main.GOLD, true)
+	title_lbl = main.make_label(cfg.get("title", ""), 30, main.GOAL_BROWN, true)
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title_lbl)
 	var me: Button = main.make_button("내위치로", 24)
@@ -1160,16 +1160,16 @@ func _build_hud() -> void:
 		if not busy:
 			main.show_bag())
 	# 1줄: 장 제목 ― 오른쪽에 맵 이름·순서
-	var sname: Label = main.make_label(("〈%s〉 만리길" % stage_cfg["name"]) if not main.sub_stage.is_empty() else ("〈%s〉 %d/%d" % [stage_cfg["name"], main.stage_idx + 1, cfg["stages"].size()]), 22, Color("e9c9a0"))
+	var sname: Label = main.make_label(("〈%s〉 만리길" % stage_cfg["name"]) if not main.sub_stage.is_empty() else ("〈%s〉 %d/%d" % [stage_cfg["name"], main.stage_idx + 1, cfg["stages"].size()]), 22, main.INK_SOFT)
 	sname.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(sname)
 	# 2줄: 남은 시각 ― 오른쪽에 체력·엽전·약병·약초
 	var row := HBoxContainer.new()
 	vb.add_child(row)
-	clock_lbl = main.make_label("", 26, main.LIGHT, true)
+	clock_lbl = main.make_label("", 26, main.INK, true)
 	clock_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(clock_lbl)
-	info_lbl = main.make_label("", 22, main.LIGHT)
+	info_lbl = main.make_label("", 22, main.INK)
 	info_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(info_lbl)
 	# 심부름 맵: 첫째 줄 오른쪽에 맵 이름 대신 모을 약재와 모은 것 표시
@@ -1179,7 +1179,7 @@ func _build_hud() -> void:
 
 func _update_hud() -> void:
 	clock_lbl.text = "남은 시각 %d" % turns_left
-	clock_lbl.add_theme_color_override("font_color", main.LIGHT if turns_left > 3 else Color("ff8a70"))
+	clock_lbl.add_theme_color_override("font_color", main.INK if turns_left > 3 else main.RED)
 	info_lbl.text = "체력 %d/%d    엽전 %d    약병 %d    약초 %d" % [main.hp, main.max_hp, main.coins, main.potions + main.potions_small, main.herbs]
 	if errand_lbl and stage_cfg.has("errand"):
 		var parts := []
@@ -1219,7 +1219,7 @@ func _build_tray() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	tray.add_child(vb)
-	hint_label = main.make_label("행보 상소를 고르십시오", 26, main.GOLD, true)
+	hint_label = main.make_label("행보 상소를 고르십시오", 26, main.GOAL_BROWN, true)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hint_label)
 	card_row = HBoxContainer.new()

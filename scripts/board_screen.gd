@@ -362,7 +362,7 @@ func _build_hud() -> void:
 	hud.add_child(vb)
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var title: Label = main.make_label(cfg.get("title", "제1장  누명"), 34, main.GOLD, true)
+	var title: Label = main.make_label(cfg.get("title", "제1장  누명"), 34, main.GOAL_BROWN, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	var me: Button = main.make_button("내위치로", 26)
@@ -388,21 +388,21 @@ func _build_hud() -> void:
 		if not busy:
 			main.show_bag())
 	# 1줄: 장 제목 ― 오른쪽에 지금 있는 곳·남은 칸
-	place_label = main.make_label("", 22, Color("e9c9a0"))
+	place_label = main.make_label("", 22, main.INK_SOFT)
 	place_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(place_label)
 	var row := HBoxContainer.new()
 	vb.add_child(row)
-	day_label = main.make_label("", 26, main.LIGHT, true)
+	day_label = main.make_label("", 26, main.INK, true)
 	day_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(day_label)
-	hp_label = main.make_label("", 22, main.LIGHT)
+	hp_label = main.make_label("", 22, main.INK)
 	hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(hp_label)
 
 func _update_hud() -> void:
 	day_label.text = "남은 날  %d일" % days_left
-	day_label.add_theme_color_override("font_color", main.LIGHT if days_left > 7 else Color("ff8a70"))
+	day_label.add_theme_color_override("font_color", main.INK if days_left > 7 else main.RED)
 	hp_label.text = "체력 %d/%d    엽전 %d    약병 %d" % [main.hp, main.max_hp, main.coins, main.potions + main.potions_small]
 	place_label.text = "%s 부근 · %s까지 %d칸" % [place_name(), cfg.get("goal", "화엄골"), nodes.size() - 1 - pos]
 
@@ -416,7 +416,7 @@ func _build_tray() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 6)
 	tray.add_child(vb)
-	hint_label = main.make_label("행보 상소를 고르십시오", 28, main.GOLD, true)
+	hint_label = main.make_label("행보 상소를 고르십시오", 28, main.GOAL_BROWN, true)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hint_label)
 	card_row = HBoxContainer.new()
