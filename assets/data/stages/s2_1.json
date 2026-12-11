@@ -95,8 +95,7 @@
   {
    "x": -9,
    "y": -8,
-   "type": "empty",
-   "herb": true
+   "type": "empty"
   },
   {
    "x": -9,
@@ -212,8 +211,7 @@
   {
    "x": -20,
    "y": -20,
-   "type": "empty",
-   "herb": true
+   "type": "empty"
   },
   {
    "x": -21,
