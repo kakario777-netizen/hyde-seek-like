@@ -88,12 +88,13 @@ const CHAPTERS := {
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님, 이 노란 꽃도 약초예요?\n우리 엄마는 민들레 잎을 빵에 얹어 먹던데!", "potion": 1},
 					{"who": "빵집 주인", "pic": "dutch_baker", "text": "약초 캐러 가시오? 이 빵 들고 가시오.\n들판 바람이 아직 차다오.", "potion": 1},
 					{"who": "어부", "pic": "dutch_fisherman", "text": "모래언덕 너머에 하얀 딱총나무꽃이 한창이더이다.\n바람 불면 꽃잎이 눈처럼 날리지.", "coin": 2}]},
-			{"map": "s9_h", "talks_block": true, "name": "마지막 왕진 길", "after": "C9_LEAVE2", "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
+			{"map": "s9_h", "talks_block": true, "name": "마지막 왕진 길", "after": "C9_TULIP_GO", "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님! 저 이제 끓인 물만 마셔요.\n약속 지켰죠? 헤헤.", "potion": 1},
 					{"who": "어부", "pic": "dutch_fisherman", "text": "이 팔뚝 좀 보시오, 이젠 그물 두 개도 끈다오!\n…떠난다는 소문이 정말이었구먼.", "coin": 2},
 					{"who": "우물가 아이 엄마", "pic": "dutch_woman", "text": "다락방은 그대로 둘게요.\n언제든 다시 오시면 의원님 방이에요.", "potion": 1},
 					{"who": "풍차지기", "pic": "dutch_miller", "text": "허허, 마지막 왕진인가. 이 늙은이는 보다시피 쌩쌩하네.\n자네 쓴 약 덕일세.", "coin": 2},
 					{"who": "빵집 주인", "pic": "dutch_baker", "text": "우리 꼬마는 요즘 감기 한 번 안 걸리오.\n…배웅은 항구에서 제대로 하리다!", "potion": 1}]},
+			{"map": "s9_t", "goal": "서휘를 따라 항구 마을을 지나\n풍차 언덕 아래까지 가라.", "name": "튤립 밭 가는 길", "after": "C9_TULIP", "ally_pic": "seohwi_dutch", "foes": {"walpae": "rat", "pojol": "rat"}},
 			{"map": "h_port", "goal": "배웅 나온 마을 사람들 사이를 지나\n항구에 정박한 상선까지 가라.", "ally_pic": "seohwi_dutch", "name": "화란 항구, 떠나는 날", "after": "C9_SHIP", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
 			{"board": "board7", "world": true, "days": 36, "name": "귀향의 만리길", "goal": "한양", "after": "C9_RETURN", "after_story": true, "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
 				"goal_text": "강 건너 산마루 너머로 낯익은 산세가 보인다.\n마침내 조선 땅에 돌아왔다!", "goal_title": "조선 땅", "goal_pic": "", "goal_bg": "spring_path",
@@ -163,6 +164,7 @@ static func lines(key: String) -> Array:
 		"C1_OUT":   # 숭례문을 빠져나온 뒤(장꾼들 소문) → 문경새재 → 지리산 모닥불 → 목표 → 화엄골 가는 길 맵
 			var n: int = GameData.PROLOGUE_B.size()
 			return GameData.PROLOGUE_B.slice(_gate_idx(), n - 1) + GameData.STORY1 + GameData.STORY2 + [GameData.PROLOGUE_B[n - 1]]
+		"C9_TULIP": return C9_TULIP + C9_LEAVE2
 		"C9_RETURN": return C9_ARRIVE
 		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 11) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 경복궁 광화문까지 가라."}]
 		"C9_PALACE_RET": return C9_KING + C9_DARAE + C9_CALL
@@ -1565,6 +1567,35 @@ const C9_DUNE := [
 	{"who": "", "text": "【목표】\n떠나기 전, 그동안 돌본 마을 사람들을\n한 집씩 들르며 인사하라.", "end": true},
 ]
 
+## 마지막 왕진 뒤: 서휘가 튤립 밭으로 데려간다
+const C9_TULIP_GO := [
+	{"bg": "holland", "who": "", "text": "마지막 집까지 인사를 마치고 나오자, 해는 아직 중천이었다."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원, 배는 내일 들어온다.\n…오늘 오후는 비워 둬라."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 아직 짐도 다 못 쌌는데요…"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "짐은 밤에 싸도 된다. 따라와라.\n보여 줄 데가 있다."},
+	{"who": "", "text": "서휘는 대답도 듣지 않고 앞장서 걸었다.\n{alias|은} 영문도 모른 채 그 뒤를 따랐다."},
+	{"who": "", "text": "【목표】\n서휘를 따라 항구 마을을 지나\n풍차 언덕 아래까지 가라."},
+]
+
+## 떠나기 전날 오후, 풍차 언덕 아래 튤립 밭
+const C9_TULIP := [
+	{"bg": "dutch_mill_hut", "who": "", "text": "마을 끝 둑길을 넘어서자, 눈앞이 확 트였다."},
+	{"who": "", "text": "빨강, 노랑, 분홍… 끝없이 이어진 꽃물결 너머로\n풍차 날개가 느릿느릿 돌고 있었다."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "와…! 마을 바로 뒤에 이런 데가 있었어요?"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "두 해 동안 이 앞을 몇 번이나 지나다녔는데.\n넌 늘 약 보따리 들고 뛰어다니느라 고개 한 번 안 들더군."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "그, 그건 급한 환자가 있었으니까요!"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…알아. 그래서 오늘은 내가 데려온 거다.\n하루쯤은 아무도 안 아파도 되잖아."},
+	{"who": "", "text": "둘은 밭두렁에 나란히 앉았다. 바람이 불 때마다\n튤립들이 한쪽으로 고개를 숙였다가 다시 일어섰다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "…이렇게 가만히 있으니까, 이제야 숨이 쉬어지는 것 같아요."},
+	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "처음 이 땅에 왔을 땐 꽃 색깔도 눈에 안 들어왔다.\n다들 내 얼굴만 쳐다보는 것 같아서."},
+	{"music": "heart_flutter", "who": "서휘", "pic": "seohwi_dutch", "text": "…그런데 너랑 왕진을 다니면서부터\n이 나라 봄이 이렇게 환한 줄 알게 됐다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "(…서휘가 이런 말을 다 하네.)"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "조선엔 이런 꽃밭은 없겠지."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "대신 진달래가 있어요. 봄이면 남산이 온통 분홍이에요.\n…서휘도 같이 봐요."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…그래. 약속하지."},
+	{"who": "", "text": "해가 질 때까지, 두 사람은 말없이\n풍차 날개가 도는 것을 바라보았다."},
+]
+
 const C9_LEAVE2 := [
 	{"bg": "holland", "who": "", "text": "튤립이 다 피었을 무렵, 약속한 배가 들어오는 날이 밝았다.\n둘은 떠날 채비를 마쳤다."},
 	{"who": "", "text": "마을 어귀에 아이들이 쪼르르 몰려나와 있었다."},
@@ -2370,7 +2401,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
