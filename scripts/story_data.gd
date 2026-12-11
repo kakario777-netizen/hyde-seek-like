@@ -2062,16 +2062,16 @@ const CH9_END := [
 	{"bg": "podocheong", "who": "", "text": "그리고 몇 해가 흘렀다."},
 	{"who": "", "text": "서휘는 여전히 포도부장이었지만, 도성에서 그 이름을 모르는 도적은 없었다.\n포도대장 윤도결 곁에서, 둘은 나란히 도성의 밤을 지켰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "오늘은 내 쪽에서 도적을 더 잡았다. 열둘이다."},
-	{"who": "서휘", "pose": "seohwi_chief", "text": "숫자는 그쪽이 많지만, 거물은 내가 잡았지. 마포 밀수패 우두머리 하나."},
+	{"who": "서휘", "pose": "seohwi_bujang", "text": "숫자는 그쪽이 많지만, 거물은 내가 잡았지. 마포 밀수패 우두머리 하나."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그건 내가 몰아 준 거다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래도 이번 공은 컸다.\n전하께 너를 종사관으로 천거하는 글을 올렸다."},
-	{"who": "서휘", "pose": "seohwi_chief", "text": "…그런 얘긴 처음 듣는데. 왜 미리 말 안 했소?"},
+	{"who": "서휘", "pose": "seohwi_bujang", "text": "…그런 얘긴 처음 듣는데. 왜 미리 말 안 했소?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "미리 말했으면 네가 한사코 마다했을 테니까."},
 	{"who": "{name}", "pose": "hero_adult_surprised", "text": "서휘, 진급하는 거예요?\n…그럼 오늘 도시락은 축하 도시락이네요. 두 분 다 싸우지 말고 드세요."},
 	{"ifnot": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_blush", "text": "…흠. 이 집 주먹밥은 여전히 맛있군."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_blush", "text": "…흠. 역시 내 아내 주먹밥이 제일이군."},
-	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi_chief", "text": "내 아내 도시락이다. 천천히 먹어라, 대장 나리."},
-	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi_chief", "text": "아내 도시락이라고 아주 정신이 팔렸군.\n천천히 먹어, 대장 나리. 체한다."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi_bujang", "text": "내 아내 도시락이다. 천천히 먹어라, 대장 나리."},
+	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi_bujang", "text": "아내 도시락이라고 아주 정신이 팔렸군.\n천천히 먹어, 대장 나리. 체한다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "…부러우면 너도 장가를 가라.\n넌 반만 먹어라."}
 ]
 
