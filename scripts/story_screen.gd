@@ -409,6 +409,8 @@ func _feet_lift(t: Texture2D, fsc: float) -> float:
 	return max(0.0, 68.0 - gap)
 
 func _process(delta: float) -> void:
+	if waiting_choice and box.anchor_top == 0.5:   # 가운데 대화창 아래 선택지: 창 크기가 정해진 뒤에도 창 밑에 붙어 있게
+		choice_box.offset_top = box.get_rect().end.y + 28
 	if typing:
 		type_acc += main.text_speed() * delta
 		var n := int(type_acc)
@@ -427,6 +429,14 @@ func _after_typed() -> void:
 	if line.has("choices"):
 		waiting_choice = true
 		arrow.modulate.a = 0.0
+		if box.anchor_top == 0.5:   # 가운데 대화창: 선택지는 창 바로 아래에 (창을 가리지 않게)
+			choice_box.anchor_top = 0.0; choice_box.anchor_bottom = 1.0
+			choice_box.offset_top = box.get_rect().end.y + 28; choice_box.offset_bottom = -20
+			choice_box.alignment = BoxContainer.ALIGNMENT_BEGIN
+		else:   # 아래 대화창: 선택지는 창 바로 위에
+			choice_box.anchor_top = 0.0; choice_box.anchor_bottom = 1.0
+			choice_box.offset_top = 0; choice_box.offset_bottom = -BOX_H - 40
+			choice_box.alignment = BoxContainer.ALIGNMENT_END
 		for c in line["choices"]:
 			var b: Button = main.make_button(main.fmt(c["text"]), 32)
 			b.custom_minimum_size = Vector2(0, 110)
