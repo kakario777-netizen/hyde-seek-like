@@ -448,7 +448,7 @@ const C3_GLOOM := [
 ]
 
 const CH3_END := [
-	{"bg": "den_inner", "music": "dread_shadow", "who": "", "text": "벽장 틈으로 촛불 하나만 켜진 방이 보였다.\n삿갓 쓴 노인과 갓을 깊이 눌러쓴 사내가 마주 앉아 있었다."},
+	{"bg": "den_inner", "music": "dread_shadow", "who": "", "text": "벽장 틈으로 등롱과 촛불, 화롯불이 일렁이는 방이 보였다.\n삿갓 쓴 노인과 갓을 깊이 눌러쓴 사내가 마주 앉아 있었다."},
 	{"who": "백운", "pose": "baegun_boss", "text": "그 약 한 상자가 은 열 냥이오, 정 나리.\n한 번 맛본 자는 다시 안 찾고는 못 배기지요."},
 	{"who": "???", "pose": "jeong_shadowed", "text": "궁 안에도 원하는 분들이 많소.\n효험은 확실하겠지?"},
 	{"who": "백운", "pose": "baegun_boss", "text": "그 붉은 씨앗 쓰는 법은 허가 놈 약방 지하에서 가져온 책장에서 알아냈소.\n원하시면 그 책장도 넘겨 드리리다… 값만 맞는다면."},
