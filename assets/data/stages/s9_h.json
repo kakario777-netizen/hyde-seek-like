@@ -2,7 +2,7 @@
  "id": "s9_h",
  "name": "마지막 왕진 길",
  "tile": "grass",
- "bg": "holland",
+ "bg": "holland_tulip_town",
  "turns": 28,
  "tiles": [
   {

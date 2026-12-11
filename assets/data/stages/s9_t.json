@@ -2,7 +2,7 @@
  "id": "s9_t",
  "name": "튤립 밭 가는 길",
  "tile": "grass",
- "bg": "holland",
+ "bg": "holland_tulip_town",
  "turns": 19,
  "tiles": [
   {
