@@ -1832,7 +1832,7 @@ func _shake() -> void:
 ## 한양 도성 안의 밤 맵인지 (순라꾼은 밤에 통금을 살피므로 밤 맵에만)
 func _in_hanyang() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	return b in ["alley", "stream", "namsan_night", "palace_night"]
+	return b in ["alley", "stream", "stream_clear", "namsan_night", "palace_night"]
 
 const SUNRA_TALKS := [
 	{"who": "순라꾼", "pic": "sunra", "text": "밤이 깊었소. 곧 인경이 울리오.\n그 전에 볼일 마치고 어서 들어가시오.", "coin": 1},

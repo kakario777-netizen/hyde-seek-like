@@ -365,7 +365,7 @@ const C3_DOGYEOL := [
 ]
 
 const C3_CHASE := [
-	{"bg": "stream", "music": "dread_shadow", "who": "", "text": "수표교 위. 서휘가 다리 난간에 몰려 있었다.\n앞은 윤도결, 뒤는 불어난 물살."},
+	{"bg": "stream_clear", "music": "dread_shadow", "who": "", "text": "수표교 위. 서휘가 다리 난간에 몰려 있었다.\n앞은 윤도결, 뒤는 불어난 물살."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "끝이다, 서휘.\n다리 밑에서만 몇 해를 쫓았는지 모르겠군."},
 	{"who": "서휘", "pose": "seohwi", "text": "…나리도 참 한결같소.\n그 열심을 진짜 나쁜 놈 잡는 데 쓰면 좋을 텐데."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "(어떡하지… 맞다, 약 보따리에 산초 가루가 있어!)"},
@@ -1308,7 +1308,7 @@ const C2_DG_FLEE := [
 ]
 
 const C3_DG_FIGHT := [
-	{"bg": "stream", "who": "", "text": "청계천 다리 위.\n약재 꾸러미를 든 {alias} 앞을 포졸들이 에워쌌다."},
+	{"bg": "stream_clear", "who": "", "text": "청계천 다리 위.\n약재 꾸러미를 든 {alias} 앞을 포졸들이 에워쌌다."},
 	{"who": "포졸", "pic": "pojol", "text": "나리! 이놈입니다, 패랭이 쓴 약초꾼!\n운종가에서 고춧가루를 뿌리고 달아난 바로 그 일행이랍니다."},
 	{"who": "포졸", "pic": "pojol", "text": "검문소에서 놓친 놈도, 고갯길에서 놓친 놈도 이놈이었습지요.\n방에 붙은 약방 사건 도망자와 한패가 틀림없습니다!"},
 	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "…그랬군. 네가 바로 그 도망자였어.\n두 번이나 속았다. 세 번은 없다."},
@@ -1891,7 +1891,7 @@ const C9_CALL := [
 ]
 
 const C9_BRIDGE := [
-	{"bg": "stream", "who": "", "text": "청계천 수표교 위.\n등불을 든 윤도결이 다리 끝에서 둘을 기다리고 있었다."},
+	{"bg": "stream_clear", "who": "", "text": "청계천 수표교 위.\n등불을 든 윤도결이 다리 끝에서 둘을 기다리고 있었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "{name}. 네가 한양을 떠나 화란으로 간 그날부터, 돌아오기를 매일 기다렸다.\n…할 말이 많지만, 오늘은 이것만 주마."},
 	{"who": "{name}", "pose": "hero_adult", "text": "나리가 없었으면 저는 누명을 쓴 채 끝났을 거예요.\n그 은혜는 평생 잊지 않을게요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "선물이다. 받아라."},
@@ -2834,7 +2834,7 @@ const C10_CHOICE := [
 	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…역시, 그렇게 되는군.\n괜찮다. 돌아올 곳은 이미 찾았으니까. 이번엔 친구로 곁에 있겠다."},
 	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "종사관 나리. 그 사람 울리면,\n다래 고춧가루보다 매운 걸 보게 될 거다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan", "text": "…명심하지. 평생."},
-	{"if": "wed_seohwi", "bg": "stream", "music": "heart_flutter", "who": "", "text": "사흘 뒤 저녁. 서휘가 {name|을} 청계천 수표교로 불러냈다.\n다리 아래로 물소리가 잔잔하게 흘렀다."},
+	{"if": "wed_seohwi", "bg": "stream_clear", "music": "heart_flutter", "who": "", "text": "사흘 뒤 저녁. 서휘가 {name|을} 청계천 수표교로 불러냈다.\n다리 아래로 물소리가 잔잔하게 흘렀다."},
 	{"if": "wed_seohwi", "who": "서휘", "pose": "seohwi", "text": "그날 밤엔 종사관 앞이라 급하게 말했지.\n…제대로 다시 하고 싶었다."},
 	{"if": "wed_seohwi", "who": "", "text": "서휘가 품에서 낡은 가죽 주머니를 꺼냈다.\n안에는 가는 덩굴무늬가 새겨진 은가락지 한 쌍이 들어 있었다."},
 	{"if": "wed_seohwi", "who": "서휘", "pose": "seohwi", "text": "화란을 떠나기 전, 마을 은세공 집에서 맞췄다.\n바다를 건너는 내내 품고 다녔지. 언제 꺼낼 수 있을지도 모르면서."},

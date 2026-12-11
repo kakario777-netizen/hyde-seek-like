@@ -2,7 +2,7 @@
  "id": "s3_1",
  "name": "청계천 약재 심부름",
  "tile": "wood",
- "bg": "stream",
+ "bg": "stream_clear",
  "turns": 21,
  "tiles": [
   {
