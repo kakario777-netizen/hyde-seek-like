@@ -1553,7 +1553,8 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		layer.add_child(make_rain())
 	var center: Container
 	# 전신 인물이 나올 때, 또는 편지·회상 같은 한 장면 그림 위에서는 대화창을 아래로 (그림을 가리지 않게)
-	if pt or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"] or bg.begins_with("item_"):
+	var ill: bool = bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"] or bg.begins_with("item_")
+	if pt or ill:
 		# 그림이 있는 대화창은 화면 맨 아래에
 		var col := VBoxContainer.new()
 		col.alignment = BoxContainer.ALIGNMENT_END
@@ -1569,6 +1570,14 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	if fig:   # 인물이 서는 대화창은 글 길이와 상관없이 크기 고정 (창이 들쑥날쑥하면 인물 키도 따라 바뀌므로)
 		panel.custom_minimum_size = Vector2(OVERLAY_TALK_W, OVERLAY_TALK_H)
+	elif ill:   # 아이템·회상 같은 한 장면 그림 위: 이야기 화면의 그림 장면 대화창과 같은 크기·여백
+		center.offset_left = 8; center.offset_right = -8; center.offset_bottom = -16
+		panel.size_flags_horizontal = Control.SIZE_FILL
+		panel.custom_minimum_size = Vector2(0, 402)
+		var ss: StyleBoxTexture = panel_style()
+		ss.content_margin_top = 52; ss.content_margin_bottom = 78
+		ss.content_margin_left = 74; ss.content_margin_right = 74
+		panel.add_theme_stylebox_override("panel", ss)
 	center.add_child(panel)
 	if fig:
 		var fsc: float = fig_scale(pic)
@@ -1613,6 +1622,11 @@ func popup(text: String, button_text := "확인", cb := Callable(), title := "",
 	if pic != "" and button_text == "다음":   # 이어지는 대화: 이름 바로 아래부터 글 4줄, 창은 한 칸 낮게
 		vb.get_parent().custom_minimum_size.y = OVERLAY_TALK_H_TAP
 		vb.add_theme_constant_override("separation", 6)
+	elif pic == "" and (bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"] or bg.begins_with("item_")):   # 그림 장면 대화창: 이야기 화면처럼 글은 왼쪽 위부터
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		l.custom_minimum_size = Vector2(0, 0)
+		l.add_theme_font_size_override("font_size", 33)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	elif pic != "":   # 고정 크기 창: 남는 칸은 글이 채우고 글은 세로 가운데
 		l.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
