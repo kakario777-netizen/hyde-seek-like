@@ -1879,7 +1879,7 @@ const BLOCK_REPLY := {
 		{"who": "왈패", "pic": "walpae", "text": "흐흐, 약초도 돈이지. 순순히 안 내놓겠다 이거냐?"}],
 	"mob": [{"who": "{alias}", "pic": "hero_disguise_sad", "text": "진정하세요! 제가 고쳐 드릴 수 있어요!"},
 		{"who": "중독된 사내", "pic": "addict", "text": "약…! 그 약 냄새… 내놔아아!"}],
-	"masked_guard": [{"who": "복면 호위꾼", "pic": "masked_henchman", "text": "…청안파 서휘? 오늘 밤 안쪽 방엔 아무도 들이지 말라는 분부다.\n네놈이라도 예외는 없다."},
+	"masked_guard": [{"who": "복면 호위꾼", "pic": "masked_henchman", "text": "…거기 서라. 오늘 밤 안쪽 방엔 아무도 들이지 말라는 분부다.\n한 발짝도 더는 못 간다."},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(들켰다…! 소리 지르기 전에 막아야 해!)"}],
 	"masked_henchman": [{"who": "{name}", "pic": "hero_adult_tense", "text": "정 의관이 보낸 사람이군요. 비켜요, 대비마마를 살려야 해요!"},
 		{"who": "복면 하수인", "pic": "masked_henchman", "text": "살아서 궁 밖으로 나갈 생각은 버려라."}],
