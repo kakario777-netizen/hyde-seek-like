@@ -347,9 +347,8 @@ const C3_BREW := [
 
 const C3_DOGYEOL := [
 	{"bg": "alley", "who": "", "text": "그날 밤부터 한양 곳곳에 '패랭이 쓴 약초꾼'을 찾는 방이 새로 붙었다."},
-	{"who": "주막 주모", "pose": "jumo", "text": "꼬마 의원, 이리 숨어! 포졸들이 골목마다 뒤지고 있어."},
+	{"who": "", "text": "{alias|은} 벽에 붙은 방을 보고 패랭이를 더 깊이 눌러썼다.\n골목마다 횃불을 든 포졸들이 오갔다."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(이제 윤도결 나리는 내가 도망자라는 걸 알아. 더 조심해야 해…)"},
-	{"who": "주막 주모", "pose": "jumo", "text": "걱정 마. 우리 주막 사람들은 네가 공짜로 고쳐 준 걸 다 기억한다고."},
 	{"bg": "den", "music": "dread_shadow", "who": "", "text": "며칠 뒤 새벽, 다리 밑 소굴.\n횃불 불빛이 물 위로 번졌다."},
 	{"who": "밤톨", "pose": "bamtol_scared", "text": "형님! 포졸이에요!\n다리 양쪽으로 몰려와요!"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "청안파 서휘! 오늘은 놓치지 않는다.\n순순히 나와라!"},
