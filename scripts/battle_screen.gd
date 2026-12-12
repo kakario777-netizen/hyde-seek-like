@@ -668,13 +668,14 @@ func _refresh() -> void:
 		sb.bg_color = Color("d9602a") if i < e_charge else Color("2a1a10")
 		seg.add_theme_stylebox_override("panel", sb)
 	intent_lbl.text = _intent_text()
-	ip_panel.offset_left = -250; ip_panel.offset_right = 250   # 짧은 예고로 돌아오면 원래 폭으로
-	ip_panel.reset_size()
 	# 긴 예고(특수기 설명 등)는 글자를 줄여 화면 안 한 줄에 맞춘다
 	var isz := 28
 	while isz > 20 and intent_lbl.get_theme_font("font").get_string_size(intent_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, isz).x > 600:
 		isz -= 1
 	intent_lbl.add_theme_font_size_override("font_size", isz)
+	# 창은 늘 화면 가운데: 글 폭에 맞춰 양쪽을 똑같이 (최소 500)
+	var iw: float = max(500.0, ip_panel.get_combined_minimum_size().x)
+	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
 	intent_lbl.add_theme_color_override("font_color", Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
 	p_hp_bar.value = float(main.hp) / float(main.max_hp)
 	p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [main.hp, main.max_hp, draw_pile.size()]
