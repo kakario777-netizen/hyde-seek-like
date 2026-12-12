@@ -1172,13 +1172,28 @@ func icon(name: String) -> Texture2D:
 	return load("res://assets/ui/icons/%s.png" % name)
 
 ## 맵 위에 서는 데포르메(SD) 그림. 없으면 null
-const CHIBI_OF := {"hero_adult": "hero_adult", "hero_adult_sad": "hero_adult", "hero_adult_surprised": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
+const CHIBI_OF := {"hero_dutch_sad": "hero_dutch", "hero_dutch_surprised": "hero_dutch", "hero_dutch_angry": "hero_dutch", "hero_dutch_hair": "hero_dutch", "hero_dutch_hair_surprised": "hero_dutch", "hero_adult": "hero_adult", "hero_adult_sad": "hero_adult", "hero_adult_surprised": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
 	"seohwi": "seohwi_calm", "seohwi_battle": "seohwi", "seohwi_dutch": "seohwi_dutch", "seohwi_sad": "seohwi_calm", "seohwi_dutch_sad": "seohwi_dutch", "seohwi_return_sad": "seohwi_return", "jongsagwan": "dogyeol", "jongsagwan_battle": "dogyeol", "jongsagwan_blush": "dogyeol",
 	"heo": "heo", "heo_ill": "heo", "pojol_battle": "pojol", "friend_worried": "friend", "darae_court": "friend", "baegun_boss": "baegun_boss", "addict": "addict", "bamtol_happy": "bamtol", "bamtol_scared": "bamtol", "shadow": "shadow", "jumo": "jumo", "yakjae": "yakjae"}
 
 ## 진짜 데포르메 그림만 (없으면 null)
 ## 마지막 장: 한양으로 돌아온 서휘는 새 차림으로
+## 화란에서 갈아입은 화란 사내아이 옷 (8장 서휘가 옷을 내준 뒤 ~ 9장 한양 산자락 장터에서 치마저고리를 사기 전까지)
+func dutch_dress() -> bool:
+	return (chapter == 8 and (flags.has("dutch") or stage_idx >= 1)) or (chapter == 9 and not grown())
+
+const DUTCH_OF := {"hero_disguise": "hero_dutch", "hero_disguise_sad": "hero_dutch_sad", "hero_disguise_surprised": "hero_dutch_surprised",
+	"hero_disguise_angry": "hero_dutch_angry", "hero_disguise_hair": "hero_dutch_hair", "hero_disguise_hair_surprised": "hero_dutch_hair_surprised"}
+
 func _ret(name: String) -> String:
+	name = _ret0(name)
+	if dutch_dress() and DUTCH_OF.has(name):
+		var dn: String = DUTCH_OF[name]
+		if ResourceLoader.exists("res://assets/chars/%s.png" % dn):   # 그림이 아직 없으면 조선 남장 그대로
+			return dn
+	return name
+
+func _ret0(name: String) -> String:
 	if chapter == 8 and name in ["seohwi", "seohwi_battle"]:
 		return "seohwi_dutch"   # 화란의 서휘는 화란 옷차림
 	if chapter == 8 and name == "seohwi_sad":
@@ -1204,6 +1219,8 @@ func _ret(name: String) -> String:
 func chibi_only(name: String) -> Texture2D:
 	name = _ret(name)
 	var p := "res://assets/chibi/%s.png" % CHIBI_OF.get(name, name)
+	if not ResourceLoader.exists(p) and name.begins_with("hero_dutch"):
+		p = "res://assets/chibi/hero_disguise.png"
 	return load(p) if ResourceLoader.exists(p) else null
 
 func chibi(name: String) -> Texture2D:
@@ -1213,6 +1230,8 @@ func chibi(name: String) -> Texture2D:
 		return load(p)
 	# 데포르메가 없으면 여백을 잘라 낸 전신 그림 (키를 맞추기 위해)
 	var q := "res://assets/mapfig/%s.png" % name
+	if not ResourceLoader.exists(q) and name.begins_with("hero_dutch"):
+		q = "res://assets/chibi/hero_disguise.png"
 	return load(q) if ResourceLoader.exists(q) else null
 
 ## 대화창: 문장이 끝나면(마침표·물음표·느낌표) 다음 문장은 새 줄에서
@@ -1241,7 +1260,7 @@ func fig_scale(name: String) -> float:
 		return 0.66
 	if name.begins_with("hero_adult"):
 		return 0.92
-	if name.begins_with("hero_disguise") and not name.begins_with("hero_disguise_hair"):
+	if (name.begins_with("hero_disguise") and not name.begins_with("hero_disguise_hair")) or (name.begins_with("hero_dutch") and not name.begins_with("hero_dutch_hair")):
 		return 0.88   # 남장 주인공 (패랭이 포함 원래 크기)
 	if name.begins_with("hero_court"):
 		return 0.82   # 의녀·어의 옷 주인공은 평상복 주인공과 같은 크기
