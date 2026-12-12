@@ -1288,6 +1288,9 @@ func place_name() -> String:
 
 var said_start := false
 func _deal() -> void:
+	if not said_start and stage_cfg.get("start_lines", "") != "" and visited.size() <= 1:   # 맵 첫걸음 전에 정해 둔 대화
+		said_start = true
+		main.dialog_chain(StoryData.lines(stage_cfg["start_lines"]), func(): pass)
 	if not said_start and (follower == null or follower.visible):   # 동행이 보일 때 말주머니로
 		said_start = true
 		comp_say("start_nl" if main.chapter == 8 and main.companion() == "seohwi" else "start")
