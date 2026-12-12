@@ -1718,7 +1718,7 @@ const C9_SHIP := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……"},
 	{"who": "얀", "pic": "redhair_sailor", "text": "…선생님, 숨은 쉬셔야죠. 넋이 나가셨어요."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "시, 시끄럽다. …바람이 차서 그런 거다."},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "(…머리 푼 모습을 보는 건 두 번째인데도,\n여전히 숨이 멎을 만큼 곱군.)"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "(…언제 이렇게 어른이 된 거지.\n그때도 고왔지만… 지금은 더하군.)"},
 ]
 
 const C9_PIRATE_PRE := [
