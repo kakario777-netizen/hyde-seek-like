@@ -31,7 +31,7 @@ const CHAPTERS := {
 			{"map": "s3_2", "goal": "약 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH"},
 			{"map": "s3_3", "goal": "서휘가 기다리는\n남산 아래 공터로 가라.", "name": "남산 아래 결투", "after": "C3_GLOOM", "after_battle": {"battle": "seohwi2", "pre": "C3_BOSS", "post": "C3_BOSS_WIN", "after_last": true}},
 			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
-		"goal_text": "광통교 아래 새 소굴.\n안쪽 방에서 낮은 목소리가 새어 나온다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
+		"goal_text": "광통교 아래 새 소굴.\n마침내 안쪽 방 문 앞에 다다랐다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
 	4: {"title": "제4장  대대장", "goal": "천수각", "intro": "CH4_INTRO", "end": "CH4_END",
 		"stages": [{"map": "s4_0", "goal": "서휘와 함께 성 밖 병든 마을을 돌며\n앓는 이들을 살펴라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "성 밖 병든 마을", "after": "C4_PLAGUE", "ally": "seohwi"},
 			{"map": "s4_h", "goal": "장마가 오기 전에\n아이들 약에 쓸 약초를 모아라.", "name": "아이들 약초 캐기", "after": "C4_RAINY", "ally": "", "errand": ["도라지", "감초", "금은화"]},
@@ -466,10 +466,10 @@ const C3_BOSS_WIN := [
 
 const C3_GLOOM := [
 	{"bg": "den2_night", "who": "", "text": "며칠 뒤, 달도 없는 그믐밤.\n서휘가 {alias|을} 소굴 뒤편 어두운 골목으로 조용히 불러냈다."},
-	{"who": "서휘", "pose": "seohwi", "text": "…오늘 밤이다.\n그 어른이 방금 손님을 안쪽 방으로 들였다."},
+	{"who": "서휘", "pose": "seohwi", "text": "…오늘 밤이다.\n그 어른이 곧 안쪽 방에서 손님을 맞는다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "안쪽 방 앞엔 지키는 사람들이 있잖아요.\n들키면 어떡해요?"},
 	{"who": "서휘", "pose": "seohwi", "text": "그 어른이 데려온 복면 호위꾼들이 곳곳을 돌고 있다.\n마주치면… 소리 나기 전에 재빨리 쓰러뜨려야지."},
-	{"who": "서휘", "pose": "seohwi", "text": "그 방 옆 벽장은 내가 어릴 때 숨던 곳이라, 호위꾼들은 모른다.\n거기까지만 가면 된다. 내 뒤만 따라와라."},
+	{"who": "서휘", "pose": "seohwi", "text": "그 방 벽장은 내가 어릴 때 숨던 곳이라, 호위꾼들은 모른다.\n손님이 들기 전에 거기까지만 가면 된다. 내 뒤만 따라와라."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(…무슨 말이 오가든, 오늘 밤 다 알게 되겠지.)"},
 	{"who": "", "text": "【목표】\n서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라."},
 ]
@@ -485,6 +485,10 @@ const C3_SNEAK_START := [
 ]
 
 const CH3_END := [
+	{"bg": "den_inner", "who": "", "text": "서휘가 안쪽 방 문을 소리 없이 밀었다.\n다행히 방 안에는 아직 아무도 없었다."},
+	{"who": "서휘", "pose": "seohwi", "text": "…서둘러라. 손님이 곧 든다."},
+	{"who": "", "text": "둘은 방 한쪽 벽장 안으로 몸을 웅크려 숨어들었다.\n좁은 문틈 사이로 방 안이 내다보였다."},
+	{"who": "", "text": "얼마 지나지 않아, 문이 열리며 두 사람이 들어섰다."},
 	{"bg": "den_inner", "music": "dread_shadow", "who": "", "text": "벽장 틈으로 등롱과 촛불, 화롯불이 일렁이는 방이 보였다.\n삿갓 쓴 노인과 사모에 관복을 갖춘 사내가 마주 서 있었다.\n등롱을 등진 사내의 얼굴은 그늘에 묻혀 보이지 않았다."},
 	{"who": "백운", "pose": "baegun_boss", "text": "그 약 한 상자가 은 열 냥이오, 정 나리.\n한 번 맛본 자는 다시 안 찾고는 못 배기지요."},
 	{"who": "???", "pose": "jeong_shadowed", "text": "궁 안에도 원하는 분들이 많소.\n효험은 확실하겠지?"},
@@ -494,7 +498,7 @@ const CH3_END := [
 	{"who": "백운", "pose": "baegun_boss", "text": "서휘 그놈은 아직도 보약인 줄 알지요.\n모르는 게 약이니라."},
 	{"who": "???", "pose": "jeong_shadowed", "text": "그 약을 빚는다는 아이는… 입은 무겁소?"},
 	{"who": "백운", "pose": "baegun_boss", "text": "그 꼬마 의원은 허가 놈의 계집아이요.\n내가 패랭이를 씌워 한양으로 보냈지."},
-	{"who": "백운", "pose": "baegun_boss", "text": "일이 터지면 역적 의원의 제자가 독을 판 게 되는 거요.\n나리 이름은 어디에도 안 나오리다."},
+	{"who": "백운", "pose": "baegun_boss", "text": "일이 터지면 방에 붙은 약방 도망자가 독을 판 게 되는 거요.\n나리 이름은 어디에도 안 나오리다."},
 	{"who": "", "text": "{alias}의 목에서 헉 하고 숨이 터져 나오려는 순간,\n서휘의 손이 재빨리 {alias}의 입을 틀어막았다."},
 	{"who": "", "text": "움찔한 발밑에서, 널빤지가 덜컥 울렸다."},
 	{"who": "백운", "pose": "baegun_boss", "text": "…누구냐."},
