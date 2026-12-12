@@ -466,16 +466,10 @@ const C3_BOSS_WIN := [
 
 const C3_GLOOM := [
 	{"bg": "den2_night", "who": "", "text": "며칠 뒤, 달도 없는 그믐밤.\n서휘가 {alias|을} 소굴 뒤편 어두운 골목으로 조용히 불러냈다."},
-	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "서휘, 무슨 일이에요? 이 밤중에."},
 	{"who": "서휘", "pose": "seohwi", "text": "…오늘 밤이다.\n그 어른이 곧 안쪽 방에서 손님을 맞는다."},
-	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "정말… 엿들으실 거예요?\n서휘가 그렇게 믿는 분인데."},
-	{"who": "서휘", "pose": "seohwi_sad", "text": "믿으니까 내 눈으로 봐야겠다.\n네 말이 틀렸다면, 그걸로 끝이다."},
-	{"who": "{alias}", "pose": "hero_disguise", "text": "…제 말이 맞으면요?"},
-	{"who": "서휘", "pose": "seohwi_sad", "text": "……그때 가서 생각하마."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "안쪽 방 앞엔 지키는 사람들이 있잖아요.\n들키면 어떡해요?"},
 	{"who": "서휘", "pose": "seohwi", "text": "그 어른이 데려온 복면 호위꾼들이 곳곳을 돌고 있다.\n마주치면… 소리 나기 전에 재빨리 쓰러뜨려야지."},
 	{"who": "서휘", "pose": "seohwi", "text": "그 방 벽장은 내가 어릴 때 숨던 곳이라, 호위꾼들은 모른다.\n손님이 들기 전에 거기까지만 가면 된다. 내 뒤만 따라와라."},
-	{"who": "{alias}", "pose": "hero_disguise", "text": "…알았어요. 서휘만 믿고 갈게요."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(…무슨 말이 오가든, 오늘 밤 다 알게 되겠지.)"},
 	{"who": "", "text": "【목표】\n서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라."},
 ]
