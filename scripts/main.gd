@@ -1112,7 +1112,7 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 		return
 	var line: Dictionary = lines[i]
 	if not line.has("choices") and not line.get("_paged", false) and not line["text"].begins_with("【목표】"):
-		var pages: Array = paginate(smart_breaks(fmt(line["text"]), 30, 540.0), 30, 530.0, 4)
+		var pages: Array = paginate(smart_breaks(fmt(line["text"]), 30, 530.0), 30, 530.0, 4)
 		if pages.size() > 1:
 			lines = lines.duplicate()
 			lines.remove_at(i)
@@ -1243,8 +1243,24 @@ func sentence_breaks(t: String) -> String:
 	re.compile("([.?!。]+[\"'」)]?) +(?=\\S)")
 	return re.sub(t, "$1\n", true)
 
+## 창 폭을 넘는 줄은 띄어쓰기 자리에서 넘긴다 (한 낱말이 두 줄로 쪼개지지 않게)
+func space_wrap(t: String, fsize: int, width: float) -> String:
+	var font: Font = ThemeDB.fallback_font
+	var out: Array = []
+	for para in t.split("\n"):
+		var cur := ""
+		for w in para.split(" ", false):
+			var cand: String = w if cur == "" else cur + " " + w
+			if cur != "" and font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x > width:
+				out.append(cur); cur = w
+			else:
+				cur = cand
+		out.append(cur)
+	return "\n".join(out)
+
 ## 문장 끝 줄바꿈을 넣되, 그러면 너무 길어질 때(max_lines 초과)는 넣지 않는다
 func smart_breaks(t: String, fsize: int, width: float, max_lines := 4) -> String:
+	return space_wrap(t, fsize, width)   # 문장마다 줄을 끊지 않는다: 써 둔 줄바꿈만 지키고, 창 폭만큼 채운 뒤 띄어쓰기에서 넘긴다
 	var broken := sentence_breaks(t)
 	if broken == t:
 		return t

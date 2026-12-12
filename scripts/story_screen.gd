@@ -243,7 +243,7 @@ func _next() -> void:
 		var raw0: String = str(line.get("text", ""))
 		if not (raw0.begins_with("― ") and raw0.ends_with(" ―")):
 			var tw_px: float = text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 16.0 - 160.0
-			var pages: Array = main.paginate(main.smart_breaks(main.fmt(raw0), 33, 640.0, 4), 33, tw_px - 6.0, 4)
+			var pages: Array = main.paginate(main.smart_breaks(main.fmt(raw0), 33, tw_px - 6.0, 4), 33, tw_px - 6.0, 4)
 			if pages.size() > 1:
 				lines = lines.duplicate()
 				lines.remove_at(idx)
@@ -266,7 +266,7 @@ func _next() -> void:
 		main.raining = bool(line["rain"])
 	rain_fx.visible = main.raining
 	main.line_music(line)
-	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, 640.0, 4)
+	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, (text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 176.0) - 6.0, 4)
 	if cur_bg in SCENE_ILLUST:   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
