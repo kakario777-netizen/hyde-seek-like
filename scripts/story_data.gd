@@ -489,7 +489,7 @@ const CH4_INTRO := [
 	{"bg": "alley", "who": "", "text": "같은 밤, 소굴 뒷문 밖 인적 끊긴 골목.\n서휘는 한참을 말없이 담벼락에 기대어 서 있었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…다 들었지. 대대장이 널 '허가 놈의 계집아이'라더군."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "……"},
-	{"who": "서휘", "pose": "seohwi", "text": "방에 붙은 도망자가 약방 계집아이라는 건 이미 알고 있었다.\n그런데 그게 허 의원 댁 아이였을 줄은 몰랐군."},
+	{"who": "서휘", "pose": "seohwi", "text": "허 의원 약방의 그 계집아이가…\n너였을 줄이야."},
 	{"who": "{name}", "pose": "hero_disguise_sad", "text": "…제 진짜 이름은 {name|예요}. 허 의원님 약방에서 자란 아이요.\n누명을 쓴 그날부터, 사내아이 행세를 하며 숨어 다녔어요."},
 	{"who": "서휘", "pose": "seohwi", "text": "……"},
 	{"who": "{name}", "pose": "hero_disguise_sad", "text": "백운 할아버지가… 처음부터 저를 이용하려고 한양에 보내신 거였어요.\n그런 줄도 모르고, 그 약을 제 손으로 빚어서 팔았어요…"},
