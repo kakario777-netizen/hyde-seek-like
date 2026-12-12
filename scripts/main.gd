@@ -1244,18 +1244,46 @@ func sentence_breaks(t: String) -> String:
 	return re.sub(t, "$1\n", true)
 
 ## 창 폭을 넘는 줄은 띄어쓰기 자리에서 넘긴다 (한 낱말이 두 줄로 쪼개지지 않게)
+## 줄 수는 가장 적게, 그 안에서 줄 길이가 고르고 문장이 끝나는 자리에서 넘어가게 고른다
 func space_wrap(t: String, fsize: int, width: float) -> String:
 	var font: Font = ThemeDB.fallback_font
 	var out: Array = []
 	for para in t.split("\n"):
-		var cur := ""
-		for w in para.split(" ", false):
-			var cand: String = w if cur == "" else cur + " " + w
-			if cur != "" and font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x > width:
-				out.append(cur); cur = w
-			else:
-				cur = cand
-		out.append(cur)
+		if font.get_string_size(para, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x <= width:
+			out.append(para)
+			continue
+		var words: PackedStringArray = para.split(" ", false)
+		var n := words.size()
+		var best: Array = []
+		best.resize(n + 1); best.fill(INF)
+		var prev: Array = []
+		prev.resize(n + 1); prev.fill(-1)
+		best[0] = 0.0
+		var line_pen := width * width * 4.0
+		for j in range(1, n + 1):
+			for i in range(j - 1, -1, -1):
+				var seg := " ".join(words.slice(i, j))
+				var w: float = font.get_string_size(seg, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
+				if w > width:
+					break
+				var slack := width - w
+				var c: float = line_pen + (slack * slack if j < n else slack * slack * 0.5)
+				if j < n:
+					var last: String = words[j - 1]
+					if last.ends_with(".") or last.ends_with("?") or last.ends_with("!") or last.ends_with(".)") or last.ends_with("…"):
+						c -= width * width * 0.12   # 문장이 끝나는 자리에서 넘기면 좋다
+				if best[i] + c < best[j]:
+					best[j] = best[i] + c
+					prev[j] = i
+		if prev[n] == -1:   # 한 낱말이 창보다 긴 경우: 그대로 둔다
+			out.append(para)
+			continue
+		var cuts: Array = []
+		var k := n
+		while k > 0:
+			cuts.push_front(" ".join(words.slice(prev[k], k)))
+			k = prev[k]
+		out.append_array(cuts)
 	return "\n".join(out)
 
 ## 문장 끝 줄바꿈을 넣되, 그러면 너무 길어질 때(max_lines 초과)는 넣지 않는다
