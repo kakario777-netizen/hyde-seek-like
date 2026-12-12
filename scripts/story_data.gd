@@ -480,7 +480,8 @@ const C3_SNEAK_START := [
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "서휘… 저 복면 쓴 사람들, 소굴 사람들이 아니죠?\n한 번도 본 적 없는 얼굴들이에요."},
 	{"who": "서휘", "pose": "seohwi", "text": "…그 어른이 따로 부리는 자들이다.\n나도 저렇게 많이 데려온 건 처음 본다."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(손이 떨려…\n저 방에서 무슨 말이 오갈지, 알게 되는 게 무서워.)"},
-	{"who": "서휘", "pose": "seohwi", "text": "…떨리면 내 소매를 잡아라.\n지금부턴 숨소리도 내지 마라."},
+	{"who": "", "text": "그때, 서휘가 말없이 {alias}의 떨리는 손을 꼭 잡아 주었다.\n따뜻한 손이었다. 쿵쾅대던 가슴이 조금씩 가라앉았다."},
+	{"who": "서휘", "pose": "seohwi", "text": "…괜찮다. 내가 곁에 있다.\n지금부턴 숨소리도 내지 마라."},
 ]
 
 const CH3_END := [

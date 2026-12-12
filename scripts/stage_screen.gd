@@ -1249,7 +1249,7 @@ func _intro() -> void:
 		main.last_goal = ""
 		var txt := "〈%s〉" % stage_cfg["name"]
 		if g != "":
-			txt += "\n\n【목표】\n" + _wrap_words(main.fmt(g), 17)
+			txt += "\n\n【목표】\n" + _wrap_even(main.fmt(g), 21)
 		if shoes_used:
 			txt += "\n\n(새 짚신을 신었다: 남은 시각 +3)"
 		var go := func():
@@ -1267,6 +1267,23 @@ func _intro() -> void:
 	busy = false
 
 ## 낱말이 중간에서 끊기지 않게 한 줄 max_c 글자 안팎으로 직접 줄바꿈
+## 목표 글: 줄바꿈을 새로 잡아 출발 칸 폭에 맞게 고르게 나눈다 (한 단어만 남는 줄이 없게)
+func _wrap_even(t: String, max_c: int) -> String:
+	var flat := " ".join(t.replace("\n", " ").split(" ", false))
+	var n := int(ceil(float(flat.length()) / max_c))
+	if n <= 1:
+		return flat
+	var target := int(ceil(float(flat.length()) / n))
+	var out: Array = []
+	var cur := ""
+	for w in flat.split(" ", false):
+		if cur != "" and cur.length() + 1 + w.length() > target + 2 and out.size() < n - 1:
+			out.append(cur); cur = w
+		else:
+			cur = w if cur == "" else cur + " " + w
+	out.append(cur)
+	return "\n".join(out)
+
 func _wrap_words(t: String, max_c: int) -> String:
 	var out: Array = []
 	for para in t.split("\n"):
