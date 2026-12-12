@@ -163,6 +163,8 @@ func _ready() -> void:
 	ip.anchor_left = 0.5; ip.anchor_right = 0.5
 	ip.anchor_top = 1.0; ip.anchor_bottom = 1.0
 	ip.offset_top = -PANEL_TOP - 96; ip.offset_left = -250; ip.offset_right = 250; ip.offset_bottom = -PANEL_TOP - 26
+	ip.grow_horizontal = Control.GROW_DIRECTION_BOTH   # 글이 길어져도 양옆으로 똑같이 늘어나 가운데 유지
+	ip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	ip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ip)
 	intent_lbl = main.make_label("", 28, main.GOLD, true)
@@ -629,17 +631,20 @@ func _win() -> void:
 	if main.hp <= 5: main.stat_add("close_call")
 	main.sfx("victory")
 	main.coins += int(enemy["coin"])
-	var gain := "엽전 +%d냥" % enemy["coin"]
+	var gains: Array = []
+	if int(enemy["coin"]) > 0:
+		gains.append("(엽전 +%d냥)" % enemy["coin"])
 	if enemy.get("boss", false) and main.chapter <= 3:   # 초반(1~3장) 큰 싸움 보상: 약병 1개
 		main.potions += 1
-		gain += " · 약병 +1"
+		gains.append("큰 싸움 보상: 약병 +1\n(지금 가진 약병 %d개)" % main.potions)
+	var gain := "\n\n".join(gains)
 	var tw := create_tween()
 	tw.tween_property(enemy_sprite, "modulate:a", 0.0, 0.7)
 	await tw.finished
 	await _show_banner("승리!")
 	if opts.get("no_reward", false):
-		if enemy["coin"] > 0 or gain.contains("약병"):
-			main.popup("%s을(를) 물리쳤다!\n\n(%s)" % [enemy["name"], gain.trim_prefix("엽전 +0냥 · ")], "계속", func():
+		if gain != "":
+			main.popup("%s을(를) 물리쳤다!\n\n%s" % [enemy["name"], gain], "계속", func():
 				main.end_battle(self)
 				if on_win.is_valid():
 					on_win.call(), "", "", "", true)
@@ -648,7 +653,7 @@ func _win() -> void:
 			if on_win.is_valid():
 				on_win.call()
 		return
-	main.popup("%s을(를) 물리쳤다!\n\n(%s)" % [enemy["name"], gain.trim_prefix("엽전 +0냥 · ")], "전리품 챙기기", func():
+	main.popup("%s을(를) 물리쳤다!%s" % [enemy["name"], ("\n\n" + gain) if gain != "" else ""], "전리품 챙기기", func():
 		main.choose_reward(func():
 			main.end_battle(self)
 			if on_win.is_valid():
@@ -666,6 +671,13 @@ func _refresh() -> void:
 		sb.bg_color = Color("d9602a") if i < e_charge else Color("2a1a10")
 		seg.add_theme_stylebox_override("panel", sb)
 	intent_lbl.text = _intent_text()
+	ip_panel.offset_left = -250; ip_panel.offset_right = 250   # 짧은 예고로 돌아오면 원래 폭으로
+	ip_panel.reset_size()
+	# 긴 예고(특수기 설명 등)는 글자를 줄여 화면 안 한 줄에 맞춘다
+	var isz := 28
+	while isz > 20 and intent_lbl.get_theme_font("font").get_string_size(intent_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, isz).x > 600:
+		isz -= 1
+	intent_lbl.add_theme_font_size_override("font_size", isz)
 	intent_lbl.add_theme_color_override("font_color", Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
 	p_hp_bar.value = float(main.hp) / float(main.max_hp)
 	p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [main.hp, main.max_hp, draw_pile.size()]
