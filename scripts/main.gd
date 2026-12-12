@@ -1189,6 +1189,9 @@ func _ret(name: String) -> String:
 	name = _ret0(name)
 	if dutch_dress() and DUTCH_OF.has(name):
 		var dn: String = DUTCH_OF[name]
+		# 화란에서 두 해가 지난 9장부터는 어른 얼굴 (모자 쓴 화란 옷)
+		if chapter == 9 and not dn.begins_with("hero_dutch_hair") and ResourceLoader.exists("res://assets/chars/%s.png" % dn.replace("hero_dutch", "hero_dutch_adult")):
+			return dn.replace("hero_dutch", "hero_dutch_adult")
 		if ResourceLoader.exists("res://assets/chars/%s.png" % dn):   # 그림이 아직 없으면 조선 남장 그대로
 			return dn
 	return name
@@ -1220,7 +1223,7 @@ func chibi_only(name: String) -> Texture2D:
 	name = _ret(name)
 	var p := "res://assets/chibi/%s.png" % CHIBI_OF.get(name, name)
 	if not ResourceLoader.exists(p) and name.begins_with("hero_dutch"):
-		p = "res://assets/chibi/hero_disguise.png"
+		p = "res://assets/chibi/hero_dutch.png" if ResourceLoader.exists("res://assets/chibi/hero_dutch.png") else "res://assets/chibi/hero_disguise.png"
 	return load(p) if ResourceLoader.exists(p) else null
 
 func chibi(name: String) -> Texture2D:
@@ -1231,7 +1234,7 @@ func chibi(name: String) -> Texture2D:
 	# 데포르메가 없으면 여백을 잘라 낸 전신 그림 (키를 맞추기 위해)
 	var q := "res://assets/mapfig/%s.png" % name
 	if not ResourceLoader.exists(q) and name.begins_with("hero_dutch"):
-		q = "res://assets/chibi/hero_disguise.png"
+		q = "res://assets/chibi/hero_dutch.png" if ResourceLoader.exists("res://assets/chibi/hero_dutch.png") else "res://assets/chibi/hero_disguise.png"
 	return load(q) if ResourceLoader.exists(q) else null
 
 ## 대화창: 문장이 끝나면(마침표·물음표·느낌표) 다음 문장은 새 줄에서
