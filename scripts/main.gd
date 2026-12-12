@@ -1553,7 +1553,7 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		layer.add_child(make_rain())
 	var center: Container
 	# 전신 인물이 나올 때, 또는 편지·회상 같은 한 장면 그림 위에서는 대화창을 아래로 (그림을 가리지 않게)
-	if pt or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"]:
+	if pt or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter"] or bg.begins_with("item_"):
 		# 그림이 있는 대화창은 화면 맨 아래에
 		var col := VBoxContainer.new()
 		col.alignment = BoxContainer.ALIGNMENT_END
