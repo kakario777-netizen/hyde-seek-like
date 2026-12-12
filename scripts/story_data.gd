@@ -761,7 +761,7 @@ const C5_HASUO := [
 	{"bg": "namsan_cliff", "who": "서휘", "pic": "seohwi", "text": "…넌 정말. 다음엔 내 말 좀 들어라.\n(놀라서 그런 거다. …그래, 놀라서.)"},
 	{"who": "{name}", "pic": "hero_girl", "text": "서휘, 고마워요.\n서휘 아니었으면 정말 큰일 날 뻔했어요."},
 	{"who": "서휘", "pic": "seohwi", "text": "…고맙다는 말은 됐다."},
-	{"who": "", "text": "(백년 묵은 하수오: 최대 체력 +10, 체력 회복 +10)", "maxhp": 10, "heal": 10},
+	{"who": "", "text": "(백년 묵은 하수오: 최대 체력 +10)", "maxhp": 10},
 ]
 
 const C5_DOGYEOL := [
@@ -949,7 +949,7 @@ const C7_ISLAND := [
 	{"if": "c7_gave", "bg": "item_shell_charm", "who": "섬마을 아이", "pic": "island_child", "text": "이거, 할머니가 준 행운의 부적이에요.\n의원님이 가져가요!\n(아이가 목에 건 조개 부적을 풀어 {alias}의 손에 꼭 쥐여 주었다.)"},
 	{"if": "c7_gave", "bg": "island", "who": "", "text": "(섬 아이의 부적: 최대 체력 +5)", "maxhp": 5},
 	{"ifnot": "c7_gave", "who": "", "text": "밤새 달인 약초 물에 아이의 열이 천천히 내렸다.\n아이 어머니가 말린 열매를 한 바구니 내밀었다."},
-	{"ifnot": "c7_gave", "who": "", "text": "(말린 열매: 체력 회복 +10)", "heal": 10},
+	{"ifnot": "c7_gave", "who": "", "text": "(말린 열매: 약병 +1)", "potion": 1},
 	{"who": "", "text": "{alias|은} 마을 우물물을 한 바가지 떠 보았다. 누런 흙탕물이었다.\n탈이 난 건 이 아이만이 아닐 것이다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "물은 꼭 이렇게, 펄펄 끓였다가 식혀서 마셔요.\n(솥에 물을 붓고 불을 지핀 뒤, 보글보글 끓는 물을 가리켰다가 바가지에 떠서 후후 불어 마시는 시늉을 했다.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…알겠죠? 끓여서!\n(흙탕물 바가지를 가리키며 손사래를 치고, 끓인 물을 가리키며 엄지를 세웠다.)"},
@@ -1001,7 +1001,7 @@ const C9_CANARY_RET := [
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "아, 아무것도 아니에요!\n(할머니께 얼른 손사래를 쳐 보였지만, 귀까지 빨개졌다.)"},
 	{"who": "마리아 할머니", "pic": "maria_healer_smile", "text": "자네 나라 약장 한 칸에, 우리 섬 약도 하나 넣어 두우.\n(할머니가 작은 화분 하나를 내밀더니, 해 뜨는 동쪽 하늘을 가리켰다.)"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "용혈수 묘목…! 고맙습니다, 마리아 할머니.\n조선 약방 마당에 꼭 심을게요.\n(화분을 품에 안고, 동쪽 바다를 가리킨 뒤 땅을 파서 심는 시늉을 했다.)"},
-	{"who": "", "text": "(마리아 할머니의 선물: 체력 회복 +15 · 약병 +1)", "heal": 15, "potion": 1},
+	{"who": "", "text": "(마리아 할머니의 선물: 약병 +2)", "potion": 2},
 ]
 
 const C7_PIRATE_PRE := [
@@ -1026,7 +1026,7 @@ const C7_PIRATE_POST := [
 		"choices": [{"text": "고맙게 받는다", "set": "c7_silver"}, {"text": "다친 선원들 몫으로 돌린다", "set": "c7_share"}]},
 	{"if": "c7_silver", "who": "", "coin": 10, "text": "(해적의 은화: 엽전 +10냥)"},
 	{"if": "c7_share", "who": "얀", "pic": "redhair_sailor", "text": "의원님…! 다들 의원님 말이라면 이제 물에라도 뛰어들 거예요.\n이거, 선원들이 모아 온 약이에요. 꼭 받아 주세요!"},
-	{"if": "c7_share", "who": "", "heal": 10, "potion": 1, "text": "(선원들의 믿음: 체력 회복 +10, 약병 +1)"},
+	{"if": "c7_share", "who": "", "coin": 5, "potion": 1, "text": "(선원들의 믿음: 엽전 +5냥, 약병 +1)"},
 ]
 
 const C6_STORM := [
@@ -1044,7 +1044,7 @@ const C6_STORM := [
 	{"who": "", "text": "고향 생각에 눈가가 뜨거워질 무렵,\n갑판 저편에서 서툰 조선말이 들려왔다."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "의—원—님! 밤바람 차요!\n따뜻한 차 끓여 놨어요!"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…응. 고마워요, 얀. 금방 갈게요."},
-	{"who": "", "text": "(선원들의 감사: 체력 회복 +5, 약병 +1)", "heal": 5, "potion": 1},
+	{"who": "", "text": "(선원들의 감사: 엽전 +3냥, 약병 +1)", "coin": 3, "potion": 1},
 ]
 
 const CH6_END := [
@@ -1773,7 +1773,7 @@ const C9_ISLAND_RET := [
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "무서운 사람 아니야. 나랑 같이 조선까지 가는 길동무야.\n(서휘의 팔을 툭 치며 생긋 웃어 보였다.)"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……. (서휘가 쭈그려 앉아 아이와 눈높이를 맞췄다.)"},
 	{"who": "섬마을 아이", "pic": "island_child", "text": "…헤헤, 가까이서 보니까 하나도 안 무섭네. 이거 가져가요!\n(아이가 바구니에서 말린 열매를 꺼내 두 사람 손에 하나씩 쥐여 주었다.)"},
-	{"who": "", "text": "(섬 아이의 말린 열매: 체력 회복 +10)", "heal": 10},
+	{"who": "", "text": "(섬 아이의 말린 열매: 약병 +1)", "potion": 1},
 ]
 
 const C9_YANJING_RET := [
