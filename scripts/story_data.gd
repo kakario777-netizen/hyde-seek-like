@@ -379,8 +379,13 @@ const C3_CHASE := [
 	{"who": "", "text": "둘은 자욱한 가루를 뚫고 골목 깊숙이 사라졌다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…또 놓쳤군.\n…그런데 방금 그 패랭이는…"},
 	{"bg": "alley", "who": "", "text": "한참을 내달린 끝에, 인적 없는 뒷골목.\n둘은 담벼락에 기대어 거친 숨을 몰아쉬었다."},
-	{"who": "서휘", "pose": "seohwi_sad", "text": "…하아. 저 종사관, 이제 다리 밑 소굴까지 다 알아 버렸군.\n저긴 다시 못 간다."},
+	{"who": "서휘", "pose": "seohwi_sad", "text": "…하아. 의원, 왜 따라왔지?\n밤톨이랑 같이 가라고 했을 텐데."},
+	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "포졸이 너무 많았어요.\n혼자 두면 이번엔 정말 잡힐 것 같아서…"},
+	{"who": "서휘", "pose": "seohwi", "text": "…쓸데없는 짓을.\n…그래도, 덕분에 살았다."},
+	{"who": "서휘", "pose": "seohwi_sad", "text": "저 종사관, 이제 다리 밑 소굴까지 다 알아 버렸군.\n저긴 다시 못 간다."},
+	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "그럼 밤톨이랑 아이들은요?\n이제 어디로 가요?"},
 	{"who": "서휘", "pose": "seohwi", "text": "밤톨이 아이들을 광통교 아래로 데려갔을 거다.\n급할 때 쓰려고 봐 둔 곳이지. 날 따라와라."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "네! 앞장서요."},
 	{"who": "", "text": "【목표】\n서휘와 함께 포졸들의 눈을 피해\n광통교 아래 새 소굴로 가라."},
 ]
 
