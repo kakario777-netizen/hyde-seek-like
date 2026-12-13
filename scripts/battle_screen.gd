@@ -314,8 +314,8 @@ func _show_banner(text: String) -> void:
 	banner.modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(banner, "modulate:a", 1.0, 0.25)
-	tw.tween_interval(0.55)
-	tw.tween_property(banner, "modulate:a", 0.0, 0.3)
+	tw.tween_interval(1.1)   # 차례 알림은 읽을 수 있게 조금 오래 띄운다
+	tw.tween_property(banner, "modulate:a", 0.0, 0.45)
 	await tw.finished
 
 # ── 상대 예고 ───────────────────────────────────────────
@@ -702,7 +702,11 @@ func _float_text(t: String, at: Vector2, col: Color) -> void:
 	# 글자 길이와 상관없이 가운데 정렬 (긴 기술 이름이 한쪽으로 치우치지 않게), 화면 밖으로 나가지 않게
 	var w: float = l.get_minimum_size().x
 	l.position = Vector2(clampf(at.x - w / 2.0, 12.0, maxf(12.0, size.x - w - 12.0)), at.y)
+	# 숫자(-12, +5)는 빠르게, 기술 이름·알림 글은 읽을 수 있게 천천히 사라진다
+	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
+	var dur := 0.9 if num else 2.0
+	var hold := 0.4 if num else 1.2
 	var tw := create_tween()
-	tw.tween_property(l, "position:y", at.y - 100, 0.9)
-	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.4)
+	tw.tween_property(l, "position:y", at.y - (100 if num else 60), dur)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, dur - hold).set_delay(hold)
 	tw.tween_callback(l.queue_free)

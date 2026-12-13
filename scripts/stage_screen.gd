@@ -1561,7 +1561,7 @@ func comp_say(kind: String) -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", main.plaque_style())
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l: Label = main.make_label("%s: %s" % [c.get("name", ""), t], 24, main.GOLD, true)
+	var l: Label = main.make_label(main.space_wrap("%s: %s" % [c.get("name", ""), t], 24, 540.0), 24, main.GOLD, true)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(560, 0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1602,19 +1602,8 @@ func _bubble(who: Control, text: String) -> void:
 	for ln in text.split("\n"):
 		w = max(w, l.get_theme_font("font").get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x)
 	if w > 420.0:
-		# 낱말 중간에서 끊기지 않게, 띄어쓰기 자리에서 직접 줄을 나눈다
-		var font := l.get_theme_font("font")
-		var out := ""
-		var cur := ""
-		for word in text.replace("\n", " \n ").split(" ", false):
-			if word == "\n":
-				out += cur + "\n"; cur = ""; continue
-			var trial := word if cur == "" else cur + " " + word
-			if cur != "" and font.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x > 420.0:
-				out += cur + "\n"; cur = word
-			else:
-				cur = trial
-		l.text = out + cur
+		# 대화창과 같은 방식: 줄 수는 가장 적게, 줄 길이는 고르게, 뒤에 자리가 모자라면 낱말째 다음 줄로
+		l.text = main.space_wrap(text, 22, 420.0)
 	p.add_child(l)
 	root.add_child(p)
 	# 꼬리
