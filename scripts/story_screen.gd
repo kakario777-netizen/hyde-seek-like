@@ -139,14 +139,16 @@ const BG_MUSIC := {"alley": "night", "title": "story", "yakbang": "story", "jang
 
 ## 인물이 그려진 장면 일러스트: 이 배경일 땐 전신 인물을 띄우지 않음
 const SCENE_ILLUST := ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter", "seohwi_note", "seohwi_note_spring", "captain_letter", "item_mumyeong", "item_red_seeds", "item_ring_dogyeol", "item_maehwa_pin", "item_hasuo", "item_ring_seohwi", "item_hwansimdan", "item_heukssim", "item_yongnoe", "item_cheongsim", "item_shell_charm", "item_report"]
+func _is_ill(n: String) -> bool:
+	return n in SCENE_ILLUST or n.begins_with("item_")
 var cur_bg := ""
 
 func _set_bg(name: String) -> void:
 	cur_bg = name
-	if name in SCENE_ILLUST:
+	if _is_ill(name):
 		_show_pose("")
 	# 혼례·가족 같은 한 장면 그림 위에서는 인물 전신 없이, 대화창을 낮게 깔아 그림을 가리지 않는다
-	box.offset_top = -SCENE_BOX_H if name in SCENE_ILLUST else -BOX_H
+	box.offset_top = -SCENE_BOX_H if _is_ill(name) else -BOX_H
 	main.bgm(BG_MUSIC.get(name, "story"))
 	var t: Texture2D = main.backdrop(name)
 	if t:
@@ -267,7 +269,7 @@ func _next() -> void:
 	rain_fx.visible = main.raining
 	main.line_music(line)
 	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, (text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 176.0) - 6.0, 4)
-	if cur_bg in SCENE_ILLUST:   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다
+	if _is_ill(cur_bg):   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
 	elif last_pose == "":   # 그림이 없는 줄(해설·그림 없는 사람의 대사)은 화면 가운데에
@@ -369,7 +371,7 @@ func _show_chapter_card(t: String) -> void:
 	tw.tween_callback(func(): card_lock = false)
 
 func _show_pose(pose: String) -> void:
-	if cur_bg in SCENE_ILLUST:
+	if _is_ill(cur_bg):
 		pose = ""
 	if pose == last_pose:
 		return

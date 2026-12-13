@@ -1767,7 +1767,7 @@ const C9_PIRATE_POST := [
 const C9_SEA_NIGHT := [
 	{"bg": "deck_night", "who": "", "text": "화란을 떠나 한 달째 되는 밤. 잔잔한 바다 위, 갑판으로 별이 쏟아졌다."},
 	{"music": "heart_flutter", "who": "서휘", "pose": "seohwi_dutch", "text": "…{name}. 이것 기억하나?"},
-	{"bg": "item_mumyeong", "who": "", "text": "서휘가 품에서 꺼낸 것은 낡은 무명천 조각이었다.\n흑룡파와 싸운 골목에서, {name|이} 찢어진 서휘의 손등을 싸매 주었던 바로 그 천."},
+	{"bg": "item_mumyeong_deck", "who": "", "text": "서휘가 품에서 꺼낸 것은 낡은 무명천 조각이었다.\n흑룡파와 싸운 골목에서, {name|이} 찢어진 서휘의 손등을 싸매 주었던 바로 그 천."},
 	{"bg": "deck_night", "who": "{name}", "pose": "hero_adult_ribbon", "text": "…그걸 여태 가지고 있었어요?\n다 해져서 실밥이 다 풀렸는데."},
 	{"who": "서휘", "pose": "seohwi_dutch", "text": "화란에서 몇 해를 사는 동안, 한 번도 버리지 못했다.\n아이들 상처를 싸맬 때마다 네 손이 떠올라서."},
 	{"who": "서휘", "pose": "seohwi_dutch", "text": "버리려고 몇 번이나 꺼냈지.\n…그런데 그때마다 결국 다시 품에 넣게 되더군."},
