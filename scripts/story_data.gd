@@ -1263,7 +1263,7 @@ const CH7_END := [
 	{"who": "", "text": "{alias|은} 그 깃펜으로 서휘가 읽어 주는 말을 의원님께 배운 한자로 받아 적고,\n허 의원이 그토록 보고 싶어 했던 그림들은 제 손으로 옮겨 그렸다."},
 	{"bg": "item_heart_chart", "who": "{alias}", "pic": "hero_disguise", "text": "(종이를 손가락으로 짚어 가며) 피는 오른쪽 방에서 오른쪽 실로 들어가고…\n허파에 갔다가 돌아와서 왼쪽 방으로 들어간다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그리고 왼쪽 실에서 큰 핏줄로 나가, 온몸을 돌며 밤낮으로 쉬지 않는다…\n맞죠, 서휘?"},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "…한 번 듣고 다 외웠군.\n여기 의학 공부하는 학생들도 이걸 외우는 데 한참 걸린다."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…이해가 빠르군.\n여기 의학 공부하는 학생들도 피가 도는 이치를 깨치는 데 한참 걸린다."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "…의원님도 이 그림을 보셨으면 좋았을 텐데.\n그토록 보고 싶어 하셨는데."},
 	{"bg": "dutch_child_room", "who": "서휘", "pic": "seohwi_dutch", "text": "…그런데 이 '감초'는 화란 말로 뭐라고 해야 하지.\n여긴 그런 약재가 없어서 이름도 없다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 이번엔 제가 가르쳐 줄게요.\n감초, 황기, 당귀… 써 보세요. 획은 이렇게."},
