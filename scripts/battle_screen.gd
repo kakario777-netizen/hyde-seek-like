@@ -107,6 +107,8 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.anchor_right = 1.0; bg.anchor_bottom = 1.0
 	add_child(bg)
+	if main.raining:
+		add_child(main.make_rain())   # 비 오는 맵·장면이면 싸움 중에도 비가 내린다 (배경 위, 인물·버튼 아래)
 	var low := ColorRect.new()
 	low.color = Color(0.1, 0.06, 0.04, 0.72)
 	low.anchor_top = 1.0; low.anchor_right = 1.0; low.anchor_bottom = 1.0
