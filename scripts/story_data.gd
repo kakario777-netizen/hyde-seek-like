@@ -575,6 +575,7 @@ const C4_STREAM := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…안다. 아이를 구하겠다고 제 목숨도 내던지는 사람이 의원을 해쳤을 리 없지."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "약방 사건엔 이상한 게 너무 많았다. 돈궤를 연 손은 어른의 손이었지.\n넌 범인이 아니야. 내가 증명해 주마."},
 	{"who": "{name}", "pose": "hero_disguise_hair_surprised", "text": "나리… 정말요?"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래, 정말이다. 포도청 종사관 윤도결, 허튼 약속은 하지 않는다.\n그러니 그때까지 몸조심이나 해라."},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "그, 그리고… 방금 그건 숨을 살리려던 것뿐이다! 오해하지 마라!"},
 	{"who": "{name}", "pose": "hero_disguise_hair_surprised", "text": "…네? 무슨… 아."},
 	{"who": "", "pose": "jongsagwan_blush", "text": "그날 이후, 윤도결은 {name|을} 볼 때마다 남몰래 가슴께를 누르곤 했다."},
