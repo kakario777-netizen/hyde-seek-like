@@ -953,7 +953,7 @@ const CH5_END := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…포도청 문서에는 '검은 사내는 달아나 행방불명'이라고만 적겠다.\n그게 그 어른께 드릴 수 있는 내 마지막 예다."},
 	{"who": "다래", "pose": "friend_sad", "text": "{name|아}, 울어도 돼. 오늘은 울어도 돼…"},
 	{"who": "", "pose": "seohwi_sad", "text": "서휘는 빈소 한쪽에서 말없이 향을 올리고,\n한참을 {name}의 곁에 서 있다가 조용히 나갔다."},
-	{"bg": "palace", "music": "lonely_night", "who": "", "text": "그 뒤로 한동안, {name|은} 약방 문을 열지 못했다."},
+	{"bg": "yakbang_calm", "music": "lonely_night", "who": "", "text": "그 뒤로 한동안, {name|은} 약방 문을 열지 못했다."},
 	{"who": "", "text": "― 제5장 「어의」 끝 ―"},
 ]
 
