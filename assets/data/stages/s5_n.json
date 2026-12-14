@@ -2,7 +2,7 @@
  "id": "s5_n",
  "name": "남산 절벽 하수오 찾기",
  "tile": "dirt",
- "bg": "mountain",
+ "bg": "spring_path",
  "turns": 20,
  "tiles": [
   {
