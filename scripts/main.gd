@@ -1332,6 +1332,7 @@ func fig_scale(name: String) -> float:
 	if name == "darae_casual": return 0.9
 	if name == "darae_court": return 0.88
 	if name == "jangteo_girls": return 0.72   # 장터 처녀 둘 (나란히 선 한 장)
+	if name == "friend_angry": return 0.75   # 화난 얼굴: 머리를 앞으로 숙이고 머리칼이 부풀어 얼굴이 커 보여 더 줄임
 	if name.begins_with("friend"): return 0.8   # 어린 다래 (모든 표정): 머리가 커 보여 조금 줄임 — 표정마다 얼굴 크기를 같게
 	if name.begins_with("friend") or name.begins_with("darae") or name.begins_with("jumo"):   # 주모는 웃는 얼굴·걱정하는 얼굴 같은 키로
 		return 0.86
