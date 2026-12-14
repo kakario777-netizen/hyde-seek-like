@@ -1076,6 +1076,7 @@ func apply_line_effects(line: Dictionary) -> void:
 ## 맵 대화칸: 이야기 대화창(이름 바로 아래 4줄, 화면 눌러 넘김) + 받은 것은 따로 한 줄
 func talk_chain(talk: Dictionary, cb: Callable) -> void:
 	var lines := [{"who": talk["who"], "pic": talk.get("pic", ""), "text": talk["text"]}]
+	lines.append_array(talk.get("more", []))   # 왕진처럼 몇 마디 주고받는 대화
 	var got := []
 	if talk.has("coin"): got.append("엽전 +%d냥" % talk["coin"])
 	if talk.has("potion"): got.append("약병 +%d" % talk["potion"])
