@@ -3,7 +3,7 @@
  "name": "성 밖 마을 왕진",
  "tile": "grass",
  "bg": "village_outside",
- "turns": 20,
+ "turns": 24,
  "tiles": [
   {
    "x": 0,
@@ -267,6 +267,66 @@
   {
    "x": -27,
    "y": -24,
+   "type": "empty"
+  },
+  {
+   "x": -27,
+   "y": -25,
+   "type": "empty"
+  },
+  {
+   "x": -27,
+   "y": -26,
+   "type": "empty"
+  },
+  {
+   "x": -27,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -28,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -29,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -30,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -31,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -31,
+   "y": -28,
+   "type": "empty"
+  },
+  {
+   "x": -31,
+   "y": -29,
+   "type": "empty"
+  },
+  {
+   "x": -31,
+   "y": -30,
+   "type": "empty"
+  },
+  {
+   "x": -32,
+   "y": -30,
+   "type": "empty"
+  },
+  {
+   "x": -33,
+   "y": -30,
    "type": "goal"
   }
  ],
