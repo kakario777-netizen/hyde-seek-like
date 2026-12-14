@@ -1397,7 +1397,7 @@ func illust(name: String) -> Texture2D:
 	return load(p) if ResourceLoader.exists(p) else null
 
 ## 아직 그림이 없을 때 임시로 쓰는 그림
-const CHAR_FALLBACK := {"hero_disguise_hair": "hero_disguise_sad", "hero_adult_tense": "hero_adult"}
+const CHAR_FALLBACK := {"hero_disguise_hair": "hero_disguise_sad", "hero_adult_tense": "hero_adult", "jumo_worried": "jumo", "yeotjangsu_worried": "yeotjangsu", "jigekkun_worried": "muljangsu"}
 
 ## 인물이 화면 가득 차서 잘리는 그림: 한 겹 작게 줄여 가운데에 얹고, 뒤는 같은 그림을 흐리게 깐다
 ## 화면이 그림보다 길쭉해 양옆이 잘릴 때 어느 쪽을 보여 줄지 (0 = 왼쪽 끝, 0.5 = 가운데)

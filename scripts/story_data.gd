@@ -61,9 +61,9 @@ const CHAPTERS := {
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
 			{"map": "s5_t", "hero_chibi": "hero", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
 				"talks": [
-					{"who": "주막 주모", "pic": "jumo", "text": "어이구, 허 의원님! 요새 자꾸 머리가 핑 돌고 숨이 차서…\n일어서기만 하면 눈앞이 캄캄해요.", "potion": 1, "more": [
+					{"who": "주막 주모", "pic": "jumo_worried", "text": "어이구, 허 의원님! 요새 자꾸 머리가 핑 돌고 숨이 차서…\n일어서기만 하면 눈앞이 캄캄해요.", "potion": 1, "more": [
 						{"who": "{name}", "pic": "hero_girl", "text": "언제부터 그러셨어요?\n끼니는 제때 드세요?"},
-						{"who": "주막 주모", "pic": "jumo", "text": "끼니야… 손님 상 차리다 보면\n남은 누룽지나 긁어 먹고 말지요."},
+						{"who": "주막 주모", "pic": "jumo_worried", "text": "끼니야… 손님 상 차리다 보면\n남은 누룽지나 긁어 먹고 말지요."},
 						{"who": "허 의원", "pic": "heo", "text": "{name|아}, 주모 손톱을 봐라. 하얗게 질렸지?\n맥보다 손이 먼저 말해 줄 때가 있다."},
 						{"who": "{name}", "pic": "hero_girl", "text": "피가 모자라신 거예요. 당귀 넣은 약 지어 드릴게요.\n대신 끼니는 꼭 챙겨 드셔야 해요."},
 						{"who": "주막 주모", "pic": "jumo", "text": "약값은 다음 장에 꼭…\n아이고, 또 안 받으신다고요? 이 은혜를 어찌…"}]},
@@ -72,17 +72,17 @@ const CHAPTERS := {
 						{"who": "물장수", "pic": "muljangsu", "text": "새벽에 콜록대다 깨지요.\n저는 물 길으러 새벽같이 나가니, 애 혼자 찬 방에서…"},
 						{"who": "허 의원", "pic": "heo", "text": "약은 병에 쓰는 게 아니라 사람에게 쓰는 거다.\n같은 기침이라도, 이 집은 방부터 데워야겠구나."},
 						{"who": "{name}", "pic": "hero_girl", "text": "도라지랑 감초 달인 물 드릴게요.\n나가시기 전에 아궁이에 불 한 번만 더 넣어 주세요."}]},
-					{"who": "엿장수", "pic": "yeotjangsu", "text": "아니, 어의 나리에 허 의원님까지!\n실은 요새 팔이 저려서 엿가위질도 못 하겠소.", "more": [
+					{"who": "엿장수", "pic": "yeotjangsu_worried", "text": "아니, 어의 나리에 허 의원님까지!\n실은 요새 팔이 저려서 엿가위질도 못 하겠소.", "more": [
 						{"who": "{name}", "pic": "hero_girl", "text": "하루에 엿을 얼마나 늘이세요?"},
-						{"who": "엿장수", "pic": "yeotjangsu", "text": "새벽부터 해 질 때까지요.\n쉬면 굶으니, 쉴 수가 있나."},
+						{"who": "엿장수", "pic": "yeotjangsu_worried", "text": "새벽부터 해 질 때까지요.\n쉬면 굶으니, 쉴 수가 있나."},
 						{"who": "허 의원", "pic": "heo", "text": "보거라. 저 팔은 약보다 쉼이 먼저다.\n그 사람의 하루를 물으면, 약이 절로 보이지."},
 						{"who": "{name}", "pic": "hero_girl", "text": "뜨거운 수건으로 찜질하시고, 이 고약 바르세요.\n한나절씩이라도 꼭 쉬셔야 해요."},
 						{"who": "엿장수", "pic": "yeotjangsu", "text": "허허, 의원 둘한테 혼나니 꼼짝없구먼.\n고맙소! 가는 길에 엿이나 한 가락 물고 가시오."}]},
-					{"who": "골목 아이들", "pic": "children", "text": "의원님! 의원님!\n돌쇠가 담 넘다가 떨어졌어요!", "potion": 1, "more": [
-						{"who": "{name}", "pic": "hero_girl", "text": "어디 보자… 어디가 제일 아파?\n발목 한번 돌려 볼 수 있겠어?"},
-						{"who": "골목 아이들", "pic": "children", "text": "(훌쩍) 여기요… 그래도 움직이긴 해요."},
-						{"who": "{name}", "pic": "hero_girl", "text": "뼈는 괜찮아. 살짝 삔 거야.\n부목 대고 사흘만 얌전히 있으면 돼."},
-						{"who": "허 의원", "pic": "heo_smile", "text": "허허, 아이 눈높이로 몸을 낮추는 것까지…\n이제 다 배웠구나."}]}]}],
+					{"who": "지게꾼", "pic": "jigekkun_worried", "text": "의원님들, 마침 잘 오셨소…\n장작 지고 내려오다 발을 접질렸는데, 퉁퉁 부었소.", "potion": 1, "more": [
+						{"who": "{name}", "pic": "hero_girl", "text": "어디 봐요.\n발목 한번 돌려 보실 수 있겠어요?"},
+						{"who": "지게꾼", "pic": "jigekkun_worried", "text": "돌아가긴 하는데… 디디면 찌릿하오.\n내일도 지게를 져야 하는데, 큰일이오."},
+						{"who": "{name}", "pic": "hero_girl", "text": "뼈는 괜찮아요. 살짝 삔 거예요.\n부목 대고 사흘만 쉬시면 돼요."},
+						{"who": "허 의원", "pic": "heo_smile", "text": "허허, 환자 발치에 무릎 꿇고 앉아 살피는 것까지…\n이제 다 배웠구나."}]}]}],
 		"goal_text": "노을 진 골목 끝에 약방 대문이 보인다.\n허 의원의 걸음이 조금씩 느려졌다.", "goal_title": "허 의원 약방", "goal_pic": "", "goal_bg": "yakbang_calm"},
 	6: {"title": "제6장  작별", "goal": "산마루 약초밭", "intro": "CH6F_INTRO", "end": "CH6F_END", "stage_ally": "darae",
 		"stages": [{"map": "s6_r", "rain": true, "goal": "비 내리는 밤길을 걸어라.", "name": "비 내리는 밤길", "after": "C6_RAIN", "after_story": true, "ally": "seohwi", "quiet_ally": true, "foes": {"walpae": "walpae", "pojol": "walpae"}},
