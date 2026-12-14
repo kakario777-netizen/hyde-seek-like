@@ -1009,6 +1009,19 @@ func _treat_patient() -> void:
 	if _pt_forced():
 		pic = ""
 	var forced: bool = _pt_forced()
+	if stage_cfg.get("pill_test", false):   # 5장: 빚어 온 환심단을 앓는 백성에게 먹여 본다
+		var thx: String = stage_cfg.get("patient_thanks", "고맙습니다…")
+		var pch: Array = [{"text": "빚어 온 환심단 한 알을 따뜻한 물에 풀어 먹인다"},
+			{"text": "맥을 짚어 보고, 반 알만 먼저 먹여 곁에서 지켜본다 (남은 시각 -1)"}]
+		main.popup_choices(text, pch, func(k: int):
+			_clear(at); main.sfx("good")
+			if k == 0:
+				main.popup("환심단을 삼킨 %s의 숨이 차츰 고르게 돌아왔다.\n\"%s\"" % [who, thx], "효험이 있다", func(): _after_land(false), who, pic)
+			else:
+				turns_left = max(0, turns_left - 1)
+				main.coins += 2
+				main.popup("반 알을 먹이고 한참을 지켜보았다. 맥이 조금씩 가라앉자 나머지 반 알을 마저 먹였다.\n곁에서 지켜보던 식구가 고맙다며 엽전을 쥐여 주었다.\n\n(남은 시각 -1, 엽전 +2냥)", "효험이 있다", func(): _after_land(false), who, pic), who, pic)
+		return
 	var ch: Array = [{"text": "약초 1개로 탕약을 달여 준다" + ("" if main.herbs >= 1 else " (약초 없음)")},
 		{"text": "엽전 3냥으로 약재를 사서 탕약을 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
 		{"text": "물수건으로 열을 식히며 곁을 지킨다 (남은 시각 -1)" if forced else "갈 길이 바빠 지나친다"}]
