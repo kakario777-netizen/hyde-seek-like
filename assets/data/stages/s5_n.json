@@ -2,7 +2,7 @@
  "id": "s5_n",
  "name": "남산 절벽 하수오 찾기",
  "tile": "dirt",
- "bg": "namsan_cliff",
+ "bg": "mountain",
  "turns": 20,
  "tiles": [
   {
