@@ -1595,12 +1595,14 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		b.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		layer.add_child(b)
-	var dim := ColorRect.new()
-	dim.color = Color(0.08, 0.05, 0.03, 0.3 if bt else 0.62)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(dim)
 	# 아이템·편지·회상 같은 한 장면 그림 위에서는 인물 전신을 띄우지 않는다 (그림을 가리지 않게)
 	var scene_ill: bool = bg.begins_with("item_") or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter", "seohwi_note", "seohwi_note_spring", "captain_letter"]
+	# 한 장면 그림은 어둡게 덮지 않는다 (이야기 화면과 같은 밝기로)
+	if not (bt and scene_ill):
+		var dim := ColorRect.new()
+		dim.color = Color(0.08, 0.05, 0.03, 0.3 if bt else 0.62)
+		dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(dim)
 	var pt: Texture2D = illust(pic) if pic != "" and title != "전투" and not scene_ill else null
 	var fig: AspectRatioContainer = null
 	if pt:
