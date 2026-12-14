@@ -55,7 +55,7 @@ const CHAPTERS := {
 			{"map": "s5_2", "hero_chibi": "hero", "goal": "종로 약재전을 돌며 주문해 둔 감초·원지·복령을 찾고,\n백년 묵은 하수오를 본 사람이 있는지 수소문해라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "종로에서 약재 구하기", "after": "C5_SEOHWI",
 				"errand": ["감초", "원지", "복령"]},
 			{"map": "s5_n", "hero_chibi": "hero", "goal": "서휘와 함께\n남산 절벽 바위틈까지 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "남산 절벽 하수오 찾기", "after": "C5_HASUO", "ally": "seohwi"},
-			{"map": "s5_3", "hero_chibi": "hero", "goal": "장터를 돌며 남은 약재를 모아\n내의원 약재 창고로 가져가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "장터에서 남은 약재 모으기", "after": "",
+			{"map": "s5_3", "hero_chibi": "hero", "goal": "하수오와 약재 보따리를 안고\n내의원 약재 창고로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "내의원 약재 창고로", "after": "", "start_lines": "C5_PARTING",
 				"after_battle": {"battle": "shadow_s", "pre": "C5_SHADOW", "post": "C5_SHADOW_END"}},
 			{"map": "s5_4", "hero_chibi": "hero", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol",
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
@@ -788,6 +788,21 @@ const C5_SEOHWI := [
 	{"who": "서휘", "pic": "seohwi", "text": "짐꾼 일은 하루 쉬면 그만이다. 따라와라."},
 ]
 
+const C5_PARTING := [
+	{"who": "", "text": "해 질 녘, 남산을 내려와 장터 어귀.\n서휘가 문득 걸음을 멈추고 {name}의 손을 잡아끌었다."},
+	{"who": "서휘", "pic": "seohwi", "text": "…손 내놔 봐라."},
+	{"who": "{name}", "pic": "hero_girl", "text": "네? 아, 이거요? 바위틈 잡다가 좀 긁힌 거예요.\n괜찮아요."},
+	{"who": "", "text": "서휘는 대꾸 없이 품에서 작은 고약 통을 꺼냈다.\n아이들 무릎이 까질 때마다 쓰려고 늘 지니고 다니는 것이었다."},
+	{"who": "서휘", "pic": "seohwi", "text": "…가만있어 봐라."},
+	{"who": "", "text": "서휘가 손끝으로 고약을 덜어, 긁힌 자리에 조심스레 펴 발랐다.\n그 말투가 어딘가 귀에 익었다."},
+	{"who": "{name}", "pic": "hero_girl", "text": "어? 그 말, 제가 서휘한테 했던 말이잖아요.\n…의원이 환자한테 치료받는 꼴이네요."},
+	{"who": "서휘", "pic": "seohwi", "text": "약 만드는 손이 이 꼴이어서야 되겠냐.\n…다 됐다."},
+	{"who": "서휘", "pic": "seohwi", "text": "창고까지 데려다주마. 해도 저무는데."},
+	{"who": "{name}", "pic": "hero_girl", "text": "아니에요. 오늘 짐꾼 일도 쉬고 따라와 줬잖아요.\n아이들이 기다릴 텐데, 어서 가 봐요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…고집하고는. 그럼 곧장 가라. 딴 데 새지 말고."},
+	{"who": "", "text": "서휘의 뒷모습이 골목 끝으로 사라졌다.\n고약 바른 손끝에서 쌉싸름한 약 냄새가 났다."},
+]
+
 const C5_HASUO := [
 	{"bg": "namsan_cliff", "who": "", "text": "남산 절벽 아래. 올려다보니 아득한 바위벽 중턱,\n틈새로 굵은 덩굴이 늘어져 있었다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "저기예요…! 잎 모양이 하수오예요.\n그런데 너무 높은 데 있네요."},
@@ -1470,7 +1485,7 @@ const C4_MASK2_FLEE := [
 ]
 
 const C5_SHADOW := [
-	{"bg": "palace_night", "who": "", "text": "궁궐 담장 아래, 달빛이 끊긴 길.\n장에서 구한 약재 보따리를 안고 내의원 약재 창고로 돌아가던 길, 등 뒤에서 낮은 웃음소리가 들렸다."},
+	{"bg": "palace_night", "who": "", "text": "궁궐 담장 아래, 달빛이 끊긴 길.\n하수오와 약재 보따리를 안고 내의원 약재 창고로 돌아가던 길, 등 뒤에서 낮은 웃음소리가 들렸다."},
 	{"who": "검은 사내", "pic": "shadow", "text": "어의가 되었다지? 출세했구나, 꼬마야."},
 	{"who": "{name}", "pic": "hero_girl", "text": "(이 목소리… 의원님…?)"},
 	{"who": "검은 사내", "pic": "shadow", "text": "그 보따리에서 냄새가 난다. 환심단… 허가 놈을 깨우려는 약이로구나.\n역겹다. 당장 버려라!"},
@@ -2597,7 +2612,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
