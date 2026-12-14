@@ -1178,7 +1178,7 @@ func icon(name: String) -> Texture2D:
 	return load("res://assets/ui/icons/%s.png" % name)
 
 ## 맵 위에 서는 데포르메(SD) 그림. 없으면 null
-const CHIBI_OF := {"hero_dutch_sad": "hero_dutch", "hero_dutch_surprised": "hero_dutch", "hero_dutch_angry": "hero_dutch", "hero_dutch_hair": "hero_dutch", "hero_dutch_hair_surprised": "hero_dutch", "hero_adult": "hero_adult", "hero_adult_sad": "hero_adult", "hero_adult_surprised": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
+const CHIBI_OF := {"jigekkun_worried": "jigekkun", "jumo_worried": "jumo", "yeotjangsu_worried": "yeotjangsu", "hero_dutch_sad": "hero_dutch", "hero_dutch_surprised": "hero_dutch", "hero_dutch_angry": "hero_dutch", "hero_dutch_hair": "hero_dutch", "hero_dutch_hair_surprised": "hero_dutch", "hero_adult": "hero_adult", "hero_adult_sad": "hero_adult", "hero_adult_surprised": "hero_adult", "hero_angry": "hero", "hero_sad": "hero", "hero_surprised": "hero", "hero_disguise_angry": "hero_disguise", "hero_disguise_sad": "hero_disguise", "hero_disguise_surprised": "hero_disguise",
 	"seohwi": "seohwi_calm", "seohwi_battle": "seohwi", "seohwi_dutch": "seohwi_dutch", "seohwi_sad": "seohwi_calm", "seohwi_dutch_sad": "seohwi_dutch", "seohwi_return_sad": "seohwi_return", "jongsagwan": "dogyeol", "jongsagwan_battle": "dogyeol", "jongsagwan_blush": "dogyeol",
 	"heo": "heo", "heo_ill": "heo", "pojol_battle": "pojol", "friend_worried": "friend", "darae_court": "friend", "baegun_boss": "baegun_boss", "addict": "addict", "bamtol_happy": "bamtol", "bamtol_scared": "bamtol", "shadow": "shadow", "jumo": "jumo", "yakjae": "yakjae"}
 
@@ -1397,7 +1397,7 @@ func illust(name: String) -> Texture2D:
 	return load(p) if ResourceLoader.exists(p) else null
 
 ## 아직 그림이 없을 때 임시로 쓰는 그림
-const CHAR_FALLBACK := {"hero_disguise_hair": "hero_disguise_sad", "hero_adult_tense": "hero_adult", "jumo_worried": "jumo", "yeotjangsu_worried": "yeotjangsu", "jigekkun_worried": "muljangsu"}
+const CHAR_FALLBACK := {"hero_disguise_hair": "hero_disguise_sad", "hero_adult_tense": "hero_adult", "jumo_worried": "jumo", "yeotjangsu_worried": "yeotjangsu", "jigekkun": "jigekkun_worried"}
 
 ## 인물이 화면 가득 차서 잘리는 그림: 한 겹 작게 줄여 가운데에 얹고, 뒤는 같은 그림을 흐리게 깐다
 ## 화면이 그림보다 길쭉해 양옆이 잘릴 때 어느 쪽을 보여 줄지 (0 = 왼쪽 끝, 0.5 = 가운데)

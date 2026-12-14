@@ -1663,7 +1663,7 @@ func _pick_herb(i: int) -> void:
 	tw.tween_property(h, "modulate:a", 0.0, 0.4)
 	_update_hud()
 
-const WHO_PIC := {"약재 상인": "yakjae", "엿장수": "yeotjangsu", "주막 주모": "jumo", "주모": "jumo", "물장수": "muljangsu",
+const WHO_PIC := {"약재 상인": "yakjae", "엿장수": "yeotjangsu", "주막 주모": "jumo", "주모": "jumo", "물장수": "jigekkun", "지게꾼": "jigekkun",
 	"포졸": "pojol", "백성": "addict", "다래": "friend", "순라꾼": "sunra", "청나라 약재상": "yakjae", "항구 주모": "jumo"}
 
 ## 이 칸에서 만날 사람 (칸마다 정해져 있어 맵에 미리 보인다)
@@ -1886,7 +1886,7 @@ const PODO_REPLY := {
 		{"who": "흑룡파 왈패", "pic": "gatekeeper", "text": "웃기지 마라, 다리 밑 떨거지가!"}],
 }
 const PODO_TALKS := [
-	{"who": "물장수", "pic": "muljangsu", "text": "푸른 눈 포졸 나리라니, 세상 참 좋아졌구먼!\n약수 한 병 들고 가시오.", "potion": 1},
+	{"who": "지게꾼", "pic": "jigekkun", "text": "푸른 눈 포졸 나리라니, 세상 참 좋아졌구먼!\n산에서 캐 온 약초 한 줌 들고 가시오.", "potion": 1},
 	{"who": "엿장수", "pic": "yeotjangsu", "text": "어라, 어릴 때 우리 엿판 기웃대던 그 녀석이 포졸이 됐네?\n…포졸 된 기념이다. 받아 둬.", "coin": 2},
 	{"who": "약재 상인", "pic": "yakjae", "text": "허 의원님 제자 아가씨가 기다리겠소.\n순찰 끝나면 이 감초 좀 전해 주시오.", "potion": 1},
 	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님 포졸 옷 진짜 잘 어울려요!\n다들 형님 보러 나왔어요!", "coin": 3},
