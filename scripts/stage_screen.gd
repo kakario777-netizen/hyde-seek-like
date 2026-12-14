@@ -1731,6 +1731,10 @@ func _resolve() -> void:
 			var replies: Array = PODO_REPLY.get(eid, PODO_REPLY["_"]) if podo else BLOCK_REPLY.get(eid, BLOCK_REPLY["_"])
 			if _on_deck() and SEA_BLOCK_REPLY.has(eid):
 				replies = SEA_BLOCK_REPLY[eid]
+			var wander: bool = stage_cfg.get("wander", false)   # 허 의원을 잃고 방황하는 밤길: 주인공은 대꾸 없이 싸우기만 한다
+			if wander:
+				replies = [{"who": "{alias}", "pic": "hero_disguise_sad", "text": "……"},
+					{"who": "왈패", "pic": "walpae", "text": "…뭐야, 대꾸도 안 해?\n이게 사람을 무시하나!"}]
 			for ln in replies:
 				var l2: Dictionary = ln.duplicate()
 				if not str(l2["who"]).begins_with("{") and l2["who"] != "서휘":
@@ -1757,7 +1761,7 @@ func _resolve() -> void:
 							else:
 								fight.call(), "전투", e["sprite"])
 				else:
-					main.popup("피할 길이 없다. 맞서 싸우자!", "맞서 싸운다", fight, "전투", e["sprite"]))
+					main.popup("……" if wander else "피할 길이 없다. 맞서 싸우자!", "맞서 싸운다", fight, "전투", e["sprite"]))
 			return
 		"boss":
 			var nd: Dictionary = tiles[pos]

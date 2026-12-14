@@ -83,7 +83,7 @@ const CHAPTERS := {
 						{"who": "지게꾼", "pic": "jigekkun", "text": "허허, 반 짐이라… 그거라면 할 만하오.\n고맙소, 의원님들."}]}]}],
 		"goal_text": "노을 진 골목 끝에 약방 대문이 보인다.\n허 의원의 걸음이 조금씩 느려졌다.", "goal_title": "허 의원 약방", "goal_pic": "", "goal_bg": "yakbang_calm"},
 	6: {"title": "제6장  작별", "goal": "산마루 약초밭", "intro": "CH6F_INTRO", "end": "CH6F_END", "stage_ally": "darae",
-		"stages": [{"map": "s6_r", "rain": true, "goal": "비 내리는 밤길을 걸어라.", "name": "비 내리는 밤길", "after": "C6_RAIN", "after_story": true, "ally": "seohwi", "quiet_ally": true, "foes": {"walpae": "walpae", "pojol": "walpae"}},
+		"stages": [{"map": "s6_r", "rain": true, "wander": true, "goal": "비 내리는 밤길을 걸어라.", "name": "비 내리는 밤길", "after": "C6_RAIN", "after_story": true, "ally": "seohwi", "quiet_ally": true, "foes": {"walpae": "walpae", "pojol": "walpae"}},
 			{"map": "s6_2", "goal": "다래와 함께 북한산에 올라 약초를 가르치며\n산마루 약초밭까지 가라.", "name": "산마루 약초밭으로", "after": "C6_HILL", "after_story": true},
 			{"map": "s6_p", "hero_chibi": "hero", "goal": "윤도결을 따라 인왕산 숲길을 올라\n그가 아끼는 숨은 계곡까지 가라.", "name": "인왕산 숲길", "ally": "dogyeol", "foes": {"walpae": "walpae", "pojol": "walpae"},
 				"talks": [{"who": "나무꾼", "text": "아이고, 종사관 나리 아니십니까. 오늘은 혼자가 아니시구먼요.\n…두 분 참 잘 어울리십니다, 허허."},
