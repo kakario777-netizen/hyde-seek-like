@@ -1761,7 +1761,7 @@ func _resolve() -> void:
 							else:
 								fight.call(), "전투", e["sprite"])
 				else:
-					main.popup("……" if wander else "피할 길이 없다. 맞서 싸우자!", "맞서 싸운다", fight, "전투", e["sprite"]))
+					main.popup("" if wander else "피할 길이 없다. 맞서 싸우자!", "맞서 싸운다", fight, "전투", e["sprite"]))
 			return
 		"boss":
 			var nd: Dictionary = tiles[pos]

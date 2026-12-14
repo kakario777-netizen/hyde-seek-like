@@ -1706,7 +1706,14 @@ func popup(text: String, button_text := "확인", cb := Callable(), title := "",
 	elif pic != "":   # 고정 크기 창: 남는 칸은 글이 채우고 글은 세로 가운데
 		l.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	vb.add_child(l)
+	if text == "":   # 글 없이 제목과 버튼만 (예: 방황하는 밤길의 전투) — 창 너비는 보통 창과 같게
+		l.queue_free()
+		var sp := Control.new()
+		sp.custom_minimum_size = Vector2(540, 0)
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vb.add_child(sp)
+	else:
+		vb.add_child(l)
 	if button_text == "다음":   # 이어지는 대화: 버튼 없이 화면 아무 데나 누르면 다음, 창 모서리에 붉은 ▼
 		var panel: Control = vb.get_parent()
 		var holder := Control.new()
