@@ -580,10 +580,15 @@ func rest_event(bg := "") -> Dictionary:
 	return ev
 
 ## 맵 사건 고르기: 다래가 곁에 없으면 다래가 나오는 사건은 빼고
+## 아직 수배 중인가 (5장 궁에 들어가 어의가 된 뒤로는 수배가 풀림)
+func still_wanted() -> bool:
+	return chapter < 5 or (chapter == 5 and stage_idx == 0)
+
 func pick_event(pool: Array) -> Dictionary:
 	if companion().begins_with("darae"):
-		return pool.pick_random()
-	var ok: Array = pool.filter(func(ev): return ev.get("pic", "") != "friend" and not str(ev.get("text", "")).contains("다래"))
+		var dk: Array = pool.filter(func(ev): return not (ev.get("title", "") == "관아 검문" and not still_wanted()))
+		return (dk if not dk.is_empty() else pool).pick_random()
+	var ok: Array = pool.filter(func(ev): return ev.get("pic", "") != "friend" and not str(ev.get("text", "")).contains("다래") and not (ev.get("title", "") == "관아 검문" and not still_wanted()))
 	return (ok if not ok.is_empty() else pool).pick_random()
 
 func start_voyage(cfg: Dictionary, on_done: Callable, restore := {}) -> void:

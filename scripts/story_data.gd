@@ -1503,7 +1503,7 @@ const C5_SHADOW_FLEE := [
 	{"who": "", "text": "횃불을 든 윤도결이 골목 끝에서 달려왔다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "{name}! …다친 데는 없나? 손등이 긁혔잖아."},
 	{"who": "{name}", "pic": "hero_girl", "text": "괜찮아요, 나리. 살짝 스친 거예요."},
-	{"who": "윤도결", "pic": "jongsagwan_blush", "text": "괜찮긴. 혼자 그놈 앞에 서 있는 걸 보고 심장이 멎는 줄 알았다.\n…다음엔 반드시 날 먼저 불러라."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "괜찮긴. 혼자 그놈 앞에 서 있는 걸 보고 심장이 멎는 줄 알았다.\n…다음엔 반드시 날 먼저 불러라."},
 	{"who": "{name}", "pic": "hero_girl", "text": "나리, 그 사내가 달아나면서\n그믐밤에 의원님 약방으로 오라고 했어요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "그믐밤, 약방이라…\n놈이 판 함정일 수도 있다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "그래도 가야 해요.\n의원님을 되찾을 마지막 기회예요."},
