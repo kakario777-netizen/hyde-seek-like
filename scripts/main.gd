@@ -1099,6 +1099,9 @@ func line_music(line: Dictionary) -> void:
 		bgm(SCENE_MUSIC[p])
 
 func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
+	if i == 0 and audio and audio.current_bgm in ["battle", "boss_battle"] and board and is_instance_valid(board) and board.has_method("_map_music") \
+			and not (lines.size() > 0 and lines[0].has("music")):   # 싸움이 끝난 뒤 대화: 전투 음악 대신 맵 음악으로
+		bgm(board._map_music())
 	if i == 0:
 		raining = stage_rain
 	while i < lines.size():
