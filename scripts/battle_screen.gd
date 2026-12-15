@@ -59,13 +59,13 @@ func _ready() -> void:
 	var hk: float = 1.3 if boss else 1.4
 	var dk: float = 1.2 if boss else 1.25
 	if not boss and main.chapter > 1:
-		hk *= 1.0 + 0.15 * (main.chapter - 1)
-		dk *= 1.0 + 0.12 * (main.chapter - 1)
+		hk *= 1.0 + 0.20 * (main.chapter - 1)
+		dk *= 1.0 + 0.16 * (main.chapter - 1)
 	# 대장·보스는 장마다가 아니라 구간마다 한 계단씩만 세진다 (1~4장 그대로, 5~6장 한 계단, 7장부터 두 계단)
 	if boss:
 		var tier := 0 if main.chapter <= 4 else (1 if main.chapter <= 6 else 2)
-		hk *= [1.0, 1.10, 1.20][tier]
-		dk *= [1.0, 1.08, 1.15][tier]
+		hk *= [1.0, 1.15, 1.30][tier]
+		dk *= [1.0, 1.12, 1.22][tier]
 	if enemy_id != "darae":
 		enemy["hp"] = int(round(enemy["hp"] * hk))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
@@ -79,7 +79,7 @@ func _ready() -> void:
 				if mv["t"] == "atk":
 					mv["v"] += 2 + max(0, main.chapter - 1)
 	# 난이도 조정: 한양→화란 뱃길(7장)만 공격 -5 (최소 2) — 예전의 '모든 적 공격 -2'는 없앰(+2)
-	var cut := 5 if main.chapter == 7 else 0
+	var cut := 3 if main.chapter == 7 else 0
 	for mv in enemy["moves"] + [enemy["heavy"]]:
 		if mv["t"] == "atk":
 			mv["v"] = max(2, int(mv["v"]) - cut)
@@ -634,7 +634,7 @@ func _win() -> void:
 	main.sfx("victory")
 	main.coins += int(enemy["coin"])
 	var gain := "엽전 +%d냥" % enemy["coin"]
-	if enemy.get("boss", false) and main.chapter <= 3:   # 초반(1~3장) 큰 싸움 보상: 약병 1개
+	if enemy.get("boss", false) and main.chapter <= 2:   # 초반(1~2장) 큰 싸움 보상: 약병 1개
 		main.potions += 1
 		gain += " · 약병 +1"
 	var tw := create_tween()
