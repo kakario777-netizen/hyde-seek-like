@@ -149,7 +149,8 @@ func _set_bg(name: String) -> void:
 		_show_pose("")
 	# 혼례·가족 같은 한 장면 그림 위에서는 인물 전신 없이, 대화창을 낮게 깔아 그림을 가리지 않는다
 	box.offset_top = -SCENE_BOX_H if _is_ill(name) else -BOX_H
-	main.bgm(BG_MUSIC.get(name, "story"))
+	if BG_MUSIC.has(name) or not name.begins_with("item_"):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
+		main.bgm(BG_MUSIC.get(name, "story"))
 	var t: Texture2D = main.backdrop(name)
 	if t:
 		bg.texture = t
