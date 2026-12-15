@@ -600,7 +600,7 @@ func _fight_talk(eid: String) -> Array:
 			{"who": "{name}", "pic": "hero_adult_ribbon", "text": "이번엔 같이 싸워요.\n갈 때는 저 혼자서도 막아 냈다고요!"}]
 	var gz := -1   # 광주 항구에서 얀이 처음 나서기 전(등주→광주 뱃길)에는 얀 대신 선장만
 	for k in nodes.size():
-		if str(nodes[k].get("name", "")) == "광주 항구": gz = k
+		if str(nodes[k].get("name", "")) == "광주(廣州) 항구": gz = k
 	if gz >= 0 and pos < gz:
 		return [{"who": "선장", "pic": "dutch_captain", "text": "해적이다! 자네는 선실로 들어가 있게!\n(선장이 선실 문을 가리키며 {alias}의 등을 떠밀었다.)"},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "선실엔 앓아누운 선원들이 있어요.\n숨어 있을 수만은 없어요!\n(손을 저어 보이고, 선실 문 앞을 막아섰다.)"},
