@@ -151,9 +151,14 @@ const CHAPTERS := {
 				"foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
 			{"map": "s10_ginseng", "goal": "마포 장터 약재전을 돌며 진짜 고려 인삼 다섯 뿌리를 구해\n청 상선으로 돌아와라.", "name": "마포 장터 인삼 구하기", "after": "C10_YONGNOE2", "after_story": true, "ally": "dogyeol",
 				"errand": ["인삼", "인삼", "인삼", "인삼", "인삼"], "errand_pick": true, "no_herbs": true, "foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
-			{"map": "s10_mapo", "goal": "윤도결과 함께\n마포 나루 청 상인 창고까지 가라.", "name": "마포 나루 청 상인 창고", "after": "C10_CURE_WED", "after_story": true, "hero_chibi": "hero_adult",
+			{"map": "s10_mapo", "goal": "윤도결과 함께\n마포 나루 청 상인 창고까지 가라.", "name": "마포 나루 청 상인 창고", "after": "C10_CURE_GO", "after_story": true, "hero_chibi": "hero_adult",
 				"foes": {"walpae": "mapo_thug", "pojol": "walpae"}, "ally": "dogyeol",
 				"after_battle": {"battle": "jeong_shadow", "pre": "C10_JEONG_PRE", "post": "C10_JEONG_POST"}},
+			{"map": "s9_j", "goal": "함께 고갯길을 넘어\n정려가 선 산골 마을까지 가라.", "name": "정려가 선 산골 마을로", "after": "C10_JR_WED", "after_story": true, "hero_chibi": "hero_adult",
+				"foes": {"walpae": "sanjeok", "pojol": "sanjeok"}, "extra_guards": 1, "start_lines": "C10_JR_START",
+				"talks": [{"who": "지게꾼", "pic": "jigekkun", "text": "고개 너머 그 마을 가시오?\n역병 때 들어왔던 의원 내외 이야기는, 이 근방 사람이면 다 안다오.", "potion": 1},
+					{"who": "고갯마루 주모", "pic": "jumo", "text": "어머나, 곧 혼례 올린다는 그 어의 나리 아니시오?\n…정려 보러? 아이고, 거기 가면 할머니한테 꼭 들러요. 그 양반 얘기는 그 할머니가 제일 잘 알지.", "potion": 1},
+					{"who": "엿장수", "pic": "yeotjangsu", "text": "엿 사려! 혼례 앞둔 색시한텐 덤이오!\n고개 넘다 산적 만나면, 엿판으로 막아 드리리다. 하하!"}]},
 			{"map": "s9_1", "goal": "운종가에서 청계천까지\n추억이 깃든 길을 걸어라.", "name": "운종가에서 청계천까지", "after": "C9_MEM"}],
 		"goal_text": "남산 아래, 볕 잘 드는 언덕.\n마침내 둘만의 보금자리에 닿았다.", "goal_title": "새 보금자리", "goal_pic": "", "goal_bg": ""},
 }
@@ -200,6 +205,8 @@ static func lines(key: String) -> Array:
 		"C10_JEONG1_END": return C10_JEONG1_POST + C10_CLUE
 		"C5_SHADOW_END": return C5_SHADOW_FLEE + C5_DOGYEOL
 		"C10_CURE_WED": return C10_CURE + C10_CHOICE + C10_WED
+		"C10_CURE_GO": return C10_CURE + C10_CHOICE + C10_JR_GO
+		"C10_JR_WED": return C10_JR + C10_WED
 		"CHAPTER1_END": return GameData.CHAPTER1_END
 		"C1_ROAD": return GameData.STORY1 + GameData.STORY2
 		"story1": return GameData.STORY1
@@ -2689,7 +2696,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C5_GLOOM_START": C5_GLOOM_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
@@ -3047,6 +3054,41 @@ const C10_CHOICE := [
 	{"who": "다래", "pose": "darae_adult", "text": "잔치 음식은 내가 다 맡을 거야.\n도라지 무침은 한 소쿠리 가득! 약과도 산더미처럼!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야, 지금 우는 거야, 웃는 거야?"},
 	{"who": "다래", "pose": "darae_adult_cry", "text": "둘 다!\n…잘됐다, 정말. 허 의원님도 하늘에서 보고 계실 거야."},
+]
+
+## 정려가 선 산골 마을 (혼례 전, 고른 짝과 함께)
+const C10_JR_GO := [
+	{"bg": "yakbang_day", "music": "yakbang_day", "who": "", "text": "혼례를 한 달 앞둔 늦여름.\n산골 마을 어귀에 정려가 세워졌다는 소식이 약방에 닿았다."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "혼례 전에, 네 부모님의 마을에 다녀오자.\n…인사는 드려야지."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "혼례 전에, 네 부모님의 마을에 다녀오자.\n…인사도 없이 데려갈 순 없지."},
+	{"who": "{name}", "pose": "hero_adult", "text": "…네. 저도 꼭 가 보고 싶었어요.\n부모님을 기억하는 분들이 아직 계실지도 몰라요."},
+	{"ifnot": "wed_dogyeol", "who": "", "text": "【목표】\n서휘와 함께 고갯길을 넘어\n정려가 선 산골 마을까지 가라."},
+	{"if": "wed_dogyeol", "who": "", "text": "【목표】\n윤도결과 함께 고갯길을 넘어\n정려가 선 산골 마을까지 가라."},
+]
+
+const C10_JR_START := [
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…떨리냐?"},
+	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "…떨리나?"},
+	{"who": "{name}", "pic": "hero_adult", "text": "조금요. 부모님 이야기를 직접 듣는 건 처음이라서.\n어떤 분들이셨을지… 좀 무섭기도 해요."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "걱정 마라. 네 손을 보면 알 수 있다.\n분명 좋은 분들이셨을 거다."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan_smile", "text": "걱정 마라. 너를 보면 알 수 있다.\n분명 좋은 분들이셨을 거다."},
+]
+
+const C10_JR := [
+	{"bg": "jeongryeo", "music": "yakbang_day", "who": "", "box": "bottom", "text": "고개를 넘자, 산자락에 안긴 작은 마을이 나타났다.\n마을 어귀, 붉은 정려각에 새 현판이 걸려 있었다."},
+	{"who": "", "box": "bottom", "text": "현판을 올려다보고 있는데, 지팡이를 짚은 할머니가 다가왔다."},
+	{"who": "마을 할머니", "box": "bottom", "text": "…혹시, 그 의원 내외 딸 아니신가?\n눈매가 꼭 그 안사람이네."},
+	{"who": "{name}", "pose": "hero_adult_surprised", "text": "저희 부모님을… 아세요?"},
+	{"who": "마을 할머니", "box": "bottom", "text": "알다마다. 그해 역병 때 이 마을에 들어온 의원은 그 내외뿐이었어.\n다들 문 걸어 잠그고 숨었는데, 그 양반들은 집집마다 문을 두드리고 다녔지."},
+	{"who": "마을 할머니", "box": "bottom", "text": "바깥양반은 밤새 약을 달이고, 안사람은 앓는 아이들을 무릎에 눕히고 자장가를 불러 줬어.\n우리 손주도 그 무릎에서 살아났다네."},
+	{"who": "마을 사내", "box": "bottom", "text": "약값은 한 푼도 안 받으셨어요.\n쌀이라도 드리려 하면, 아이들 죽 쑤어 먹이라며 도로 놓고 가셨지요."},
+	{"who": "마을 할머니", "box": "bottom", "text": "마지막까지 남의 집 아이를 돌보다 쓰러지셨어.\n…어린 딸을 두고 가는 게 제일 마음 아프다 하셨는데."},
+	{"who": "{name}", "pose": "hero_adult_sad", "text": "……"},
+	{"who": "마을 할머니", "box": "bottom", "text": "그 딸이 이렇게 훌륭한 의원이 돼서 찾아왔구먼.\n나라에서 이 정려를 세워 줄 때, 온 마을이 울었다네."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…네가 아픈 사람 앞에서 물러서지 않는 이유를 알겠다.\n피는 못 속이는군."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan", "text": "…그 부모에 그 딸이라던 전하 말씀이,\n꼭 맞았군."},
+	{"who": "{name}", "pose": "hero_adult", "text": "할머니, 저희 부모님 이야기… 더 들려주세요.\n오늘은 해 질 때까지 듣고 싶어요."},
+	{"who": "", "box": "bottom", "text": "느티나무 그늘에 앉아, 마을 사람들의 이야기는 해가 질 때까지 이어졌다."},
 ]
 
 ## 혼례 뒤 추억 길 (고른 사람에 따라)

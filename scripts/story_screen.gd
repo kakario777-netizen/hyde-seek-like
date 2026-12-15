@@ -269,7 +269,7 @@ func _next() -> void:
 	rain_fx.visible = main.raining
 	main.line_music(line)
 	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, (text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 176.0) - 6.0, 4)
-	if _is_ill(cur_bg):   # 한 장면 그림 위: 글줄 수만큼만 대화창을 올린다
+	if _is_ill(cur_bg) or line.get("box", "") == "bottom":   # 한 장면 그림 위(또는 배경을 가리지 않게 아래로 지정한 줄): 대화창은 아래에
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
 	elif last_pose == "":   # 그림이 없는 줄(해설·그림 없는 사람의 대사)은 화면 가운데에
