@@ -3070,9 +3070,22 @@ const C10_JR_START := [
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…떨리냐?"},
 	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "…떨리나?"},
 	{"who": "{name}", "pic": "hero_adult", "text": "조금요. 부모님 이야기를 직접 듣는 건 처음이라서.\n어떤 분들이셨을지… 좀 무섭기도 해요."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "무섭다고?"},
+	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "무섭다고?"},
+	{"who": "{name}", "pic": "hero_adult_sad", "text": "일곱 살 이전 일은 거의 기억이 안 나거든요.\n혹시 제가 그려 온 모습과 다르면 어쩌나 싶어서요."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "나도 그랬다. 화란 가는 배에서,\n아버지의 나라가 날 반겨 줄지 몇 밤을 뒤척였지."},
+	{"ifnot": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "그래서요? 가 보니 어땠어요?"},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "생각과는 달랐다. 그래도 가길 잘했다.\n…덕분에 거기서 너를 다시 만났으니."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "걱정 마라. 네 손을 보면 알 수 있다.\n분명 좋은 분들이셨을 거다."},
+	{"ifnot": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "…고마워요.\n서휘가 같이 와 줘서, 정말 다행이에요."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "포도청에서 오래 일하며 배운 게 하나 있다.\n사람은, 그 사람이 남긴 것으로 안다."},
+	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "아무도 들어가지 않는 마을에 제 발로 들어간 사람들이다.\n그것만 들어도, 어떤 분들인지 알 만하지."},
+	{"if": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "…나리 말씀은 늘 짧은데,\n이상하게 든든해요."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan_smile", "text": "걱정 마라. 너를 보면 알 수 있다.\n분명 좋은 분들이셨을 거다."},
+	{"if": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "…네.\n나리가 같이 와 줘서, 정말 다행이에요."},
+	{"who": "{name}", "pic": "hero_adult", "text": "자, 해 지기 전에 고개를 넘어요!"},
 ]
+
 
 const C10_JR := [
 	{"bg": "jeongryeo", "music": "yakbang_day", "who": "", "box": "bottom", "text": "고개를 넘자, 산자락에 안긴 작은 마을이 나타났다.\n마을 어귀, 붉은 정려각에 새 현판이 걸려 있었다."},
