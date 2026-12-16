@@ -1039,7 +1039,7 @@ func token_name() -> String:
 
 func face_name() -> String:
 	if disguised():
-		return "face_token"
+		return "face_dutch" if dutch_dress() else "face_token"   # 화란 옷으로 갈아입은 뒤엔 화란 남장 얼굴
 	return "face_adult" if grown() else "face_hero"   # 한양에 돌아온 뒤에는 어른 얼굴
 
 func is_placeholder(pic: String) -> bool:
