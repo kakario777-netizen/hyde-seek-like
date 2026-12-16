@@ -1243,6 +1243,8 @@ func _build_tray() -> void:
 
 ## 맵 배경음: 화란 마을·항구 맵에서는 화란 노래가 끊기지 않고 이어지게
 func _map_music() -> String:
+	if stage_cfg.has("music"):
+		return str(stage_cfg["music"])   # 맵별로 따로 정한 음악
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
 	if main.chapter == 8 or b in ["holland", "holland_coast", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]:
 		return "holland_town"   # 화란 장(8장)의 맵은 모두 화란 노래
