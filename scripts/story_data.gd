@@ -188,7 +188,7 @@ static func lines(key: String) -> Array:
 			return GameData.PROLOGUE_B.slice(_gate_idx(), n - 1) + GameData.STORY1 + GameData.STORY2 + [GameData.PROLOGUE_B[n - 1]]
 		"C9_TULIP": return C9_TULIP + C9_LEAVE2
 		"C9_RETURN": return C9_ARRIVE
-		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 11) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 경복궁 광화문까지 가라."}]
+		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 15) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 경복궁 광화문까지 가라."}]
 		"C9_PALACE_RET": return C9_KING + C9_DARAE + C9_CALL
 		"C9_BRIDGE": return C9_BRIDGE
 		"C9_PODO_RET": return C9_PODO.slice(0, 11) + C9_DG_GATE + C9_DORAJI_GO
@@ -2273,14 +2273,18 @@ const CH9_INTRO := [
 	{"bg": "sungnyemun", "who": "", "text": "― 제9장 「한양의 봄」 ―"},
 	{"who": "", "text": "몇 해가 흘렀다.\n열다섯 살 소녀는 어느덧 단아한 아가씨가 되어 있었다."},
 	{"bg": "jangteo", "who": "", "pose": "hero_adult", "text": "산을 내려온 {name|은}\n서휘와 함께 한양 숭례문을 들어섰다."},
-	{"music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "{name|아}아아!!\n진짜… 진짜 너야? 바보, 편지라도 좀 하지! 보고 싶었단 말이야!"},
-	{"who": "{name}", "pose": "hero_adult", "text": "다래야! 나도 보고 싶었어.\n…서휘도 같이 왔어. 너도 아는 사람이지?"},
-	{"who": "다래", "pose": "darae_adult", "text": "알지, 알다마다! 다리 밑 청안파 두목!\n…근데 그 쌀쌀맞던 사람이 왜 이렇게 순해졌어? {name|아}, 너 대체 무슨 약을 먹인 거야?"},
+	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "{name|아}아아!!\n진짜… 진짜 너야? 바보, 편지라도 좀 하지! 보고 싶었단 말이야!"},
+	{"who": "{name}", "pose": "hero_adult", "text": "다래야! 나도 보고 싶었어."},
+	{"who": "다래", "pose": "darae_casual", "text": "…근데 너, 얼굴이 왜 이렇게 변했어? 볼살 다 어디 갔어.\n완전 처녀네, 처녀!\n(다래가 두 손으로 {name}의 얼굴을 감싸 쥐고 이리저리 돌려 보았다.)"},
+	{"who": "{name}", "pose": "hero_adult", "text": "너야말로! 약재 냄새 풍기며 뛰어다니던 꼬맹이 어디 갔어?\n…다래, 진짜 예뻐졌다."},
+	{"who": "다래", "pose": "darae_casual", "text": "치, 그런 말은 어디서 배웠대?\n화란 가서 말솜씨만 늘었나 봐."},
+	{"who": "{name}", "pose": "hero_adult", "text": "…서휘도 같이 왔어. 너도 아는 사람이지?"},
+	{"who": "다래", "pose": "darae_casual", "text": "알지, 알다마다! 다리 밑 청안파 두목!\n…근데 그 쌀쌀맞던 사람이 왜 이렇게 순해졌어? {name|아}, 너 대체 무슨 약을 먹인 거야?"},
 	{"who": "서휘", "pose": "seohwi", "text": "…오랜만이다, 다래. 여전히 시끄럽군."},
-	{"who": "다래", "pose": "darae_adult", "text": "어머, 말하는 것 좀 봐! 몇 년 만에 만나서 한다는 소리가!\n…흥. 그래도 무사히 돌아와서 다행이네."},
-	{"who": "다래", "pose": "darae_adult", "text": "아 맞다, 그 도라지 말이야! 올봄에 꽃이 피었어!\n너 돌아오면 같이 캐려고 아껴 뒀지!"},
-	{"who": "다래", "pose": "darae_adult", "text": "…아, 근데 그 전에! 며칠 전에 도결 나리가 그러는데,\n의주 나루에서 네가 강을 건넜다는 기별이 포도청에 왔대."},
-	{"who": "다래", "pose": "darae_adult", "text": "그 얘길 전하께서도 들으시고, 돌아오는 대로 입궐하라고 하셨대.\n도라지는 궁에 다녀와서 같이 캐자. 도망가면 안 돼!"},
+	{"who": "다래", "pose": "darae_casual", "text": "어머, 말하는 것 좀 봐! 몇 년 만에 만나서 한다는 소리가!\n…흥. 그래도 무사히 돌아와서 다행이네."},
+	{"who": "다래", "pose": "darae_casual", "text": "아 맞다, 그 도라지 말이야! 올봄에 꽃이 피었어!\n너 돌아오면 같이 캐려고 아껴 뒀지!"},
+	{"who": "다래", "pose": "darae_casual", "text": "…아, 근데 그 전에! 며칠 전에 도결 나리가 그러는데,\n의주 나루에서 네가 강을 건넜다는 기별이 포도청에 왔대."},
+	{"who": "다래", "pose": "darae_casual", "text": "그 얘길 전하께서도 들으시고, 돌아오는 대로 입궐하라고 하셨대.\n도라지는 궁에 다녀와서 같이 캐자. 도망가면 안 돼!"},
 	{"who": "", "text": "문 곁에는 종사관 윤도결이 서 있었다.\n마치 그날부터 줄곧 거기 서 있었던 것처럼."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…돌아왔구나, {name}. 기다리겠다고 했었지.\n매일 아침 순찰 길을 일부러 이 문 앞으로 돌렸다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…서휘도 같이 왔군. 흠. 둘 다 무사해서 다행이다."},
