@@ -111,7 +111,7 @@ const CHAPTERS := {
 					{"who": "우물가 아이 엄마", "pic": "dutch_woman", "text": "다락방은 그대로 둘게요.\n언제든 다시 오시면 의원님 방이에요.", "coin": 6},
 					{"who": "풍차지기", "pic": "dutch_miller", "text": "허허, 마지막 왕진인가. 이 늙은이는 보다시피 쌩쌩하네.\n자네 쓴 약 덕일세.", "coin": 2},
 					{"who": "빵집 주인", "pic": "dutch_baker", "text": "우리 꼬마는 요즘 감기 한 번 안 걸리오.\n…배웅은 항구에서 제대로 하리다!", "coin": 6}]},
-			{"map": "s9_t", "goal": "서휘를 따라 항구 마을을 지나\n풍차 언덕 아래까지 가라.", "name": "튤립 밭 가는 길", "after": "C9_TULIP", "music": "heart_flutter", "ally_pic": "seohwi_dutch", "foes": {"walpae": "rat", "pojol": "rat"}},
+			{"map": "s9_t", "goal": "서휘를 따라 항구 마을을 지나\n풍차 언덕 아래까지 가라.", "name": "튤립 밭 가는 길", "after": "C9_TULIP", "music": "holland_town", "ally_pic": "seohwi_dutch", "foes": {"walpae": "rat", "pojol": "rat"}},
 			{"map": "h_port", "goal": "배웅 나온 마을 사람들 사이를 지나\n항구에 정박한 상선까지 가라.", "ally_pic": "seohwi_dutch", "name": "화란 항구, 떠나는 날", "after": "C9_SHIP", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
 			{"board": "board7", "world": true, "days": 36, "name": "귀향의 만리길", "goal": "한양", "after": "C9_RETURN", "after_story": true, "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
 				"goal_text": "강 건너 산마루 너머로 낯익은 산세가 보인다.\n마침내 조선 땅에 돌아왔다!", "goal_title": "조선 땅", "goal_pic": "", "goal_bg": "spring_path",
@@ -1858,9 +1858,7 @@ const C9_TULIP := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…….\n(서휘가 무언가 말하려는 듯 입술을 달싹이다가, 그대로 다물었다.)"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…빨간 꽃잎이 네 머리엔 잘 어울리는군."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네, 네? 그게 무슨…"},
-	{"who": "", "text": "서휘가 먼저 고개를 돌렸다. 귀 끝이 튤립만큼 붉었다.\n떼어 낸 꽃잎은 버리지 않고, 가슴께 주머니에 조심스레 넣었다."},
-	{"who": "{alias}", "pic": "hero_disguise", "text": "…그 꽃잎, 왜 가져가요?"},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "…조선엔 이런 꽃이 없다면서.\n약속한 진달래 볼 때까지, 이거라도 갖고 있으려고."},
+	{"who": "", "text": "서휘가 먼저 고개를 돌렸다. 귀 끝이 튤립만큼 붉었다."},
 	{"who": "", "text": "둘은 해가 기울 때까지 말없이 꽃밭을 바라보았다.\n어깨와 어깨 사이가, 아까보다 한 뼘 가까워져 있었다."},
 ]
 
