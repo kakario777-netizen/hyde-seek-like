@@ -87,7 +87,7 @@ func _ready() -> void:
 			for i in mini(pos, main_len):
 				visited[i] = true
 	else:
-		turns_left = (main_len + 2) / 3 + 2
+		turns_left = (main_len + 2) / 3 + 2 - int(stage_cfg.get("turns_minus", 0))   # 맵별로 시각을 줄일 수 있음
 		if main.goods_count("shoes") > 0:
 			main.use_goods("shoes")
 			turns_left += 3
