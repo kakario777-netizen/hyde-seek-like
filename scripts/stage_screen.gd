@@ -1317,10 +1317,15 @@ func place_name() -> String:
 	return stage_cfg.get("name", "")
 
 var said_start := false
+func _after_start_lines() -> void:   # 맵 첫머리 대화에서 옷을 갈아입었으면 말 그림도 바꾼다
+	if token_pic and is_instance_valid(token_pic) and not stage_cfg.has("token") and stage_cfg.get("hero_chibi", "") == "" and main.disguised():
+		var t = main.chibi_only("hero_disguise")
+		if t != null:
+			token_pic.texture = t
 func _deal() -> void:
 	if not said_start and stage_cfg.get("start_lines", "") != "" and visited.size() <= 1:   # 맵 첫걸음 전에 정해 둔 대화
 		said_start = true
-		main.dialog_chain(StoryData.lines(stage_cfg["start_lines"]), func(): pass)
+		main.dialog_chain(StoryData.lines(stage_cfg["start_lines"]), _after_start_lines)
 	if not said_start and (follower == null or follower.visible):   # 동행이 보일 때 말주머니로
 		said_start = true
 		comp_say("start_nl" if main.chapter == 8 and main.companion() == "seohwi" else "start")

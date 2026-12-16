@@ -1191,7 +1191,7 @@ const CHIBI_OF := {"jigekkun_worried": "jigekkun", "jumo_worried": "jumo", "yeot
 ## 마지막 장: 한양으로 돌아온 서휘는 새 차림으로
 ## 화란에서 갈아입은 화란 사내아이 옷 (8장 서휘가 옷을 내준 뒤 ~ 9장 한양 산자락 장터에서 치마저고리를 사기 전까지)
 func dutch_dress() -> bool:
-	return (chapter == 8 and (flags.has("dutch") or stage_idx >= 1)) or (chapter == 9 and not grown())
+	return (chapter == 8 and (flags.has("dutch") or stage_idx >= 2)) or (chapter == 9 and not grown())   # 8장 역병 마을 맵 첫머리에서 갈아입음
 
 const DUTCH_OF := {"hero_disguise": "hero_dutch", "hero_disguise_sad": "hero_dutch_sad", "hero_disguise_surprised": "hero_dutch_surprised",
 	"hero_disguise_angry": "hero_dutch_angry", "hero_disguise_hair": "hero_dutch_hair", "hero_disguise_hair_surprised": "hero_dutch_hair_surprised"}
