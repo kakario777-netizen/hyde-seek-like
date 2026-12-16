@@ -144,12 +144,13 @@ func _is_ill(n: String) -> bool:
 var cur_bg := ""
 
 func _set_bg(name: String) -> void:
+	var same_bg := name == cur_bg   # 같은 배경을 다시 깔 땐 흐르던 음악을 그대로 둔다
 	cur_bg = name
 	if _is_ill(name):
 		_show_pose("")
 	# 혼례·가족 같은 한 장면 그림 위에서는 인물 전신 없이, 대화창을 낮게 깔아 그림을 가리지 않는다
 	box.offset_top = -SCENE_BOX_H if _is_ill(name) else -BOX_H
-	if BG_MUSIC.has(name) or not name.begins_with("item_"):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
+	if not same_bg and (BG_MUSIC.has(name) or not name.begins_with("item_")):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
 		main.bgm(BG_MUSIC.get(name, "story"))
 	var t: Texture2D = main.backdrop(name)
 	if t:
