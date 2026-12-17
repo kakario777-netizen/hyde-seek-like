@@ -581,7 +581,7 @@ func rest_event(bg := "") -> Dictionary:
 	return ev
 
 ## 맵 사건 고르기: 다래가 곁에 없으면 다래가 나오는 사건은 빼고
-## 아직 수배 중인가 (5장 궁에 들어가 어의가 된 뒤로는 수배가 풀림)
+## 아직 수배 중인가 (5장 궁에 들어가 의녀가 된 뒤로는 수배가 풀림)
 func still_wanted() -> bool:
 	return chapter < 5 or (chapter == 5 and stage_idx == 0)
 
@@ -645,7 +645,7 @@ const CARD_TITLE := {"jumeok": "붓끝이 매서운 의원", "baldda": "붓끝�
 
 ## 칭호 목록: 위에 있을수록 먼저 붙는 칭호. 한 번 끝낼 때 조건이 맞는 칭호는 모두 모음에 들어간다.
 const TITLES := [
-	["불패의 어의", "한 번도 쓰러지지 않고 끝내기"],
+	["불패의 의녀", "한 번도 쓰러지지 않고 끝내기"],
 	["꺾이지 않는 의원", "쓰러진 전투 1~3번으로 끝내기"],
 	["칠전팔기 의원", "쓰러진 전투 10번 이상으로 끝내기"],
 	["내의원 탕약 장인", "탕약 30첩 이상 달이기"],
@@ -680,7 +680,7 @@ func _title_ok(name: String) -> bool:
 	var cin := int(stats.get("coin_in", 0)); var cout := int(stats.get("coin_out", 0))
 	var top := _top_card()
 	match name:
-		"불패의 어의": return lost == 0
+		"불패의 의녀": return lost == 0
 		"꺾이지 않는 의원": return lost >= 1 and lost <= 3
 		"칠전팔기 의원": return lost >= 10
 		"내의원 탕약 장인": return bs + bb >= 30
@@ -1322,7 +1322,7 @@ func fig_scale(name: String) -> float:
 	if (name.begins_with("hero_disguise") and not name.begins_with("hero_disguise_hair")) or (name.begins_with("hero_dutch") and not name.begins_with("hero_dutch_hair")):
 		return 0.88   # 남장 주인공 (패랭이 포함 원래 크기)
 	if name.begins_with("hero_court"):
-		return 0.82   # 의녀·어의 옷 주인공은 평상복 주인공과 같은 크기
+		return 0.82   # 의녀 옷 주인공은 평상복 주인공과 같은 크기
 	if name.begins_with("hero"):
 		return 0.82   # 여자 옷·머리 푼 모습은 패랭이가 없으니 남장 주인공 몸 크기에 맞춤
 	if name == "darae_prison":
@@ -1381,7 +1381,7 @@ func fig_scale(name: String) -> float:
 ## 궁에 있는 동안(제5장)은 주인공이 궁 옷차림 그림으로 (그림이 있을 때만)
 const COURT_CHAPTERS := [5]
 
-## 의녀 옷은 임금께 어의 소임을 받은 뒤부터 (5장 처음 한양 가는 길·궁 가는 길은 평소 옷)
+## 의녀 옷은 임금께 의녀로 삼겠다는 명을 받은 뒤부터 (5장 처음 한양 가는 길·궁 가는 길은 평소 옷)
 func in_court() -> bool:
 	return chapter in COURT_CHAPTERS and (flags.has("court") or stage_idx >= 2)
 

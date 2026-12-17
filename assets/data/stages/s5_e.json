@@ -1,0 +1,294 @@
+{
+ "id": "s5_e",
+ "name": "혜민서 의녀 시험",
+ "tile": "stone",
+ "bg": "jangteo",
+ "turns": 21,
+ "tiles": [
+  {
+   "x": 0,
+   "y": 0,
+   "type": "start"
+  },
+  {
+   "x": 0,
+   "y": -1,
+   "type": "empty"
+  },
+  {
+   "x": 0,
+   "y": -2,
+   "type": "empty"
+  },
+  {
+   "x": -1,
+   "y": -2,
+   "type": "empty"
+  },
+  {
+   "x": -2,
+   "y": -2,
+   "type": "shop"
+  },
+  {
+   "x": -3,
+   "y": -2,
+   "type": "empty"
+  },
+  {
+   "x": -4,
+   "y": -2,
+   "type": "pojol"
+  },
+  {
+   "x": -4,
+   "y": -3,
+   "type": "empty"
+  },
+  {
+   "x": -4,
+   "y": -4,
+   "type": "empty"
+  },
+  {
+   "x": -4,
+   "y": -5,
+   "type": "debuff"
+  },
+  {
+   "x": -4,
+   "y": -6,
+   "type": "empty"
+  },
+  {
+   "x": -5,
+   "y": -6,
+   "type": "empty"
+  },
+  {
+   "x": -6,
+   "y": -6,
+   "type": "empty",
+   "herb": true
+  },
+  {
+   "x": -7,
+   "y": -6,
+   "type": "empty"
+  },
+  {
+   "x": -7,
+   "y": -7,
+   "type": "empty"
+  },
+  {
+   "x": -7,
+   "y": -8,
+   "type": "item"
+  },
+  {
+   "x": -7,
+   "y": -9,
+   "type": "empty"
+  },
+  {
+   "x": -8,
+   "y": -9,
+   "type": "empty"
+  },
+  {
+   "x": -9,
+   "y": -9,
+   "type": "empty"
+  },
+  {
+   "x": -10,
+   "y": -9,
+   "type": "empty",
+   "herb": true
+  },
+  {
+   "x": -10,
+   "y": -10,
+   "type": "empty"
+  },
+  {
+   "x": -10,
+   "y": -11,
+   "type": "empty"
+  },
+  {
+   "x": -11,
+   "y": -11,
+   "type": "buff"
+  },
+  {
+   "x": -12,
+   "y": -11,
+   "type": "empty"
+  },
+  {
+   "x": -12,
+   "y": -12,
+   "type": "empty"
+  },
+  {
+   "x": -12,
+   "y": -13,
+   "type": "empty",
+   "herb": true
+  },
+  {
+   "x": -13,
+   "y": -13,
+   "type": "empty"
+  },
+  {
+   "x": -14,
+   "y": -13,
+   "type": "empty"
+  },
+  {
+   "x": -15,
+   "y": -13,
+   "type": "empty",
+   "herb": true
+  },
+  {
+   "x": -15,
+   "y": -14,
+   "type": "empty"
+  },
+  {
+   "x": -15,
+   "y": -15,
+   "type": "talk"
+  },
+  {
+   "x": -16,
+   "y": -15,
+   "type": "empty"
+  },
+  {
+   "x": -17,
+   "y": -15,
+   "type": "spike"
+  },
+  {
+   "x": -18,
+   "y": -15,
+   "type": "empty"
+  },
+  {
+   "x": -18,
+   "y": -16,
+   "type": "empty"
+  },
+  {
+   "x": -18,
+   "y": -17,
+   "type": "buff"
+  },
+  {
+   "x": -18,
+   "y": -18,
+   "type": "empty"
+  },
+  {
+   "x": -19,
+   "y": -18,
+   "type": "debuff"
+  },
+  {
+   "x": -20,
+   "y": -18,
+   "type": "empty"
+  },
+  {
+   "x": -21,
+   "y": -18,
+   "type": "empty"
+  },
+  {
+   "x": -22,
+   "y": -18,
+   "type": "buff"
+  },
+  {
+   "x": -22,
+   "y": -19,
+   "type": "empty"
+  },
+  {
+   "x": -22,
+   "y": -20,
+   "type": "buff"
+  },
+  {
+   "x": -23,
+   "y": -20,
+   "type": "empty"
+  },
+  {
+   "x": -24,
+   "y": -20,
+   "type": "debuff"
+  },
+  {
+   "x": -24,
+   "y": -21,
+   "type": "empty"
+  },
+  {
+   "x": -24,
+   "y": -22,
+   "type": "debuff"
+  },
+  {
+   "x": -24,
+   "y": -23,
+   "type": "empty"
+  },
+  {
+   "x": -24,
+   "y": -24,
+   "type": "debuff"
+  },
+  {
+   "x": -25,
+   "y": -24,
+   "type": "empty"
+  },
+  {
+   "x": -26,
+   "y": -24,
+   "type": "spike"
+  },
+  {
+   "x": -27,
+   "y": -24,
+   "type": "empty"
+  },
+  {
+   "x": -27,
+   "y": -25,
+   "type": "walpae"
+  },
+  {
+   "x": -27,
+   "y": -26,
+   "type": "empty"
+  },
+  {
+   "x": -27,
+   "y": -27,
+   "type": "empty"
+  },
+  {
+   "x": -28,
+   "y": -27,
+   "type": "goal"
+  }
+ ],
+ "guards": []
+}
