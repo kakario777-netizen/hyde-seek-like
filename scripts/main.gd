@@ -4,6 +4,7 @@ extends Control
 var TITLE_FONT: FontFile = load("res://assets/fonts/SongMyung-Regular.ttf")
 var BODY_FONT: FontFile = load("res://assets/fonts/GowunBatang-Bold.ttf")
 var HANJA_FONT: FontFile = load("res://assets/fonts/Hanja-Subset.otf")
+var HANJA_FONT2: FontFile = load("res://assets/fonts/Hanja-Extra.ttf")   # 廣州 등 모자란 한자
 const StoryScreen := preload("res://scripts/story_screen.gd")
 const BoardScreen := preload("res://scripts/board_screen.gd")
 const StageScreen := preload("res://scripts/stage_screen.gd")
@@ -79,8 +80,8 @@ var audio: Node
 
 func _ready() -> void:
 	get_tree().create_timer(1.0).timeout.connect(func(): load("res://scripts/boot.gd").mark_ok())
-	BODY_FONT.fallbacks = [HANJA_FONT]
-	TITLE_FONT.fallbacks = [BODY_FONT, HANJA_FONT]
+	BODY_FONT.fallbacks = [HANJA_FONT, HANJA_FONT2]
+	TITLE_FONT.fallbacks = [BODY_FONT, HANJA_FONT, HANJA_FONT2]
 	audio = AudioMgr.new()
 	add_child(audio)
 	load_settings()
@@ -2482,7 +2483,7 @@ func _font_for(i: int) -> Font:
 	else:
 		f = BODY_FONT
 	if f is FontFile or f is SystemFont:
-		f.fallbacks = [BODY_FONT, HANJA_FONT] if f != BODY_FONT else [HANJA_FONT]
+		f.fallbacks = [BODY_FONT, HANJA_FONT, HANJA_FONT2] if f != BODY_FONT else [HANJA_FONT, HANJA_FONT2]
 	return f
 
 func apply_font() -> void:
