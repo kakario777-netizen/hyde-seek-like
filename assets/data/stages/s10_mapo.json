@@ -2,7 +2,7 @@
  "id": "s10_mapo",
  "name": "마포 나루 청 상인 창고",
  "tile": "wood",
- "bg": "mapo_warehouse",
+ "bg": "mapo_river_night",
  "turns": 20,
  "tiles": [
   {
