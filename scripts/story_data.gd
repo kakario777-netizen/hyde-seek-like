@@ -154,9 +154,14 @@ const CHAPTERS := {
 				"foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
 			{"map": "s10_ginseng", "goal": "마포 장터 약재전을 돌며 진짜 고려 인삼 다섯 뿌리를 구해\n청 상선으로 돌아와라.", "name": "마포 장터 인삼 구하기", "after": "C10_YONGNOE2", "after_story": true, "ally": "dogyeol",
 				"errand": ["인삼", "인삼", "인삼", "인삼", "인삼"], "errand_pick": true, "no_herbs": true, "start_lines": "C10_MAPO_START", "foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
-			{"map": "s10_mapo", "goal": "윤도결과 함께\n마포 나루 청 상인 창고까지 가라.", "name": "마포 나루 청 상인 창고", "after": "C10_CURE_GO", "after_story": true, "hero_chibi": "hero_adult",
+			{"map": "s10_mapo", "goal": "윤도결과 함께\n마포 나루 청 상인 창고까지 가라.", "name": "마포 나루 청 상인 창고", "after": "C10_CURE_HALL", "after_story": true, "hero_chibi": "hero_adult",
 				"foes": {"walpae": "mapo_thug", "pojol": "walpae"}, "ally": "dogyeol",
 				"after_battle": {"battle": "jeong_shadow", "pre": "C10_JEONG_PRE", "post": "C10_JEONG_POST"}},
+			{"map": "s10_home", "goal": "해 질 녘, 궁을 나서\n허 의원의 약방까지 가라.", "name": "해 질 녘, 약방 가는 길", "after": "C10_CHOICE_GO", "after_story": true, "hero_chibi": "hero_adult", "ally": "",
+				"foes": {"walpae": "walpae", "pojol": "walpae"},
+				"talks": [{"who": "지게꾼", "pic": "jigekkun", "text": "의녀님 아니시오? 대비마마께서 자리에서 일어나셨다고\n장안이 다 들썩이오. 이거 얼마 안 되지만 받으시오.", "coin": 4},
+					{"who": "엿장수", "text": "아이고, 그 동무 의녀 아가씨 누명도 벗었다면서요?\n오늘 같은 날은 엿 한 가락 공짜요! 덤으로 엽전도 몇 푼.", "coin": 5},
+					{"who": "주막 주모", "text": "어머, 의녀님! 얼굴이 왜 그리 상기됐어?\n…무슨 좋은 일 있나 보네. 노잣돈이라도 챙겨 가요.", "coin": 5}]},
 			{"map": "s9_j", "goal": "함께 고갯길을 넘어\n정려가 선 산골 마을까지 가라.", "name": "정려가 선 산골 마을로", "after": "C10_JR_WED", "after_story": true, "hero_chibi": "hero_adult",
 				"foes": {"walpae": "sanjeok", "pojol": "sanjeok"}, "extra_guards": 1, "start_lines": "C10_JR_START",
 				"talks": [{"who": "지게꾼", "pic": "jigekkun", "text": "고개 너머 그 마을 가시오?\n역병 때 들어왔던 의원 내외 이야기는, 이 근방 사람이면 다 안다오.", "coin": 6},
@@ -209,6 +214,8 @@ static func lines(key: String) -> Array:
 		"C5_SHADOW_END": return C5_SHADOW_FLEE + C5_DOGYEOL
 		"C10_CURE_WED": return C10_CURE + C10_CHOICE + C10_WED
 		"C10_CURE_GO": return C10_CURE + C10_CHOICE + C10_JR_GO
+		"C10_CURE_HALL": return C10_CURE + C10_HALL
+		"C10_CHOICE_GO": return C10_CHOICE + C10_JR_GO
 		"C10_JR_WED": return C10_JR + C10_WED
 		"CHAPTER1_END": return GameData.CHAPTER1_END
 		"C1_ROAD": return GameData.STORY1 + GameData.STORY2
@@ -2360,7 +2367,7 @@ const C9_MEM := [
 	{"ifnot": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "알아요. 그래서 따라간 거예요.\n아이들 이마를 짚는 당신 손이… 떨리고 있었거든요."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…그걸 봤나.\n평생 들키지 않을 줄 알았는데."},
 	{"ifnot": "wed_dogyeol", "who": "", "text": "글방 창문으로 아이 하나가 고개를 쏙 내밀었다."},
-	{"ifnot": "wed_dogyeol", "who": "글방 아이", "text": "부장 나리다! 의원님도 같이 왔다!"},
+	{"ifnot": "wed_dogyeol", "who": "글방 아이", "text": "포졸 나리다! 의원님도 같이 왔다!"},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…여기선 나리 아니라니까. 글이나 읽어라.\n밤톨 훈장한테 이른다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "이 다리 위였다. 비 오는 밤, 네가 강물로 뛰어든 게.\n…다시는 그런 꼴 안 본다."},
 	{"if": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "그때 나리가 뛰어들어 건져 줬잖아요.\n…그날부터였어요? 심장이 시끄러웠다는 거."},
@@ -2383,7 +2390,7 @@ const CH9_END := [
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "포도청에서 반 각이면 닿는 자리다.\n…비번 날마다 와서 마당 약초밭도 일궈 뒀다."},
 	{"who": "{name}", "pose": "hero_adult", "text": "북촌 옛 약방에 걸려 있던 '허씨 약방' 현판도 떼어 와서 걸었어요.\n허 의원님 약방이, 이제 여기서 이어지는 거예요."},
 	{"bg": "podocheong", "who": "", "text": "그리고 몇 해가 흘렀다."},
-	{"who": "", "text": "서휘는 여전히 포도부장이었지만, 도성에서 그 이름을 모르는 도적은 없었다.\n종사관 윤도결 곁에서, 둘은 나란히 도성의 밤을 지켰다."},
+	{"who": "", "text": "서휘는 그사이 큰 도적 떼를 여럿 잡아들인 공으로 포도부장이 되었다.\n도성에서 그 이름을 모르는 도적은 없었다. 종사관 윤도결 곁에서, 둘은 나란히 도성의 밤을 지켰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "오늘은 내 쪽에서 도적을 더 잡았다. 열둘이다."},
 	{"who": "서휘", "pose": "seohwi_bujang", "text": "숫자는 그쪽이 많지만, 거물은 내가 잡았지. 마포 밀수패 우두머리 하나."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그건 내가 몰아 준 거다."},
@@ -2802,7 +2809,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
@@ -3143,7 +3150,7 @@ const C10_JEONG_POST := [
 
 ## 정 의관 사건 뒤 · 혼례 전: 결혼 상대 고르기 (마음 점수 없이 이 선택 하나로 정해진다)
 const C10_CHOICE := [
-	{"bg": "yakbang_calm", "music": "heart_flutter", "who": "", "text": "대비마마가 자리에서 일어나신 그날 밤.\n문 닫은 약방 마당으로, 두 사람이 차례로 찾아왔다."},
+	{"bg": "yakbang_calm", "music": "heart_flutter", "who": "", "text": "해가 지고, 약방에 등잔불을 밝혔을 무렵.\n문 닫은 약방 마당으로, 두 사람이 차례로 찾아왔다."},
 	{"who": "서휘", "pose": "seohwi", "text": "{name}. 오래전부터 하려던 말이 있다. 이제야 하겠다."},
 	{"who": "서휘", "pose": "seohwi", "text": "평생 네 곁에 머물게 해 다오.\n떠돌기만 하던 놈이, 처음으로 머물고 싶은 곳이 생겼다."},
 	{"who": "", "text": "그때, 대문께에서 헛기침 소리가 났다. 윤도결이었다."},
@@ -3184,13 +3191,32 @@ const C10_CHOICE := [
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_blush", "text": "…천천히 바꿔라.\n평생이 남았다."},
 	{"if": "wed_dogyeol", "who": "", "text": "윤도결이 {name}의 손가락에 가락지를 끼워 주었다.\n폭포 소리 사이로, 윤도결의 귀가 또 붉어졌다."},
 	{"bg": "yakbang_calm", "music": "darae_cheer", "who": "", "text": "이튿날 아침. 소식을 들은 다래가 약방 문을 박차고 들어왔다."},
-	{"who": "다래", "pose": "darae_adult", "text": "혼인?! 진짜?!\n…으아아, 이런 건 내가 제일 먼저 알았어야지!"},
-	{"who": "다래", "pose": "darae_adult", "text": "잔치 음식은 내가 다 맡을 거야.\n도라지 무침은 한 소쿠리 가득! 약과도 산더미처럼!"},
+	{"who": "다래", "pose": "darae_casual", "text": "혼인?! 진짜?!\n…으아아, 이런 건 내가 제일 먼저 알았어야지!"},
+	{"who": "다래", "pose": "darae_casual", "text": "잔치 음식은 내가 다 맡을 거야.\n도라지 무침은 한 소쿠리 가득! 약과도 산더미처럼!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야, 지금 우는 거야, 웃는 거야?"},
 	{"who": "다래", "pose": "darae_adult_cry", "text": "둘 다!\n…잘됐다, 정말. 허 의원님도 하늘에서 보고 계실 거야."},
 ]
 
 ## 정려가 선 산골 마을 (혼례 전, 고른 짝과 함께)
+## 강녕전을 물러 나온 회랑: 서휘와 윤도결이 둘 다 할 말이 있다며 약방으로 오겠다고 한다
+const C10_HALL := [
+	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나오자, 다래는 대비마마께 저녁 약을 올리러 대비전으로 종종걸음을 쳤다.\n긴 회랑에 들어서자, 윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래서였군.\n네가 아픈 사람 앞에서 한 번도 물러서지 않던 게."},
+	{"who": "{name}", "pose": "hero_adult_court", "text": "…저도 편지를 읽고서야 알았어요.\n제가 왜 그렇게 고집스러웠는지."},
+	{"who": "", "text": "회랑 끝, 기둥에 기대 서 있던 사내가 몸을 일으켰다. 서휘였다."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "끝났나. …다래 누명은 벗겨졌고?"},
+	{"who": "{name}", "pose": "hero_adult_court", "text": "네! 다래도 다시 내의원으로 돌아온대요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "그래. …다행이다."},
+	{"who": "", "text": "잠깐 말이 끊겼다. 서휘와 윤도결이 서로를 한 번 쳐다보았다."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "{name}. 오늘 밤, 약방에 있을 건가.\n…할 말이 있다."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…나도 할 말이 있다.\n오늘 밤, 약방으로 가겠다."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "(윤도결을 흘끗 보며)\n…종사관 나리도?"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "(헛기침) …먼저 가 보겠다.\n포도청에 정리할 일이 남았다."},
+	{"who": "", "text": "두 사람은 회랑 양쪽으로 각자 걸음을 옮겼다.\n{name|은} 그 자리에 한참 멍하니 서 있었다."},
+	{"who": "{name}", "pose": "hero_adult_court_tense", "text": "(두 사람이 동시에… 할 말이 있다고?\n…대체 무슨 말이길래.)"},
+	{"who": "", "text": "【목표】\n해 질 녘, 궁을 나서\n허 의원의 약방까지 가라."},
+]
+
 const C10_JR_GO := [
 	{"bg": "yakbang_day", "music": "yakbang_day", "who": "", "text": "혼례를 한 달 앞둔 늦여름.\n산골 마을 어귀에 정려가 세워졌다는 소식이 약방에 닿았다."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "혼례 전에, 네 부모님의 마을에 다녀오자.\n…인사는 드려야지."},
@@ -3279,12 +3305,9 @@ const C10_CURE := [
 	{"who": "", "text": "수라상을 물릴 무렵, 내관 하나가 종종걸음으로 대비전에 들었다."},
 	{"who": "내관", "text": "두 의녀님, 전하께서 강녕전으로 드시랍니다."},
 	{"who": "대비", "pose": "daebi_smile", "text": "주상이 기다리겠구나. 어서 가 보거라."},
-	{"bg": "gangnyeong", "who": "임금", "pose": "king", "text": "의녀 {name}, 의녀 다래, 종사관 윤도결, 그리고 포졸 서휘.\n그대들이 아니었으면 과인은 어머니를 잃고, 죄 없는 자를 벌할 뻔하였다."},
+	{"bg": "gangnyeong", "who": "임금", "pose": "king", "text": "의녀 {name}, 의녀 다래, 그리고 종사관 윤도결.\n그대들이 아니었으면 과인은 어머니를 잃고, 죄 없는 자를 벌할 뻔하였다."},
 	{"who": "임금", "pose": "king", "text": "의녀 다래의 누명은 깨끗이 씻겼느니라.\n오늘부터 다시 내의원으로 돌아와, {name|과} 함께 궁 안의 약을 돌보라."},
 	{"who": "다래", "pose": "darae_court", "text": "화, 황공하옵니다, 전하!\n{name|아}, 들었어? 우리 또 같이 약 달일 수 있어! 할아버지한테 편지 써야겠다!"},
-	{"who": "임금", "pose": "king", "text": "포졸 서휘. 목숨을 걸고 역모의 무리를 붙잡은 공이 크다.\n오늘부터 그대를 포도부장으로 삼노라."},
-	{"who": "서휘", "pose": "seohwi_podo", "text": "…황공하옵니다, 전하."},
-	{"who": "윤도결", "pose": "jongsagwan", "text": "(작게) …포졸 옷 입은 지 몇 달 만에 부장이라.\n내 밑에서 굴릴 날이 더 길어졌군."},
 	{"who": "임금", "pose": "king", "text": "의녀 {name}. 이번에 가장 큰 공을 세운 이는 그대다.\n무엇으로 갚아야 하겠느냐."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "소인은 이미 과분한 은혜를 입었사옵니다.\n더 바랄 것이 없사옵니다."},
 	{"who": "다래", "pose": "darae_court", "text": "전하, 송구하오나… 감히 아뢸 것이 있사옵니다."},
@@ -3295,6 +3318,5 @@ const C10_CURE := [
 	{"who": "임금", "pose": "king", "text": "그 두 사람에게 벼슬을 내려 넋을 기리고,\n그 마을 어귀에 정려를 세워 이름을 새기게 하라."},
 	{"who": "임금", "pose": "king", "text": "…그 부모에 그 딸이로구나."},
 	{"who": "{name}", "pose": "hero_adult_court_tense", "text": "…황공하옵니다, 전하."},
-	{"who": "윤도결", "pose": "jongsagwan", "text": "(작게) …그래서였군.\n네가 아픈 사람 앞에서 한 번도 물러서지 않던 게."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "(아버지, 어머니, 그리고 의원님.\n떼어 낸 검은 것은 이제 어디로도 가지 않아요. 우리가 되돌렸으니까.)"},
 ]
