@@ -2177,6 +2177,6 @@ func _ginseng_thanks(n: int) -> Array:   # 인삼 값은 윤도결이 치른다 
 		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n…이제 한 뿌리만 더 구하면 돼요."},
 		 {"who": "윤도결", "pic": "jongsagwan", "text": "그래. 돈 걱정은 접어 두고,\n마지막까지 눈만 밝게 떠라."}],
 		[{"who": "{name}", "pic": "hero_adult", "text": "다섯 뿌리 다 모았어요!\n나리, 끝까지 고마워요."},
-		 {"who": "윤도결", "pic": "jongsagwan", "text": "고생했다. 약값은 일이 끝나면 궁에서 돌려받을 거다.\n…상선으로 가자."}],
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "고생했다. 다섯 집을 돌며 하나도 안 속았군.\n…상선으로 가자. 상인이 기다리겠다."}],
 	]
 	return pay + sets[clampi(n - 1, 0, 4)]

@@ -2961,7 +2961,7 @@ const C10_MAPO_START := [
 	{"who": "", "pic": "", "text": "한 걸음 물러나 {name|을} 바라보던 윤도결의 입가에,\n늘 굳게 다물려 있던 그 입가에 아주 엷은 미소가 스쳤다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…잘 어울린다."},
 	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n약재전은 저 골목 끝이다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n이러다 해 넘어가겠다."},
 ]
 
 const C10_YONGNOE2 := [
