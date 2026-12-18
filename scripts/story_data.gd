@@ -3200,14 +3200,18 @@ const C10_CHOICE := [
 ## 정려가 선 산골 마을 (혼례 전, 고른 짝과 함께)
 ## 강녕전을 물러 나온 회랑: 서휘와 윤도결이 둘 다 할 말이 있다며 약방으로 오겠다고 한다
 const C10_HALL := [
-	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나오자, 다래는 대비마마께 저녁 약을 올리러 대비전으로 종종걸음을 쳤다.\n긴 회랑에 들어서자, 윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
+	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나와 긴 회랑에 들어서자,\n윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래서였군.\n네가 아픈 사람 앞에서 한 번도 물러서지 않던 게."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "…저도 편지를 읽고서야 알았어요.\n제가 왜 그렇게 고집스러웠는지."},
 	{"who": "", "text": "회랑 끝, 기둥에 기대 서 있던 사내가 몸을 일으켰다. 서휘였다."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "끝났나. …다래 누명은 벗겨졌고?"},
-	{"who": "{name}", "pose": "hero_adult_court", "text": "네! 다래도 다시 내의원으로 돌아온대요."},
+	{"who": "다래", "pose": "darae_court", "text": "네! 깨끗이요!\n저 다시 내의원으로 돌아와요!"},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "그래. …다행이다."},
-	{"who": "", "text": "잠깐 말이 끊겼다. 서휘와 윤도결이 서로를 한 번 쳐다보았다."},
+	{"who": "", "text": "잠깐 말이 끊겼다.\n서휘와 윤도결이 {name|을} 한 번, 서로를 한 번 쳐다보았다."},
+	{"who": "다래", "pose": "darae_court", "text": "(두 사람 얼굴을 번갈아 보더니 눈을 가늘게 뜨며)\n…흐응."},
+	{"who": "다래", "pose": "darae_court", "text": "아! 대비마마께 저녁 약 올려 드려야 하는 걸 깜빡했다!\n{name|아}, 나 먼저 갈게. …두 분 나리, 천천히 말씀 나누세요."},
+	{"who": "", "text": "다래는 {name}에게 몰래 눈을 찡긋하고는,\n대비전 쪽으로 종종걸음을 쳤다."},
+	{"who": "{name}", "pose": "hero_adult_court", "text": "(…다래가 갑자기 왜 저래?)"},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "{name}. 오늘 밤, 약방에 있을 건가.\n…할 말이 있다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…나도 할 말이 있다.\n오늘 밤, 약방으로 가겠다."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "(윤도결을 흘끗 보며)\n…종사관 나리도?"},
