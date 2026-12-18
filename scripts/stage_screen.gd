@@ -2163,15 +2163,20 @@ func _ginseng_pick(n: int, total: int) -> void:
 	await ginseng_picked
 
 
-func _ginseng_thanks(n: int) -> Array:
-	var pay := [{"who": "윤도결", "pic": "jongsagwan", "text": "값은 내가 치르겠소."},
+func _ginseng_thanks(n: int) -> Array:   # 인삼 값은 윤도결이 치른다 (대비마마 약값이라 나중에 궁에서 돌려받는다)
+	var payer := ["값은 내가 치르겠소.", "이것도 내가 치르겠소.", "값은 여기 있소.", "얼마요? …여기 있소.", "마지막 값이오. 받으시오."]
+	var pay := [{"who": "윤도결", "pic": "jongsagwan", "text": payer[clampi(n - 1, 0, 4)]},
 		{"who": "", "pic": "", "text": "윤도결이 엽전 꾸러미를 내려놓았다. (고려 인삼 %d뿌리째)" % n}]
 	var sets := [
-		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n이 은혜는 꼭 갚을게요."},
-		 {"who": "윤도결", "pic": "jongsagwan", "text": "대비마마 약이다. 갚을 것 없다."}],
-		[{"who": "{name}", "pic": "hero_adult", "text": "나리, 번번이 고마워요.\n약값이 만만치 않을 텐데…"},
-		 {"who": "윤도결", "pic": "jongsagwan", "text": "종사관 녹봉도 그리 박하진 않다.\n너는 인삼만 잘 골라라."}],
-		[{"who": "{name}", "pic": "hero_adult", "text": "또 고마워요, 나리.\n벌써 몇 번째인지 모르겠네요."},
-		 {"who": "윤도결", "pic": "jongsagwan", "text": "세지 마라. …다음 집으로 가자."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n이 값은 꼭 갚을게요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "갚을 것 없다. 대비마마 약에 쓰일 인삼이니, 나중에 궁에서 다 셈해 줄 거다.\n너는 인삼 고르는 데만 마음 써라."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "나리, 또 고마워요.\n그래도 값이 꽤 나갔을 텐데…"},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "걱정 마라. 대비전 약값으로 올리면 그만이다.\n…다음 약재전으로 가자."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "번번이 고마워요, 나리.\n제가 가진 엽전으론 어림도 없었을 거예요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "값 셈은 내 몫이다.\n너는 진짜 인삼만 골라내면 된다."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "고마워요, 나리.\n…이제 한 뿌리만 더 구하면 돼요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "그래. 돈 걱정은 접어 두고,\n마지막까지 눈만 밝게 떠라."}],
+		[{"who": "{name}", "pic": "hero_adult", "text": "다섯 뿌리 다 모았어요!\n나리, 끝까지 고마워요."},
+		 {"who": "윤도결", "pic": "jongsagwan", "text": "고생했다. 약값은 일이 끝나면 궁에서 돌려받을 거다.\n…상선으로 가자."}],
 	]
-	return pay + sets[0 if n == 1 else (1 + (n % 2))]
+	return pay + sets[clampi(n - 1, 0, 4)]
