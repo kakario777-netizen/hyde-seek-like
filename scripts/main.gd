@@ -1383,7 +1383,7 @@ const COURT_CHAPTERS := [5]
 
 ## 의녀 옷은 임금께 의녀로 삼겠다는 명을 받은 뒤부터 (5장 처음 한양 가는 길·궁 가는 길은 평소 옷)
 func in_court() -> bool:
-	return chapter in COURT_CHAPTERS and (flags.has("court") or stage_idx >= 2)
+	return chapter in COURT_CHAPTERS and (flags.has("court") or stage_idx >= 3)   # 5장: 의녀 시험(2번 맵)에 붙은 뒤부터
 
 func illust(name: String) -> Texture2D:
 	name = _ret(name)
