@@ -747,7 +747,7 @@ const CH5_PALACE := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…의녀님이라.\n시험만 붙으면, 이제 함부로 '녀석'이라 부르지도 못하겠군."},
 	{"who": "{name}", "pose": "hero", "text": "나리도 참…\n그냥 전처럼 부르세요."},
 	{"who": "{name}", "pose": "hero", "text": "시, 시험부터 붙고요…!"},
-	{"bg": "gangseupcheong", "music": "yakbang_day", "who": "", "text": "며칠 뒤, 내의원 강습청.\n지리산에서 올라온 다래가, 산에서 입던 차림 그대로 문을 열고 들어섰다."},
+	{"bg": "gangseupcheong", "music": "yakbang_day", "who": "", "text": "며칠 뒤, 내의원 강습청.\n지리산에서 다래가 올라왔다."},
 	{"music": "darae_cheer", "who": "다래", "pose": "friend", "text": "헤헤, {name|아}! 나 왔어!\n전하께서 나도 같이 의녀 공부를 하게 해 주셨다며?"},
 	{"who": "{name}", "pose": "hero", "text": "응. 한 해 동안 같이 배우고, 같이 시험 보는 거야."},
 	{"who": "다래", "pose": "friend", "text": "근데… 나 글은 약초 이름밖에 못 읽는데 괜찮을까?"},
