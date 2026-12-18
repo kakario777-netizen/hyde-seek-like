@@ -2103,7 +2103,12 @@ func _ginseng_pick(n: int, total: int) -> void:
 	var o: Array = main._overlay("마포 약재전 · 인삼 고르기 (%d/%d)" % [n, total])
 	var layer: CanvasLayer = o[0]
 	var vb: VBoxContainer = o[1]
-	var say: Label = main._note("약재전 주인: \"셋 중에 진짜 고려 인삼이 하나 있소.\n의원 양반 눈썰미 한번 봅시다.\"", main.INK)
+	var greet := ["우리 집은 진짜 고려 인삼만 취급하오.\n어느 걸 집어도 다 진짜요.",
+		"허허, 마포 바닥에서 우리 집 인삼 모르는 이 없소.\n가짜는 한 뿌리도 없소.",
+		"개성에서 바로 올라온 인삼이오.\n아무거나 골라 보시오, 다 진짜니까.",
+		"우리 집 인삼은 대대로 믿고 사 가는 물건이오.\n편히 고르시구려.",
+		"이 골목에서 진짜만 파는 건 우리 집뿐이오.\n맘에 드는 걸로 고르시오."]
+	var say: Label = main._note("약재전 주인: \"" + greet[clampi(n - 1, 0, 4)] + "\"", main.INK)
 	vb.add_child(say)
 	var kinds := ["real", "doraji", "glued"]
 	kinds.shuffle()
