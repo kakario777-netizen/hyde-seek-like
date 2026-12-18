@@ -1820,7 +1820,7 @@ func split_line(line: Dictionary, pages: Array) -> Array:
 					d.erase(k)
 		else:
 			d = {}
-			for k in ["who", "pic", "pose", "if", "ifnot"] + (["bg", "music", "label"] if i == 0 else []):
+			for k in ["who", "pic", "pose", "if", "ifnot", "box"] + (["bg", "music", "label"] if i == 0 else []):
 				if line.has(k):
 					d[k] = line[k]
 		d["text"] = pages[i]
