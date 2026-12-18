@@ -3240,7 +3240,7 @@ const C10_JR_START := [
 	{"who": "{name}", "pic": "hero_adult_sad", "text": "일곱 살 이전 일은 거의 기억이 안 나거든요.\n혹시 제가 그려 온 모습과 다르면 어쩌나 싶어서요."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "나도 그랬다. 화란 가는 배에서,\n아버지의 나라가 날 반겨 줄지 몇 밤을 뒤척였지."},
 	{"ifnot": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "그래서요? 가 보니 어땠어요?"},
-	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "생각과는 달랐다. 그래도 가길 잘했다.\n…덕분에 거기서 너를 다시 만났으니."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "생각과는 달랐다. 그래도 가길 잘했다.\n아버지가 걷던 길을 걸어 보니, 아버지가 조금은 가까워지더군."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "걱정 마라. 네 손을 보면 알 수 있다.\n분명 좋은 분들이셨을 거다."},
 	{"ifnot": "wed_dogyeol", "who": "{name}", "pic": "hero_adult", "text": "…고마워요.\n서휘가 같이 와 줘서, 정말 다행이에요."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "포도청에서 오래 일하며 배운 게 하나 있다.\n사람은, 그 사람이 남긴 것으로 안다."},
