@@ -3231,7 +3231,8 @@ const C10_JR_GO := [
 ]
 
 const C10_JR_START := [
-	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…떨리냐?"},
+	{"who": "", "text": "고갯길 초입. {name}의 걸음이 자꾸만 느려졌다.\n저도 모르게 옷고름을 쥔 손에 힘이 들어가 있었다."},
+	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "…떨리나?"},
 	{"if": "wed_dogyeol", "who": "윤도결", "pic": "jongsagwan", "text": "…떨리나?"},
 	{"who": "{name}", "pic": "hero_adult", "text": "조금요. 부모님 이야기를 직접 듣는 건 처음이라서.\n어떤 분들이셨을지… 좀 무섭기도 해요."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pic": "seohwi", "text": "무섭다고?"},
@@ -3261,7 +3262,8 @@ const C10_JR := [
 	{"who": "마을 사내", "box": "bottom", "text": "약값은 한 푼도 안 받으셨어요.\n쌀이라도 드리려 하면, 아이들 죽 쑤어 먹이라며 도로 놓고 가셨지요."},
 	{"who": "마을 할머니", "box": "bottom", "text": "마지막까지 남의 집 아이를 돌보다 쓰러지셨어.\n…어린 딸을 두고 가는 게 제일 마음 아프다 하셨는데."},
 	{"who": "{name}", "pose": "hero_adult_sad", "text": "……"},
-	{"who": "마을 할머니", "box": "bottom", "text": "그 딸이 이렇게 훌륭한 의원이 돼서 찾아왔구먼.\n나라에서 이 정려를 세워 줄 때, 온 마을이 울었다네."},
+	{"who": "마을 할머니", "box": "bottom", "text": "현판 걸러 온 관원 나리가 그러더구먼.\n그 내외 딸이 내의원 의녀가 돼서, 대비마마를 살려 냈다고."},
+	{"who": "마을 할머니", "box": "bottom", "text": "그 딸이 이렇게 찾아왔구먼.\n나라에서 이 정려를 세워 줄 때, 온 마을이 울었다네."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…네가 아픈 사람 앞에서 물러서지 않는 이유를 알겠다.\n피는 못 속이는군."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan", "text": "…그 부모에 그 딸이라던 전하 말씀이,\n꼭 맞았군."},
 	{"who": "{name}", "pose": "hero_adult", "text": "할머니, 저희 부모님 이야기… 더 들려주세요.\n오늘은 해 질 때까지 듣고 싶어요."},
