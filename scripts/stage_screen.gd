@@ -1396,6 +1396,8 @@ func _blocks(i: int) -> bool:
 		return not cleared.has(i)   # 왕진 맵: 마을 사람 앞에서 꼭 멈춰 선다
 	if tiles[i]["type"] == "patient" and _pt_forced():
 		return not cleared.has(i)   # 꼭 고쳐야 하는 환자: 지나가지 못하고 멈춰 선다
+	if stage_cfg.get("errand_pick", false) and tiles[i].has("errand") and not _errand_taken(i):
+		return true   # 마포 장터: 인삼 파는 약재전 앞에서 꼭 멈춰 선다
 	return tiles[i]["type"] in BLOCKERS and not cleared.has(i)
 
 func _play(steps: int, chosen: Button) -> void:
@@ -1425,7 +1427,8 @@ func _play(steps: int, chosen: Button) -> void:
 			nxt = await _choose_way(nx)
 		pos = nxt
 		visited[pos] = true
-		await _pick_errand(pos)
+		if not stage_cfg.get("errand_pick", false):   # 인삼 고르기 맵은 칸에 멈춰 선 뒤에 고른다
+			await _pick_errand(pos)
 		var target := tile_center(pos)
 		_focus(target, true, HOP_TIME + STEP_PAUSE)
 		if follower:
@@ -1466,6 +1469,10 @@ func _play(steps: int, chosen: Button) -> void:
 	if not cleared.has(pos) and ((tiles[pos]["type"] == "patient" and _pt_forced()) or (tiles[pos]["type"] == "talk" and stage_cfg.get("talks_block", false))):
 		turns_left += 1   # 환자·마을 사람 앞에서 멈춰 선 걸음은 시각을 쓰지 않는다
 		_update_hud()
+	if stage_cfg.get("errand_pick", false) and tiles[pos].has("errand") and not _errand_taken(pos):
+		turns_left += 1   # 약재전 앞에서 멈춰 선 걸음도 시각을 쓰지 않는다
+		_update_hud()
+		await _pick_errand(pos)
 	await get_tree().create_timer(0.35).timeout
 	_pick_herb(pos)  # 약초는 그 칸에 딱 멈춰야 얻는다
 	_resolve()
@@ -1511,9 +1518,6 @@ func _pick_errand(i: int) -> void:
 	if not tiles[i].has("errand") or _errand_taken(i):
 		return
 	if stage_cfg.get("errand_pick", false):   # 마포 장터: 진짜 인삼을 골라내야 얻는다
-		if errand_names.is_empty():   # 첫 약재전 앞: 장터 구경 + 윤도결의 뒤꽂이
-			main.dialog_chain(MAPO_MARKET_TALK, func(): ginseng_picked.emit())
-			await ginseng_picked
 		await _ginseng_pick(errand_names.size() + 1, stage_cfg.get("errand", []).size())
 	errand_names.append(str(tiles[i]["errand"]))
 	main.sfx("item")
@@ -2158,21 +2162,6 @@ func _ginseng_pick(n: int, total: int) -> void:
 				result.text = "약재전 주인: \"허허, 눈이 높으시구려! 그걸로 싸 드리리까?\"\n윤도결: \"…" + ("뿌리가 너무 매끈하다. 도라지 아니냐?" if kind == "doraji" else "다리 이음새가 이상하다. 붙인 것 같은데.") + "\" (체력 -3)")
 	await ginseng_picked
 
-const MAPO_MARKET_TALK := [
-	{"who": "", "pic": "", "text": "마포 장터는 뱃사람과 장사꾼들로 북적였다.\n생선 비린내와 소금 냄새 사이로, 어디선가 약재 달이는 냄새가 섞여 났다."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "인삼 파는 약재전이 이 골목에만 다섯이다.\n…가짜도 그만큼 많겠지."},
-	{"who": "{name}", "pic": "hero_adult", "text": "걱정 마세요, 나리.\n허 의원님 약방에서 어릴 때부터 만져 본 게 인삼이에요."},
-	{"who": "", "pic": "", "text": "약재전으로 가는 길목, 장신구를 늘어놓은 방물 좌판 앞에서\n윤도결이 걸음을 멈췄다."},
-	{"who": "방물장수", "pic": "", "text": "나리, 아씨께 하나 골라 드리시구려.\n한양 바닥에서 이만한 꽃 뒤꽂이 보기 어렵소."},
-	{"who": "{name}", "pic": "hero_adult_surprised", "text": "나, 나리? 지금 그럴 때가…"},
-	{"bg": "item_maehwa_pin", "who": "", "pic": "", "text": "윤도결은 대답 없이 분홍 매화가 새겨진 뒤꽂이 하나를 집어 값을 치렀다."},
-	{"bg": "", "who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
-	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다.", "flag": "pin"},
-	{"who": "", "pic": "", "text": "한 걸음 물러나 {name|을} 바라보던 윤도결의 입가에,\n늘 굳게 다물려 있던 그 입가에 아주 엷은 미소가 스쳤다."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "…잘 어울린다."},
-	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
-	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n해 지기 전에 다섯 뿌리를 다 구해야 한다."},
-]
 
 func _ginseng_thanks(n: int) -> Array:
 	var pay := [{"who": "윤도결", "pic": "jongsagwan", "text": "값은 내가 치르겠소."},

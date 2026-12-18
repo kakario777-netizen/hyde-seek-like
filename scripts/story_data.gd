@@ -153,7 +153,7 @@ const CHAPTERS := {
 			{"map": "s10_ferry", "goal": "윤도결과 함께 마포 나루로 가서\n청 상선을 찾아 용뇌를 구하라.", "name": "마포 나루 청 상선", "after": "C10_FERRY", "after_story": true, "ally": "dogyeol",
 				"foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
 			{"map": "s10_ginseng", "goal": "마포 장터 약재전을 돌며 진짜 고려 인삼 다섯 뿌리를 구해\n청 상선으로 돌아와라.", "name": "마포 장터 인삼 구하기", "after": "C10_YONGNOE2", "after_story": true, "ally": "dogyeol",
-				"errand": ["인삼", "인삼", "인삼", "인삼", "인삼"], "errand_pick": true, "no_herbs": true, "foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
+				"errand": ["인삼", "인삼", "인삼", "인삼", "인삼"], "errand_pick": true, "no_herbs": true, "start_lines": "C10_MAPO_START", "foes": {"walpae": "mapo_thug", "pojol": "mapo_thug"}},
 			{"map": "s10_mapo", "goal": "윤도결과 함께\n마포 나루 청 상인 창고까지 가라.", "name": "마포 나루 청 상인 창고", "after": "C10_CURE_GO", "after_story": true, "hero_chibi": "hero_adult",
 				"foes": {"walpae": "mapo_thug", "pojol": "walpae"}, "ally": "dogyeol",
 				"after_battle": {"battle": "jeong_shadow", "pre": "C10_JEONG_PRE", "post": "C10_JEONG_POST"}},
@@ -2802,7 +2802,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
@@ -2947,6 +2947,23 @@ const C10_YONGNOE := [
 	{"who": "", "text": "【목표】\n마포 장터 약재전을 돌며 진짜 고려 인삼 다섯 뿌리를 구해\n청 상선으로 돌아와라."},
 ]
 
+## 마포 장터 맵 첫머리: 장터 구경 + 윤도결의 뒤꽂이
+const C10_MAPO_START := [
+	{"who": "", "pic": "", "text": "마포 장터는 뱃사람과 장사꾼들로 북적였다.\n생선 비린내와 소금 냄새 사이로, 어디선가 약재 달이는 냄새가 섞여 났다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "인삼 파는 약재전이 이 골목에만 다섯이다.\n…가짜도 그만큼 많겠지."},
+	{"who": "{name}", "pic": "hero_adult", "text": "걱정 마세요, 나리.\n허 의원님 약방에서 어릴 때부터 만져 본 게 인삼이에요."},
+	{"who": "", "pic": "", "text": "약재전으로 가는 길목, 장신구를 늘어놓은 방물 좌판 앞에서\n윤도결이 걸음을 멈췄다."},
+	{"who": "방물장수", "pic": "", "text": "나리, 아씨께 하나 골라 드리시구려.\n한양 바닥에서 이만한 꽃 뒤꽂이 보기 어렵소."},
+	{"who": "{name}", "pic": "hero_adult_surprised", "text": "나, 나리? 지금 그럴 때가…"},
+	{"bg": "item_maehwa_pin", "who": "", "pic": "", "text": "윤도결은 대답 없이 분홍 매화가 새겨진 뒤꽂이 하나를 집어 값을 치렀다."},
+	{"bg": "", "who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
+	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다.", "flag": "pin"},
+	{"who": "", "pic": "", "text": "한 걸음 물러나 {name|을} 바라보던 윤도결의 입가에,\n늘 굳게 다물려 있던 그 입가에 아주 엷은 미소가 스쳤다."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…잘 어울린다."},
+	{"who": "{name}", "pic": "hero_adult", "text": "…고마워요, 나리.\n소중히 할게요."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "(헛기침) …가자.\n약재전은 저 골목 끝이다."},
+]
+
 const C10_YONGNOE2 := [
 	{"bg": "ferry", "music": "yakbang_day", "who": "", "text": "{name|이} 내민 인삼 다섯 뿌리를\n상인이 하나하나 이리저리 들여다보았다."},
 	{"who": "약재 상인", "pose": "cheong_merchant", "text": "다섯 뿌리 모두 잔뿌리 끝까지 멀쩡하고, 향이 코를 찌르는구먼.\n…이게 진짜지."},
@@ -3052,7 +3069,10 @@ const C10_JEONG1_PRE := [
 	{"who": "", "text": "정 의관이 검은 환약을 한 움큼 삼켰다.\n관복이 먹물처럼 검게 물들고, 두 눈이 붉게 번뜩였다."},
 	{"who": "정 의관", "pose": "jeong_shadow", "text": "흐흐흐… 온몸에 힘이 넘치는구나. 허가 놈이 거둔 계집아이.\n허가 놈이 남긴 밤을, 내가 이어 주마!"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "물러서라, {name}! 저 기운… 사람의 것이 아니다!"},
-	{"who": "{name}", "pose": "hero_adult_tense", "text": "아니에요, 나리. 저 약은 제가 알아요.\n의원님을 되돌렸던 것처럼, 저 사람도 멈춰 세울 수 있어요."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "아니에요, 나리. 이건 제 싸움이에요.\n의원님이 남긴 약이 저렇게 됐으니, 제 손으로 멈춰야 해요."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "나리는 문 쪽을 지켜 주세요.\n소리가 새어 나가 순라군이라도 몰려오면, 다래 누명도 못 벗겨요."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…알았다. 문은 내가 맡지.\n허나 위험하다 싶으면, 그땐 나도 가만있지 않는다."},
+	{"who": "", "text": "윤도결이 창고 문 앞으로 물러서며 환도를 반쯤 뽑아 들었다."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "(그 웃음… 그날 밤 약방의 검은 사내와 똑같아.)\n…이번엔 도망치지 않아요. 여기서 끝내요!"},
 ]
 
@@ -3065,8 +3085,14 @@ const C10_JEONG1_POST := [
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "(반밖에 안 들어…!\n대비마마 때랑 똑같아. 의원님 약만으로는 안 돼.)"},
 	{"who": "", "text": "그 틈에 정 의관은 떨리는 손으로 소매 속 검은 환약을 한 움큼 털어 넣었다.\n걷히던 연기가 다시 거세게 피어올랐다."},
 	{"who": "정 의관", "pose": "jeong_shadow", "text": "흐흐… 반쪽짜리 약으로 나를 되돌리겠다고? 허가 놈의 약으론 어림없다.\n네가 한 알을 먹이면, 나는 열 알을 삼키면 그만이지!"},
-	{"who": "", "text": "정 의관은 검은 연기를 휘감은 채 창살을 부수고 어둠 속으로 사라졌다.\n윤도결이 뒤쫓았지만, 담장 너머로 그림자조차 남지 않았다."},
-	{"who": "윤도결", "pose": "jongsagwan", "text": "…놓쳤다. 저건 사람의 걸음이 아니군."},
+	{"who": "", "text": "그러나 다음 순간, 정 의관이 가슴을 움켜쥐고 휘청거렸다.\n검은 연기와 옅은 빛이 몸 위에서 번갈아 일렁였다."},
+	{"who": "정 의관", "pose": "jeong_shadow", "text": "크, 크윽… 속이… 뒤틀린다…!\n허가 놈의 약이… 안에서 내 약을 물어뜯고 있어…!"},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "(환심단이 몸 안에 남아서 흑심단과 부딪치고 있어…!)"},
+	{"who": "", "text": "정 의관이 다시 소매를 더듬었지만, 남은 환약은 한 알도 없었다."},
+	{"who": "정 의관", "pose": "jeong_shadow", "text": "…모자라. 더… 더 빚어야 한다…!"},
+	{"who": "", "text": "정 의관은 비틀거리며 창살을 부수고, 검은 연기를 끌며 어둠 속으로 몸을 던졌다.\n문을 지키던 윤도결이 뒤쫓았지만, 담장 너머로 그림자조차 남지 않았다."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…놓쳤다. 그 몸으로 저리 뛰다니, 사람의 걸음이 아니군."},
+	{"who": "{name}", "pose": "hero_adult_tense", "text": "나리, 저 사람 약이 다 떨어졌어요.\n버티려면 어디선가 흑심단을 또 빚어야 할 거예요."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "(용뇌를 더한 환심단이 있어야 해. 그리고 저 사람이 더 삼킬 흑심단을 끊어 내야 해.\n…그래야 끝까지 들어.)"},
 ]
 
