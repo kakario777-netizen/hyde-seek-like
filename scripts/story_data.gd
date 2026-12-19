@@ -8,8 +8,8 @@ class_name StoryData
 # world: true 이면 대동여지도식 큰 지도(board)를 그대로 쓴다
 const CHAPTERS := {
 	1: {"title": "제1장  누명", "goal": "화엄골", "intro": "PROLOGUE", "end": "CHAPTER1_END",
-		"stages": [{"map": "s1_0", "goal": "성 밖 뒷산 약초밭에 올라\n당귀·도라지·익모초를 모두 캐서 약방으로 돌아가라.", "name": "뒷산 약초밭 심부름", "after": "PROLOGUE_B", "after_story": true,
-				"errand": ["당귀", "도라지", "익모초"], "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1,
+		"stages": [{"map": "s1_0", "goal": "성 밖 뒷산에 올라\n허 의원과 가꾸는 산마루 약초밭까지 가라.", "name": "뒷산 약초밭 심부름", "after": "PROLOGUE_B", "after_story": true,
+				"foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1,
 				"talks": [{"who": "나무꾼", "text": "허 의원님네 꼬마 아니냐? 또 산마루 밭에 가는구나.\n오늘은 혼자냐? 해 지기 전에 내려가거라.", "coin": 2},
 					{"who": "산 주인 댁 머슴", "text": "우리 대감마님 산 밭에 가는 길이구먼.\n대감마님이 허 의원님 아니었으면 진작 돌아가셨을 거라고 늘 그러신다오.", "coin": 2},
 					{"who": "약초 캐는 할머니", "text": "아이고, 혼자 왔어? 저 위 당귀가 올해 아주 실하더라.\n이 쑥 한 줌 가져가. 의원님 드려.", "herb": 2}]},
