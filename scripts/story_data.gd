@@ -8,8 +8,11 @@ class_name StoryData
 # world: true 이면 대동여지도식 큰 지도(board)를 그대로 쓴다
 const CHAPTERS := {
 	1: {"title": "제1장  누명", "goal": "화엄골", "intro": "PROLOGUE", "end": "CHAPTER1_END",
-		"stages": [{"map": "s1_0", "goal": "운종가 약재상을 돌며\n당귀·감초·숙지황을 구해 약방으로 돌아가라.", "name": "운종가 약재 심부름", "after": "PROLOGUE_B", "after_story": true,
-				"errand": ["당귀", "감초", "숙지황"], "errand_price": {"당귀": 5, "감초": 3, "숙지황": 5}, "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1},
+		"stages": [{"map": "s1_0", "goal": "성 밖 뒷산 약초밭에 올라\n당귀·도라지·익모초를 모두 캐서 약방으로 돌아가라.", "name": "뒷산 약초밭 심부름", "after": "PROLOGUE_B", "after_story": true,
+				"errand": ["당귀", "도라지", "익모초"], "foes": {"walpae": "walpae", "pojol": "walpae"}, "extra_guards": 1,
+				"talks": [{"who": "나무꾼", "text": "허 의원님네 꼬마 아니냐? 또 산마루 밭에 가는구나.\n오늘은 혼자냐? 해 지기 전에 내려가거라.", "coin": 2},
+					{"who": "산 주인 댁 머슴", "text": "우리 대감마님 산 밭에 가는 길이구먼.\n대감마님이 허 의원님 아니었으면 진작 돌아가셨을 거라고 늘 그러신다오.", "coin": 2},
+					{"who": "약초 캐는 할머니", "text": "아이고, 혼자 왔어? 저 위 당귀가 올해 아주 실하더라.\n이 쑥 한 줌 가져가. 의원님 드려.", "herb": 2}]},
 			{"map": "s1_1", "goal": "다래와 함께 포졸들의 눈을 피해\n운종가를 지나 숭례문까지 가라.", "name": "한양 빠져나가기", "after": "C1_OUT", "after_story": true, "ally": "darae_flee"},
 			{"map": "s1_2", "goal": "뒤쫓는 그림자를 따돌리고\n지리산 화엄골의 백운 노인을 찾아가라.", "name": "화엄골 가는 길", "ally": "darae_flee"}],
 		"goal_text": "안개 낀 계곡 끝, 대숲 속 초당이 보인다.\n지리산 화엄골에 도착했다!", "goal_title": "화엄골", "goal_pic": "", "goal_bg": "byeolchae",
@@ -87,7 +90,7 @@ const CHAPTERS := {
 		"goal_text": "노을 진 골목 끝에 약방 대문이 보인다.\n허 의원의 걸음이 조금씩 느려졌다.", "goal_title": "허 의원 약방", "goal_pic": "", "goal_bg": "yakbang_calm"},
 	6: {"title": "제6장  작별", "goal": "산마루 약초밭", "intro": "CH6F_INTRO", "end": "CH6F_END", "stage_ally": "darae",
 		"stages": [{"map": "s6_r", "rain": true, "wander": true, "goal": "비 내리는 밤길을 걸어라.", "name": "비 내리는 밤길", "after": "C6_RAIN", "after_story": true, "ally": "seohwi", "quiet_ally": true, "foes": {"walpae": "walpae", "pojol": "walpae"}},
-			{"map": "s6_2", "goal": "다래와 함께 북한산에 올라 약초를 가르치며\n산마루 약초밭까지 가라.", "name": "산마루 약초밭으로", "after": "C6_HILL", "after_story": true},
+			{"map": "s6_2", "goal": "다래와 함께 성 밖 뒷산에 올라 약초를 가르치며\n허 의원과 일군 산마루 약초밭까지 가라.", "name": "산마루 약초밭으로", "after": "C6_HILL", "after_story": true},
 			{"map": "s6_p", "hero_chibi": "hero", "goal": "윤도결을 따라 인왕산 숲길을 올라\n그가 아끼는 숨은 계곡까지 가라.", "name": "인왕산 숲길", "ally": "dogyeol", "foes": {"walpae": "walpae", "pojol": "walpae"},
 				"talks": [{"who": "나무꾼", "text": "아이고, 종사관 나리 아니십니까. 오늘은 혼자가 아니시구먼요.\n…두 분 참 잘 어울리십니다, 허허."},
 					{"who": "윤도결", "pic": "jongsagwan_blush", "text": "…걸음이 빠르군. 천천히 가자.\n오늘은 쫓을 사람도 없으니."}]}],
@@ -1722,7 +1725,7 @@ const C6_RAIN := [
 	{"who": "{name}", "pose": "hero_court", "text": "응. 약초 보는 눈은 네가 조선 제일이잖아.\n이제 약 짓는 법까지 배우면, 너는 진짜 의녀가 되는 거야."},
 	{"who": "다래", "pose": "friend", "text": "…해 볼게. 너 없는 동안 궁은 내가 지킬게!"},
 	{"who": "{name}", "pose": "hero_court", "text": "그럼 첫 수업은 산에서 하자.\n약초는 책보다 산에서 배우는 거라고, 의원님이 그러셨거든."},
-	{"who": "", "text": "【목표】\n다래와 함께 북한산에 올라 약초를 가르치며\n산마루 약초밭까지 가라."},
+	{"who": "", "text": "【목표】\n다래와 함께 성 밖 뒷산에 올라 약초를 가르치며\n허 의원과 일군 산마루 약초밭까지 가라."},
 
 ]
 
@@ -1744,7 +1747,12 @@ const C6_HILL := [
 	{"who": "{name}", "pic": "hero", "text": "그건 독미나리야. 당귀랑 꼭 닮았지만 먹으면 큰일 나.\n줄기에 붉은 반점이 있는지 꼭 봐야 해."},
 	{"who": "다래", "pic": "friend_worried", "text": "닮은 게 더 무섭네… 잊지 않을게."},
 	{"who": "", "herb": 4, "text": "(다래가 캔 당귀를 챙겼다: 약초 +4)"},
-	{"who": "", "text": "산마루 양지바른 비탈. 둘은 해가 질 때까지 흙을 일구었다."},
+	{"who": "", "text": "산마루 양지바른 비탈.\n싸리 울타리를 두른 작은 밭이 나타났다."},
+	{"who": "{name}", "pose": "hero", "text": "여기야. 의원님이랑 내가 어릴 때부터 가꾸던 밭.\n산 주인 댁 대감께서 약초 기르는 데 쓰라고 내주신 땅이야."},
+	{"who": "다래", "pose": "friend", "text": "와… 의원님 가시고 나서도\n당귀가 이렇게 올라왔네."},
+	{"who": "", "text": "둘은 해가 질 때까지 밭의 풀을 뽑고,\n빈 이랑에 도라지 씨를 새로 뿌렸다."},
+	{"who": "{name}", "pose": "hero", "text": "다래야. 나 없는 동안, 이 밭 네가 맡아 줄래?"},
+	{"who": "다래", "pose": "friend", "text": "당연하지! 의원님 밭이잖아.\n내가 지킬게."},
 	{"who": "{name}", "pose": "hero", "text": "약초는 해가 잘 드는 데 심고, 물은 흙이 마를 때만 줘.\n뿌리 약초는 삼 년은 기다려야 해. 조급하면 안 돼."},
 	{"who": "다래", "pose": "friend", "text": "삼 년… 그럼 이 도라지가 다 자랄 때쯤엔 너도 돌아와 있겠다."},
 	{"who": "{name}", "pose": "hero", "text": "응. 약속할게."},
@@ -2248,7 +2256,7 @@ const C9_DORAJI_GO := [
 ]
 
 const C9_DORAJI := [
-	{"bg": "mountain", "who": "", "text": "산마루 양지바른 비탈. 삼 년 전 둘이 흙을 일구던 자리에,\n보랏빛 도라지꽃이 바람에 흔들리고 있었다."},
+	{"bg": "mountain", "who": "", "text": "산마루 양지바른 비탈. 삼 년 전 둘이 도라지 씨를 뿌리던 자리에,\n보랏빛 도라지꽃이 바람에 흔들리고 있었다."},
 	{"who": "다래", "pose": "darae_casual", "text": "봐! 나 진짜 물은 흙 마를 때만 줬다?\n네가 그러라고 해서."},
 	{"who": "{name}", "pose": "hero_adult_surprised", "text": "…삼 년 동안, 한 번도 안 빼먹고?"},
 	{"who": "다래", "pose": "darae_casual", "text": "당연하지. 이게 다 자랄 때쯤엔 너도 돌아와 있을 거라고 했잖아.\n…이게 안 자라면 너도 안 올 것 같아서, 괜히 무섭더라."},
@@ -2320,7 +2328,7 @@ const C9_SPAR_POST := [
 ## 약방 다시 열기 → 혼례 → 추억 길
 const C9_SHOP := [
 	{"bg": "yakbang_calm", "who": "", "text": "낮에는 내의원, 해가 지면 북촌 어귀의 옛 약방.\n오래 비어 있던 허 의원의 약방에 다시 불이 켜졌다."},
-	{"who": "", "text": "{name|은} 약장을 닦고, 당귀와 감초와 숙지황을 칸칸이 채웠다.\n열다섯 살 그날, 심부름으로 구해 왔던 바로 그 약재들이었다."},
+	{"who": "", "text": "{name|은} 약장을 닦고, 당귀와 익모초를 칸칸이 채웠다.\n열다섯 살 그날, 뒷산 밭에서 캐 왔던 바로 그 약초들이었다."},
 	{"who": "다래", "pose": "darae_adult", "text": "말려 둔 도라지 가져왔어!\n'삼 년 기다린 칸'은 내가 채운다?"},
 	{"who": "", "text": "서휘가 화란에서 가져온 가죽 왕진 가방을 약장 옆에 걸었다.\n조선의 약장과 화란의 가방이 나란히 놓였다."},
 	{"who": "", "text": "약방 마당 한쪽에는, 카나리아에서 품고 온 용혈수 묘목을 심었다.\n바다 건너 마리아 할머니의 약이 조선 땅에 뿌리를 내렸다."},
@@ -2779,7 +2787,7 @@ const SEA_TALKS_HOME := [
 const TALKS_EXTRA := {
 	6: [
 		{"who": "다래", "pic": "friend", "text": "이건 당귀지? 냄새가 달큰해!\n…맞혔다! 상으로 이건 내가 들고 갈게.", "coin": 2},
-		{"who": "약초꾼", "pic": "yakjae", "text": "의녀님이 산에 다 오시고!\n이 위 산마루는 볕이 좋아 약초밭으로 그만이오.", "herb": 2},
+		{"who": "약초꾼", "pic": "yakjae", "text": "의녀님이 산에 다 오시고!\n이 위 산마루 허 의원님 밭 말이오? 사람 손 없어도 당귀가 실하게 올라왔습디다.", "herb": 2},
 		{"who": "다래", "pic": "friend", "text": "{name|아}, 손 다쳤지? 쑥 짓이겨서 붙여 줄게.\n…봐, 나도 이제 할 줄 알아.", "herb": 2},
 		{"who": "엿장수", "pic": "yeotjangsu", "text": "산 위까지 엿 팔러 왔어요!\n두 의녀님 덕에 오늘 엿판 다 팔았어요. 이건 길삯에 보태세요!", "coin": 3},
 	],
