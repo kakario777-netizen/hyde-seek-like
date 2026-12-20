@@ -2042,7 +2042,7 @@ func _stage_clear() -> void:
 			main.popup(msg, "계속", func():
 				main.dialog_chain(StoryData.lines(sab["pre"]), func():
 					main.start_battle(sab["battle"], func():
-						main.dialog_chain(StoryData.lines(sab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), {"lose_ok": sab.get("lose_ok", false), "comp_done": true})), "", "", data.get("bg", ""), true)
+						main.dialog_chain(StoryData.lines(sab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), {"lose_ok": sab.get("lose_ok", false), "comp_done": true, "retry_here": true})), "", "", data.get("bg", ""), true)
 			return
 		main.popup(msg, "계속", func():
 			main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")), main.end_voyage), "", "", data.get("bg", ""), true)
@@ -2054,7 +2054,7 @@ func _stage_clear() -> void:
 				main.start_battle(ab0["battle"], func():
 					main.dialog_chain(StoryData.lines(ab0["post"]), func():
 						main.board = null
-						main.play_story(StoryData.lines(stage_cfg.get("after", "")), main.next_stage)), {"lose_ok": ab0.get("lose_ok", false), "comp_done": true})), "", "", data.get("bg", ""), true)
+						main.play_story(StoryData.lines(stage_cfg.get("after", "")), main.next_stage)), {"lose_ok": ab0.get("lose_ok", false), "comp_done": true, "retry_here": true})), "", "", data.get("bg", ""), true)
 		return
 	if stage_cfg.get("after_story", false):
 		main.popup(msg, "계속", func():
@@ -2074,18 +2074,18 @@ func _stage_clear() -> void:
 			elif ab.get("after_last", false):   # 끝 칸: 싸우기 전 이야기 → 싸움 → 싸운 뒤 이야기 → 맵 뒤 이야기
 				main.dialog_chain(StoryData.lines(ab["pre"]), func():
 					main.start_battle(ab["battle"], func():
-						main.dialog_chain(StoryData.lines(ab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.next_stage), {"lose_ok": ab.get("lose_ok", false), "comp_done": true}))
+						main.dialog_chain(StoryData.lines(ab["post"]) + StoryData.lines(stage_cfg.get("after", "")), main.next_stage), {"lose_ok": ab.get("lose_ok", false), "comp_done": true, "retry_here": true}))
 			else:
 				main.dialog_chain(StoryData.lines(stage_cfg.get("after", "")) + StoryData.lines(ab["pre"]), func():
 					main.start_battle(ab["battle"], func():
-						main.dialog_chain(StoryData.lines(ab["post"]), main.next_stage), {"lose_ok": ab.get("lose_ok", false), "comp_done": true})), "", "", data.get("bg", ""), true)
+						main.dialog_chain(StoryData.lines(ab["post"]), main.next_stage), {"lose_ok": ab.get("lose_ok", false), "comp_done": true, "retry_here": true})), "", "", data.get("bg", ""), true)
 
 func _reach_goal() -> void:
 	if cfg.has("goal_battle"):
 		main.sfx("alarm")
 		main.dialog_chain(StoryData.lines(cfg.get("goal_pre", "")), func():
 			main.start_battle(cfg["goal_battle"], main.chapter_clear,
-				{"lose_ok": cfg.get("goal_lose_ok", false), "ally": cfg.get("goal_ally", ""), "no_reward": true}))
+				{"lose_ok": cfg.get("goal_lose_ok", false), "ally": cfg.get("goal_ally", ""), "no_reward": true, "retry_here": true}))
 	else:
 		main.popup(cfg.get("goal_text", "목적지에 도착했다!"), "들어간다", main.chapter_clear,
 			cfg.get("goal_title", ""), cfg.get("goal_pic", ""), cfg.get("goal_bg", ""), true)

@@ -630,7 +630,7 @@ func _reach_goal() -> void:
 		main.sfx("alarm")
 		main.dialog_chain(StoryData.lines(cfg.get("goal_pre", "")), func():
 			main.start_battle(cfg["goal_battle"], main.chapter_clear,
-				{"lose_ok": cfg.get("goal_lose_ok", false), "ally": cfg.get("goal_ally", ""), "no_reward": true}))
+				{"lose_ok": cfg.get("goal_lose_ok", false), "ally": cfg.get("goal_ally", ""), "no_reward": true, "retry_here": true}))
 	else:
 		main.popup(cfg.get("goal_text", "목적지에 도착했다!"), "들어간다", main.chapter_clear,
 			cfg.get("goal_title", ""), cfg.get("goal_pic", ""), cfg.get("goal_bg", ""))

@@ -543,8 +543,17 @@ func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 			opts = opts.duplicate(); opts["ally"] = st[stage_idx]["ally"]
 		elif ch_cfg().has("stage_ally"):
 			opts = opts.duplicate(); opts["ally"] = ch_cfg()["stage_ally"]
+	# 맵 끝(도착 칸)의 싸움: 지면 맵 처음이 아니라 그 싸움부터 다시
+	if opts.get("retry_here", false) and not opts.get("lose_ok", false) and not retry_cb.is_valid():
+		var h_eid := enemy_id
+		var h_win := on_win
+		var h_opts := opts
+		retry_cb = func(): start_battle(h_eid, h_win, h_opts)
+		on_win = func():
+			retry_cb = Callable()
+			h_win.call()
 	# 만리길 큰 판에서 진 싸움: 그 칸에서 그 싸움부터 다시
-	if is_world_board() and world_board == null and board is BoardScreen and not retry_cb.is_valid():
+	elif is_world_board() and world_board == null and board is BoardScreen and not retry_cb.is_valid():
 		var r_eid := enemy_id
 		var r_win := on_win
 		var r_opts := opts
