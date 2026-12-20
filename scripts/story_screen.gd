@@ -274,7 +274,7 @@ func _next() -> void:
 	if _is_ill(cur_bg) or line.get("box", "") == "bottom":   # 한 장면 그림 위(또는 배경을 가리지 않게 아래로 지정한 줄): 대화창은 아래에
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
-	elif last_pose == "" and who == "":   # 해설(말하는 사람 없는 줄)은 화면 가운데에 — 말하는 사람이 있으면 그림이 없어도 아래
+	elif last_pose == "":   # 그림이 없는 줄(해설·그림 없는 사람의 대사)은 화면 가운데에 (일러스트 장면만 예외로 아래)
 		box.anchor_top = 0.5; box.anchor_bottom = 0.5
 		# 자동 줄바꿈까지 센 실제 줄 수에 맞춘 높이 (글이 넘쳐 넘김 ▼와 겹치지 않게)
 		var lh: float = text_lbl.get_theme_font("font").get_height(33) + 8.0
