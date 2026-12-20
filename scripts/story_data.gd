@@ -1539,6 +1539,10 @@ const C2_DG_FIGHT := [
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(검문소의 그 종사관…!)"},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "사내아이치곤 손이 참 곱구나.\n패랭이를 벗어 봐라."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(벗으면 끝이야…)\n싫어요! 저흰 약초 팔러 올라온 시골 약초꾼이에요!"},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "약초 팔러 왔다는 녀석들이, 장도 다 파한 야경 시각에\n짐도 없이 골목을 헤맨다라."},
+	{"who": "다래", "pic": "friend_worried", "text": "그, 그게… 장이 늦게 파해서 여관을 못 구했거든요!\n짐은 다 팔아서 없는 거고요!"},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "요즘 도성엔 허 의원 약방 사건 도망자를 찾는 방이 붙었다.\n열댓 살 난 계집아이라더군. …네 또래쯤 되겠지."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "그, 그게 저랑 무슨 상관이에요.\n전 사내아이라고요."},
 	{"who": "다래", "pic": "friend_worried", "text": "마, 맞아요 나리! 얘는 제 사촌 동생이에요!"},
 	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "…말이 많군. 패랭이를 벗기 싫다면,\n힘으로 확인하겠다."},
 ]
