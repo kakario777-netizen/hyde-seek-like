@@ -31,7 +31,7 @@ const CHAPTERS := {
 					{"who": "백성", "text": "쉿, 이 담 밑으로 지나가.\n포졸들은 큰길만 지키고 있으니까."}]},
 			{"map": "s3_d", "goal": "서휘와 함께 포졸들의 눈을 피해\n광통교 아래 새 소굴로 가라.", "name": "새 소굴로", "after": "C3_NEWDEN", "ally": "seohwi", "foes": {"walpae": "pojol", "pojol": "pojol"}},
 			{"map": "s3_k", "goal": "서휘와 함께 청계천 하류 소금 창고로 숨어들어\n흑룡파 두목을 쓰러뜨리고 아이들을 구하라.", "name": "소금 창고의 아이들", "after": "C3_HK2", "ally": "seohwi", "after_battle": {"battle": "heukdu2", "pre": "C3_HK2_PRE", "post": "C3_HK2_POST", "after_last": true}},
-			{"map": "s3_2", "goal": "약 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH"},
+			{"map": "s3_2", "goal": "약재 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH"},
 			{"map": "s3_3", "goal": "서휘가 기다리는\n남산 아래 공터로 가라.", "name": "남산 아래 결투", "after": "C3_GLOOM", "after_battle": {"battle": "seohwi2", "pre": "C3_BOSS", "post": "C3_BOSS_WIN", "after_last": true}},
 			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
 		"goal_text": "광통교 아래 새 소굴.\n마침내 안쪽 방 앞에 다다랐다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
@@ -476,7 +476,7 @@ const C3_TRUTH := [
 	{"who": "", "bg": "alley", "text": "종로 뒷골목.\n머리를 쥐어뜯으며 벽에 머리를 찧는 사내가 있었다."},
 	{"who": "백성", "pic": "addict", "text": "약… 약을 더 다오… 청심보명단…\n머리가… 머리가 깨질 것 같아…!"},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "청심보명단…? 내가 빚은 약이잖아!"},
-	{"who": "", "text": "{alias}의 손에서 약 꾸러미가 툭 떨어졌다."},
+	{"who": "", "text": "{alias}의 손에서 약재 보따리가 툭 떨어졌다."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "내가 만든 약이… 사람을 이렇게 만들었다고…?\n기운이 나는 약인 줄만 알았는데."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "…내 탓이야.\n이름도 모르는 재료를, 남이 준다고 덥석 넣었어.\n의원님은 늘 '약보다 독을 먼저 알아보라'고 하셨는데…"},
 	{"who": "", "text": "그날 밤, {alias|은} 소굴로 돌아가 서휘를 찾았다."},
@@ -2777,9 +2777,9 @@ const C3_HK2 := [
 	{"who": "", "text": "서휘는 멀찍이 서서, 그 모습을 오래도록 바라보았다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…수고했다, 의원.\n아이들은 내가 밤톨이랑 소굴로 데려가마."},
 	{"who": "서휘", "pic": "seohwi", "text": "오늘 밤엔 다들 놀라서 잠을 못 이룰 거다.\n열이 오르는 녀석도 있을 테고."},
-	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 저는 약재전에 들러 약을 지어 갈게요.\n놀란 아이들한텐 마음을 가라앉히는 탕약이 좋아요."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "소굴에 남은 약재가 거의 없어요. 지난번 탕약 달이느라 다 썼거든요.\n약재전에 들러 감초랑 대추를 사 갈게요. 돌아가서 제가 달일게요."},
 	{"who": "서휘", "pic": "seohwi", "text": "종로 큰길엔 포졸이 많다. 뒷골목으로 돌아와라.\n…늦지 마라."},
-	{"who": "", "text": "【목표】\n약 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라."},
+	{"who": "", "text": "【목표】\n약재 보따리를 들고\n종로 뒷골목을 지나 왈패 소굴로 돌아가라."},
 ]
 
 const TALKS := {
