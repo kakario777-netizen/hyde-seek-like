@@ -420,6 +420,9 @@ const C3_DOGYEOL := [
 	{"who": "", "text": "서휘가 지붕 위로 뛰어올라 일부러 횃불 앞을 가로질렀다.\n포졸들이 일제히 서휘를 쫓아 달려갔다."},
 	{"who": "밤톨", "pose": "bamtol_scared", "text": "꼬마 의원, 이쪽이야! 빨리!"},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(…한 번도 안 잡혔다고 해도, 이번엔 포졸이 너무 많아.)\n밤톨, 아이들 부탁해. 난 서휘를 따라갈게!"},
+	{"who": "밤톨", "pose": "bamtol_scared", "text": "뭐? 꼬마 의원, 미쳤어?! 저기 포졸이 몇인데!"},
+	{"who": "{alias}", "pose": "hero_disguise_angry", "text": "서휘가 다치면 고칠 사람이 있어야잖아.\n걱정 마, 금방 데리고 올게!"},
+	{"who": "밤톨", "pose": "bamtol_scared", "text": "…알았어. 애들은 내가 맡을게.\n대신 꼭 형님이랑 같이 와야 해! 약속이야!"},
 	{"who": "", "text": "【목표】\n포졸들을 피해\n서휘가 달아난 골목을 쫓아가라."},
 ]
 
