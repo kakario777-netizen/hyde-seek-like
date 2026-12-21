@@ -66,7 +66,7 @@ func _ready() -> void:
 	if map_seed == 0:
 		map_seed = randi() % 2000000000 + 1
 	_randomize_layout(map_seed)
-	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 말 거는 사람 없이 (보따리장수는 둔다)
+	if stage_cfg.has("place"):   # 실내·잠입 맵: 말 거는 사람 없이 (보따리장수는 둔다)
 		for t in tiles:
 			if t["type"] == "talk":
 				t["type"] = "empty"
@@ -1817,14 +1817,14 @@ func _resolve() -> void:
 				main.popup("길섶에서 약초 주머니를 주웠다!\n곧 약병 하나로 달여 냈다.\n\n(약병 +1)", "챙긴다", func(): _after_land(false), "약초")
 			return
 		"buff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SNEAK_BUFFS if stage_cfg.get("quiet", false) else GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][0] if stage_cfg.has("place") else GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
 		"debuff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SNEAK_DEBUFFS if stage_cfg.get("quiet", false) else GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][1] if stage_cfg.has("place") else GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
 		"trap":
 			comp_say("trap")
 			_clear(pos)
-			var tp: Array = GameData.SNEAK_TRAPS if stage_cfg.get("quiet", false) else GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
-			_apply_event(_deck_ev(_pick_ev(tp) if stage_cfg.get("quiet", false) else main.pick_event(tp))); return
+			var tp: Array = GameData.PLACE_EV[stage_cfg["place"]][2] if stage_cfg.has("place") else GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
+			_apply_event(_deck_ev(_pick_ev(tp) if stage_cfg.has("place") else main.pick_event(tp))); return
 		"rest":
 			_clear(pos); _apply_event(main.rest_event(data.get("bg", ""))); return
 		"shop":
@@ -1891,20 +1891,9 @@ func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
 	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
 
-func _quiet_ok(ev: Dictionary) -> bool:
-	var tx := str(ev["text"])
-	if ev.has("pic") or ev.has("battle") or tx.contains("\""):
-		return false
-	for w in ["나무꾼", "보부상", "장꾼", "할머니"]:
-		if tx.contains(w):
-			return false
-	return true
-
 func _pick_ev(pool: Array) -> Dictionary:
-	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 사람이 나오거나 말하는 일은 빼고
-		var q: Array = pool.filter(_quiet_ok)
-		if not q.is_empty():
-			return q.pick_random()
+	if stage_cfg.has("place"):   # 실내·잠입 맵: 그곳 전용 칸이라 그대로 고른다
+		return pool.pick_random()
 	if not stage_cfg.has("me_name"):
 		return main.pick_event(pool)
 	var ok: Array = pool.filter(func(ev): return not ev.has("pic") and not str(ev["text"]).contains("의원님") and not ev.has("battle"))
