@@ -1354,6 +1354,8 @@ func fig_scale(name: String) -> float:
 	if name.begins_with("dutch_baker"): return 0.84
 	if name.begins_with("dutch_miller"): return 0.8
 	if name == "cheong_merchant": return 0.9   # 가짜 인삼 장수: 팔을 벌린 넓은 자세라 줄임
+	if name == "village_man": return 0.92   # 정려 마을 사내(순이 아버지): 고개 숙인 자세, 다른 어른 키에 맞춤
+	if name == "village_halmeoni": return 0.8   # 정려 마을 할머니: 허리 굽은 할머니
 	if name.begins_with("maria_healer"): return 0.8   # 카나리아 마리아 할머니: 등이 굽은 작은 할머니
 	if name == "yanjing_elder": return 0.82   # 연경 노인: 등이 굽은 할아버지
 	if name == "masked_henchman": return 0.78   # 복면 하수인: 넓게 선 자세라 줄임
