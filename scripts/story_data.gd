@@ -2699,9 +2699,9 @@ const C4_F4 := [
 
 const C3_HK1_PRE := [
 	{"bg": "alley", "who": "", "text": "골목 끝 우물가.\n흑룡파 왈패들이 우는 아이들을 억지로 끌고 가고 있었다."},
-	{"who": "아이", "text": "놔요! 엄마한테 갈 거야!"},
+	{"who": "아이", "pose": "suni_scared", "text": "놔요! 엄마한테 갈 거야!"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "시끄럽다. 너희 같은 골목 꼬맹이들은 일할 데가 따로 있어."},
-	{"who": "아이", "text": "흑… 엄마… 무서워…"},
+	{"who": "아이", "pose": "suni_scared", "text": "흑… 엄마… 무서워…"},
 	{"who": "서휘", "pic": "seohwi", "text": "의원, 함부로 나서지 마라.\n흑룡파 놈들은 철퇴를 휘두르고, 두목은 쇠사슬까지 쓴다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그래도 저대로 보고만 있을 순 없어요!"},
 	{"who": "서휘", "pic": "seohwi", "text": "…알았다. 내 뒤에 바짝 붙어라."},
