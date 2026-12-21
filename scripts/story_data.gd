@@ -33,7 +33,7 @@ const CHAPTERS := {
 			{"map": "s3_k", "goal": "서휘와 함께 청계천 하류 소금 창고로 숨어들어\n흑룡파 두목을 쓰러뜨리고 아이들을 구하라.", "name": "소금 창고의 아이들", "after": "C3_HK2", "ally": "seohwi", "after_battle": {"battle": "heukdu2", "pre": "C3_HK2_PRE", "post": "C3_HK2_POST", "after_last": true}},
 			{"map": "s3_2", "goal": "종로 뒷골목 약재전에서\n감초와 대추를 사서 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH", "errand": ["감초", "대추"], "errand_price": {"감초": 5, "대추": 3}, "errand_stop": true},
 			{"map": "s3_3", "goal": "서휘가 기다리는\n남산 아래 공터로 가라.", "name": "남산 아래 결투", "after": "C3_GLOOM", "after_battle": {"battle": "seohwi2", "pre": "C3_BOSS", "post": "C3_BOSS_WIN", "after_last": true}},
-			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
+			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "quiet": true, "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
 		"goal_text": "광통교 아래 새 소굴.\n마침내 안쪽 방 앞에 다다랐다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
 	4: {"title": "제4장  대대장", "goal": "천수각", "intro": "CH4_INTRO", "end": "CH4_END",
 		"stages": [{"map": "s4_0", "goal": "서휘와 함께 성 밖 병든 마을을 돌며\n앓는 이들을 살펴라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "성 밖 병든 마을", "after": "C4_PLAGUE", "ally": "seohwi"},

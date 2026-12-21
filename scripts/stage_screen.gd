@@ -66,6 +66,10 @@ func _ready() -> void:
 	if map_seed == 0:
 		map_seed = randi() % 2000000000 + 1
 	_randomize_layout(map_seed)
+	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 말 거는 사람·보따리장수 없이
+		for t in tiles:
+			if t["type"] in ["talk", "shop"]:   # 보따리장수도 없이
+				t["type"] = "empty"
 	for t in tiles:
 		if t.get("herb", false):
 			herbs_total += 1
@@ -1818,7 +1822,9 @@ func _resolve() -> void:
 			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
 		"trap":
 			comp_say("trap")
-			_clear(pos); _apply_event(_deck_ev(main.pick_event(GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)))); return
+			_clear(pos)
+			var tp: Array = GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
+			_apply_event(_deck_ev(_pick_ev(tp) if stage_cfg.get("quiet", false) else main.pick_event(tp))); return
 		"rest":
 			_clear(pos); _apply_event(main.rest_event(data.get("bg", ""))); return
 		"shop":
@@ -1885,7 +1891,20 @@ func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
 	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
 
+func _quiet_ok(ev: Dictionary) -> bool:
+	var tx := str(ev["text"])
+	if ev.has("pic") or ev.has("battle") or tx.contains("\""):
+		return false
+	for w in ["나무꾼", "보부상", "장꾼", "할머니"]:
+		if tx.contains(w):
+			return false
+	return true
+
 func _pick_ev(pool: Array) -> Dictionary:
+	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 사람이 나오거나 말하는 일은 빼고
+		var q: Array = pool.filter(_quiet_ok)
+		if not q.is_empty():
+			return q.pick_random()
 	if not stage_cfg.has("me_name"):
 		return main.pick_event(pool)
 	var ok: Array = pool.filter(func(ev): return not ev.has("pic") and not str(ev["text"]).contains("의원님") and not ev.has("battle"))
