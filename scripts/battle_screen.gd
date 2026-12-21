@@ -66,6 +66,10 @@ func _ready() -> void:
 		var tier := 0 if main.chapter <= 4 else (1 if main.chapter <= 6 else 2)
 		hk *= [1.0, 1.15, 1.30][tier]
 		dk *= [1.0, 1.12, 1.22][tier]
+		# 2장부터 보스는 한 판에 약병 2~3개는 쓰도록 더 단단하고 아프게 (1장 화엄골 검은 사내는 그대로)
+		if main.chapter >= 2 and not enemy_id in ["seohwi", "darae"]:
+			hk *= 1.3
+			dk *= 1.25
 	if enemy_id != "darae":
 		enemy["hp"] = int(round(enemy["hp"] * hk))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
