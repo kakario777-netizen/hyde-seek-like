@@ -66,9 +66,9 @@ func _ready() -> void:
 	if map_seed == 0:
 		map_seed = randi() % 2000000000 + 1
 	_randomize_layout(map_seed)
-	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 말 거는 사람·보따리장수 없이
+	if stage_cfg.get("quiet", false):   # 몰래 숨어드는 맵: 말 거는 사람 없이 (보따리장수는 둔다)
 		for t in tiles:
-			if t["type"] in ["talk", "shop"]:   # 보따리장수도 없이
+			if t["type"] == "talk":
 				t["type"] = "empty"
 	for t in tiles:
 		if t.get("herb", false):
@@ -1817,13 +1817,13 @@ func _resolve() -> void:
 				main.popup("길섶에서 약초 주머니를 주웠다!\n곧 약병 하나로 달여 냈다.\n\n(약병 +1)", "챙긴다", func(): _after_land(false), "약초")
 			return
 		"buff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SNEAK_BUFFS if stage_cfg.get("quiet", false) else GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
 		"debuff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.SNEAK_DEBUFFS if stage_cfg.get("quiet", false) else GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
 		"trap":
 			comp_say("trap")
 			_clear(pos)
-			var tp: Array = GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
+			var tp: Array = GameData.SNEAK_TRAPS if stage_cfg.get("quiet", false) else GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
 			_apply_event(_deck_ev(_pick_ev(tp) if stage_cfg.get("quiet", false) else main.pick_event(tp))); return
 		"rest":
 			_clear(pos); _apply_event(main.rest_event(data.get("bg", ""))); return
