@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl0ag4j1yib7v"
-path="res://.godot/imported/maknae_reunion.png-fb251685730f2743cbd85395293754c6.ctex"
+uid="uid://d3eeut7sksscm"
+path="res://.godot/imported/suni_relief.png-ef7da4967565bd336ecd426fb9bef624.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/chars/maknae_reunion.png"
-dest_files=["res://.godot/imported/maknae_reunion.png-fb251685730f2743cbd85395293754c6.ctex"]
+source_file="res://assets/chars/suni_relief.png"
+dest_files=["res://.godot/imported/suni_relief.png-ef7da4967565bd336ecd426fb9bef624.ctex"]
 
 [params]
 
