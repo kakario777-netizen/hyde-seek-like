@@ -1396,7 +1396,7 @@ func _blocks(i: int) -> bool:
 		return not cleared.has(i)   # 왕진 맵: 마을 사람 앞에서 꼭 멈춰 선다
 	if tiles[i]["type"] == "patient" and _pt_forced():
 		return not cleared.has(i)   # 꼭 고쳐야 하는 환자: 지나가지 못하고 멈춰 선다
-	if stage_cfg.get("errand_pick", false) and tiles[i].has("errand") and not _errand_taken(i):
+	if _errand_stops() and tiles[i].has("errand") and not _errand_taken(i):
 		return true   # 마포 장터: 인삼 파는 약재전 앞에서 꼭 멈춰 선다
 	return tiles[i]["type"] in BLOCKERS and not cleared.has(i)
 
@@ -1427,7 +1427,7 @@ func _play(steps: int, chosen: Button) -> void:
 			nxt = await _choose_way(nx)
 		pos = nxt
 		visited[pos] = true
-		if not stage_cfg.get("errand_pick", false):   # 인삼 고르기 맵은 칸에 멈춰 선 뒤에 고른다
+		if not _errand_stops():   # 인삼 고르기·약재전에서 사는 맵은 칸에 멈춰 선 뒤에 고른다
 			await _pick_errand(pos)
 		var target := tile_center(pos)
 		_focus(target, true, HOP_TIME + STEP_PAUSE)
@@ -1469,7 +1469,7 @@ func _play(steps: int, chosen: Button) -> void:
 	if not cleared.has(pos) and ((tiles[pos]["type"] == "patient" and _pt_forced()) or (tiles[pos]["type"] == "talk" and stage_cfg.get("talks_block", false))):
 		turns_left += 1   # 환자·마을 사람 앞에서 멈춰 선 걸음은 시각을 쓰지 않는다
 		_update_hud()
-	if stage_cfg.get("errand_pick", false) and tiles[pos].has("errand") and not _errand_taken(pos):
+	if _errand_stops() and tiles[pos].has("errand") and not _errand_taken(pos):
 		turns_left += 1   # 약재전 앞에서 멈춰 선 걸음도 시각을 쓰지 않는다
 		_update_hud()
 		await _pick_errand(pos)
@@ -1513,6 +1513,9 @@ func _errand_taken(i: int) -> bool:
 		if tiles[j].has("errand") and str(tiles[j]["errand"]) == nm:
 			before += 1
 	return errand_names.count(nm) > before
+
+func _errand_stops() -> bool:   # 심부름 칸에서 꼭 멈춰 서는 맵 (인삼 고르기·약재전에서 값 치르기)
+	return stage_cfg.get("errand_pick", false) or stage_cfg.get("errand_stop", false)
 
 func _pick_errand(i: int) -> void:
 	if not tiles[i].has("errand") or _errand_taken(i):

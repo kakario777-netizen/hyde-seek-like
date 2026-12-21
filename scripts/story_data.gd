@@ -23,8 +23,8 @@ const CHAPTERS := {
 		"goal_pre": "CH2_GOAL", "goal_battle": "seohwi"},
 	3: {"title": "제3장  왈패 소굴", "goal": "왈패 소굴", "intro": "CH3_INTRO", "end": "CH3_END",
 		"stages": [{"map": "s3_0", "goal": "서휘와 함께 흑룡파 왈패들을 몰아내고\n다친 아이들을 데리고 소굴로 돌아와라.", "name": "서휘와 흑룡파 몰아내기", "after": "C3_HEUK_ORDER", "ally": "seohwi"},
-			{"map": "s3_h", "goal": "인삼·황기·감초를 구해\n왈패 소굴로 돌아와라.", "name": "자양강장 약재 찾기", "after": "C3_BREW", "errand": ["인삼", "황기", "감초"]},
-			{"map": "s3_1", "goal": "청계천을 돌며 약재를 더 모아\n왈패 소굴로 돌아와라.", "name": "청계천 약재 심부름", "after": "C3_DOGYEOL"},
+			{"map": "s3_h", "goal": "도성 밖 뒷산에 올라\n허 의원과 가꾸던 산마루 약초밭까지 가라.", "name": "자양강장 약재 찾기", "after": "C3_FIELD_BREW"},
+			{"map": "s3_1", "goal": "청계천 약재전을 돌며\n황기·당귀·대추를 사서 왈패 소굴로 돌아와라.", "name": "청계천 약재 심부름", "after": "C3_DOGYEOL", "errand": ["황기", "당귀", "대추"], "errand_price": {"황기": 5, "당귀": 5, "대추": 3}, "errand_stop": true},
 			{"map": "s3_c", "goal": "포졸들을 피해\n서휘가 달아난 골목을 쫓아가라.", "name": "서휘를 쫓아서", "after": "C3_CHASE", "foes": {"walpae": "pojol", "pojol": "pojol"},
 				"talks": [{"who": "지게꾼", "pic": "jigekkun_concern", "text": "방금 금발 사내가 지붕으로 넘어갔소.\n저쪽 수표교 쪽이오. 꼬마도 얼른 숨어!"},
 					{"who": "엿장수", "pic": "yeotjangsu_worried", "text": "포졸들이 수표교를 에워싸고 있어.\n…저 금발 청년, 우리 골목 아이들 엿값 대 주던 사람인데."},
@@ -206,6 +206,7 @@ static func lines(key: String) -> Array:
 		"C9_DORAJI_RET": return C9_DORAJI + C9_PODO.slice(11) + C9_SHOP + C10_LETTER
 		"C9_SHOP_WED": return C9_SHOP + C10_WED
 		"C3_HEUK_ORDER": return C3_HEUK + C3_ORDER
+		"C3_FIELD_BREW": return C3_FIELD + C3_BREW
 		"C4_F2X": return C4_F2 + C4_F4
 		"C10_SHOP_LETTER": return C9_SHOP + C10_LETTER
 		"C10_ISLE": return C10_EXILE + C10_BACK
@@ -350,9 +351,21 @@ const CH3_INTRO := [
 	{"who": "", "text": "【목표】\n서휘와 함께 흑룡파 왈패들을 몰아내고\n다친 아이들을 데리고 소굴로 돌아와라."},
 ]
 
+## 허 의원과 가꾸던 산마루 약초밭에서 황기·당귀를 캔다 (허 의원은 아직 살아 있음)
+const C3_FIELD := [
+	{"bg": "mountain", "who": "", "text": "도성 밖 나지막한 뒷산, 볕 잘 드는 산마루 비탈.\n싸리 울타리를 두른 작은 밭. 허 의원과 함께 가꾸던 약초밭이었다."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(여기 오는 것도 오랜만이야.\n의원님이랑 함께 오던 때가 까마득하게 느껴져.)"},
+	{"who": "", "text": "돌보는 손이 끊긴 밭에는 잡초가 무성했지만,\n그 사이로 황기 줄기가 무릎께까지 자라 있었다."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(황기는 뿌리가 곧고 단단한 걸로.\n캘 땐 잔뿌리 하나 다치지 않게… 의원님이 늘 그러셨지.)"},
+	{"who": "", "text": "{alias|은} 허 의원에게 배운 대로 흙을 살살 헤쳐,\n황기와 당귀를 캐어 바구니에 담았다."},
+	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(의원님은 지금 어디 계실까.\n그 검은 갓을 쓰고, 오늘 밤도 어딘가를 헤매고 계신 걸까…)"},
+	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(…울면 안 돼. 해독약을 찾아서, 의원님을 꼭 되돌려 놓을 거야.)"},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(그날이 오면, 의원님이랑 같이 이 밭에 다시 올 거야.)"},
+]
+
 ## 약재를 구해 왔지만 약이 잘 안 된다 → 삿갓 노인의 재료 → 청심보명단 완성
 const C3_BREW := [
-	{"bg": "den", "who": "", "text": "소굴 구석, 약탕관 앞.\n{alias|은} 밤낮으로 인삼과 황기, 감초를 달이고 빻고 환으로 빚었다."},
+	{"bg": "den", "who": "", "text": "소굴 구석, 약탕관 앞.\n{alias|은} 밤낮으로 황기와 당귀, 대추를 달이고 빻고 환으로 빚었다."},
 	{"who": "밤톨", "pose": "bamtol", "text": "꼬마 의원, 이거… 쓰기만 하고 아무렇지도 않은데?\n기운이 나긴커녕 졸리기만 하다."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(배합이 틀렸나… 달이는 시간이 모자랐나.\n의원님이라면 금방 아셨을 텐데. 나는 아무것도 몰라…)"},
 	{"who": "", "text": "그날 밤, 소굴 안쪽 방에서 또다시 서휘를 부르는 낮은 목소리가 들려왔다."},
@@ -377,10 +390,12 @@ const C3_BREW := [
 	{"who": "짐꾼", "pose": "addict_well", "text": "꼬마 의원님이시오? 그 금빛 환약 좀 더 주시오.\n엽전은 넉넉히 내리다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(내가 만든 약을 이렇게 많은 사람이 기다리다니…)"},
 	{"who": "서휘", "pose": "seohwi", "text": "약재는 얼마나 남았나."},
-	{"who": "{alias}", "pose": "hero_disguise", "text": "인삼이랑 황기는 벌써 바닥났어요.\n붉은 씨앗도 조금밖에 안 남았고요."},
-	{"who": "서휘", "pose": "seohwi", "text": "씨앗은 내가 구해 오마. 넌 나머지 약재만 모아라.\n청계천 쪽 약재전이 값이 싸다."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "황기랑 당귀는 벌써 바닥났어요.\n붉은 씨앗도 조금밖에 안 남았고요."},
+	{"who": "서휘", "pose": "seohwi", "text": "씨앗은 내가 구해 오마. 넌 나머지 약재만 사 와라.\n청계천 쪽 약재전이 값이 싸다."},
+	{"who": "서휘", "pose": "seohwi", "text": "자, 약값이다. 황기·당귀·대추면 이걸로 넉넉할 거다."},
+	{"who": "", "text": "(서휘에게서 약값으로 엽전 15냥을 받았다)", "coin": 15},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "네, 다녀올게요!\n(…그런데 저 짐꾼 아저씨, 어제도 받아 가지 않았나?)"},
-	{"who": "", "text": "【목표】\n청심보명단을 찾는 사람이 늘었다.\n청계천을 돌며 약재를 더 모아 왈패 소굴로 돌아와라."},
+	{"who": "", "text": "【목표】\n청심보명단을 찾는 사람이 늘었다.\n청계천 약재전을 돌며 황기·당귀·대추를 사서 왈패 소굴로 돌아와라."},
 ]
 
 const C3_DOGYEOL := [
@@ -465,7 +480,7 @@ const C3_TRUTH := [
 	{"who": "서휘", "pic": "seohwi", "text": "하지만 이 약값으로 내가 거둔 아이들이 겨울을 난다.\n그 어른께 직접 여쭤볼 때까지만… 며칠만 더 빚어 다오."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "싫어요. 차라리 절 때려요."},
 	{"who": "서휘", "pic": "seohwi", "text": "…그 눈빛. 정말 싫군.\n오늘은 넘어가지. 하지만 약은 내일도 나간다. 아이들 밥줄이니까."},
-	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…그래도 빚어야 한다면, 붉은 씨앗은 빼자. 감초만 넣는 거야.)"},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…그래도 빚어야 한다면, 붉은 씨앗은 빼자. 황기랑 당귀만 넣는 거야.)"},
 	{"who": "", "text": "다음 날도, 그다음 날도 사람들은 청심보명단을 사러 줄을 섰다."},
 	{"bg": "den_inner", "who": "", "text": "그 무렵, 소굴 안쪽 방.\n서휘가 백운을 찾아갔다."},
 	{"who": "서휘", "pose": "seohwi", "text": "어르신. 청심보명단 말입니다.\n먹은 자들이 약을 끊지 못하고 미쳐 간다는 말이 돕니다."},
@@ -2446,8 +2461,9 @@ const C3_ORDER := [
 	{"who": "서휘", "pose": "seohwi", "text": "우리 청안파 위의 어른이다. 얼굴은 나도 제대로 본 적 없지."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "…처방은요? 무슨 약재를 얼마나 넣는지 알려 주셔야…"},
 	{"who": "서휘", "pose": "seohwi", "text": "처방 같은 건 없다. 의원이라며?\n그 어른이 꼭 네 손으로 빚어야 한다더군. 약재도 직접 구해 오고."},
-	{"who": "{alias}", "pose": "hero_disguise", "text": "(기운을 북돋는 약이라면… 인삼, 황기, 감초.\n의원님 어깨 너머로 본 것만으로 될까…)"},
-	{"who": "", "text": "【목표】\n도성 밖 산기슭을 돌며\n인삼·황기·감초를 모두 구해 소굴로 돌아와라."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(기운을 북돋는 약이라면… 황기, 당귀, 대추.\n의원님 어깨 너머로 본 것만으로 될까…)"},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(황기랑 당귀는… 의원님이랑 가꾸던 그 밭에 있을 거야.)"},
+	{"who": "", "text": "【목표】\n도성 밖 뒷산에 올라\n허 의원과 가꾸던 산마루 약초밭까지 가라."},
 ]
 
 const C7_SICK := [
