@@ -1677,7 +1677,7 @@ func _pick_herb(i: int) -> void:
 	tw.tween_property(h, "modulate:a", 0.0, 0.4)
 	_update_hud()
 
-const WHO_PIC := {"약재 상인": "yakjae", "엿장수": "yeotjangsu", "주막 주모": "jumo", "주모": "jumo", "물장수": "jigekkun", "지게꾼": "jigekkun",
+const WHO_PIC := {"약재 상인": "yakjae", "엿장수": "yeotjangsu", "주막 주모": "jumo", "주모": "jumo", "물장수": "jigekkun", "지게꾼": "jigekkun", "약초 캐는 할머니": "village_halmeoni",
 	"포졸": "pojol", "백성": "addict", "다래": "friend", "순라꾼": "sunra", "청나라 약재상": "yakjae", "항구 주모": "jumo", "나무꾼": "jigekkun"}
 
 ## 이 칸에서 만날 사람 (칸마다 정해져 있어 맵에 미리 보인다)
