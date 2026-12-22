@@ -285,7 +285,7 @@ const C4_PLAGUE := [
 ]
 
 const C4_RAINY := [
-	{"bg": "mountain", "music": "night", "rain": true, "who": "", "text": "약초 바구니가 가득 찼을 무렵, 하늘이 시커멓게 내려앉았다.\n장마가 시작된 것이다."},
+	{"bg": "mountain_cloudy", "music": "night", "rain": true, "who": "", "text": "약초 바구니가 가득 찼을 무렵, 하늘이 시커멓게 내려앉았다.\n장마가 시작된 것이다."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "(큰비가 오겠어…! 다리 밑 아이들, 물이 불기 전에 옮겨야 할 텐데.\n서휘가 먼저 움직였겠지만… 서둘러 돌아가야 해.)"},
 ]
 
