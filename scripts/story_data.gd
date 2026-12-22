@@ -45,9 +45,9 @@ const CHAPTERS := {
 				"after_battle": {"battle": "seohwi3", "pre": "C4_GATE_PRE", "post": "C4_GATE_POST"}},
 			{"map": "s4_f1", "place": "castle", "goal": "수레바퀴 자국을 따라\n1층 복도 끝까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 복도", "after": "C4_F1", "ally": "seohwi", "start_lines": "C4_F1_START",
 				"after_battle": {"battle": "gatekeeper", "pre": "C4_F1_PRE", "post": "C4_F1_POST", "after_last": true}},
-			{"map": "s4_f3", "place": "castle", "goal": "쓴 약 냄새를 따라\n2층 복도 끝 공방까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 복도", "after": "C4_F3", "ally": "seohwi",
+			{"map": "s4_f3", "place": "castle", "goal": "기침 소리가 들려오는\n2층 복도 끝 방까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 복도", "after": "C4_F3", "ally": "seohwi", "start_lines": "C4_F3_START",
 				"after_battle": {"battle": "mob_boss", "pre": "C4_F3_PRE", "post": "C4_F3_POST", "after_last": true}},
-			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 회랑을 지나\n위층 계단까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 회랑", "after": "C4_F2X", "ally": "seohwi",
+			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 복도를 지나\n위층 계단까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 낀 복도", "after": "C4_F2X", "ally": "seohwi",
 				"after_battle": {"battle": "heukdu", "pre": "C4_F2_PRE", "post": "C4_F2_POST", "after_last": true}},
 			{"map": "s4_f5", "place": "castle", "goal": "4층 복도를 지나 천수각에서\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각 가는 복도", "ally": "seohwi", "ally2_chibi": "friend"}],
 		"goal_pre": "CH4_GOAL", "goal_battle": "baegun", "goal_ally": "seohwi",
@@ -736,7 +736,7 @@ const CH4_END := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…역시 여기 있었군, {name}.\n화엄골 사람들이 성으로 끌려간다는 소문을 듣고 쫓아왔다."},
 	{"who": "{name}", "pic": "hero_disguise_surprised", "text": "종사관 나리…!"},
 	{"who": "", "text": "윤도결과 포졸들이 노인을 오랏줄로 묶었다."},
-	{"who": "", "text": "회랑에 쓰러져 있던 흑룡파 두목도 포졸들 손에 오랏줄로 묶여 끌려 나왔다."},
+	{"who": "", "text": "3층 복도에 쓰러져 있던 흑룡파 두목도 포졸들 손에 오랏줄로 묶여 끌려 나왔다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "청심보명단을 퍼뜨린 노인, 아이들을 잡아다 판 흑룡파 두목.\n…오늘 한꺼번에 포도청으로 간다."},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "…대대장이 준 붉은 씨앗, 수상한 줄 알면서도 이 아이에게 건넨 게 나다.\n아이들 끼니에 눈이 멀어 끝까지 캐묻지 않았지. 나도 데려가라."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "알고 있었다. 네가 청안파 서휘라는 것쯤은.\n…하지만 잡을 놈은 따로 있었지. 오늘 네가 그놈을 잡았다."},
@@ -2672,13 +2672,13 @@ const C4_F1 := [
 ]
 
 const C4_F2_PRE := [
-	{"bg": "corridor_fog", "who": "", "text": "독안개가 깔린 회랑 끝, 위층 계단 앞.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
+	{"bg": "corridor_fog", "who": "", "text": "독안개가 깔린 복도 끝, 위층 계단 앞.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "기다렸다, 청안파. 골목에서 한 번, 소금 창고에서 한 번…\n세 번째는 없다. 백 노인 어르신이 네 목에 은 백 냥을 거셨거든."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "은 백 냥이라. 그것도 청심보명단 팔아 번 돈이겠군.\n…흑룡파도 결국 그 노인 밑에서 꼬리를 흔들고 있었나."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "꼬리? 우린 값을 받고 일하는 장사치다.\n거둬 먹여 준 노인한테 등 돌리고 도망친 건 너 아니냐, 푸른 눈."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아래층 공방 사람들 봤어요?\n저 독 때문에 사람들이 미쳐 가고 있다고요!"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "약쟁이가 미치든 말든 내 알 바냐.\n노인네가 은을 주면 지키고, 안 주면 떠나면 그만이다."},
-	{"who": "흑룡파 두목", "pic": "heukdu", "text": "이번엔 회랑 가득 독안개까지 깔아 뒀다.\n숨 한 번 잘못 쉬면 그걸로 끝이야."},
+	{"who": "흑룡파 두목", "pic": "heukdu", "text": "위로 가는 길은 이 복도 하나뿐이다. 그래서 독안개를 가득 깔아 두고 기다렸지.\n숨 한 번 잘못 쉬면 그걸로 끝이야."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "서휘, 이거요! 박하 적신 천이에요.\n코랑 입을 가려요!"},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…이걸 위해 밤을 샌 거였군.\n그래도 숨은 짧게. 오래 끌지 말자."},
 ]
@@ -2689,7 +2689,7 @@ const C4_F2_POST := [
 	{"who": "서휘", "pic": "seohwi", "text": "은 백 냥에 목숨까지 걸 셈이었나."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "…흥… 하나만… 알려 주지…\n그 위… 천수각엔… 노인네가… 직접… 버티고 있다…"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "…우리처럼… 돈으로 움직이는 놈이… 아니야…"},
-	{"who": "", "text": "말을 마친 흑룡파 두목은 쇠사슬을 놓치며 회랑 바닥에 털썩 쓰러졌다."},
+	{"who": "", "text": "말을 마친 흑룡파 두목은 쇠사슬을 놓치며 복도 바닥에 털썩 쓰러졌다."},
 ]
 
 const C4_F2 := [
@@ -2698,8 +2698,16 @@ const C4_F2 := [
 	{"who": "서휘", "pic": "seohwi", "text": "괜찮다. 오히려 속이 시원해.\n이제 누구를 쳐야 할지 분명해졌으니까."},
 ]
 
+const C4_F3_START := [
+	{"bg": "corridor", "who": "", "text": "2층 복도에 올라서자, 쓴 약 냄새가 코를 찔렀다.\n복도 끝 방에서 쿨럭이는 기침 소리와 앓는 소리가 새어 나왔다."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 들었어요? 사람 소리예요.\n…한두 명이 아니에요. 붙잡힌 사람들인가 봐요."},
+	{"who": "서휘", "pic": "seohwi", "text": "우린 위로 올라가야 한다.\n노인네가 눈치채기 전에."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "앓는 사람을 두고 그냥 지나칠 순 없어요.\n이럴 때 쓰려고 해독환이랑 탕약을 챙겨 왔잖아요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…하. 그럴 줄 알았다.\n가자. 문은 내가 먼저 연다."},
+]
+
 const C4_F3_PRE := [
-	{"bg": "castle_workshop", "who": "", "text": "복도 끝 문을 열자, 쓴 약 냄새가 확 끼쳐 왔다. 약을 만드는 공방이었다.\n눈이 풀린 일꾼들이 비틀거리며 다가왔다."},
+	{"bg": "castle_workshop", "who": "", "text": "서휘가 문을 열자, 뜨거운 약 김이 확 끼쳐 왔다. 약을 만드는 공방이었다.\n눈이 풀린 일꾼들이 비틀거리며 다가왔다."},
 	{"who": "중독된 일꾼", "pic": "addict", "text": "약… 약을 더… 노인 어르신이… 일하면 약을 준다고…"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(청심보명단… 내가 빚었던 그 약에 이 사람들이…)"},
 	{"who": "중독된 일꾼", "pic": "addict", "text": "비켜… 비켜라… 약을 받아야 해…!\n방해하면… 가만 안 둬…!"},
@@ -2724,6 +2732,8 @@ const C4_F3 := [
 	{"who": "마을 노인", "text": "고맙소, 젊은 의원…\n백 노인이 저리 변하기 전엔, 이 골짜기 사람들을 공짜로 고쳐 주던 분이었는데…"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(…약보다 독을 먼저 알아보라던 할아버지. 그 가르침은 진짜였는데…)"},
 	{"who": "", "coin": 12, "text": "(풀려난 사람들이 엽전을 건넸다: 엽전 +12냥)"},
+	{"who": "마을 노인", "text": "위로 가려거든 이 방 옆 계단으로 올라가시오.\n허나 조심하오. 어젯밤부터 3층에 독한 연기를 피워 대더이다."},
+	{"who": "서휘", "pic": "seohwi", "text": "…독안개로군. 박하 천을 꺼내 둬라."},
 ]
 
 const C4_F5_PRE := [
@@ -2913,7 +2923,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C4_F3_START": C4_F3_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
