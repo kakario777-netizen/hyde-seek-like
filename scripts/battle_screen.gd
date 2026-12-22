@@ -96,7 +96,7 @@ func _ready() -> void:
 	# 백운의 성 안에서 싸울 때는 그 층 배경(성 안) 그대로
 	if main.board != null and is_instance_valid(main.board) and "data" in main.board and main.board.data is Dictionary:
 		var sbg: String = main.board.data.get("bg", "")
-		if sbg in ["vault", "corridor", "cheonsugak", "podocheong"] and not (bgname in ["vault", "corridor", "cheonsugak"]):
+		if sbg in ["vault", "corridor", "corridor_fog", "castle_workshop", "cheonsugak", "podocheong"] and not (bgname in ["vault", "corridor", "corridor_fog", "castle_workshop", "cheonsugak"]):
 			bgname = sbg
 		elif sbg != "" and (not enemy.get("boss", false) or not BATTLE_BG.has(enemy_id)):   # 장소가 정해지지 않은 보스(삿갓 노인 등)도 맵 배경에서
 			# 일반 적은 지금 걷고 있는 맵의 배경에서 싸운다 (보스는 정해 둔 장소 그대로)

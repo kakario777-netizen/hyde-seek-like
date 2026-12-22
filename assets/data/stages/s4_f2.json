@@ -2,7 +2,7 @@
  "id": "s4_f2",
  "name": "백운의 성 3층 · 독안개 회랑",
  "tile": "cave",
- "bg": "corridor",
+ "bg": "corridor_fog",
  "turns": 20,
  "tiles": [
   {
