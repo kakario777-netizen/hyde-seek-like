@@ -1697,7 +1697,7 @@ const C4_MASK2 := [
 ]
 
 const C4_MASK2_FLEE := [
-	{"who": "", "text": "삿갓이 반쯤 찢겨 나갔다.\n노인은 얼굴을 가린 채 한 걸음 물러섰다."},
+	{"bg": "jiri_foothill", "who": "", "text": "삿갓이 반쯤 찢겨 나갔다.\n노인은 얼굴을 가린 채 한 걸음 물러섰다."},
 	{"who": "백운", "pic": "baegun_boss", "text": "…허가 놈 제자답구나.\n이 골짜기에 발을 들이면, 살아서는 못 나간다."},
 	{"who": "", "text": "노인이 소매를 휘두르자, 비릿하고 달큰한 연기가 확 퍼졌다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 숨 참아요! 만다라화 연기예요!"},
