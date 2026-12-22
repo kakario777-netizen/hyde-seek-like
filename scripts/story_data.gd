@@ -43,7 +43,8 @@ const CHAPTERS := {
 			{"map": "s4_p", "goal": "화엄골 아래 산기슭을 돌며\n감초·녹두·박하를 모두 구해라.", "name": "화엄골 아래 약초 캐기", "after": "C4_PREP", "ally": "seohwi", "errand": ["감초", "녹두", "박하"]},
 			{"map": "s4_3", "goal": "서휘와 함께\n지리산 화엄골, 백운의 성 앞까지 가라.", "name": "화엄골 가는 길", "after": "C4_CASTLE", "ally": "seohwi",
 				"after_battle": {"battle": "seohwi3", "pre": "C4_GATE_PRE", "post": "C4_GATE_POST"}},
-			{"map": "s4_f1", "place": "castle", "goal": "백운의 성 1층 창고를 지나\n위층으로 오르는 계단을 찾아라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 창고", "after": "C4_F1", "ally": "seohwi"},
+			{"map": "s4_f1", "place": "castle", "goal": "백운의 성 1층 복도를 지나\n위층 계단이 있는 창고까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 복도", "after": "C4_F1", "ally": "seohwi",
+				"after_battle": {"battle": "gatekeeper", "pre": "C4_F1_PRE", "post": "C4_F1_POST", "after_last": true}},
 			{"map": "s4_f3", "place": "castle", "goal": "쓴 약 냄새가 진동하는 2층 공방을 지나\n3층으로 올라가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 약 공방", "after": "C4_F3", "ally": "seohwi"},
 			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 회랑을 지나\n천수각으로 올라가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 회랑", "after": "C4_F2X", "ally": "seohwi"},
 			{"map": "s4_f5", "place": "castle", "goal": "성 꼭대기 천수각으로 올라가\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각", "ally": "seohwi", "ally2_chibi": "friend"}],
@@ -2627,7 +2628,7 @@ const C4_GATE_POST := [
 ]
 
 const C4_F1_PRE := [
-	{"bg": "vault", "who": "", "text": "성 1층, 대문 안쪽 창고.\n철퇴를 든 거구가 길을 막아섰다."},
+	{"bg": "vault", "who": "", "text": "복도 끝 육중한 문을 밀자, 넓은 창고가 나타났다.\n위층 계단 앞에서, 철퇴를 든 거구가 길을 막아섰다."},
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "백 노인 어르신 성에 쥐새끼가 둘 들어왔구나.\n여기서 돌아가면 다리 하나는 남겨 주마."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "흑룡파 철퇴잡이로군.\n이젠 노인네 성 문지기 노릇까지 하나."},
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "은을 주는 데가 내 집이다.\n…거기 꼬맹이, 넌 또 뭐냐? 겁도 없이."},
@@ -2655,7 +2656,7 @@ const C4_F1 := [
 	{"who": "서휘", "pic": "seohwi", "text": "굶는 마을엔 빈 가마니를 보내고,\n그 쌀로는 독을 실어 날랐다는 거다."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "그래서 그 마을 아이들이 그렇게 약했던 거예요…\n먹을 게 없어서."},
 	{"who": "서휘", "pic": "seohwi", "text": "굶는 사람들 입에서 빼앗은 쌀로 성을 쌓았군.\n장부는 챙겨라. 증거다."},
-	{"who": "", "herb": 2, "text": "(창고 구석에서 쓸 만한 약재를 챙겼다: 약초 +2)"},
+	{"who": "", "potion": 1, "text": "(창고 구석에서 쓸 만한 약재를 챙겼다: 약병 +1)"},
 ]
 
 const C4_F2_PRE := [

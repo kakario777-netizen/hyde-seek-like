@@ -1,8 +1,8 @@
 {
  "id": "s4_f1",
- "name": "백운의 성 1층 · 창고",
+ "name": "백운의 성 1층 · 복도",
  "tile": "wood",
- "bg": "vault",
+ "bg": "corridor",
  "turns": 19,
  "tiles": [
   {
@@ -165,10 +165,7 @@
   {
    "x": -16,
    "y": -15,
-   "type": "boss",
-   "battle": "gatekeeper",
-   "pre": "C4_F1_PRE",
-   "post": "C4_F1_POST"
+   "type": "empty"
   },
   {
    "x": -16,
