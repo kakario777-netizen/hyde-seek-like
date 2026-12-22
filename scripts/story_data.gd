@@ -619,7 +619,7 @@ const CH4_INTRO := [
 ]
 
 const C4_STREAM := [
-	{"bg": "stream", "rain": true, "who": "", "pose": "hero_disguise", "text": "그날 밤, 장맛비가 억수같이 쏟아졌다.\n불어난 청계천에 한 아이가 휩쓸려 가고 있었다."},
+	{"bg": "stream_flood", "rain": true, "who": "", "pose": "hero_disguise", "text": "그날 밤, 장맛비가 억수같이 쏟아졌다.\n불어난 청계천에 한 아이가 휩쓸려 가고 있었다."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "안 돼!"},
 	{"who": "", "pose": "hero_disguise_surprised", "text": "{alias|은} 약초 바구니를 둑에 내던지고 망설임 없이 물에 뛰어들었다.\n아이를 둑으로 밀어 올린 순간, 거센 물살이 {alias|을} 삼켰다."},
 	{"who": "", "pose": "jongsagwan", "text": "그때, 빗속에 둑길을 순찰하던 윤도결이 그 모습을 보았다."},
