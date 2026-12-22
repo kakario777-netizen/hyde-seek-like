@@ -171,10 +171,7 @@
   {
    "x": -19,
    "y": -13,
-   "type": "boss",
-   "battle": "mob_boss",
-   "pre": "C4_F3_PRE",
-   "post": "C4_F3_POST"
+   "type": "empty"
   },
   {
    "x": -19,

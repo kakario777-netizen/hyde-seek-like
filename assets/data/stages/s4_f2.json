@@ -171,10 +171,7 @@
   {
    "x": -15,
    "y": -17,
-   "type": "boss",
-   "battle": "heukdu",
-   "pre": "C4_F2_PRE",
-   "post": "C4_F2_POST"
+   "type": "empty"
   },
   {
    "x": -16,

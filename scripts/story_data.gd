@@ -45,9 +45,11 @@ const CHAPTERS := {
 				"after_battle": {"battle": "seohwi3", "pre": "C4_GATE_PRE", "post": "C4_GATE_POST"}},
 			{"map": "s4_f1", "place": "castle", "goal": "수레바퀴 자국을 따라\n1층 복도 끝까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 복도", "after": "C4_F1", "ally": "seohwi", "start_lines": "C4_F1_START",
 				"after_battle": {"battle": "gatekeeper", "pre": "C4_F1_PRE", "post": "C4_F1_POST", "after_last": true}},
-			{"map": "s4_f3", "place": "castle", "goal": "쓴 약 냄새가 진동하는 2층 공방을 지나\n3층으로 올라가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 약 공방", "after": "C4_F3", "ally": "seohwi"},
-			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 회랑을 지나\n천수각으로 올라가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 회랑", "after": "C4_F2X", "ally": "seohwi"},
-			{"map": "s4_f5", "place": "castle", "goal": "성 꼭대기 천수각으로 올라가\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각", "ally": "seohwi", "ally2_chibi": "friend"}],
+			{"map": "s4_f3", "place": "castle", "goal": "쓴 약 냄새를 따라\n2층 복도 끝 공방까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 복도", "after": "C4_F3", "ally": "seohwi",
+				"after_battle": {"battle": "mob_boss", "pre": "C4_F3_PRE", "post": "C4_F3_POST", "after_last": true}},
+			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 회랑을 지나\n위층 계단까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 회랑", "after": "C4_F2X", "ally": "seohwi",
+				"after_battle": {"battle": "heukdu", "pre": "C4_F2_PRE", "post": "C4_F2_POST", "after_last": true}},
+			{"map": "s4_f5", "place": "castle", "goal": "4층 복도를 지나 천수각에서\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각 가는 복도", "ally": "seohwi", "ally2_chibi": "friend"}],
 		"goal_pre": "CH4_GOAL", "goal_battle": "baegun", "goal_ally": "seohwi",
 		"end_battle": "darae", "end_after": "CH4_AFTER_DUEL"},
 	5: {"title": "제5장  의녀", "goal": "허 의원 약방", "intro": "CH5_INTRO", "end": "CH5_END",
@@ -2670,7 +2672,7 @@ const C4_F1 := [
 ]
 
 const C4_F2_PRE := [
-	{"bg": "corridor", "who": "", "text": "성 3층, 독안개가 깔린 긴 회랑.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
+	{"bg": "corridor", "who": "", "text": "독안개가 깔린 회랑 끝, 위층 계단 앞.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "기다렸다, 청안파. 골목에서 한 번, 소금 창고에서 한 번…\n세 번째는 없다. 백 노인 어르신이 네 목에 은 백 냥을 거셨거든."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "은 백 냥이라. 그것도 청심보명단 팔아 번 돈이겠군.\n…흑룡파도 결국 그 노인 밑에서 꼬리를 흔들고 있었나."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "꼬리? 우린 값을 받고 일하는 장사치다.\n거둬 먹여 준 노인한테 등 돌리고 도망친 건 너 아니냐, 푸른 눈."},
@@ -2697,7 +2699,7 @@ const C4_F2 := [
 ]
 
 const C4_F3_PRE := [
-	{"bg": "corridor", "who": "", "text": "성 2층, 쓴 약 냄새가 진동하는 공방.\n눈이 풀린 일꾼들이 비틀거리며 다가왔다."},
+	{"bg": "corridor", "who": "", "text": "복도 끝 문을 열자, 쓴 약 냄새가 확 끼쳐 왔다. 약을 만드는 공방이었다.\n눈이 풀린 일꾼들이 비틀거리며 다가왔다."},
 	{"who": "중독된 일꾼", "pic": "addict", "text": "약… 약을 더… 노인 어르신이… 일하면 약을 준다고…"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(청심보명단… 내가 빚었던 그 약에 이 사람들이…)"},
 	{"who": "중독된 일꾼", "pic": "addict", "text": "비켜… 비켜라… 약을 받아야 해…!\n방해하면… 가만 안 둬…!"},
