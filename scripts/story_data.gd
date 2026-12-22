@@ -37,7 +37,7 @@ const CHAPTERS := {
 		"goal_text": "광통교 아래 새 소굴.\n마침내 안쪽 방 앞에 다다랐다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
 	4: {"title": "제4장  대대장", "goal": "천수각", "intro": "CH4_INTRO", "end": "CH4_END",
 		"stages": [{"map": "s4_0", "goal": "서휘와 함께 성 밖 병든 마을을 돌며\n앓는 이들을 살펴라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "성 밖 병든 마을", "after": "C4_PLAGUE", "ally": "seohwi"},
-			{"map": "s4_h", "goal": "장마가 오기 전에\n아이들 약에 쓸 약초를 모아라.", "name": "아이들 약초 캐기", "after": "C4_RAINY", "ally": "", "errand": ["도라지", "감초", "금은화"]},
+			{"map": "s4_h", "goal": "장마가 오기 전에\n성 밖 뒷산 약초밭까지 올라가라.", "name": "아이들 약초 캐기", "after": "C4_RAINY", "ally": ""},
 			{"map": "s4_1", "rain": true, "goal": "쏟아지는 비를 뚫고 청계천을 지나\n소굴로 돌아가라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "비 오는 청계천", "after": "C4_STREAM", "ally": ""},
 			{"map": "s4_2", "goal": "서휘와 함께 군산 포구를 뒤져\n대대장의 돈이 흘러간 흔적을 찾아라.", "name": "군산 포구 뒤지기", "after": "C4_CLUE", "ally": "seohwi", "after_battle": {"battle": "baegun_mask", "pre": "C4_MASK1", "post": "C4_MASK1_FLEE", "after_last": true}},
 			{"map": "s4_p", "goal": "화엄골 아래 산기슭을 돌며\n감초·녹두·박하를 모두 구해라.", "name": "화엄골 아래 약초 캐기", "after": "C4_PREP", "ally": "seohwi", "errand": ["감초", "녹두", "박하"]},
@@ -280,11 +280,15 @@ const C4_PLAGUE := [
 	{"who": "서휘", "pose": "seohwi", "text": "찾았다. 대대장 은자가 군산 포구 객주로 흘러갔다.\n…배가 뜨면 거기부터 간다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "네. 그때까지 아이들 약은 넉넉히 달여 둘게요."},
 	{"who": "밤톨", "pose": "bamtol", "text": "꼬마 의원, 도토리가 또 기침해.\n장마 들면 다들 고뿔 걸린단 말이야…"},
-	{"who": "{alias}", "pose": "hero_disguise", "text": "그럼 장마 오기 전에 약초를 넉넉히 캐 두자.\n도라지랑 감초, 금은화… 남산 기슭이면 다 있을 거야."},
-	{"who": "", "text": "【목표】\n장마가 오기 전에\n아이들 약에 쓸 약초를 모아라."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "그럼 장마 오기 전에 약초를 넉넉히 캐 두자.\n성 밖 뒷산 약초밭에 가면 도라지랑 금은화가 한창일 거야."},
+	{"who": "", "text": "【목표】\n장마가 오기 전에\n성 밖 뒷산 약초밭까지 올라가라."},
 ]
 
 const C4_RAINY := [
+	{"bg": "mountain", "who": "", "text": "산길을 한참 오르자, 산마루 약초밭이 나타났다.\n의원님과 함께 일군 밭에 도라지꽃이 보랏빛으로 한창이었다."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "기침에는 도라지 뿌리가 제일이랬지.\n(…의원님이 계셨으면, 뭐부터 캐라고 하셨을까.)"},
+	{"who": "", "text": "{alias|은} 도라지 뿌리를 조심스레 캐고,\n울타리 가에 핀 금은화를 바구니 가득 땄다."},
+	{"who": "{alias}", "pose": "hero_disguise", "text": "(금은화는 열 내리는 데 좋고…\n이만하면 장마 동안 아이들 약은 넉넉하겠어.)"},
 	{"bg": "mountain_cloudy", "music": "night", "rain": true, "who": "", "text": "약초 바구니가 가득 찼을 무렵, 하늘이 시커멓게 내려앉았다.\n장마가 시작된 것이다."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "(큰비가 오겠어…! 다리 밑 아이들, 물이 불기 전에 옮겨야 할 텐데.\n서휘가 먼저 움직였겠지만… 서둘러 돌아가야 해.)"},
 ]
