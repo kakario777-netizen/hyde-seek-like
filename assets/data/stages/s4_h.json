@@ -2,7 +2,7 @@
  "id": "s4_h",
  "name": "아이들 약초 캐기",
  "tile": "grass",
- "bg": "mountain",
+ "bg": "jiri_foothill",
  "turns": 20,
  "tiles": [
   {
