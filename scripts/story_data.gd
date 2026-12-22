@@ -43,13 +43,13 @@ const CHAPTERS := {
 			{"map": "s4_p", "goal": "화엄골 아래 산기슭을 돌며\n감초·녹두·박하를 모두 구해라.", "name": "화엄골 아래 약초 캐기", "after": "C4_PREP", "ally": "seohwi", "errand": ["감초", "녹두", "박하"]},
 			{"map": "s4_3", "goal": "서휘와 함께\n지리산 화엄골, 백운의 성 앞까지 가라.", "name": "화엄골 가는 길", "after": "C4_CASTLE", "ally": "seohwi",
 				"after_battle": {"battle": "seohwi3", "pre": "C4_GATE_PRE", "post": "C4_GATE_POST"}},
-			{"map": "s4_f1", "place": "castle", "goal": "수레바퀴 자국을 따라\n1층 복도 끝까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 복도", "after": "C4_F1", "ally": "seohwi", "start_lines": "C4_F1_START",
+			{"map": "s4_f1", "place": "castle", "goal": "수레바퀴 자국을 따라\n1층 회랑 끝까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 1층 · 회랑", "after": "C4_F1", "ally": "seohwi", "start_lines": "C4_F1_START",
 				"after_battle": {"battle": "gatekeeper", "pre": "C4_F1_PRE", "post": "C4_F1_POST", "after_last": true}},
-			{"map": "s4_f3", "place": "castle", "goal": "기침 소리가 들려오는\n2층 복도 끝 방까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 복도", "after": "C4_F3", "ally": "seohwi", "start_lines": "C4_F3_START",
+			{"map": "s4_f3", "place": "castle", "goal": "기침 소리가 들려오는\n2층 회랑 끝 방까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 2층 · 회랑", "after": "C4_F3", "ally": "seohwi", "start_lines": "C4_F3_START",
 				"after_battle": {"battle": "mob_boss", "pre": "C4_F3_PRE", "post": "C4_F3_POST", "after_last": true}},
-			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 복도를 지나\n위층 계단까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 낀 복도", "after": "C4_F2X", "ally": "seohwi",
+			{"map": "s4_f2", "place": "castle", "goal": "독안개 낀 3층 회랑을 지나\n위층 계단까지 가라.", "foes": {"walpae": "rival", "pojol": "mob"}, "name": "백운의 성 3층 · 독안개 낀 회랑", "after": "C4_F2X", "ally": "seohwi",
 				"after_battle": {"battle": "heukdu", "pre": "C4_F2_PRE", "post": "C4_F2_POST", "after_last": true}},
-			{"map": "s4_f5", "place": "castle", "goal": "4층 복도를 지나 천수각에서\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각 가는 복도", "ally": "seohwi", "ally2_chibi": "friend"}],
+			{"map": "s4_f5", "place": "castle", "goal": "4층 회랑을 지나 천수각에서\n백운과 마주하라.", "foes": {"walpae": "gatekeeper", "pojol": "mob"}, "name": "백운의 성 4층 · 천수각 가는 회랑", "ally": "seohwi", "ally2_chibi": "friend"}],
 		"goal_pre": "CH4_GOAL", "goal_battle": "baegun", "goal_ally": "seohwi",
 		"end_battle": "darae", "end_after": "CH4_AFTER_DUEL"},
 	5: {"title": "제5장  의녀", "goal": "허 의원 약방", "intro": "CH5_INTRO", "end": "CH5_END",
@@ -736,7 +736,7 @@ const CH4_END := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…역시 여기 있었군, {name}.\n화엄골 사람들이 성으로 끌려간다는 소문을 듣고 쫓아왔다."},
 	{"who": "{name}", "pic": "hero_disguise_surprised", "text": "종사관 나리…!"},
 	{"who": "", "text": "윤도결과 포졸들이 노인을 오랏줄로 묶었다."},
-	{"who": "", "text": "3층 복도에 쓰러져 있던 흑룡파 두목도 포졸들 손에 오랏줄로 묶여 끌려 나왔다."},
+	{"who": "", "text": "3층 회랑에 쓰러져 있던 흑룡파 두목도 포졸들 손에 오랏줄로 묶여 끌려 나왔다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "청심보명단을 퍼뜨린 노인, 아이들을 잡아다 판 흑룡파 두목.\n…오늘 한꺼번에 포도청으로 간다."},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "…대대장이 준 붉은 씨앗, 수상한 줄 알면서도 이 아이에게 건넨 게 나다.\n아이들 끼니에 눈이 멀어 끝까지 캐묻지 않았지. 나도 데려가라."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "알고 있었다. 네가 청안파 서휘라는 것쯤은.\n…하지만 잡을 놈은 따로 있었지. 오늘 네가 그놈을 잡았다."},
@@ -2630,7 +2630,7 @@ const C4_GATE_POST := [
 ]
 
 const C4_F1_START := [
-	{"bg": "corridor", "who": "", "text": "성문을 넘어서자, 등불만 드문드문 걸린 긴 복도가 나타났다.\n마룻바닥에 묵직한 수레바퀴 자국이 안쪽으로 길게 나 있었다."},
+	{"bg": "corridor", "who": "", "text": "성문을 넘어서자, 등불만 드문드문 걸린 긴 회랑이 나타났다.\n마룻바닥에 묵직한 수레바퀴 자국이 안쪽으로 길게 나 있었다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…이 바퀴 자국. 군산 포구에서 은 궤짝을 싣고 달아난 그 수레다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "여기 붉은 부스러기도 떨어져 있어요.\n…청심보명단에 들어가던 그 씨앗이에요."},
 	{"who": "서휘", "pic": "seohwi", "text": "은과 씨앗이 같은 데로 들어갔군.\n따라가 보자. 저 끝에 노인네 죄를 밝힐 증거가 있을 거다."},
@@ -2638,7 +2638,7 @@ const C4_F1_START := [
 ]
 
 const C4_F1_PRE := [
-	{"bg": "vault", "who": "", "text": "바퀴 자국은 복도 끝 육중한 문 앞에서 끊겨 있었다.\n문을 밀자 넓은 창고가 나타났고, 철퇴를 든 거구가 길을 막아섰다."},
+	{"bg": "vault", "who": "", "text": "바퀴 자국은 회랑 끝 육중한 문 앞에서 끊겨 있었다.\n문을 밀자 넓은 창고가 나타났고, 철퇴를 든 거구가 길을 막아섰다."},
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "백 노인 어르신 성에 쥐새끼가 둘 들어왔구나.\n여기서 돌아가면 다리 하나는 남겨 주마."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "흑룡파 철퇴잡이로군.\n이젠 노인네 성 문지기 노릇까지 하나."},
 	{"who": "성 문지기", "pic": "gatekeeper", "text": "은을 주는 데가 내 집이다.\n…거기 꼬맹이, 넌 또 뭐냐? 겁도 없이."},
@@ -2667,18 +2667,18 @@ const C4_F1 := [
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "그래서 그 마을 아이들이 그렇게 약했던 거예요…\n먹을 게 없어서."},
 	{"who": "서휘", "pic": "seohwi", "text": "굶는 사람들 입에서 빼앗은 쌀로 성을 쌓았군.\n장부는 챙겨라. 증거다."},
 	{"who": "", "potion": 1, "text": "(창고 구석에서 쓸 만한 약재를 챙겼다: 약병 +1)"},
-	{"bg": "corridor", "who": "", "text": "장부를 품에 넣고 창고를 나서자,\n복도 모퉁이에 위층으로 오르는 나무 계단이 보였다."},
+	{"bg": "corridor", "who": "", "text": "장부를 품에 넣고 창고를 나서자,\n회랑 모퉁이에 위층으로 오르는 나무 계단이 보였다."},
 	{"who": "서휘", "pic": "seohwi", "text": "저기로군. …위에서 쓴 약 냄새가 내려온다.\n내 뒤에 바짝 붙어라."},
 ]
 
 const C4_F2_PRE := [
-	{"bg": "corridor_fog", "who": "", "text": "독안개가 깔린 복도 끝, 위층 계단 앞.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
+	{"bg": "corridor_fog", "who": "", "text": "독안개가 깔린 회랑 끝, 위층 계단 앞.\n검은 용 문신의 사내가 쇠사슬을 끌며 나타났다."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "기다렸다, 청안파. 골목에서 한 번, 소금 창고에서 한 번…\n세 번째는 없다. 백 노인 어르신이 네 목에 은 백 냥을 거셨거든."},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "은 백 냥이라. 그것도 청심보명단 팔아 번 돈이겠군.\n…흑룡파도 결국 그 노인 밑에서 꼬리를 흔들고 있었나."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "꼬리? 우린 값을 받고 일하는 장사치다.\n거둬 먹여 준 노인한테 등 돌리고 도망친 건 너 아니냐, 푸른 눈."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아래층 공방 사람들 봤어요?\n저 독 때문에 사람들이 미쳐 가고 있다고요!"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "약쟁이가 미치든 말든 내 알 바냐.\n노인네가 은을 주면 지키고, 안 주면 떠나면 그만이다."},
-	{"who": "흑룡파 두목", "pic": "heukdu", "text": "위로 가는 길은 이 복도 하나뿐이다. 그래서 독안개를 가득 깔아 두고 기다렸지.\n숨 한 번 잘못 쉬면 그걸로 끝이야."},
+	{"who": "흑룡파 두목", "pic": "heukdu", "text": "위로 가는 길은 이 회랑 하나뿐이다. 그래서 독안개를 가득 깔아 두고 기다렸지.\n숨 한 번 잘못 쉬면 그걸로 끝이야."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "서휘, 이거요! 박하 적신 천이에요.\n코랑 입을 가려요!"},
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…이걸 위해 밤을 샌 거였군.\n그래도 숨은 짧게. 오래 끌지 말자."},
 ]
@@ -2689,7 +2689,7 @@ const C4_F2_POST := [
 	{"who": "서휘", "pic": "seohwi", "text": "은 백 냥에 목숨까지 걸 셈이었나."},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "…흥… 하나만… 알려 주지…\n그 위… 천수각엔… 노인네가… 직접… 버티고 있다…"},
 	{"who": "흑룡파 두목", "pic": "heukdu", "text": "…우리처럼… 돈으로 움직이는 놈이… 아니야…"},
-	{"who": "", "text": "말을 마친 흑룡파 두목은 쇠사슬을 놓치며 복도 바닥에 털썩 쓰러졌다."},
+	{"who": "", "text": "말을 마친 흑룡파 두목은 쇠사슬을 놓치며 회랑 바닥에 털썩 쓰러졌다."},
 ]
 
 const C4_F2 := [
@@ -2699,7 +2699,7 @@ const C4_F2 := [
 ]
 
 const C4_F3_START := [
-	{"bg": "corridor", "who": "", "text": "2층 복도에 올라서자, 쓴 약 냄새가 코를 찔렀다.\n복도 끝 방에서 쿨럭이는 기침 소리와 앓는 소리가 새어 나왔다."},
+	{"bg": "corridor", "who": "", "text": "2층 회랑에 올라서자, 쓴 약 냄새가 코를 찔렀다.\n회랑 끝 방에서 쿨럭이는 기침 소리와 앓는 소리가 새어 나왔다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "서휘, 들었어요? 사람 소리예요.\n…한두 명이 아니에요. 붙잡힌 사람들인가 봐요."},
 	{"who": "서휘", "pic": "seohwi", "text": "우린 위로 올라가야 한다.\n노인네가 눈치채기 전에."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "앓는 사람을 두고 그냥 지나칠 순 없어요.\n이럴 때 쓰려고 해독환이랑 탕약을 챙겨 왔잖아요."},
@@ -3118,7 +3118,7 @@ const C10_PODO_RET := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "이 문 수문장은 예전에 내게 목숨을 빚진 자다. 오늘 밤만 눈을 감아 주기로 했지.\n오래는 못 간다. 날이 밝기 전에 나와야 한다."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "…낮엔 의녀라고 대문으로 드나들던 궁인데,\n이렇게 쪽문으로 숨어들게 될 줄은 몰랐어요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "지금은 궁의 의녀가 아니라, 어의 정 의관이 들이지 말라는 사람이다.\n그리고 궁 안은 포도청 관할이 아니다. 들키면 너도 나도 끝이다. 내 뒤에서 떨어지지 마라."},
-	{"who": "", "text": "복도를 따라 몇 걸음 옮겼을 때, 윤도결이 손을 들어 {name|을} 멈춰 세웠다.\n내의원 쪽 처마 위로, 검은 그림자 몇이 소리 없이 움직이고 있었다."},
+	{"who": "", "text": "회랑을 따라 몇 걸음 옮겼을 때, 윤도결이 손을 들어 {name|을} 멈춰 세웠다.\n내의원 쪽 처마 위로, 검은 그림자 몇이 소리 없이 움직이고 있었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…궁의 군사가 아니다. 복면을 썼군.\n내의원 창고 쪽으로 사람을 세워 둔 모양이다."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "한밤에 약재 창고를 지키게 할 사람이라면…\n정 의관밖에 없겠죠."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "그만큼 숨길 게 있다는 뜻이에요.\n대비마마도, 다래도 이 밤이 지나기 전에 꼭 구해야 해요."},
@@ -3318,10 +3318,10 @@ const C10_CHOICE := [
 ## 정려가 선 산골 마을 (혼례 전, 고른 짝과 함께)
 ## 강녕전을 물러 나온 회랑: 서휘와 윤도결이 둘 다 할 말이 있다며 약방으로 오겠다고 한다
 const C10_HALL := [
-	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나와 긴 복도에 들어서자,\n윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
+	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나와 긴 회랑에 들어서자,\n윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래서였군.\n네가 아픈 사람 앞에서 한 번도 물러서지 않던 게."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "…저도 편지를 읽고서야 알았어요.\n제가 왜 그렇게 고집스러웠는지."},
-	{"who": "", "text": "복도 끝, 기둥에 기대 서 있던 사내가 몸을 일으켰다. 서휘였다."},
+	{"who": "", "text": "회랑 끝, 기둥에 기대 서 있던 사내가 몸을 일으켰다. 서휘였다."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "끝났나. …다래 누명은 벗겨졌고?"},
 	{"who": "다래", "pose": "darae_court", "text": "네! 깨끗이요!\n저 다시 내의원으로 돌아와요!"},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "그래. …다행이다."},
@@ -3334,7 +3334,7 @@ const C10_HALL := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…나도 할 말이 있다.\n오늘 밤, 약방으로 가겠다."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "(윤도결을 흘끗 보며)\n…종사관 나리도?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "(헛기침) …먼저 가 보겠다.\n포도청에 정리할 일이 남았다."},
-	{"who": "", "text": "두 사람은 복도 양쪽으로 각자 걸음을 옮겼다.\n{name|은} 그 자리에 한참 멍하니 서 있었다."},
+	{"who": "", "text": "두 사람은 회랑 양쪽으로 각자 걸음을 옮겼다.\n{name|은} 그 자리에 한참 멍하니 서 있었다."},
 	{"who": "{name}", "pose": "hero_adult_court_tense", "text": "(두 사람이 동시에… 할 말이 있다고?\n…대체 무슨 말이길래.)"},
 	{"who": "", "text": "【목표】\n해 질 녘, 궁을 나서\n허 의원의 약방까지 가라."},
 ]
