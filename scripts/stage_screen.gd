@@ -1689,7 +1689,8 @@ const WHO_PIC := {"약재 상인": "yakjae", "엿장수": "yeotjangsu", "주막 
 var _talk_cache := {}
 func _talk_who(tk: Dictionary) -> String:
 	var w: String = tk.get("who", "")
-	return tk.get("pic", WHO_PIC.get(w, w))
+	var p: String = tk.get("pic", WHO_PIC.get(w, w))
+	return main.CHIBI_OF.get(p, p)   # 걱정 얼굴(yakjae_concern 등)도 같은 사람으로 쳐서, 보따리장수와 겹치지 않게
 
 func _talk_at(i: int) -> Dictionary:
 	if _talk_cache.has(i):
