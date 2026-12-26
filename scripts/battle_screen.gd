@@ -224,7 +224,7 @@ func _ready() -> void:
 	energy_lbl = main.make_label("", 30, Color("f0c040"), true)
 	info.add_child(energy_lbl)
 	charm_ready = main.flags.get("c7_gave", false) and not main.flags.has(main.charm_key()) and not opts.has("me_name")
-	charm_lbl = main.make_label("조개 부적", 22, Color("ffc9a0"), true)   # 아직 안 쓴 동안만 보인다
+	charm_lbl = main.make_label("조개 부적", 24, CHARM_COL, true)   # 아직 안 쓴 동안만 보인다
 	charm_lbl.visible = charm_ready   # 기력 바로 아래 (부적이 없거나 이 맵에서 이미 썼으면 칸을 차지하지 않음)
 	info.add_child(charm_lbl)
 	var btns := VBoxContainer.new()
@@ -364,6 +364,7 @@ const POISON_DMG := 3
 ## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 맵마다 한 번, 체력이 10 이하가 되면 10 회복
 const CHARM_AT := 10
 const CHARM_HEAL := 10
+const CHARM_COL := Color("7fe6dc")   # 바다빛
 var charm_ready := false
 var charm_lbl: Label
 
@@ -378,9 +379,9 @@ func _check_charm() -> void:
 	main.sfx("potion")
 	flash.color = Color(1.0, 0.75, 0.5, 0.4)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.8)
-	_float_text("조개 부적이 빛난다! +%d" % h, Vector2(size.x / 2, size.y * 0.5), Color("ffd9a0"))
+	_float_text("조개 부적이 빛난다! +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 2.6)
 	_refresh()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(2.4).timeout
 
 func _pick_intent() -> void:
 	if is_mid and e_turn_no % 3 == 2 and e_charge < int(enemy["charge"]):
@@ -741,7 +742,7 @@ func _refresh() -> void:
 			k.mouse_filter = Control.MOUSE_FILTER_IGNORE if gone else Control.MOUSE_FILTER_STOP
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
-func _float_text(t: String, at: Vector2, col: Color) -> void:
+func _float_text(t: String, at: Vector2, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
 	var l: Label = main.ink_text(main.make_label(t, 44, col, true), 12)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
@@ -752,6 +753,8 @@ func _float_text(t: String, at: Vector2, col: Color) -> void:
 	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
 	var dur := 0.9 if num else 2.0
 	var hold := 0.4 if num else 1.2
+	if stay > 0.0:
+		hold = stay; dur = stay + 0.8
 	var tw := create_tween()
 	tw.tween_property(l, "position:y", at.y - (100 if num else 60), dur)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, dur - hold).set_delay(hold)
