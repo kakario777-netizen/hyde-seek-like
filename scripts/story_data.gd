@@ -1158,11 +1158,11 @@ const C7_FERRY := [
 	{"who": "수문장", "pic": "sumunjang", "text": "…! 손목만 잡고 그걸 어찌 알았지?\n허, 진짜 의원이로군."},
 	{"who": "수문장", "pic": "sumunjang", "text": "그런데 짐 속의 이 서찰은 뭐냐?\n…조선 포도청 종사관의 인장이군. '이 자의 신분은 내가 보증한다. 윤도결.'"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(나리… 언제 이걸 짐 속에 넣어 두셨어요.)"},
-	{"who": "수문장", "pic": "sumunjang", "text": "좋다, 건너가라. …아, 잠깐.\n이것도 가져가라. 내가 먹으려고 달여 둔 탕약이다."},
+	{"who": "수문장", "pic": "sumunjang", "text": "좋다, 건너가라. …아, 잠깐.\n이것도 가져가라. 관문 의원이 기운 차리라고 지어 준 약이다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "이 귀한 걸 저한테요?"},
 	{"who": "수문장", "pic": "sumunjang", "text": "속병을 알아맞힌 값이다. 나는 약보다 술부터 줄여야겠어.\n먼 길일 테니, 아플 때 요긴하게 써라."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "고맙습니다, 나리. 아껴서 잘 쓸게요!"},
-	{"who": "", "text": "(수문장이 준 탕약: 약병 +1)", "potion": 1},
+	{"who": "", "text": "(수문장이 준 약: 약병 +1)", "potion": 1},
 ]
 
 const C7_YANJING_PRE := [
