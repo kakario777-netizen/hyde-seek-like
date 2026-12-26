@@ -1033,7 +1033,7 @@ const C5_GLOOM_START := [
 	{"who": "{name}", "pic": "hero_girl", "text": "의원님은 그런 거 마음에 두실 분 아니에요.\n오히려 나리 얼굴 보시면, 끼니는 챙기냐고 먼저 물으실걸요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…허, 스승이나 제자나 똑같군.\n가자. 길은 내가 연다."},
 	{"who": "", "text": "{name|은} 품속의 약합을\n한 번 더 꼭 쥐었다."},
-	{"who": "{name}", "pic": "hero_girl", "text": "(기다리세요, 의원님.\n이번엔 제가 의원님을 모시러 가요.)"},
+	{"who": "{name}", "pic": "hero_girl_angry", "text": "(기다리세요, 의원님.\n이번엔 제가 의원님을 모시러 가요.)"},
 ]
 
 const CH5_GOAL := [
