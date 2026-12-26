@@ -1015,8 +1015,14 @@ func _treat_patient() -> void:
 	var forced: bool = _pt_forced()
 	if stage_cfg.get("pill_test", false):   # 5장: 빚어 온 환심단을 앓는 백성에게 먹여 본다
 		var pres: Array = stage_cfg.get("pill_results", ["숨이 차츰 고르게 돌아왔다."])   # 고르기 없이 약을 시험해 본 결과만 보여 준다
-		_clear(at); main.sfx("good")
-		main.popup("%s\n\n새로 빚은 환심단을 먹여 시험해 보았다.\n%s" % [text, pres[at % pres.size()]], "효험이 있다", func(): _after_land(false), who, pic)
+		var pt: PackedStringArray = text.split("\n\n")   # 모습 → 하는 말 → 약 먹인 결과, 세 번에 나누어 대화창으로
+		var plines: Array = [{"who": "", "text": pt[0]}]
+		if pt.size() > 1:
+			plines.append({"who": who, "pic": pic, "text": pt[1].replace("\"", "")})
+		plines.append({"who": "", "text": "새로 빚은 환심단을 먹여 시험해 보았다.\n" + pres[at % pres.size()]})
+		main.dialog_chain(plines, func():
+			_clear(at); main.sfx("good")
+			_after_land(false))
 		return
 	var ch: Array = [{"text": "약초 1개로 탕약을 달여 준다" + ("" if main.herbs >= 1 else " (약초 없음)")},
 		{"text": "엽전 3냥으로 약재를 사서 탕약을 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
