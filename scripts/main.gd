@@ -620,6 +620,9 @@ func end_voyage() -> void:
 	current = board
 	board.process_mode = Node.PROCESS_MODE_INHERIT
 	board.show()
+	hp = max_hp   # 작은 맵(항구·마을)을 마치고 바다 지도로 돌아가면 체력을 다 채운다
+	if board.has_method("_update_hud"):
+		board._update_hud()
 	if voyage_done.is_valid():
 		voyage_done.call()
 	autosave.call_deferred()
