@@ -1342,8 +1342,8 @@ const C7_PIRATE_POST := [
 	{"who": "선장", "pic": "dutch_captain", "text": "(선장이 해적들이 버리고 간 은화 주머니를 {alias}에게 내밀었다.)\n…자네 몫일세. 받아 두게.",
 		"choices": [{"text": "고맙게 받는다", "set": "c7_silver"}, {"text": "다친 선원들 몫으로 돌린다", "set": "c7_share"}]},
 	{"if": "c7_silver", "who": "", "coin": 10, "text": "(해적의 은화: 엽전 +10냥)"},
-	{"if": "c7_share", "who": "얀", "pic": "redhair_sailor", "text": "의원…! 다들 네 말이라면 물에도 뛰어들겠단다!\n이건 선원들이 조금씩 모은 엽전이다. 꼭 받아라!"},
-	{"if": "c7_share", "who": "", "coin": 10, "text": "(선원들의 믿음: 엽전 +10냥)"},
+	{"if": "c7_share", "who": "얀", "pic": "redhair_sailor", "text": "의원…! 다들 네 말이라면 물에도 뛰어들겠단다!\n돈은 안 받는다니, 대신 이걸 주란다.\n선원들이 아껴 둔 약이다. 꼭 받아라!"},
+	{"if": "c7_share", "who": "", "potion": 1, "text": "(선원들이 아껴 둔 약: 약병 +1)"},
 ]
 
 const C6_STORM := [
