@@ -505,7 +505,7 @@ func _resolve() -> void:
 			_clear(pos)
 			var pool: Array = cfg.get("talks", StoryData.talks(main.chapter))
 			if _at_sea(pos):   # 바다 위에선 마을 사람 대신 배 안 사람들 (그림 없이)
-				pool = StoryData.SEA_TALKS + (StoryData.SEA_TALKS_HOME if main.chapter >= 9 else [])
+				pool = StoryData.SEA_TALKS if main.chapter < 9 else StoryData.SEA_TALKS.filter(func(t): return t["who"] != "얀") + StoryData.SEA_TALKS_HOME   # 돌아올 때는 화란말로 이야기해 얀이 공손하다
 			var talk: Dictionary = pool[talk_idx % pool.size()].duplicate()
 			talk_idx += 1
 			if main.chapter >= 9 and _at_sea(pos):   # 돌아오는 길엔 화란말이 통하니 얀·선장의 몸짓 설명은 뺀다
@@ -605,7 +605,7 @@ func _fight_talk(eid: String) -> Array:
 		return [{"who": "선장", "pic": "dutch_captain", "text": "해적이다! 자네는 선실로 들어가 있게!\n(선장이 선실 문을 가리키며 {alias}의 등을 떠밀었다.)"},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "선실엔 앓아누운 선원들이 있어요.\n숨어 있을 수만은 없어요!\n(손을 저어 보이고, 선실 문 앞을 막아섰다.)"},
 			{"who": "선장", "pic": "dutch_captain", "text": "허, 고집하고는. 칼 쥘 수 있는 놈은 다 갑판으로!\n(선장이 칼을 뽑아 들고 {alias}에게 고개를 끄덕였다.)"}]
-	return [{"who": "얀", "pic": "redhair_sailor_sad", "text": "해적이다!\n의원님, 선실로 숨어요!\n(얀이 선실 문을 가리키며 {alias}의 소매를 잡아끌었다.)"},
+	return [{"who": "얀", "pic": "redhair_sailor_sad", "text": "해적이다!\n의원, 선실로 숨어라!\n(얀이 선실 문을 가리키며 {alias}의 소매를 잡아끌었다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "다친 선원들이 저 안에 있어요.\n숨어 있을 수만은 없어요!\n(소매를 살며시 빼내고, 선실 문 앞을 막아섰다.)"},
 		{"who": "선장", "pic": "dutch_captain", "text": "칼 쥘 수 있는 놈은 다 갑판으로!\n(선장이 칼을 뽑아 들고 {alias}에게 고개를 끄덕였다.)"}]
 
