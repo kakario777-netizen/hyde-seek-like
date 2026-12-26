@@ -1188,7 +1188,16 @@ func fit_choice(t: String) -> String:
 func choice_label(c: Dictionary) -> String:
 	var cost := int(c.get("potion_cost", 0))
 	var t: String = fmt(c["text"])
-	return t.replace("(약병 -%d)" % cost, "(약병 없음)") if cost > potions else t
+	if cost > potions:
+		t = t.replace("(약병 -%d)" % cost, "(약병 없음)")
+	var hc := int(c.get("herb_cost", 0))   # 약초는 모자라면 있는 만큼만 (둘 다 못 골라 막히지 않게)
+	if hc > herbs:
+		t = t.replace(" (약초 -%d)" % hc, " (약초 -%d)" % herbs if herbs > 0 else "")
+	return t
+
+func pay_choice(c: Dictionary) -> void:
+	potions -= int(c.get("potion_cost", 0))
+	herbs -= mini(herbs, int(c.get("herb_cost", 0)))
 
 func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic := "", bg := "") -> void:
 	var o := _overlay(title, bg, pic, true)
@@ -1212,7 +1221,7 @@ func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic 
 		var idx := k
 		b.pressed.connect(func():
 			layer.queue_free()
-			potions -= cost
+			pay_choice(choices[idx])
 			cb.call(idx))
 
 # ── 그림 불러오기 ───────────────────────────────────────

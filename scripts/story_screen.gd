@@ -450,7 +450,7 @@ func _after_typed() -> void:
 			var target: String = c.get("goto", "")
 			var flag: String = c.get("set", "")
 			b.pressed.connect(func():
-				main.potions -= cost
+				main.pay_choice(c)
 				_choose(target, flag))
 
 func _choose(target: String, flag := "") -> void:
