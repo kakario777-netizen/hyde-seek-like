@@ -123,7 +123,7 @@ func _ready() -> void:
 	cont.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	cont.disabled = not main.has_any_save()
 	vb.add_child(cont)
-	cont.pressed.connect(func(): main.open_slots("load"))
+	cont.pressed.connect(func(): main.open_slots("load", func(): cont.disabled = not main.has_any_save()))
 	if not seen.is_empty():
 		var ib: Button = main.make_button("일러스트 보기", 30)
 		ib.custom_minimum_size = Vector2(420, 90)

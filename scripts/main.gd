@@ -2392,9 +2392,14 @@ func _slot_label(slot: String) -> String:
 	if d.is_empty():
 		return "%s\n— 비어 있음 —" % head
 	var where := "제%d장 시작" % int(d.get("chapter", 1)) if d.get("phase", "") != "board" else "제%d장 · %s" % [int(d.get("chapter", 1)), d.get("place", "")]
-	return "%s · %s · 플레이 %s\n%s · %s" % [head, d.get("hero_name", ""), fmt_time(float(d.get("play_sec", 0.0))), where, str(d.get("time", "")).replace("T", " ").left(16)]
+	return "%s · %s\n%s\n%s · 플레이 %s" % [head, d.get("hero_name", ""), where, str(d.get("time", "")).replace("T", " ").left(16), fmt_time(float(d.get("play_sec", 0.0)))]
 
-## mode: "save" 또는 "load"
+func delete_save(slot: String) -> bool:
+	if FileAccess.file_exists(_save_path(slot)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_save_path(slot)))
+	return not FileAccess.file_exists(_save_path(slot))
+
+## mode: "save" 또는 "load". 줄마다 오른쪽 [삭제] 단추로 그 칸만 지운다 (한 번 더 묻는다)
 func open_slots(mode: String, cb := Callable()) -> void:
 	var o := _overlay("저장하기" if mode == "save" else "불러오기")
 	var layer: CanvasLayer = o[0]
@@ -2404,19 +2409,11 @@ func open_slots(mode: String, cb := Callable()) -> void:
 	for s in SLOTS:
 		if mode == "save" and s == "auto":
 			continue
-		var b := make_button(_slot_label(s), 24)
-		b.custom_minimum_size = Vector2(560, 110)
-		b.disabled = mode == "load" and read_save(s).is_empty()
-		vb.add_child(b)
-		var slot: String = s
-		b.pressed.connect(func():
-			if mode == "save":
-				if save_game(slot):
-					b.text = _slot_label(slot)
-					msg.text = "%s번 칸에 저장했습니다." % slot
-			else:
-				layer.queue_free()
-				load_game(slot))
+		var row := HBoxContainer.new()
+		row.custom_minimum_size = Vector2(560, 132)
+		row.add_theme_constant_override("separation", 10)
+		vb.add_child(row)
+		_fill_slot_row(row, s, mode, layer, msg)
 	var close := make_button("닫기", 28)
 	close.custom_minimum_size = Vector2(0, 86)
 	vb.add_child(close)
@@ -2424,6 +2421,40 @@ func open_slots(mode: String, cb := Callable()) -> void:
 		layer.queue_free()
 		if cb.is_valid():
 			cb.call())
+
+func _fill_slot_row(row: HBoxContainer, slot: String, mode: String, layer: CanvasLayer, msg: Label) -> void:
+	for c in row.get_children():
+		row.remove_child(c)
+		c.queue_free()
+	var empty := not FileAccess.file_exists(_save_path(slot))
+	var b := make_button(_slot_label(slot), 23)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 132)
+	b.disabled = mode == "load" and read_save(slot).is_empty()
+	row.add_child(b)
+	b.pressed.connect(func():
+		if mode == "save":
+			if save_game(slot):
+				msg.text = "%s번 칸에 저장했습니다." % slot
+				_fill_slot_row.call_deferred(row, slot, mode, layer, msg)
+		else:
+			layer.queue_free()
+			load_game(slot))
+	if empty:
+		return   # 빈 칸에는 지울 것이 없다
+	var del := make_button("삭제", 24)
+	del.custom_minimum_size = Vector2(112, 132)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		del.add_theme_color_override(k, RED)
+	row.add_child(del)
+	var head := "자동 저장" if slot == "auto" else "%s번 칸" % slot
+	del.pressed.connect(func():
+		var info := _slot_label(slot).split("\n")
+		popup_choices("%s\n%s\n\n이 저장을 삭제할까요?\n삭제하면 되돌릴 수 없습니다." % [info[1], info[2].get_slice(" · ", 0)],
+			[{"text": "그만둔다"}, {"text": "삭제한다"}], func(k: int):
+				if k == 1:
+					msg.text = "%s을 삭제했습니다." % head if delete_save(slot) else "삭제하지 못했습니다. 다시 해 주세요."
+					_fill_slot_row(row, slot, mode, layer, msg), head))
 
 func open_menu() -> void:
 	var o := _overlay("메뉴")
