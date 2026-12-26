@@ -96,9 +96,9 @@ func _ready() -> void:
 				mv["v"] = int(round(mv["v"] * sqrt(tune)))
 	# 졸개는 장마다 계속 세져서 8·9장에서는 대장만큼 단단해진다 → 7장 졸개와 비슷하게 낮춘다
 	if not boss and main.chapter >= 8:
-		enemy["hp"] = int(round(enemy["hp"] * 0.72))
+		enemy["hp"] = int(round(enemy["hp"] * 0.65))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
-			mv["v"] = int(round(mv["v"] * 0.77))
+			mv["v"] = int(round(mv["v"] * 0.72))
 	is_mid = boss and (not enemy_id in FINALS or enemy_id == "seohwi")
 	e_hp = enemy["hp"]
 	ally = {}   # 동료는 전투에 끼어들지 않는다 (대화로만 함께한다)
@@ -346,7 +346,7 @@ const BOSS_TUNE := {
 	"dogyeol@3": 1.12, "heukdu1@3": 1.15, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
 	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 1.04,
 	"shadow_s@5": 1.55, "shadow@5": 0.78,
-	"cheong_merchant@7": 1.35, "pirate_boss@7": 0.90, "haejeok@7": 0.80,
+	"cheong_merchant@7": 1.20, "pirate_boss@7": 0.95, "haejeok@7": 0.71,
 	"jeong_shadow1@9": 1.12, "jeong_shadow@9": 0.94}
 const FINALS := ["baegun", "seohwi", "shadow", "darae"]
 ## 중간보스 특수기: 세 번째 차례마다 예고하고 쓴다
