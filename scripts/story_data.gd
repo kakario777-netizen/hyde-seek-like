@@ -64,7 +64,7 @@ const CHAPTERS := {
 			{"map": "s5_2", "hero_chibi": "hero", "goal": "종로 약재전을 돌며 주문해 둔 감초·원지·복령을 찾고,\n백년 묵은 하수오를 본 사람이 있는지 수소문해라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "종로에서 약재 구하기", "after": "C5_SEOHWI",
 				"errand": ["감초", "원지", "복령"]},
 			{"map": "s5_n", "hero_chibi": "hero", "goal": "서휘와 함께\n남산 절벽 바위틈까지 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "남산 절벽 하수오 찾기", "after": "C5_HASUO", "ally": "seohwi"},
-			{"map": "s5_3", "hero_chibi": "hero", "goal": "하수오와 약재 보따리를 안고\n내의원 약재 창고로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "내의원 약재 창고로", "after": "", "start_lines": "C5_PARTING",
+			{"map": "s5_3", "hero_chibi": "hero", "goal": "하수오와 약재 보따리를 안고\n내의원 약재 창고로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "내의원 약재 창고로", "after": "",
 				"after_battle": {"battle": "shadow_s", "pre": "C5_SHADOW", "post": "C5_SHADOW_END"}},
 			{"map": "s5_4", "hero_chibi": "hero", "goal": "윤도결과 함께 허 의원의 약방,\n그 검은 사내가 기다리는 곳으로 가라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원 약방으로", "ally": "dogyeol", "start_lines": "C5_GLOOM_START",
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
@@ -953,9 +953,14 @@ const C5_HEAL := [
 ]
 
 const C5_SEOHWI := [
-	{"who": "", "bg": "jangteo", "text": "종로 네거리. 낯익은 금빛 머리칼이 보였다."},
-	{"who": "서휘", "pic": "seohwi", "text": "의녀님께서 여긴 어쩐 일이신가.\n…농담이다. 청안파는 이제 왈패 짓 대신 짐꾼 일을 한다. 정직하게 벌어서 정직하게 먹지."},
-	{"who": "{name}", "pic": "hero_girl", "text": "정말요? 잘됐어요, 서휘.\n아이들도 이제 배곯을 일은 없겠네요."},
+	{"who": "", "bg": "jangteo", "text": "종로 네거리. 낯익은 금빛 머리칼이 보였다.\n서휘가 막 짐을 부려 놓고 땀을 닦고 있었다."},
+	{"who": "{name}", "pic": "hero_girl", "text": "서휘? 서휘 맞죠!"},
+	{"who": "서휘", "pic": "seohwi", "text": "…이게 누구야. 의녀님 아니신가."},
+	{"who": "{name}", "pic": "hero_girl", "text": "의녀님은 무슨… 하던 대로 불러요.\n그런데 이 짐은 다 뭐예요?"},
+	{"who": "서휘", "pic": "seohwi", "text": "보면 모르냐. 짐꾼 일이다.\n청안파는 이제 왈패 짓은 안 한다."},
+	{"who": "{name}", "pic": "hero_girl", "text": "정말요? 그럼 아이들도 같이요?"},
+	{"who": "서휘", "pic": "seohwi", "text": "큰 녀석들은 나랑 짐을 나르고, 작은 녀석들은 잔심부름을 한다.\n정직하게 벌어서 정직하게 먹지."},
+	{"who": "{name}", "pic": "hero_girl", "text": "잘됐어요, 서휘.\n이제 다들 배곯을 일은 없겠네요."},
 	{"who": "서휘", "pic": "seohwi", "text": "덕분이지. …그런데 얼굴이 왜 그래. 뭘 찾는 눈치다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "네… 혹시 백년 묵은 하수오 본 적 있어요?\n환심단에 꼭 들어가야 하는데, 종로 약재전마다 물어봐도 본 사람이 없대요."},
 	{"who": "서휘", "pic": "seohwi", "text": "백년 묵은 하수오라… 장담은 못 하겠다만.\n얼마 전 아이들과 남산 절벽 아래를 지나다, 바위틈에 이상한 덩굴을 봤다."},
@@ -965,7 +970,7 @@ const C5_SEOHWI := [
 ]
 
 const C5_PARTING := [
-	{"who": "", "text": "해 질 녘, 남산을 내려와 장터 어귀.\n서휘가 문득 걸음을 멈추고 {name}의 손을 잡아끌었다."},
+	{"bg": "jangteo", "who": "", "text": "해가 기울 무렵, 남산을 내려와 장터 어귀.\n서휘가 문득 걸음을 멈추고 {name}의 손을 잡아끌었다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…손 내놔 봐라."},
 	{"who": "{name}", "pic": "hero_girl", "text": "네? 아, 이거요? 바위틈 잡다가 좀 긁힌 거예요.\n괜찮아요."},
 	{"who": "", "text": "서휘는 대꾸 없이 품에서 작은 고약 통을 꺼냈다.\n아이들 무릎이 까질 때마다 쓰려고 늘 지니고 다니는 것이었다."},
@@ -2960,7 +2965,7 @@ const ALL := {
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,
-	"CH5_INTRO": CH5_INTRO, "CH5_PALACE": CH5_PALACE, "CH5_TRAIN_POST": CH5_TRAIN_POST, "CH5_SUMMON": CH5_SUMMON, "CH5_REUNION": CH5_REUNION, "C5_LESSON_END": C5_LESSON_END, "C5_HEAL": C5_HEAL, "C5_SEOHWI": C5_SEOHWI, "C5_HASUO": C5_HASUO,
+	"CH5_INTRO": CH5_INTRO, "CH5_PALACE": CH5_PALACE, "CH5_TRAIN_POST": CH5_TRAIN_POST, "CH5_SUMMON": CH5_SUMMON, "CH5_REUNION": CH5_REUNION, "C5_LESSON_END": C5_LESSON_END, "C5_HEAL": C5_HEAL, "C5_SEOHWI": C5_SEOHWI, "C5_HASUO": C5_HASUO + C5_PARTING,
 	"CH6_INTRO": CH6_INTRO, "C6_STORM": C6_STORM, "C7_FERRY": C7_FERRY, "C7_YANJING_PRE": C7_YANJING_PRE, "C7_YANJING_POST": C7_YANJING_POST, "C7_PORT_PRE": C7_PORT_PRE, "C7_SEA_PRE": C7_SEA_PRE, "C7_PORT": C7_PORT, "C7_ISLAND": C7_ISLAND, "C7_ISLAND_PRE": C7_ISLAND_PRE, "C7_CANARY_PRE": C7_CANARY_PRE, "C7_CANARY": C7_CANARY, "C9_CANARY_RET": C9_CANARY_RET, "C7_PIRATE_PRE": C7_PIRATE_PRE, "C7_PIRATE_POST": C7_PIRATE_POST, "CH6_END": CH6_END,
 	"CH7_INTRO": CH7_INTRO, "C7_MEET": C7_MEET, "C7_MID": C7_MID, "C7_NIGHT_B": C7_NIGHT_B, "C7_NIGHT": C7_NIGHT, "CH7_END": CH7_END, "EPILOGUE": EPILOGUE, "C5_DOGYEOL": C5_DOGYEOL, "CH5_GOAL": CH5_GOAL, "CH5_END": CH5_END,
 }
