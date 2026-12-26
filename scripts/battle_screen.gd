@@ -222,7 +222,14 @@ func _ready() -> void:
 	p_hp_lbl = main.make_label("", 22, main.LIGHT)
 	info.add_child(p_hp_lbl)
 	energy_lbl = main.make_label("", 30, Color("f0c040"), true)
-	info.add_child(energy_lbl)
+	energy_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var r3 := HBoxContainer.new()
+	info.add_child(r3)
+	r3.add_child(energy_lbl)
+	charm_ready = main.flags.get("c7_gave", false) and not opts.has("me_name")
+	charm_lbl = main.make_label("조개 부적", 22, Color("ffc9a0"), true)   # 아직 안 쓴 동안만 보인다
+	charm_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	r3.add_child(charm_lbl)
 	var btns := VBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
 	hb.add_child(btns)
@@ -357,6 +364,25 @@ var sap_next := 0
 var glare_next := 0
 var poison_turns := 0   # 중독: 내 차례 시작마다 체력 -POISON_DMG
 const POISON_DMG := 3
+## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 싸움마다 한 번, 체력이 30% 아래로 떨어지면 저절로 회복
+const CHARM_AT := 0.3
+const CHARM_HEAL := 0.25
+var charm_ready := false
+var charm_lbl: Label
+
+func _check_charm() -> void:
+	if not charm_ready or main.hp <= 0 or main.hp > main.max_hp * CHARM_AT:
+		return
+	charm_ready = false
+	await get_tree().create_timer(0.6).timeout   # 맞은 숫자를 먼저 보여 주고
+	var h: int = mini(main.max_hp - main.hp, roundi(main.max_hp * CHARM_HEAL))
+	main.hp += h
+	main.sfx("potion")
+	flash.color = Color(1.0, 0.75, 0.5, 0.4)
+	create_tween().tween_property(flash, "color:a", 0.0, 0.8)
+	_float_text("조개 부적이 빛난다! +%d" % h, Vector2(size.x / 2, size.y * 0.5), Color("ffd9a0"))
+	_refresh()
+	await get_tree().create_timer(1.0).timeout
 
 func _pick_intent() -> void:
 	if is_mid and e_turn_no % 3 == 2 and e_charge < int(enemy["charge"]):
@@ -410,6 +436,7 @@ func _begin_my_turn(bonus := 0) -> void:
 		_float_text("독이 퍼진다! -%d" % pd, Vector2(size.x / 2, size.y * 0.62), Color("c890f0"))
 		_refresh()
 		await get_tree().create_timer(0.5).timeout
+		await _check_charm()
 	var hand_n: int = HAND_SIZE - glare_next
 	if glare_next > 0:
 		_float_text("애체 빛에 눈이 부시다! (상소 -1장)", Vector2(size.x / 2, size.y * 0.55), Color("ffe08a"))
@@ -622,6 +649,7 @@ func _enemy_turn() -> void:
 		e_move_idx += 1
 	_pick_intent()
 	_refresh()
+	await _check_charm()
 	await get_tree().create_timer(BEAT).timeout
 	if main.hp <= 0:
 		over = true
@@ -701,6 +729,7 @@ func _refresh() -> void:
 	p_hp_bar.value = float(main.hp) / float(main.max_hp)
 	p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [main.hp, main.max_hp, draw_pile.size()]
 	energy_lbl.text = "기력 " + "●".repeat(energy) + "○".repeat(max(0, BASE_ENERGY - energy))
+	charm_lbl.modulate.a = 1.0 if charm_ready else 0.0
 	shield_lbl.text = "막기 %d" % shield if shield > 0 else ""
 	poison_lbl.text = "중독 %d" % poison_turns if poison_turns > 0 else ""
 	potion_btn.text = "약병 %d" % (main.potions + main.potions_small)
