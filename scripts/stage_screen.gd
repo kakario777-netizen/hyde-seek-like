@@ -1987,7 +1987,7 @@ const SPOT_REPLY := {
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(이 손은 사람을 고치는 손이야… 지켜야 해!)"}]],
 	"sanjeok": [
 		[{"who": "E", "pic": "", "text": "흐흐, 산길에 제 발로 들어온 손님이 있구먼!"},
-			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(나무 뒤에 숨어 있었어…!)"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(이쪽을 보고 있었어…! 피하기엔 늦었네.)"},
 			{"who": "E", "pic": "", "text": "목숨이 아까우면 보따리를 두고 가라!"},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "약초뿐이에요.\n하지만 이것도 아픈 사람들 거니까, 못 드려요!"}],
 		[{"who": "E", "pic": "", "text": "거기 서라!\n발소리 죽인다고 모를 줄 알았나?"},
@@ -1997,7 +1997,7 @@ const SPOT_REPLY := {
 	"mob": [
 		[{"who": "E", "pic": "", "text": "…냄새… 약 냄새가 난다…"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "괜찮으세요? 제 말 들리세요?"},
-			{"who": "E", "pic": "", "text": "내놔… 그 붉은 약, 내놔아아!"},
+			{"who": "E", "pic": "", "text": "내놔… 그 금빛 환약, 내놔아아!"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(약 기운에 사람을 못 알아봐…\n다치지 않게 막아야 해!)"}],
 		[{"who": "E", "pic": "", "text": "너… 너도 내 약 뺏으러 왔지…!"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "아니에요! 도와 드리려는 거예요!"},
@@ -2101,8 +2101,8 @@ const BLOCK_REPLY := {
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(들켰다…! 소리 지르기 전에 막아야 해!)"}],
 	"masked_henchman": [{"who": "{name}", "pic": "hero_adult_tense", "text": "정 의관이 보낸 사람이군요. 비켜요, 대비마마를 살려야 해요!"},
 		{"who": "복면 하수인", "pic": "masked_henchman", "text": "살아서 궁 밖으로 나갈 생각은 버려라."}],
-	"qing_soldier": [{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저, 저는 의원이에요. 약재뿐이라고요…!\n(봇짐을 열어 약초 뿌리를 들어 보였다.)"},
-		{"who": "청나라 군졸", "pic": "qing_soldier", "text": "약재든 뭐든 내 알 바 아니다! 짐째 내놓고 가라!\n(군졸이 봇짐을 낚아채려 창끝을 들이밀었다.)"},
+	"qing_soldier": [{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저, 저는 의원이에요! 그냥 지나가는 길이에요!\n(봇짐을 끌어안고 고개를 세차게 저었다.)"},
+		{"who": "청나라 군졸", "pic": "qing_soldier", "text": "뭐라고 떠드는 거냐? 끌어안는 걸 보니 귀한 게 들었군!\n(군졸이 봇짐을 낚아채려 손을 뻗었다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(무슨 말인지는 몰라도… 봇짐을 뺏으려는 거야!)"}],
 	"merchant_gang": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그냥 지나가는 길이에요. 비켜 주세요!\n(손을 내저으며 길 저편을 가리켰다.)"},
 		{"who": "패거리", "pic": "merchant_gang", "text": "흐흐, 여긴 우리 구역이다. 지나가려면 엽전부터 내놔라!\n(패거리가 손가락으로 엽전 세는 시늉을 하고는 몽둥이를 툭툭 쳤다.)"},
