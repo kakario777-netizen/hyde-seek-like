@@ -1345,8 +1345,8 @@ func fig_scale(name: String) -> float:
 	if name == "darae_adult_court_cry": return 0.9
 	if name == "darae_adult": return 0.9
 	if name == "darae_casual": return 0.9
-	if name == "darae_court": return 0.88
-	if name == "gyosu_uigwan": return 0.88   # 교수 의관: 얼굴이 커서 정 의관·허 의원 얼굴 크기에 맞춤
+	if name == "darae_court": return 0.82   # 주인공(0.82)과 같은 키
+	if name == "gyosu_uigwan": return 0.93   # 교수 의관: 얼굴이 커서 정 의관·허 의원 얼굴 크기에 맞춤
 	if name == "gungnyeo": return 0.82   # 궁녀: 다래·주인공 키에 맞춤
 	if name == "naegwan": return 0.87   # 내관: 교수 의관과 같은 어른 키
 	if name == "jangteo_girls": return 0.72   # 장터 처녀 둘 (나란히 선 한 장)
