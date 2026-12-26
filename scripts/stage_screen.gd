@@ -1025,8 +1025,8 @@ func _treat_patient() -> void:
 			_after_land(false))
 		return
 	var ch: Array = [{"text": "약초 1개로 탕약을 달여 준다" + ("" if main.herbs >= 1 else " (약초 없음)")},
-		{"text": "엽전 3냥으로 약재를 사서 탕약을 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
-		{"text": "물수건으로 열을 식히며 곁을 지킨다 (남은 시각 -1)" if forced else "갈 길이 바빠 지나친다"}]
+		{"text": "엽전 3냥으로 약재를 사서 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
+		{"text": "물수건으로 열을 식혀 준다 (남은 시각 -1)" if forced else "갈 길이 바빠 지나친다"}]
 	var thanks: String = stage_cfg.get("patient_thanks", "고맙소, 동양 의원님…")
 	main.popup_choices(text, ch, func(k: int):
 		if k == 0 and main.herbs >= 1:

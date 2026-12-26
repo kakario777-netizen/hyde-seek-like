@@ -1170,6 +1170,20 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 		popup(line["text"], "다음", next, fmt(line.get("who", "")), line.get("pic", line.get("pose", "")), nbg,
 			line["text"].begins_with("【목표】"))
 
+## 선택 단추 글이 길면 두 줄로 나눠, 창이 화면 밖으로 밀려 나가지 않게 한다
+const CHOICE_W := 470.0
+func fit_choice(t: String) -> String:
+	var f: Font = make_label("", 28, INK).get_theme_font("font")
+	if t.contains("\n") or f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x <= CHOICE_W:
+		return t
+	var cut := t.rfind(" (")   # 괄호 설명이 있으면 그 앞에서
+	if cut < 0 or f.get_string_size(t.substr(0, cut), HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x > CHOICE_W:
+		cut = -1
+		for i in t.length():   # 가운데에 가장 가까운 띄어쓰기에서
+			if t[i] == " " and (cut < 0 or abs(i - t.length() / 2) < abs(cut - t.length() / 2)):
+				cut = i
+	return t if cut < 0 else t.substr(0, cut) + "\n" + t.substr(cut + 1)
+
 func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic := "", bg := "") -> void:
 	var o := _overlay(title, bg, pic, true)
 	var layer: CanvasLayer = o[0]
@@ -1184,7 +1198,7 @@ func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic 
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	vb.add_child(l)
 	for k in choices.size():
-		var b := make_button(fmt(choices[k]["text"]), 28)
+		var b := make_button(fit_choice(fmt(choices[k]["text"])), 28)
 		b.custom_minimum_size = Vector2(0, 92)
 		vb.add_child(b)
 		var idx := k
