@@ -454,6 +454,7 @@ func is_world_board() -> bool:
 func start_board() -> void:
 	hp = max_hp
 	flags.erase(charm_key())
+	_mark_map_items()
 	last_dialog_bg = ""
 	next_energy = 0; next_guard = 0
 	board = BoardScreen.new() if is_world_board() else StageScreen.new()
@@ -612,6 +613,7 @@ func start_voyage(cfg: Dictionary, on_done: Callable, restore := {}) -> void:
 	voyage_done = on_done
 	if restore.is_empty():   # 불러오기가 아니라 새로 들어갈 때
 		flags.erase(charm_key())
+		_mark_map_items()
 		hp = max_hp   # 바다 지도에서 작은 맵으로 들어갈 때도 체력을 다 채운다
 	var s := StageScreen.new()
 	s.restore = restore
@@ -882,6 +884,24 @@ func _next_chapter() -> void:
 var retry_cb := Callable()   # 장 끝 싸움처럼 맵 밖에서 진 경우: 그 싸움부터 다시
 var battle_snap := {}        # 싸움 직전의 약병·묽은 탕약·약초 수
 
+## 맵에 들어설 때의 주머니: 쓰러져서 맵 처음부터 다시 할 때, 그 맵에서 쓴 것을 돌려준다 (저장에도 함께 남는다)
+func _mark_map_items() -> void:
+	flags["map_in"] = {"key": charm_key(), "potions": potions, "herbs": herbs, "coins": coins, "goods": goods.duplicate()}
+
+func _restore_map_items(key: String) -> void:
+	if not battle_snap.is_empty():
+		potions = maxi(potions, int(battle_snap["potions"]))
+		potions_small = maxi(potions_small, int(battle_snap["potions_small"]))
+		herbs = maxi(herbs, int(battle_snap["herbs"]))
+	var s: Dictionary = flags.get("map_in", {})
+	if s.get("key", "") != key:
+		return
+	potions = maxi(potions, int(s["potions"]))
+	herbs = maxi(herbs, int(s["herbs"]))
+	coins = maxi(coins, int(s["coins"]))
+	for id in s["goods"]:
+		goods[id] = maxi(goods_count(id), int(s["goods"][id]))
+
 func game_over(reason: String, pic := "") -> void:
 	popup(reason + "\n\n다시 도전하시겠습니까?", "다시 하기", func():
 		if retry_cb.is_valid():
@@ -901,6 +921,7 @@ func game_over(reason: String, pic := "") -> void:
 			return
 		# 만리길 여정 맵(작은 맵)에서 쓰러짐: 큰 판 처음이 아니라 그 작은 맵 처음부터
 		if world_board and is_instance_valid(world_board) and not sub_stage.is_empty():
+			_restore_map_items(charm_key())
 			var sc: Dictionary = sub_stage
 			var vd: Callable = voyage_done
 			if current and current != board:
@@ -920,11 +941,7 @@ func game_over(reason: String, pic := "") -> void:
 		if board:
 			board.queue_free(); board = null
 		current = null
-		# 다시 하기: 최대 체력·엽전은 그대로, 마지막 싸움에서 쓴 약병·약초는 그 싸움 전으로 되돌린다
-		if not battle_snap.is_empty():
-			potions = maxi(potions, int(battle_snap["potions"]))
-			potions_small = maxi(potions_small, int(battle_snap["potions_small"]))
-			herbs = maxi(herbs, int(battle_snap["herbs"]))
+		_restore_map_items(charm_key())
 		stat_add("losses")
 		start_board(), "", pic, "", true)
 
@@ -2395,6 +2412,13 @@ func load_game(slot: String) -> void:
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장
 		flags["hp_plus10"] = true; max_hp += 10; hp += 10
 	stage_idx = int(d.get("stage_idx", 0))
+	if chapter == 7 and not flags.has("gift_potion10"):   # 임시: 난이도를 고치는 동안 막힌 저장에 한 번만 약병 10개
+		flags["gift_potion10"] = true; potions += 10
+		# 받은 약병이 이 맵에서 쓰러져도 남도록, 지금 주머니를 맵 시작 주머니로 삼는다
+		var sb: Dictionary = d.get("sub", {}) if d.get("sub") is Dictionary else {}
+		_mark_map_items()
+		flags["map_in"]["key"] = "charm@%d/%d/%s" % [chapter, stage_idx, str(sb.get("map", sb.get("name", "")))]
+		_toast.call_deferred("약병 10개를 받았습니다", 2.6)
 	next_energy = int(d.get("next_energy", 0)); next_guard = int(d.get("next_guard", 0))
 	deck = []
 	for e in d.get("deck", []):

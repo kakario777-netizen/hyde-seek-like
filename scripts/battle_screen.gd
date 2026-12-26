@@ -341,7 +341,7 @@ const BOSS_TUNE := {
 	"dogyeol@3": 1.12, "heukdu1@3": 1.15, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
 	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 1.04,
 	"shadow_s@5": 1.55, "shadow@5": 0.78,
-	"cheong_merchant@7": 1.35, "pirate_boss@7": 0.90,
+	"cheong_merchant@7": 1.35, "pirate_boss@7": 0.90, "haejeok@7": 0.65,
 	"jeong_shadow1@9": 1.12, "jeong_shadow@9": 0.94}
 const FINALS := ["baegun", "seohwi", "shadow", "darae"]
 ## 중간보스 특수기: 세 번째 차례마다 예고하고 쓴다
