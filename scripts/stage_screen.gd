@@ -449,7 +449,7 @@ func _make_tile_ent(i: int) -> void:
 			s.position = Vector2(-TW / 2.0, -80)
 			root.add_child(s)
 		"goal":
-			var g: TextureRect = main.tex_rect(load("res://assets/ui/tiles/deco_gate.png"), Vector2(TW * 1.3, TW * 1.3))
+			var g: TextureRect = main.tex_rect(load(_gate_art()), Vector2(TW * 1.3, TW * 1.3))
 			g.position = Vector2(-TW * 0.65, -TW * 1.3 + 46)
 			root.add_child(g)
 		"walpae", "pojol":
@@ -1931,6 +1931,14 @@ const SUNRA_TALKS := [
 func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
 	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
+
+## 도착 칸의 문: 화란 땅에서는 화란식 벽돌문 (그림이 아직 없으면 원래 문)
+func _gate_art() -> String:
+	var dutch := "res://assets/ui/tiles/deco_gate_dutch.png"
+	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
+	if (_in_holland() or b in ["holland_tulip_town", "tulip_field"]) and ResourceLoader.exists(dutch):
+		return dutch
+	return "res://assets/ui/tiles/deco_gate.png"
 
 func _pick_ev(pool: Array) -> Dictionary:
 	if stage_cfg.has("place"):   # 실내·잠입 맵: 그곳 전용 칸이라 그대로 고른다

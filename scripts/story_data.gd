@@ -115,7 +115,7 @@ const CHAPTERS := {
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님이다! 저 지난봄에 배 아팠던 거 다 나았어요.\n우리 할머니가 그랬어요. 의원님 약은 쓴데 빨리 낫는대요.", "herb": 2},
 					{"who": "어부", "pic": "dutch_fisherman", "text": "이웃 마을까지 와 주다니 고맙소, 의원 양반.\n저 언덕 교회 종이 울리면 우리 배들이 돌아오는 때라오.", "coin": 6},
 					{"who": "마을 아낙", "pic": "dutch_woman", "text": "바닷가 끝 낡은 집이요? 오래전부터 빈집이에요.\n…저 금발 선생님은 왜 아까부터 그쪽만 보신대요?", "coin": 4}]}],
-		"goal_text": "마을 끝, 바다를 바라보는 낡은 집 한 채.\n서휘가 그 앞에서 문득 걸음을 멈추었다.", "goal_title": "바닷가 낡은 집", "goal_btn": "다가간다", "goal_pic": "", "goal_bg": "holland_coast"},
+		"goal_text": "마을 끝, 바다를 바라보는 낡은 집 한 채.\n서휘가 그 앞에서 문득 걸음을 멈추었다.", "goal_title": "바닷가 낡은 집", "goal_btn": "다가간다", "goal_pic": "", "goal_bg": "dutch_father_house"},
 	9: {"title": "제9장  돌아오는 봄", "goal": "남산 아래 새집", "intro": "C9_LEAVE", "end": "CH9_END", "epilogue": "EPILOGUE", "stage_ally": "seohwi",
 		"stages": [{"map": "s9_f", "goal": "서휘와 함께 봄 들판과 바닷가 모래언덕을 돌며\n약초를 모아라.", "name": "봄 들판 약초 캐기", "after": "C9_DUNE", "ally_pic": "seohwi_dutch", "errand": ["카밀레", "딱총나무꽃", "민들레"], "foes": {"walpae": "rat", "pojol": "rat"},
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님, 이 노란 꽃도 약초예요?\n우리 엄마는 민들레 잎을 빵에 얹어 먹던데!", "coin": 6},
@@ -1617,7 +1617,7 @@ const C7_VISIT_START := [
 ]
 
 const CH7_END := [
-	{"bg": "holland_coast", "music": "lonely_night", "who": "", "text": "왕진을 마치고 돌아가는 길.\n바닷가 끝 낡은 집 앞에서, 서휘는 한참 동안 움직이지 않았다."},
+	{"bg": "dutch_father_house", "music": "lonely_night", "who": "", "text": "왕진을 마치고 돌아가는 길.\n바닷가 끝 낡은 집 앞에서, 서휘는 한참 동안 움직이지 않았다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘? 아까부터 자꾸 이 집을 보던데…\n누구 집이에요?"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…내 아버지가 살던 집이다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "찾은 거예요? 그런데 왜 아무 말도 안 했어요…"},
@@ -1631,7 +1631,7 @@ const CH7_END := [
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "버리고 떠나? …아닐세.\n그 친구는 입만 열면 자네 이야기였어."},
 	{"bg": "flash_seohwi_parents", "who": "풍차지기", "text": "폭풍에 떠밀려 간 동쪽 끝 나라에서 아내를 얻고, 아이를 낳았다고.\n아이 눈이 저를 닮아 바다처럼 푸르다고."},
 	{"bg": "flash_seohwi_parents", "who": "풍차지기", "text": "고향에 소식만 전하고 돌아가려 했는데, 그길로 바다가 막혔다더군.\n두 번이나 다시 배를 탔다가, 두 번 다 폭풍에 밀려 돌아왔지."},
-	{"bg": "holland_coast", "who": "풍차지기", "pic": "dutch_miller_cold", "text": "일이 끝나면 저 언덕에 앉아 동쪽 바다만 보았네.\n아이가 그 눈 때문에 고생하진 않을까… 하면서."},
+	{"bg": "dutch_father_house", "who": "풍차지기", "pic": "dutch_miller_cold", "text": "일이 끝나면 저 언덕에 앉아 동쪽 바다만 보았네.\n아이가 그 눈 때문에 고생하진 않을까… 하면서."},
 	{"who": "", "text": "서휘는 한참 동안 아무 말이 없었다.\n애체를 벗어 든 손이 가늘게 떨렸다."},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…버리고 간 게 아니었군."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "서휘…"},
