@@ -82,17 +82,18 @@ func _ready() -> void:
 			for mv in enemy["moves"] + [enemy["heavy"]]:
 				if mv["t"] == "atk":
 					mv["v"] += 2 + max(0, main.chapter - 1)
-	# 5장 궁궐 길의 검은 사내: 1장용 약한 수치를 같이 쓰므로 5장에서는 더 단단하고 아프게 (약병 2~3개)
-	if enemy_id == "shadow_s" and main.chapter == 5:
-		enemy["hp"] = int(round(enemy["hp"] * 1.45))
-		for mv in enemy["moves"] + [enemy["heavy"]]:
-			if mv["t"] == "atk":
-				mv["v"] += 5
 	# 난이도 조정: 한양→화란 뱃길(7장)만 공격 -5 (최소 2) — 예전의 '모든 적 공격 -2'는 없앰(+2)
 	var cut := 3 if main.chapter == 7 else 0
 	for mv in enemy["moves"] + [enemy["heavy"]]:
 		if mv["t"] == "atk":
 			mv["v"] = max(2, int(mv["v"]) - cut)
+	# 보스마다 한 판에 약병 2~3개쯤 쓰도록 마지막에 고르게 맞춘다 (체력 x값, 공격 x√값)
+	var tune: float = BOSS_TUNE.get("%s@%d" % [enemy_id, main.chapter], 1.0)
+	if tune != 1.0:
+		enemy["hp"] = int(round(enemy["hp"] * tune))
+		for mv in enemy["moves"] + [enemy["heavy"]]:
+			if mv["t"] == "atk":
+				mv["v"] = int(round(mv["v"] * sqrt(tune)))
 	is_mid = boss and (not enemy_id in FINALS or enemy_id == "seohwi")
 	e_hp = enemy["hp"]
 	ally = {}   # 동료는 전투에 끼어들지 않는다 (대화로만 함께한다)
@@ -330,6 +331,14 @@ func _show_banner(text: String) -> void:
 
 # ── 상대 예고 ───────────────────────────────────────────
 ## 마지막 대결(장 끝 보스)들 — 여기는 강화·특수기 제외
+## 보스 미세 조정: "적@장" → 배수. 5장 궁궐 길 검은 사내 약병 1개, 약방 4개 썼다는 실제 기록에 맞춰 계산 (1장은 그대로)
+const BOSS_TUNE := {
+	"dogyeol@2": 1.10, "seohwi@2": 1.12,
+	"dogyeol@3": 1.12, "heukdu1@3": 1.15, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
+	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 1.04,
+	"shadow_s@5": 1.55, "shadow@5": 0.78,
+	"cheong_merchant@7": 1.35, "pirate_boss@7": 1.12,
+	"jeong_shadow1@9": 1.12, "jeong_shadow@9": 0.94}
 const FINALS := ["baegun", "seohwi", "shadow", "darae"]
 ## 중간보스 특수기: 세 번째 차례마다 예고하고 쓴다
 const SPECIALS := {
