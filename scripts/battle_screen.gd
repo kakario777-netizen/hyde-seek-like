@@ -222,14 +222,11 @@ func _ready() -> void:
 	p_hp_lbl = main.make_label("", 22, main.LIGHT)
 	info.add_child(p_hp_lbl)
 	energy_lbl = main.make_label("", 30, Color("f0c040"), true)
-	energy_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var r3 := HBoxContainer.new()
-	info.add_child(r3)
-	r3.add_child(energy_lbl)
-	charm_ready = main.flags.get("c7_gave", false) and not opts.has("me_name")
+	info.add_child(energy_lbl)
+	charm_ready = main.flags.get("c7_gave", false) and not main.flags.has(main.charm_key()) and not opts.has("me_name")
 	charm_lbl = main.make_label("조개 부적", 22, Color("ffc9a0"), true)   # 아직 안 쓴 동안만 보인다
-	charm_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	r3.add_child(charm_lbl)
+	charm_lbl.visible = charm_ready   # 기력 바로 아래 (부적이 없거나 이 맵에서 이미 썼으면 칸을 차지하지 않음)
+	info.add_child(charm_lbl)
 	var btns := VBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
 	hb.add_child(btns)
@@ -364,18 +361,19 @@ var sap_next := 0
 var glare_next := 0
 var poison_turns := 0   # 중독: 내 차례 시작마다 체력 -POISON_DMG
 const POISON_DMG := 3
-## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 싸움마다 한 번, 체력이 30% 아래로 떨어지면 저절로 회복
-const CHARM_AT := 0.3
-const CHARM_HEAL := 0.25
+## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 맵마다 한 번, 체력이 10 이하가 되면 10 회복
+const CHARM_AT := 10
+const CHARM_HEAL := 10
 var charm_ready := false
 var charm_lbl: Label
 
 func _check_charm() -> void:
-	if not charm_ready or main.hp <= 0 or main.hp > main.max_hp * CHARM_AT:
+	if not charm_ready or main.hp <= 0 or main.hp > CHARM_AT:
 		return
 	charm_ready = false
+	main.flags[main.charm_key()] = true
 	await get_tree().create_timer(0.6).timeout   # 맞은 숫자를 먼저 보여 주고
-	var h: int = mini(main.max_hp - main.hp, roundi(main.max_hp * CHARM_HEAL))
+	var h: int = mini(main.max_hp - main.hp, CHARM_HEAL)
 	main.hp += h
 	main.sfx("potion")
 	flash.color = Color(1.0, 0.75, 0.5, 0.4)

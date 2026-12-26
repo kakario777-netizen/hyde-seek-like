@@ -453,6 +453,7 @@ func is_world_board() -> bool:
 
 func start_board() -> void:
 	hp = max_hp
+	flags.erase(charm_key())
 	last_dialog_bg = ""
 	next_energy = 0; next_guard = 0
 	board = BoardScreen.new() if is_world_board() else StageScreen.new()
@@ -508,9 +509,13 @@ const FINAL_COMP := {
 		{"who": "윤도결", "pose": "jongsagwan", "text": "가라. 포졸들과 내가 뒤를 막는다.\n허 의원은 네가 데려와라."}],
 }
 
+## 조개 부적을 이 맵에서 썼는지 적어 두는 이름 (맵을 새로 시작하면 지운다)
+func charm_key() -> String:
+	return "charm@%d/%d/%s" % [chapter, stage_idx, str(sub_stage.get("map", sub_stage.get("name", "")))]
+
 func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 	# 싸움 직전 주머니 상태를 기억해 둔다 — 지고 "다시 하기"를 누르면 약병을 쓰기 전으로 되돌린다
-	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs}
+	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs, "charm": flags.has(charm_key())}
 	var comp := companion()
 	if enemy_id in ["shadow_s", "seohwi"]:
 		comp = ""   # 화엄골 대숲의 한밤 / 약방 서휘 첫 대결: 동행(다래)은 곁에 없다 (동행 대사 없음)
@@ -605,6 +610,7 @@ func start_voyage(cfg: Dictionary, on_done: Callable, restore := {}) -> void:
 	world_board = board
 	sub_stage = cfg
 	voyage_done = on_done
+	if restore.is_empty(): flags.erase(charm_key())
 	var s := StageScreen.new()
 	s.restore = restore
 	board = s
@@ -887,6 +893,7 @@ func game_over(reason: String, pic := "") -> void:
 				potions = int(battle_snap["potions"])
 				potions_small = int(battle_snap["potions_small"])
 				herbs = int(battle_snap["herbs"])
+				if not battle_snap.get("charm", false): flags.erase(charm_key())
 			stat_add("losses")
 			cb.call()
 			return
