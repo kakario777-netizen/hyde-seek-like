@@ -379,7 +379,7 @@ func _check_charm() -> void:
 	main.sfx("potion")
 	flash.color = Color(1.0, 0.75, 0.5, 0.4)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.8)
-	_float_text("조개 부적이 빛난다! +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 2.6)
+	_float_text("조개 부적이 빛난다! 체력 +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 2.6)
 	_refresh()
 	await get_tree().create_timer(2.4).timeout
 
