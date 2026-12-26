@@ -1260,28 +1260,38 @@ func _intro() -> void:
 	await get_tree().process_frame
 	_layout()
 	if pos == 0 and restore.is_empty():
+		if not said_start and stage_cfg.get("start_lines", "") != "":   # 맵 첫머리 대화를 먼저 다 하고, 목표는 그 뒤에
+			said_start = true
+			main.dialog_chain(StoryData.lines(stage_cfg["start_lines"]), func():
+				main.last_goal = ""; main.last_dialog_bg = ""   # 이 대화의 장소가 맵 첫 싸움 배경으로 이어지지 않게
+				_after_start_lines()
+				_start_popup(), 0, str(stage_cfg.get("bg", data.get("bg", ""))))
+			return
 		await get_tree().create_timer(0.3).timeout
-		# 바로 앞 이야기에서 목표를 이미 보여 줬으면 다시 띄우지 않는다 (두 번 나오지 않게)
-		var g: String = "" if main.last_goal != "" else str(stage_cfg.get("goal", ""))
-		main.last_goal = ""
-		var txt := "〈%s〉" % stage_cfg["name"]
-		if g != "":
-			txt += "\n\n【목표】\n" + _wrap_even(main.fmt(g), 21)
-		if shoes_used:
-			txt += "\n\n(새 짚신을 신었다: 남은 시각 +3)"
-		var go := func():
-			busy = false
-			_deal()
-		if main.chapter == 1 and main.stage_idx == 0 and main.sub_stage.is_empty():   # 감시칸 설명은 첫 맵에서만, 목표 뒤에 따로
-			main.popup(txt, "다음", func():
-				main.popup("붉은 칸은 감시꾼의 눈길입니다. 그 칸에서 멈추면 들킵니다.\n남은 시각 안에 대문까지 가십시오.", "출발", go, "", "", "", true),
-				cfg.get("title", ""), "", "", true)
-		else:
-			main.popup(txt, "출발", go, cfg.get("title", ""), "", "", true)
+		_start_popup()
 		return
 	await get_tree().create_timer(0.4).timeout
 	_deal()
 	busy = false
+
+func _start_popup() -> void:
+	# 바로 앞 이야기에서 목표를 이미 보여 줬으면 다시 띄우지 않는다 (두 번 나오지 않게)
+	var g: String = "" if main.last_goal != "" else str(stage_cfg.get("goal", ""))
+	main.last_goal = ""
+	var txt := "〈%s〉" % stage_cfg["name"]
+	if g != "":
+		txt += "\n\n【목표】\n" + _wrap_even(main.fmt(g), 21)
+	if shoes_used:
+		txt += "\n\n(새 짚신을 신었다: 남은 시각 +3)"
+	var go := func():
+		busy = false
+		_deal()
+	if main.chapter == 1 and main.stage_idx == 0 and main.sub_stage.is_empty():   # 감시칸 설명은 첫 맵에서만, 목표 뒤에 따로
+		main.popup(txt, "다음", func():
+			main.popup("붉은 칸은 감시꾼의 눈길입니다. 그 칸에서 멈추면 들킵니다.\n남은 시각 안에 대문까지 가십시오.", "출발", go, "", "", "", true),
+			cfg.get("title", ""), "", "", true)
+	else:
+		main.popup(txt, "출발", go, cfg.get("title", ""), "", "", true)
 
 ## 낱말이 중간에서 끊기지 않게 한 줄 max_c 글자 안팎으로 직접 줄바꿈
 ## 목표 글: 줄바꿈을 새로 잡아 출발 칸 폭에 맞게 고르게 나눈다 (한 단어만 남는 줄이 없게)
