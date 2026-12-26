@@ -1009,7 +1009,10 @@ func _treat_patient() -> void:
 		text = stage_cfg.get("patient_text", "열이… 열이 내리질 않아…")
 		var pts: Array = stage_cfg.get("patient_texts", [])
 		if pts.size() > 0:
-			text = pts[at % pts.size()]
+			var nth := 0   # 이 맵에서 몇 번째 환자인지: 같은 글이 두 번 나오지 않게 차례대로
+			for z in at:
+				if tiles[z]["type"] == "patient": nth += 1
+			text = pts[nth % pts.size()]
 	if _pt_forced():
 		pic = ""
 	var forced: bool = _pt_forced()
@@ -1590,7 +1593,8 @@ func _behind(i: int) -> int:
 
 ## 동료의 짧은 한마디 (말풍선, 진행을 멈추지 않음)
 func comp_say(kind: String) -> void:
-	var t: String = main.comp_line(kind)
+	var own: Array = stage_cfg.get("comp_lines", {}).get("start" if kind == "start_nl" else kind, [])   # 이 맵에서만 쓰는 동행 한마디
+	var t: String = own.pick_random() if not own.is_empty() else main.comp_line(kind)
 	if t == "":
 		return
 	var c: Dictionary = StoryData.COMPANION.get(main.companion(), {})
@@ -2268,7 +2272,7 @@ func _reach_goal() -> void:
 			main.start_battle(cfg["goal_battle"], main.chapter_clear,
 				{"lose_ok": cfg.get("goal_lose_ok", false), "ally": cfg.get("goal_ally", ""), "no_reward": true, "retry_here": true}))
 	else:
-		main.popup(cfg.get("goal_text", "목적지에 도착했다!"), "들어간다", main.chapter_clear,
+		main.popup(cfg.get("goal_text", "목적지에 도착했다!"), cfg.get("goal_btn", "들어간다"), main.chapter_clear,
 			cfg.get("goal_title", ""), cfg.get("goal_pic", ""), cfg.get("goal_bg", ""), true)
 
 

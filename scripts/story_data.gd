@@ -107,8 +107,15 @@ const CHAPTERS := {
 			{"map": "s7_s", "name": "학교 가는 밤길", "after": "C7_NIGHT_B", "ally": "", "patients": 2},
 			{"map": "s7_2", "goal": "서휘와 함께 마을 골목을 돌며\n앓는 마을 사람들을 돌봐라.", "name": "마을 골목 왕진", "after": "C7_SICK", "patients": 3},
 			{"map": "s7_m", "goal": "서휘와 함께 언덕을 올라\n멈춘 풍차의 풍차지기를 찾아가라.", "name": "풍차 언덕 가는 길", "after": "C7_SICK_B"},
-			{"map": "s7_3", "goal": "서휘의 쪽지를 따라\n겨울 항구 창고까지 가라.", "name": "겨울 항구 가는 길", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}}],
-		"goal_text": "겨울 항구 창고 앞.\n서휘가 커다란 보따리를 안고 기다리고 있었다.", "goal_title": "겨울 항구", "goal_pic": "seohwi_dutch", "goal_bg": "holland_coast"},
+			{"map": "s7_3", "goal": "서휘의 쪽지를 따라\n겨울 항구 창고까지 가라.", "name": "겨울 항구 가는 길", "ally": "", "after": "C7_WINTER", "after_story": true, "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
+			{"map": "s7_v", "goal": "서휘와 함께 바닷가 이웃 마을을 돌며\n앓는 사람들을 돌봐라.", "name": "이웃 마을 왕진", "start_lines": "C7_VISIT_START", "patients": 3, "foes": {"walpae": "rat", "pojol": "haejeok"},
+				"patient_who": "앓는 마을 사람",
+				"comp_lines": {"start": ["…먼저 가라. 뒤따라가마."], "patient": ["네가 물어봐라. 나는 듣고만 있으마.", "…이제 내가 옮겨 줄 말이 없군.", "말이 막히면 불러라. …안 부르겠지만."]},
+				"patient_texts": ["그물을 손질하던 사내가 손을 감싸 쥐고 앉아 있다.\n\n\"낚싯바늘에 찔린 데가 퉁퉁 부었소.\n밤새 열까지 올라서 한숨도 못 잤지 뭐요…\"", "볕에 그을린 일꾼이 담벼락 그늘에 주저앉아 있다.\n\n\"아침부터 밭에 있었더니 머리가 핑 도는구먼…\n속도 자꾸 메슥거리고…\"", "문가에 앉은 노인이 가슴을 두드리며 기침을 한다.\n\n\"지난봄 고뿔이 여태 안 떨어지네.\n저녁마다 열이 오르고… 콜록, 콜록!\""],
+				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "와, 의원님 우리말 진짜 잘한다!\n우리 할머니가 그랬어요. 의원님 약은 쓴데 빨리 낫는대요.", "herb": 2},
+					{"who": "어부", "pic": "dutch_fisherman", "text": "이웃 마을까지 와 주다니 고맙소, 의원 양반.\n저 언덕 교회 종이 울리면 우리 배들이 돌아오는 때라오.", "coin": 6},
+					{"who": "마을 아낙", "pic": "dutch_woman", "text": "바닷가 끝 낡은 집이요? 오래전부터 빈집이에요.\n…저 금발 선생님은 왜 아까부터 그쪽만 보신대요?", "coin": 4}]}],
+		"goal_text": "마을 끝, 바다를 바라보는 낡은 집 한 채.\n서휘가 그 앞에서 문득 걸음을 멈추었다.", "goal_title": "바닷가 낡은 집", "goal_btn": "다가간다", "goal_pic": "", "goal_bg": "holland_coast"},
 	9: {"title": "제9장  돌아오는 봄", "goal": "남산 아래 새집", "intro": "C9_LEAVE", "end": "CH9_END", "epilogue": "EPILOGUE", "stage_ally": "seohwi",
 		"stages": [{"map": "s9_f", "goal": "서휘와 함께 봄 들판과 바닷가 모래언덕을 돌며\n약초를 모아라.", "name": "봄 들판 약초 캐기", "after": "C9_DUNE", "ally_pic": "seohwi_dutch", "errand": ["카밀레", "딱총나무꽃", "민들레"], "foes": {"walpae": "rat", "pojol": "rat"},
 				"talks": [{"who": "마을 아이", "pic": "dutch_child", "text": "의원님, 이 노란 꽃도 약초예요?\n우리 엄마는 민들레 잎을 빵에 얹어 먹던데!", "coin": 6},
@@ -1557,8 +1564,10 @@ const C7_NIGHT_B := [
 	{"who": "", "text": "【목표】\n서휘와 함께 마을 골목을 돌며\n앓는 마을 사람들을 돌봐라."},
 ]
 
-const CH7_END := [
-	{"bg": "holland_coast", "who": "", "text": "겨울 항구 창고 앞. 서휘가 무거운 보따리를 풀었다."},
+## 겨울 항구 맵을 지난 뒤: 책 → 다락방의 겨울 → 두 번째 해
+const C7_WINTER := [
+	{"bg": "holland_coast", "who": "", "text": "겨울 항구 창고 앞.\n서휘가 커다란 보따리를 안고 기다리고 있었다."},
+	{"who": "", "text": "{alias|이} 다가가자, 서휘가 무거운 보따리를 풀었다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "바닷가 큰 도시 의학교에서 구해 왔다. 해부서와 약학서다.\n네 스승이 보고 싶어 했다던 그 책이지."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "…이 귀한 걸 어떻게…"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원님 대신 배우러 왔다며. 빈손으로 돌려보낼 수는 없지."},
@@ -1567,7 +1576,8 @@ const CH7_END := [
 	{"bg": "dutch_child_room", "who": "", "text": "그날 밤부터, 다락방 작은 탁자 위에 등잔 하나가 늦도록 꺼지지 않았다."},
 	{"bg": "item_heart_chart", "who": "서휘", "pic": "seohwi_dutch", "text": "이건 '하르트'. 심장이다.\n여기 이 그림 보이지? 피가 이 네 개의 방을 돌아 온몸으로 나간다고 적혀 있다."},
 	{"bg": "dutch_child_room", "who": "{alias}", "pic": "hero_disguise_surprised", "text": "네 개의 방…! 의원님이 맥을 짚을 때마다\n'피는 쉬지 않고 돈다' 하셨는데, 이렇게 생긴 거였구나…"},
-	{"who": "", "text": "서휘가 가죽 표지를 씌운 빈 공책 한 권과, 깃털 끝을 비스듬히 깎은 펜, 작은 잉크병을 내밀었다.\n화란 사람들이 글을 쓸 때 쓰는 '깃펜'이었다."},
+	{"who": "", "text": "서휘가 가죽 표지를 씌운 빈 공책 한 권과, 깃털 끝을 비스듬히 깎은 펜, 작은 잉크병을 내밀었다."},
+	{"who": "", "text": "화란 사람들이 글을 쓸 때 쓰는 '깃펜'이었다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "와… 먹을 갈지 않아도 이렇게 바로 써져요?\n끝에 잉크만 콕 찍으면 되네요!"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "깃털 끝을 칼로 비스듬히 깎아 쓰는 거다. 무뎌지면 또 깎고.\n화란 의원들은 다들 이걸로 처방을 적지."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "붓보다 끝이 단단해서 선이 가늘고 또렷해요.\n이 심장 그림 옮기기엔 딱이에요. 서휘도 이걸로 공부했어요?"},
@@ -1591,8 +1601,24 @@ const CH7_END := [
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(의원님. 이 겨울을 꼭 기억할게요.\n…이 사람과 함께 등잔불 아래서 배운 것들을.)"},
 	{"bg": "holland", "who": "", "text": "그렇게 첫 겨울이 지나고, 화란에서의 두 번째 해가 흘러갔다."},
 	{"who": "", "text": "봄이면 바닷가 모래언덕에서 약초를 캐고,\n여름이면 서휘와 함께 이웃 마을까지 왕진을 다녔다."},
-	{"bg": "holland_coast", "music": "lonely_night", "who": "", "text": "그해 여름, 바닷가 이웃 마을로 왕진을 다녀오던 길.\n서휘가 낡은 집 한 채 앞에서 문득 걸음을 멈추었다."},
-	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘? 이 집은 누구 집이에요?"},
+	{"who": "", "text": "{alias}의 화란말은 날로 늘어, 어느새 빵집 아저씨와\n값을 흥정할 만큼 되었다."},
+	{"who": "", "text": "이제는 서휘가 말을 옮겨 주지 않아도, 손짓 하나 없이\n마을 사람들과 웃으며 이야기를 나눌 수 있었다.", "end": true},
+]
+
+## 두 번째 여름, 이웃 마을 왕진 맵 첫머리
+const C7_VISIT_START := [
+	{"bg": "holland_coast", "who": "", "text": "두 번째 여름의 어느 날.\n바닷가 이웃 마을에서 아픈 사람들을 봐 달라는 부탁이 왔다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘, 오늘은 말 안 옮겨 줘도 돼요.\n제가 직접 물어보고, 직접 대답할 거예요."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…이제 내 할 일이 없어졌군."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "섭섭해요?"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "아니. …대견해서 그런다."},
+	{"who": "", "text": "그런데 이웃 마을이 가까워질수록,\n서휘의 걸음이 조금씩 느려졌다."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(오늘따라 말이 없네.\n…무슨 일이지?)"},
+]
+
+const CH7_END := [
+	{"bg": "holland_coast", "music": "lonely_night", "who": "", "text": "왕진을 마치고 돌아가는 길.\n바닷가 끝 낡은 집 앞에서, 서휘는 한참 동안 움직이지 않았다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘? 아까부터 자꾸 이 집을 보던데…\n누구 집이에요?"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…내 아버지가 살던 집이다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "찾은 거예요? 그런데 왜 아무 말도 안 했어요…"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "화란에 닿자마자 찾았다. 그런데 벌써 세상을 떠난 지 여러 해라더군.\n…물어볼 사람이 없으니, 그냥 돌아섰다."},
@@ -1609,6 +1635,7 @@ const CH7_END := [
 	{"who": "", "text": "서휘는 한참 동안 아무 말이 없었다.\n애체를 벗어 든 손이 가늘게 떨렸다."},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…버리고 간 게 아니었군."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "서휘…"},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "할아버지. 그분은… 어디에 묻히셨어요?"},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "언덕 위 작은 교회 곁에 묻혀 있네.\n동쪽 바다가 보이는 자리로 해 달라고, 그 친구가 부탁했거든."},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "…가 보게. 참 오래 기다린 사람이야."},
 	{"bg": "holland_coast", "who": "", "text": "작은 교회 곁, 바다가 보이는 풀밭.\n비바람에 닳은 나무 묘표 하나가 동쪽을 바라보고 서 있었다."},
@@ -1625,8 +1652,8 @@ const CH7_END := [
 	{"who": "{alias}", "pic": "hero_disguise", "text": "조선에서도, 여기서도 다들 서휘를 좋아해요.\n그러니 이제 마음 놓으세요."},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…아버지. 이제 그만 기다리셔도 됩니다.\n제가 왔으니, 편히 쉬십시오."},
 	{"who": "", "text": "{alias|은} 말없이 서휘의 손을 잡아 주었다.\n둘은 해가 바다에 잠길 때까지, 그 자리를 떠나지 않았다."},
-	{"bg": "holland", "music": "holland_town", "who": "", "text": "{alias}의 화란말은 날로 늘어, 어느새 빵집 아저씨와 값을 흥정할 만큼 되었고,\n서휘가 읽어 주던 해부서도 두 번째 겨울이 끝날 무렵엔 혼자 읽게 되었다."},
-	{"who": "", "text": "이제는 서휘가 말을 옮겨 주지 않아도, 손짓 하나 없이\n마을 사람들과 웃으며 이야기를 나눌 수 있었다.", "end": true},
+	{"bg": "holland", "music": "holland_town", "who": "", "text": "그렇게 두 번째 여름이 가고, 다시 겨울이 왔다."},
+	{"who": "", "text": "그 겨울이 끝날 무렵엔, 서휘가 읽어 주던 해부서도\n{alias} 혼자 힘으로 읽을 수 있게 되었다.", "end": true},
 ]
 
 const EPILOGUE := [
@@ -3043,7 +3070,7 @@ const TALKS_EXTRA := {
 const ALL := {
 	"C3_HK1_PRE": C3_HK1_PRE, "C3_HK1_POST": C3_HK1_POST, "C3_HK2_PRE": C3_HK2_PRE, "C3_HK2_POST": C3_HK2_POST, "C3_HK2": C3_HK2,
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
-	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B,
+	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B, "C7_WINTER": C7_WINTER, "C7_VISIT_START": C7_VISIT_START,
 	"C3_HEUK": C3_HEUK,
 	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C4_F3_START": C4_F3_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
