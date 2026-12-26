@@ -1745,7 +1745,7 @@ func _resolve() -> void:
 			var idx := pos
 			main.sfx("alarm")
 			var podo: bool = stage_cfg.has("me_name")   # 서휘가 주인공인 맵(포도청 수련)
-			var bl: String = (PODO_LINES if podo else BLOCK_LINES).get(eid, "%s이(가) 길을 막아섰다!" % e["name"])
+			var bl: String = (PODO_LINES if podo else BLOCK_LINES).get(eid, "%s 길을 막아섰다!" % main.josa(e["name"], "이", "가"))
 			if _on_deck() and SEA_BLOCK_LINES.has(eid):
 				bl = SEA_BLOCK_LINES[eid]
 			var bparts: PackedStringArray = bl.split("\n", false, 1)
@@ -1862,12 +1862,18 @@ func _after_land(_fought: bool) -> void:
 			main.sfx("alarm")
 			main.stat_add("spotted")
 			_alert(gi)
-			main.popup("들켰다!\n%s이(가) 이쪽을 노려보며 다가온다." % e["name"], "맞서 싸운다", func():
-				main.start_battle(eid, func():
-					guards_done[g] = true
-					create_tween().tween_property(guard_nodes[g], "modulate:a", 0.0, 0.4)
-					overlay.queue_redraw()
-					_end_turn()), "전투", e["sprite"])
+			main.popup("들켰다!\n%s 이쪽을 노려보며 다가온다." % main.josa(e["name"], "이", "가"), "맞서 싸운다", func():
+				var fight := func():
+					main.start_battle(eid, func():
+						guards_done[g] = true
+						create_tween().tween_property(guard_nodes[g], "modulate:a", 0.0, 0.4)
+						overlay.queue_redraw()
+						_end_turn())
+				var sp: Array = SPOT_REPLY.get(eid, [])   # 빨간 칸에서 들켰을 때 주고받는 말 (감시꾼마다 번갈아)
+				if sp.is_empty():
+					fight.call()
+				else:
+					main.dialog_chain(sp[g % sp.size()], fight), "전투", e["sprite"])
 			return
 	_end_turn()
 
@@ -1926,6 +1932,19 @@ const PODO_TALKS := [
 	{"who": "약재 상인", "pic": "yakjae", "text": "허 의원님 제자 아가씨가 기다리겠소.\n순찰 끝나면 이 감초 좀 전해 주시오.", "potion": 1},
 	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님 포졸 옷 진짜 잘 어울려요!\n다들 형님 보러 나왔어요!", "coin": 3},
 ]
+
+## 빨간 칸(감시꾼 눈길)에서 들켰을 때 주고받는 이야기 — 한 맵에 감시꾼이 둘이면 서로 다른 대화
+const SPOT_REPLY := {
+	"qing_soldier": [
+		[{"who": "청나라 군졸", "pic": "qing_soldier", "text": "거기 너! 못 보던 얼굴인데. 이리 와 봐!\n(군졸이 이쪽을 손가락질하며 성큼성큼 다가왔다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "토, 통행첩 있어요! 여기요, 보세요!\n(품에서 통행첩을 꺼내 두 손으로 내밀었다.)"},
+			{"who": "청나라 군졸", "pic": "qing_soldier", "text": "종이 한 장이면 다냐? 수상한 놈, 같이 가자!\n(통행첩을 보지도 않고 밀쳐 내며 창을 겨누었다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(말은 안 통해도, 끌고 가려는 건 알겠어.\n여기서 붙잡히면 화란에 못 가!)"}],
+		[{"who": "청나라 군졸", "pic": "qing_soldier", "text": "왜 슬금슬금 피해 다니지? 거기 서라!\n(군졸이 창 자루로 땅을 쿵 내리찍었다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(나를 본 거야…! 웃으면서 지나가면 괜찮을까?)\n(어색하게 웃으며 고개를 꾸벅 숙였다.)"},
+			{"who": "청나라 군졸", "pic": "qing_soldier", "text": "웃어? 봇짐에 뭘 숨겼기에 웃어! 당장 풀어라!\n(군졸이 눈을 부라리며 봇짐 끈을 움켜잡았다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(안 돼, 이건 아픈 사람들한테 쓸 약이야.\n…순순히 내줄 순 없어!)"}]],
+}
 
 ## 길막이와 마주쳤을 때 주고받는 짧은 이야기
 const BLOCK_REPLY := {

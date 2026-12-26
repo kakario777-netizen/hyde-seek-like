@@ -662,7 +662,7 @@ func _win() -> void:
 	await _show_banner("승리!")
 	if opts.get("no_reward", false):
 		if enemy["coin"] > 0 or gain.contains("약병"):
-			main.popup("%s을(를) 물리쳤다!\n\n(%s)" % [enemy["name"], gain.trim_prefix("엽전 +0냥 · ")], "계속", func():
+			main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0냥 · ")], "계속", func():
 				main.end_battle(self)
 				if on_win.is_valid():
 					on_win.call(), "", "", "", true)
@@ -671,7 +671,7 @@ func _win() -> void:
 			if on_win.is_valid():
 				on_win.call()
 		return
-	main.popup("%s을(를) 물리쳤다!\n\n(%s)" % [enemy["name"], gain.trim_prefix("엽전 +0냥 · ")], "전리품 챙기기", func():
+	main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0냥 · ")], "전리품 챙기기", func():
 		main.choose_reward(func():
 			main.end_battle(self)
 			if on_win.is_valid():

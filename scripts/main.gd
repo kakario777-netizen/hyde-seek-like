@@ -922,6 +922,10 @@ var alias_name := ""
 func alias() -> String:
 	return alias_name if alias_name != "" else hero_name.left(1) + "돌이"
 
+## 이름 뒤 조사: 받침이 있으면 앞엣것, 없으면 뒤엣것 (예: josa("군졸", "이", "가") → "군졸이")
+func josa(word: String, with_b: String, without_b: String) -> String:
+	return word + (with_b if _has_batchim(word) else without_b)
+
 func _has_batchim(word: String) -> bool:
 	word = compose_hangul(word.strip_edges())
 	if word.is_empty():
@@ -2222,7 +2226,7 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 			msg.text = "백 년 묵은 산삼을 달여 먹었다! 최대 체력 +5 (지금 %d)" % max_hp
 		else:
 			goods[g["id"]] = goods_count(g["id"]) + 1
-			msg.text = "〈%s〉을(를) 샀습니다! (가진 것 %d개)" % [g["name"], goods_count(g["id"])]
+			msg.text = "%s 샀습니다! (가진 것 %d개)" % [josa(str(g["name"]), "을", "를"), goods_count(g["id"])]
 		# 장수를 만날 때마다 물건마다 하나씩만
 		show_have.call()
 		buy.disabled = true

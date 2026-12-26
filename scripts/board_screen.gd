@@ -567,7 +567,7 @@ func _resolve() -> void:
 		"pojol", "walpae":
 			var eid: String = cfg.get("foes", {}).get(t, StoryData.ENEMY_MAP.get(main.chapter, {}).get(t, t))
 			var e: Dictionary = GameData.ENEMIES[eid]
-			var line: String = ENEMY_LINES.get(eid, "%s이(가) 길을 막아섰다!" % e["name"])
+			var line: String = ENEMY_LINES.get(eid, "%s 길을 막아섰다!" % main.josa(e["name"], "이", "가"))
 			if main.chapter == 1 and eid == "pojol":
 				line = "포졸이 두 소녀를 수상하게 노려본다!\n\"거기 계집아이들, 잠깐 서 봐라!\""
 			var idx := pos
