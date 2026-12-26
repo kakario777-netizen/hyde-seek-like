@@ -1869,13 +1869,35 @@ func _after_land(_fought: bool) -> void:
 						create_tween().tween_property(guard_nodes[g], "modulate:a", 0.0, 0.4)
 						overlay.queue_redraw()
 						_end_turn())
-				var sp: Array = SPOT_REPLY.get(eid, [])   # 빨간 칸에서 들켰을 때 주고받는 말 (감시꾼마다 번갈아)
-				if sp.is_empty():
-					fight.call()
-				else:
-					main.dialog_chain(sp[g % sp.size()], fight), "전투", e["sprite"])
+				main.dialog_chain(_spot_talk(eid, g), fight), "전투", e["sprite"])
 			return
 	_end_turn()
+
+## 빨간 칸에서 들켰을 때의 대화: 적 이름·그림과 주인공 옷차림(남장/평소/어른)을 지금 상황에 맞춘다
+func _spot_talk(eid: String, g: int) -> Array:
+	var e: Dictionary = GameData.ENEMIES[eid]
+	if stage_cfg.has("me_name"):   # 서휘가 주인공인 맵
+		return PODO_REPLY.get(eid, PODO_REPLY["_"])
+	if stage_cfg.get("wander", false):   # 허 의원을 잃고 방황하는 밤길: 대꾸 없이
+		return [{"who": e["name"], "pic": e["sprite"], "text": "어이, 거기! 사람 말이 안 들려?"},
+			{"who": "{name}", "pic": "hero_sad", "text": "……"},
+			{"who": e["name"], "pic": e["sprite"], "text": "…이게 사람을 무시하나!"}]
+	var key: String = eid + "_deck" if _on_deck() and SPOT_REPLY.has(eid + "_deck") else eid
+	if key == "haejeok" and main.chapter == 9 and not _in_holland():   # 조선으로 돌아온 뒤의 해적: 말이 통한다
+		key = "haejeok_home"
+	var sp: Array = SPOT_REPLY.get(key, [])
+	if sp.is_empty():
+		return []
+	var out: Array = []
+	for ln in sp[g % sp.size()]:
+		var l2: Dictionary = ln.duplicate()
+		if l2["who"] == "E":
+			l2["who"] = e["name"]; l2["pic"] = e["sprite"]
+		elif not main.disguised():
+			l2["who"] = str(l2["who"]).replace("{alias}", "{name}")
+			l2["pic"] = str(l2["pic"]).replace("hero_disguise", "hero_girl" if main.hero_pose() == "hero_girl" else "hero")
+		out.append(l2)
+	return out
 
 func _alert(gi: int) -> void:
 	var n: Control = guard_nodes[gi]
@@ -1933,8 +1955,128 @@ const PODO_TALKS := [
 	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님 포졸 옷 진짜 잘 어울려요!\n다들 형님 보러 나왔어요!", "coin": 3},
 ]
 
-## 빨간 칸(감시꾼 눈길)에서 들켰을 때 주고받는 이야기 — 한 맵에 감시꾼이 둘이면 서로 다른 대화
+## 빨간 칸(감시꾼 눈길)에서 들켰을 때 주고받는 이야기 — 감시꾼마다 번갈아 다른 대화 ("E" = 들킨 그 적의 이름·그림)
 const SPOT_REPLY := {
+	"pojol": [
+		[{"who": "E", "pic": "", "text": "거기 너! 왜 나를 보고 돌아서지?\n잠깐 서 봐라!"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(들켰다…! 지금 뛰면 더 수상해 보일 텐데.)"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저, 저는 그냥 지나가던 길인데요…"},
+			{"who": "E", "pic": "", "text": "지나가던 사람이 왜 그리 땀을 흘려?\n포도청까지 같이 가자!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(끌려가면 끝이야. 여기서 벗어나야 해!)"}],
+		[{"who": "E", "pic": "", "text": "아까부터 내 눈만 피해 다니더군.\n거기 서라!"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "눈이 마주친 것뿐이에요.\n길을 잘못 들어서…"},
+			{"who": "E", "pic": "", "text": "길 잃은 사람이 그리 잽싸게 숨나?\n그 보따리부터 풀어 봐라!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(보따리를 보이면 안 돼…! 여기서 막아야 해!)"}]],
+	"walpae": [
+		[{"who": "E", "pic": "", "text": "어이, 거기! 왜 슬그머니 피해 가?"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "피한 게 아니라… 갈 길이 바빠서요."},
+			{"who": "E", "pic": "", "text": "흐흐, 바쁘면 통행세를 내고 가야지.\n보따리 이리 내!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "이건 아픈 사람들한테 쓸 약이에요.\n못 줘요!"}],
+		[{"who": "E", "pic": "", "text": "너, 아까부터 우리 쪽을 힐끔거렸지?"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "아니에요, 그냥 길을 보고 있었어요."},
+			{"who": "E", "pic": "", "text": "눈이 마주쳤으면 인사를 해야지.\n가진 거 다 꺼내 봐!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(말로는 안 통하겠어… 물러서지 말자!)"}]],
+	"rival": [
+		[{"who": "E", "pic": "", "text": "저기다! 청안파 꼬마 의원이다!"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(흑룡파야…! 나를 알아봤어.)"},
+			{"who": "E", "pic": "", "text": "두목이 널 보면 아주 반가워하실 거다.\n얌전히 따라와라!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "싫어요!\n나쁜 일에 쓸 약은 안 만들어요!"}],
+		[{"who": "E", "pic": "", "text": "청안파 냄새가 난다 했더니, 여기 숨어 있었군."},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저는 의원이에요. 싸우러 온 게 아니에요."},
+			{"who": "E", "pic": "", "text": "의원이면 더 잘됐지.\n그 손목부터 못 쓰게 만들어 주마!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(이 손은 사람을 고치는 손이야… 지켜야 해!)"}]],
+	"sanjeok": [
+		[{"who": "E", "pic": "", "text": "흐흐, 산길에 제 발로 들어온 손님이 있구먼!"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(나무 뒤에 숨어 있었어…!)"},
+			{"who": "E", "pic": "", "text": "목숨이 아까우면 보따리를 두고 가라!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "약초뿐이에요.\n하지만 이것도 아픈 사람들 거니까, 못 드려요!"}],
+		[{"who": "E", "pic": "", "text": "거기 서라!\n발소리 죽인다고 모를 줄 알았나?"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "조용히 지나가려고 했을 뿐이에요."},
+			{"who": "E", "pic": "", "text": "이 고개는 우리 허락 없인 못 지나간다!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(돌아갈 길이 없어. 맞서는 수밖에!)"}]],
+	"mob": [
+		[{"who": "E", "pic": "", "text": "…냄새… 약 냄새가 난다…"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "괜찮으세요? 제 말 들리세요?"},
+			{"who": "E", "pic": "", "text": "내놔… 그 붉은 약, 내놔아아!"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(약 기운에 사람을 못 알아봐…\n다치지 않게 막아야 해!)"}],
+		[{"who": "E", "pic": "", "text": "너… 너도 내 약 뺏으러 왔지…!"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "아니에요! 도와 드리려는 거예요!"},
+			{"who": "E", "pic": "", "text": "거짓말! 다 거짓말이야!"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(눈빛이 흐려졌어. 우선 진정시켜야 해!)"}]],
+	"masked_guard": [
+		[{"who": "E", "pic": "", "text": "…누구냐. 거기 그림자, 나와라."},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(숨소리를 들킨 거야…?!)"},
+			{"who": "E", "pic": "", "text": "이 시각에 여긴 웬일이지.\n…입을 막아야겠군."},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(소리치기 전에 막아야 해!)"}],
+		[{"who": "E", "pic": "", "text": "발소리가 더 있었는데… 역시 있었군."},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(들켰다…!)"},
+			{"who": "E", "pic": "", "text": "본 이상 곱게 돌려보낼 순 없다."},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(여기서 잡히면 아무것도 못 밝혀내!)"}]],
+	"gatekeeper": [
+		[{"who": "E", "pic": "", "text": "멈춰라! 여기까지 올라오다니,\n아래층 놈들은 뭘 한 거냐!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "비켜 주세요. 위에 계신 분을 만나야 해요."},
+			{"who": "E", "pic": "", "text": "대대장님께는 한 발짝도 못 간다!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(천수각이 바로 앞이야. 여기서 멈출 순 없어!)"}],
+		[{"who": "E", "pic": "", "text": "거기! 기둥 뒤에 숨으면 모를 줄 알았나!"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(들켰어…!)"},
+			{"who": "E", "pic": "", "text": "이 철퇴 맛을 보면 숨을 데도 없을 거다!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(겁먹지 말자. 여기까지 왔잖아!)"}]],
+	"masked_henchman": [
+		[{"who": "E", "pic": "", "text": "…거기 누구냐. 멈춰라."},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(들켰다…! 소리를 지르면 궁이 다 깰 거야.)"},
+			{"who": "E", "pic": "", "text": "정 의관 나리 일을 캐는 게 너였군.\n살려 둘 수 없다."},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(단서가 코앞이야. 물러설 수 없어!)"}],
+		[{"who": "E", "pic": "", "text": "달빛에 그림자가 비쳤다. 나와라."},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(그림자를 못 봤어…!)"},
+			{"who": "E", "pic": "", "text": "아무도 모르게 끝내 주마."},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(대비마마를 살려야 해. 여기서 질 순 없어!)"}]],
+	"mapo_thug": [
+		[{"who": "E", "pic": "", "text": "어이, 못 보던 얼굴이네.\n누구 허락받고 이 나루를 지나가?"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "나루는 누구나 지나다니는 길이잖아요."},
+			{"who": "E", "pic": "", "text": "흐흐, 여긴 우리 마포왈패 땅이야.\n자릿세 내놔!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(이런 데서 시간을 뺏길 순 없어!)"}],
+		[{"who": "E", "pic": "", "text": "저 보따리, 값나가는 게 들었나 본데?"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(보따리를 노리고 있어…!)"},
+			{"who": "E", "pic": "", "text": "좋은 말로 할 때 이리 넘겨!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "못 줘요. 사람 목숨이 달린 거예요!"}]],
+	"haejeok": [
+		[{"who": "E", "pic": "", "text": "저기 이방인이다! 봇짐 든 놈, 이리 와!\n(사내가 휘파람을 불며 손짓했다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(나를 부르는 거야…? 칼을 차고 있어!)"},
+			{"who": "E", "pic": "", "text": "도망가면 재미없을 줄 알아라!\n(사내가 칼자루를 두드리며 길을 막아섰다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(봇짐을 노리는 거야. 이 약은 절대 못 줘!)"}],
+		[{"who": "E", "pic": "", "text": "숨어 봤자 소용없다. 가진 걸 다 꺼내!\n(사내가 빈 자루를 벌려 흔들어 보였다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "약밖에 없어요. 정말이에요!\n(빈손을 펴 보이며 고개를 저었다.)"},
+			{"who": "E", "pic": "", "text": "그럼 그 약이라도 내놔!\n(사내가 봇짐을 향해 손을 뻗었다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(아픈 사람들이 기다리고 있어. 뺏길 수 없어!)"}]],
+	"haejeok_home": [[{"who": "E", "pic": "", "text": "저기 봇짐 든 사람, 이리 와 봐!\n이 섬엔 무슨 볼일이지?"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(칼을 차고 있어… 섬사람이 아니야!)"},
+			{"who": "E", "pic": "", "text": "대답이 없는 걸 보니 켕기는 게 있군.\n짐부터 풀어 봐라!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아픈 사람한테 갈 약이에요. 못 드려요!"}],
+		[{"who": "E", "pic": "", "text": "숨어 봤자 소용없다.\n이 바닷길은 우리가 다 보고 있거든!"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "약밖에 없어요. 그냥 보내 주세요."},
+			{"who": "E", "pic": "", "text": "약도 팔면 돈이지. 이리 내놔!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(여기까지 와서 뺏길 순 없어!)"}]],
+	"haejeok_deck": [
+		[{"who": "E", "pic": "", "text": "저기 의원이 있다. 약상자부터 챙겨라!\n(해적이 약상자를 가리키며 달려왔다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(약상자를 노리는 거야…!)"},
+			{"who": "E", "pic": "", "text": "다치기 싫으면 비켜라!\n(해적이 칼등으로 뱃전을 탕탕 두드렸다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(이게 없으면 다친 선원들을 못 고쳐.\n절대 못 비켜!)"}],
+		[{"who": "E", "pic": "", "text": "돛대 뒤에 숨은 놈, 다 보인다! 나와라!\n(해적이 갈고리로 돛대를 툭툭 쳤다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "오지 마세요! 여긴 아픈 사람들뿐이에요!\n(선실 문을 등지고 두 팔을 벌렸다.)"},
+			{"who": "E", "pic": "", "text": "그럼 더 손쉽겠군!\n(해적이 히죽거리며 다가왔다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(내가 막지 않으면 다들 위험해!)"}]],
+	"merchant_gang": [
+		[{"who": "E", "pic": "", "text": "어이, 이방인! 어딜 그렇게 살금살금 가?\n(패거리가 혀를 차며 손가락을 까딱였다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "저는 그냥 지나가는 사람이에요!\n(길 저편을 가리키며 꾸벅 고개를 숙였다.)"},
+			{"who": "E", "pic": "", "text": "이 거리는 구경만 해도 돈이야!\n(패거리가 손바닥을 내밀고 엽전 세는 시늉을 했다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(돈을 달라는 거구나. 이런 데 뺏길 순 없어!)"}],
+		[{"who": "E", "pic": "", "text": "저 봇짐, 조선 인삼이라도 든 거 아니야?\n(저희끼리 수군거리며 봇짐을 힐끔거렸다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(봇짐을 보고 있어…! 빨리 지나가자.)"},
+			{"who": "E", "pic": "", "text": "어딜 가! 풀어 보고 가!\n(몽둥이로 길을 가로막았다.)"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(못 알아듣겠지만… 곱게 보내 줄 생각은 없구나!)"}]],
+	"rat": [
+		[{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(쥐떼가 이쪽으로 몰려와…!\n물리면 안 돼. 여기서 막자!)"}],
+		[{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(병을 옮기는 쥐야. 마을로 가게 둘 순 없어!)"}]],
 	"qing_soldier": [
 		[{"who": "청나라 군졸", "pic": "qing_soldier", "text": "거기 너! 못 보던 얼굴인데. 이리 와 봐!\n(군졸이 이쪽을 손가락질하며 성큼성큼 다가왔다.)"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "토, 통행첩 있어요! 여기요, 보세요!\n(품에서 통행첩을 꺼내 두 손으로 내밀었다.)"},
