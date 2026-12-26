@@ -2440,14 +2440,14 @@ func _fill_slot_row(row: HBoxContainer, slot: String, mode: String, layer: Canva
 		else:
 			layer.queue_free()
 			load_game(slot))
-	if empty:
-		return   # 빈 칸에는 지울 것이 없다
+	if empty or slot == "auto":
+		return   # 빈 칸과 자동 저장에는 삭제 단추를 두지 않는다
 	var del := make_button("삭제", 24)
 	del.custom_minimum_size = Vector2(112, 132)
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		del.add_theme_color_override(k, RED)
 	row.add_child(del)
-	var head := "자동 저장" if slot == "auto" else "%s번 칸" % slot
+	var head := "%s번 칸" % slot
 	del.pressed.connect(func():
 		var info := _slot_label(slot).split("\n")
 		popup_choices("%s\n%s\n\n이 저장을 삭제할까요?\n삭제하면 되돌릴 수 없습니다." % [info[1], info[2].get_slice(" · ", 0)],
