@@ -1260,7 +1260,7 @@ const C7_ISLAND_PRE := [
 const C7_ISLAND := [
 	{"who": "", "bg": "island", "text": "야자수 숲 너머, 마을 안쪽 작은 오두막.\n아이의 동생이 거적 위에서 배를 움켜쥐고 있었다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…더위를 먹은 데다 물이 나빠서 탈이 났구나.\n모아 온 약재를 달이자.",
-		"choices": [{"text": "아껴 둔 귀한 약을 동생에게 쓴다", "set": "c7_gave"}, {"text": "약초만 달여 주고 귀한 약은 아껴 둔다", "set": ""}]},
+		"choices": [{"text": "아껴 둔 귀한 약을 동생에게 쓴다 (약병 -1)", "set": "c7_gave", "potion_cost": 1}, {"text": "약초만 달여 주고 귀한 약은 아껴 둔다", "set": ""}]},
 	{"if": "c7_gave", "who": "", "text": "{alias|은} 품에 아껴 둔 약을 동생의 입에 흘려 넣었다.\n저녁 무렵, 동생이 눈을 뜨고 배시시 웃었다."},
 	{"if": "c7_gave", "who": "섬마을 아이", "pic": "island_child", "text": "동생이 웃었어요! 이제 안 아프대요!\n(길에서 울던 아이가 눈물을 닦고, {alias}의 소매를 잡아당겼다.)"},
 	{"if": "c7_gave", "bg": "item_shell_charm", "who": "섬마을 아이", "pic": "island_child", "text": "이거, 할머니가 준 행운의 부적이에요.\n의원님이 가져가요!\n(아이가 목에 건 조개 부적을 풀어 {alias}의 손에 꼭 쥐여 주었다.)"},

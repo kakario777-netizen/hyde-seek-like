@@ -1184,6 +1184,12 @@ func fit_choice(t: String) -> String:
 				cut = i
 	return t if cut < 0 else t.substr(0, cut) + "\n" + t.substr(cut + 1)
 
+## 약병을 쓰는 선택(potion_cost): 모자라면 단추에 알려 주고 못 고르게 한다
+func choice_label(c: Dictionary) -> String:
+	var cost := int(c.get("potion_cost", 0))
+	var t: String = fmt(c["text"])
+	return t.replace("(약병 -%d)" % cost, "(약병 없음)") if cost > potions else t
+
 func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic := "", bg := "") -> void:
 	var o := _overlay(title, bg, pic, true)
 	var layer: CanvasLayer = o[0]
@@ -1198,12 +1204,15 @@ func popup_choices(text: String, choices: Array, cb: Callable, title := "", pic 
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	vb.add_child(l)
 	for k in choices.size():
-		var b := make_button(fit_choice(fmt(choices[k]["text"])), 28)
+		var cost := int(choices[k].get("potion_cost", 0))
+		var b := make_button(fit_choice(choice_label(choices[k])), 28)
+		b.disabled = cost > potions
 		b.custom_minimum_size = Vector2(0, 92)
 		vb.add_child(b)
 		var idx := k
 		b.pressed.connect(func():
 			layer.queue_free()
+			potions -= cost
 			cb.call(idx))
 
 # ── 그림 불러오기 ───────────────────────────────────────

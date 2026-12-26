@@ -442,12 +442,16 @@ func _after_typed() -> void:
 			choice_box.offset_top = 0; choice_box.offset_bottom = -BOX_H - 40
 			choice_box.alignment = BoxContainer.ALIGNMENT_END
 		for c in line["choices"]:
-			var b: Button = main.make_button(main.fmt(c["text"]), 32)
+			var b: Button = main.make_button(main.choice_label(c), 32)
+			var cost := int(c.get("potion_cost", 0))
+			b.disabled = cost > main.potions
 			b.custom_minimum_size = Vector2(0, 110)
 			choice_box.add_child(b)
 			var target: String = c.get("goto", "")
 			var flag: String = c.get("set", "")
-			b.pressed.connect(func(): _choose(target, flag))
+			b.pressed.connect(func():
+				main.potions -= cost
+				_choose(target, flag))
 
 func _choose(target: String, flag := "") -> void:
 	for ch in choice_box.get_children():
