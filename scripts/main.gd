@@ -2431,6 +2431,8 @@ func _fill_slot_row(row: HBoxContainer, slot: String, mode: String, layer: Canva
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size = Vector2(0, 132)
 	b.disabled = mode == "load" and read_save(slot).is_empty()
+	if slot == "auto":
+		b.self_modulate = Color(0.87, 0.94, 0.95)   # 자동 저장은 옅은 청자색으로 다른 칸과 구분
 	row.add_child(b)
 	b.pressed.connect(func():
 		if mode == "save":
