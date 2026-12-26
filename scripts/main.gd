@@ -610,7 +610,9 @@ func start_voyage(cfg: Dictionary, on_done: Callable, restore := {}) -> void:
 	world_board = board
 	sub_stage = cfg
 	voyage_done = on_done
-	if restore.is_empty(): flags.erase(charm_key())
+	if restore.is_empty():   # 불러오기가 아니라 새로 들어갈 때
+		flags.erase(charm_key())
+		hp = max_hp   # 바다 지도에서 작은 맵으로 들어갈 때도 체력을 다 채운다
 	var s := StageScreen.new()
 	s.restore = restore
 	board = s
