@@ -82,6 +82,12 @@ func _ready() -> void:
 			for mv in enemy["moves"] + [enemy["heavy"]]:
 				if mv["t"] == "atk":
 					mv["v"] += 2 + max(0, main.chapter - 1)
+	# 5장 궁궐 길의 검은 사내: 1장용 약한 수치를 같이 쓰므로 5장에서는 더 단단하고 아프게 (약병 2~3개)
+	if enemy_id == "shadow_s" and main.chapter == 5:
+		enemy["hp"] = int(round(enemy["hp"] * 1.45))
+		for mv in enemy["moves"] + [enemy["heavy"]]:
+			if mv["t"] == "atk":
+				mv["v"] += 5
 	# 난이도 조정: 한양→화란 뱃길(7장)만 공격 -5 (최소 2) — 예전의 '모든 적 공격 -2'는 없앰(+2)
 	var cut := 3 if main.chapter == 7 else 0
 	for mv in enemy["moves"] + [enemy["heavy"]]:
