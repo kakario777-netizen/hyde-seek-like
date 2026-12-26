@@ -215,7 +215,9 @@ func _place_plaques() -> void:
 			Vector2(s + 4, s + 2), Vector2(-s - 4 - w, s + 2), Vector2(s + 4, -s - 52 - ph), Vector2(-s - 4 - w, -s - 52 - ph),
 			Vector2(-w / 2, s + ph + 8), Vector2(s + 30, -ph / 2), Vector2(-s - 30 - w, -ph / 2)]
 		var best: Vector2 = cands[0]; var best_ov := INF
-		for o in cands:
+		for o0 in cands:
+			# 지도 가장자리 칸(카나리아 등): 이름패가 지도 밖으로 잘리지 않게 안쪽으로 민다
+			var o := Vector2(clampf(c.x + o0.x, 10.0, world.size.x - w - 10.0), clampf(c.y + o0.y, 10.0, world.size.y - ph - 10.0)) - c
 			var r := Rect2(c + o, Vector2(w, ph)).grow(2)
 			var ov := 0.0
 			for b in blocks:
