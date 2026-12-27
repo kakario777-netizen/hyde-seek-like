@@ -1669,7 +1669,7 @@ const CH7_END := [
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "할아버지. 그분은… 어디에 묻히셨어요?"},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "언덕 위 작은 교회 곁에 묻혀 있네.\n동쪽 바다가 보이는 자리로 해 달라고, 그 친구가 부탁했거든."},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "…가 보게. 참 오래 기다린 사람이야."},
-	{"bg": "dutch_grave", "fade": true, "who": "", "text": "언덕 위 작은 교회.\n그 곁으로, 바다가 보이는 풀밭이 펼쳐져 있었다."},
+	{"bg": "dutch_grave", "who": "", "text": "언덕 위 작은 교회.\n그 곁으로, 바다가 보이는 풀밭이 펼쳐져 있었다."},
 	{"who": "", "text": "비바람에 닳은 나무 묘표 하나가\n동쪽 바다를 바라보고 서 있었다."},
 	{"who": "", "text": "{alias|은} 몇 걸음 뒤에서 멈춰 섰다.\n서휘가 묘표 앞에 천천히 무릎을 꿇었다."},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…아버지."},
