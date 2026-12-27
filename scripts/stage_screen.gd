@@ -1257,7 +1257,7 @@ func _map_music() -> String:
 	if stage_cfg.has("music"):
 		return str(stage_cfg["music"])   # 맵별로 따로 정한 음악
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	if main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "canal_landing", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]:
+	if main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]:
 		return "holland_town"   # 화란 장(8장)의 맵은 모두 화란 노래
 	return "travel"
 
@@ -1936,7 +1936,7 @@ const SUNRA_TALKS := [
 ## 화란 땅 맵인지 (8장 전부, 마지막 장의 화란 맵들)
 func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "canal_landing", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
+	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
 
 ## 도착 칸의 문: 화란 땅에서는 화란식 벽돌문 (그림이 아직 없으면 원래 문)
 func _gate_art() -> String:
