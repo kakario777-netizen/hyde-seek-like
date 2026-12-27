@@ -96,9 +96,10 @@ func _ready() -> void:
 				mv["v"] = int(round(mv["v"] * sqrt(tune)))
 	# 졸개는 장마다 계속 세져서 8·9장에서는 대장만큼 단단해진다 → 7장 졸개와 비슷하게 낮춘다
 	if not boss and main.chapter >= 8:
-		enemy["hp"] = int(round(enemy["hp"] * 0.65))
+		var weak: Array = [0.73, 0.82] if main.chapter == 8 else [0.65, 0.72]   # 8장은 "약하다"는 말씀에 조금 올림
+		enemy["hp"] = int(round(enemy["hp"] * weak[0]))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
-			mv["v"] = int(round(mv["v"] * 0.72))
+			mv["v"] = int(round(mv["v"] * weak[1]))
 	is_mid = boss and (not enemy_id in FINALS or enemy_id == "seohwi")
 	e_hp = enemy["hp"]
 	ally = {}   # 동료는 전투에 끼어들지 않는다 (대화로만 함께한다)
