@@ -1938,6 +1938,10 @@ func _gate_art() -> String:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
 	if (_in_holland() or b in ["holland_tulip_town", "tulip_field"]) and ResourceLoader.exists(dutch):
 		return dutch
+	# 7장 뱃길에 들르는 다른 나라 맵(등주·광주·바타비아·천축 앞바다·카나리아): 어디에나 어울리는 나무 부두 문
+	var pier := "res://assets/ui/tiles/deco_gate_pier.png"
+	if str(data.get("id", "")) in ["v_yanjing", "v_port", "v_batavia", "v_sea", "v_canary"] and ResourceLoader.exists(pier):
+		return pier
 	return "res://assets/ui/tiles/deco_gate.png"
 
 func _pick_ev(pool: Array) -> Dictionary:
