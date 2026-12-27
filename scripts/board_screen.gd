@@ -13,6 +13,7 @@ const LAND_PAUSE := 0.45   # 도착 후 사건까지 뜸
 
 var nodes: Array = []
 var map_scale := 1.8
+var old_map: Array = []
 var pos := 0
 var days_left := DAY_LIMIT
 var cfg: Dictionary = {}
@@ -47,6 +48,7 @@ func _ready() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % cfg.get("board", "board1")))
 	nodes = data["nodes"]
 	map_scale = data.get("scale", 1.8)
+	old_map = data.get("old_map", [])
 	if not restore.is_empty():
 		_remap_old_save()
 		pos = int(restore.get("pos", 0))
@@ -147,13 +149,13 @@ func _days_to_goal() -> int:
 		d += int(nodes[k].get("days", 1))
 	return d
 
-## 칸을 늘리기 전(65칸) 저장: 옛 칸 번호(old)를 새 번호로 바꿔 같은 자리에서 이어 한다
+## 칸을 늘리기 전(65칸) 저장: 옛 칸 번호를 새 번호(old_map)로 바꿔 같은 자리에서 이어 한다
 func _remap_old_save() -> void:
 	if not voyage_days() or restore.has("n"):
 		return
 	var to := {}
-	for k in nodes.size():
-		if nodes[k].has("old"): to[int(nodes[k]["old"])] = k
+	for k in old_map.size():
+		to[k] = int(old_map[k])
 	restore = restore.duplicate(true)
 	restore["pos"] = to.get(int(restore.get("pos", 0)), 0)
 	restore["cleared"] = restore.get("cleared", []).map(func(k): return to.get(int(k), 0))
