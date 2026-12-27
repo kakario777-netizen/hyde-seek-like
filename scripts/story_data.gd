@@ -1378,6 +1378,30 @@ const C6_STORM := [
 	{"who": "", "text": "(선원들의 감사: 엽전 +8냥, 약병 +1)", "coin": 8, "potion": 1},
 ]
 
+## 기니 앞바다: 괴혈병 — 배에서 기른 콩나물로 고친다 (선장 말은 얀이 옮긴다)
+const C7_SCURVY := [
+	{"bg": "deck", "who": "", "text": "희망의 곶을 떠난 지 한 달. 기니 앞바다.\n선원들이 하나둘 자리에서 일어나지 못했다."},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의원, 이상하다! 다들 잇몸에서 피가 난다.\n다 나은 상처까지 다시 벌어졌다!"},
+	{"who": "선장", "pic": "dutch_captain", "text": "바다의 저주가 또 왔군.\n긴 뱃길마다 이 병이 선원 반을 데려간다네.\n(선장이 고개를 저었다.)"},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "얀, 선장님이 뭐라고 하세요?"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "긴 뱃길마다 도는 병이란다.\n한번 돌면 선원 반이 죽는다고… 고친 의원을 본 적이 없다신다."},
+	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(열도 없고, 옮는 병도 아니야.\n다들 똑같이 앓는 까닭이 뭐지?)"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "얀, 요즘 다들 뭘 먹었어요?"},
+	{"who": "얀", "pic": "redhair_sailor", "text": "딱딱한 비스킷하고 소금에 절인 고기다.\n푸른 건 곶을 떠나고 얼마 안 돼 다 떨어졌다."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(푸른 것… 그래, 싱싱한 걸 못 먹어서야!)"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "그런데 이 바다 한가운데서 어떻게… 아!\n얀, 짐칸에 마른 콩 있죠? 한 자루만 줘요!"},
+	{"who": "얀", "pic": "redhair_sailor", "text": "콩? 그 돌덩이 같은 걸 어쩌려고?"},
+	{"who": "", "text": "{alias|은} 콩을 물에 불려 구멍 낸 통에 담고, 젖은 천을 덮었다.\n그리고 하루에도 몇 번씩 물을 부었다."},
+	{"who": "", "text": "닷새 뒤 천을 걷자,\n노란 콩나물이 통 가득 올라와 있었다."},
+	{"who": "얀", "pic": "redhair_sailor", "text": "배 위에서 밭을 만들었다…! 의원, 너 마술사냐?"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "콩나물이에요.\n조선에서는 한겨울에도 방 안에서 길러 먹어요."},
+	{"who": "", "text": "날마다 콩나물국을 먹이자, 열흘쯤 지나 피가 멎었다.\n선원들이 하나둘 일어나 다시 돛줄을 잡았다."},
+	{"who": "선장", "pic": "dutch_captain", "text": "스무 해 배를 탔지만, 이 병을 바다 위에서 고친 의원은 처음일세!\n(선장이 빈 국그릇을 번쩍 들어 보이고, {alias}의 어깨를 두드렸다.)"},
+	{"who": "얀", "pic": "redhair_sailor", "text": "선장님이 스무 해 만에 처음 보셨단다!\n그리고 하나 더. 콩나물국을—"},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "한 그릇 더 달라시는 거죠?\n후후, 그건 통역 안 해 줘도 알겠어요."},
+	{"who": "", "text": "(말린 콩나물: 약초 +4)", "herb": 4},
+]
+
 const CH6_END := [
 	{"bg": "dutch_classroom", "who": "", "text": "한편, 서쪽 끝 나라 화란.\n바닷가 작은 마을의 학교 창가에서, 금빛 머리의 선생이 창밖 먼 바다를 바라보고 있었다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "(벌써 해가 몇 번이나 바뀌었군.\n…한양의 봄은 지금쯤 어떨까.)"},
@@ -3074,7 +3098,7 @@ const TALKS_EXTRA := {
 const ALL := {
 	"C3_HK1_PRE": C3_HK1_PRE, "C3_HK1_POST": C3_HK1_POST, "C3_HK2_PRE": C3_HK2_PRE, "C3_HK2_POST": C3_HK2_POST, "C3_HK2": C3_HK2,
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
-	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B, "C7_WINTER": C7_WINTER, "C7_VISIT_START": C7_VISIT_START,
+	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B, "C7_WINTER": C7_WINTER, "C7_SCURVY": C7_SCURVY, "C7_VISIT_START": C7_VISIT_START,
 	"C3_HEUK": C3_HEUK,
 	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C4_F3_START": C4_F3_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,

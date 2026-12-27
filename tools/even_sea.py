@@ -14,7 +14,9 @@ def leg(total, n):
 
 def build(f, ports, days, more):
     d = json.loads(subprocess.check_output(['git', 'show', f'{OLD}:assets/data/{f}.json']))
-    N = d['nodes']; P = [(n['x'] * W, n['y'] * H) for n in N]
+    N = d['nodes']
+    if f == 'board6': N[45].update(type='story', sid='C7_SCURVY')   # 기니 앞바다: 괴혈병 이야기
+    P = [(n['x'] * W, n['y'] * H) for n in N]
     out = [dict(N[0])]; old_map = {0: 0}
     for s, (a, b) in enumerate(zip(ports, ports[1:])):
         arc = [0.0]
