@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3ra4qcgkh0rl"
-path="res://.godot/imported/dutch_church.jpg-938bd26124ab16ce6333dcf792b67ac4.ctex"
+uid="uid://dyemh54pvycl5"
+path="res://.godot/imported/holland_spring_hill.jpg-bfae1e55321c4afbe1f27651b52e0504.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bg/dutch_church.jpg"
-dest_files=["res://.godot/imported/dutch_church.jpg-938bd26124ab16ce6333dcf792b67ac4.ctex"]
+source_file="res://assets/bg/holland_spring_hill.jpg"
+dest_files=["res://.godot/imported/holland_spring_hill.jpg-bfae1e55321c4afbe1f27651b52e0504.ctex"]
 
 [params]
 
