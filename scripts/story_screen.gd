@@ -143,6 +143,19 @@ func _is_ill(n: String) -> bool:
 	return n in SCENE_ILLUST or n.begins_with("item_")
 var cur_bg := ""
 
+## 장소·계절이 크게 바뀔 때: 화면이 어두웠다가 천천히 밝아진다 (비슷한 그림이 미끄러지듯 바뀌어 보이지 않게)
+func _fade_in() -> void:
+	var f := ColorRect.new()
+	f.color = Color.BLACK
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(f)
+	move_child(f, box.get_index())   # 대화창은 가리지 않고 그림만 덮는다
+	var tw := create_tween()
+	tw.tween_interval(0.25)
+	tw.tween_property(f, "color:a", 0.0, 1.0)
+	tw.tween_callback(f.queue_free)
+
 func _set_bg(name: String) -> void:
 	var same_bg := name == cur_bg   # 같은 배경을 다시 깔 땐 흐르던 음악을 그대로 둔다
 	cur_bg = name
@@ -256,6 +269,8 @@ func _next() -> void:
 					lines.insert(idx + k, parts[k])
 				line = lines[idx]
 	main.apply_line_effects(line)
+	if line.get("fade", false):
+		_fade_in()
 	if line.has("bg"):
 		_set_bg(line["bg"])
 	var who: String = main.fmt(line.get("who", ""))

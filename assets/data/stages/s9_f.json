@@ -2,7 +2,7 @@
  "id": "s9_f",
  "name": "봄 들판 약초 캐기",
  "tile": "grass",
- "bg": "holland_coast",
+ "bg": "dutch_mill_hut",
  "turns": 19,
  "tiles": [
   {
