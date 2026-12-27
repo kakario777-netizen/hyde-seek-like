@@ -1,8 +1,11 @@
 extends Control
-## 배경 위에 얹는 움직임: 흩날리는 꽃잎, 숨 쉬듯 일렁이는 등불, 물 위의 반짝임
+## 배경 위에 얹는 움직임: 흩날리는 꽃잎, 일렁이는 등불, 물 위의 반짝임, 달무리, 별, 별똥별
 ## 좌표는 배경 그림(941×1672) 기준
 const FX := {
 	"canal_landing": {"petals": 26, "lamps": [[120, 218, 120], [860, 302, 105], [85, 962, 170], [571, 755, 125]], "water": [90, 690, 860, 1010]},
+	"mill_moon": {"petals": 14, "moon": [680, 313, 235], "lamps": [[115, 715, 150], [118, 913, 95], [302, 897, 95], [515, 897, 95], [713, 897, 95], [942, 908, 95], [773, 1007, 75], [861, 647, 120], [405, 808, 45], [483, 759, 38], [563, 707, 30]],
+		"water": [407, 798, 689, 923], "stars": [[683, 58], [455, 321], [882, 3], [479, 266], [421, 239], [278, 353], [913, 84], [896, 100], [738, 29], [328, 332], [856, 122], [646, 148], [582, 132], [938, 166], [876, 18], [824, 12], [798, 70], [796, 157], [724, 148], [550, 152], [540, 178], [522, 230], [514, 204], [373, 273], [936, 106], [826, 133], [785, 46], [779, 115], [763, 116], [760, 131], [717, 89], [609, 201], [578, 230], [390, 357], [940, 153], [934, 1], [926, 141], [873, 108], [866, 42], [824, 60], [816, 88], [802, 5], [788, 93], [776, 51], [667, 130]],
+		"meteor": [860, 60, -330, 190]},
 }
 const IMG := Vector2(941, 1672)
 var cfg: Dictionary = {}
@@ -52,6 +55,28 @@ func _draw() -> void:
 		var b: float = 0.72 + 0.16 * sin(t * 2.3 + l[0]) + 0.10 * sin(t * 5.1 + l[1])
 		var r: float = l[2] * k * (0.95 + 0.06 * sin(t * 1.7 + l[0]))
 		draw_texture_rect(glow, Rect2(o + Vector2(l[0], l[1]) * k - Vector2(r, r), Vector2(r, r) * 2), false, Color(1, 1, 1, b))
+	if cfg.has("moon"):
+		var m: Array = cfg["moon"]
+		var mr: float = m[2] * k * (1.0 + 0.05 * sin(t * 0.8))
+		draw_texture_rect(glow, Rect2(o + Vector2(m[0], m[1]) * k - Vector2(mr, mr), Vector2(mr, mr) * 2), false, Color(1, 1, 1, 0.5 + 0.14 * sin(t * 0.8)))
+	for st in cfg.get("stars", []):
+		var tw: float = maxf(0.0, sin(t * (0.9 + fmod(st[0] * 0.37, 1.4)) + st[1]))
+		if tw > 0.1:
+			var sc: Vector2 = o + Vector2(st[0], st[1]) * k
+			var sl: float = (7.0 + fmod(st[0] * 1.7, 7.0)) * k
+			draw_texture_rect(glow, Rect2(sc - Vector2(sl, sl), Vector2(sl, sl) * 2), false, Color(1.0, 1.15, 1.6, 1.0 * tw))
+			draw_circle(sc, sl * 0.17, Color(1.0, 0.98, 0.92, tw))
+	if cfg.has("meteor"):
+		# 8초에 한 번 별똥별
+		var u: float = fmod(t + 5.0, 8.0) / 0.9
+		if u < 1.0:
+			var mt: Array = cfg["meteor"]
+			var a0 := Vector2(mt[0], mt[1])
+			var dir := Vector2(mt[2], mt[3])
+			for i in 14:
+				var u1: float = maxf(0.0, u - i * 0.022)
+				var u2: float = maxf(0.0, u - (i + 1) * 0.022)
+				draw_line(o + (a0 + dir * u1) * k, o + (a0 + dir * u2) * k, Color(1.0, 0.97, 0.88, (1.0 - i / 14.0) * sin(u * PI)), (3.4 - i * 0.2) * k, true)
 	for s in sparks:
 		var a: float = maxf(0.0, sin(t * s["f"] + s["p"]))
 		if a > 0.05:
