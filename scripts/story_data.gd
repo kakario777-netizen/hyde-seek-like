@@ -2149,7 +2149,13 @@ const C9_TULIP_GO := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원, 배는 내일 들어온다.\n…오늘 저녁은 비워 둬라."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 아직 짐도 다 못 쌌는데요…"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "짐은 밤에 싸도 된다. 따라와라.\n보여 줄 데가 있다."},
-	{"who": "", "text": "서휘는 대답도 듣지 않고 앞장서 걸었다.\n{alias|은} 영문도 모른 채 그 뒤를 따랐다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "보여 줄 데요? 어딘데요?"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…언덕 위 풍차."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "풍차요? 풍차지기 할아버지, 어디 또 편찮으세요?\n약 보따리 가져올게요!"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…아무도 안 아프다. 보따리는 두고 와."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 뭐 하러 가는데요?"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…….\n…가 보면 안다."},
+	{"who": "", "text": "서휘는 더 묻지 말라는 듯 앞장서 걸었다.\n{alias|은} 고개를 갸웃하며 그 뒤를 따랐다."},
 	{"who": "", "text": "【목표】\n서휘를 따라 항구 마을을 지나\n언덕 위 풍차까지 가라."},
 ]
 
@@ -2165,6 +2171,8 @@ const C9_TULIP := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…풍차지기 영감이 자리를 내줬다.\n등잔은 내가 달았고."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…이 꽃줄도요?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……그건 영감이 달라고 해서 단 거다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "(할아버지가 꽃을 좋아하셨던가…?)\n…예뻐요. 정말로."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…그럼 됐다."},
 	{"who": "", "text": "바람이 불 때마다 과수원 꽃잎이\n난간 위까지 날아올라 흩날렸다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…이렇게 가만히 있으니까, 이제야 숨이 쉬어지는 것 같아요."},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…아버지도 이 풍차에서 밀가루 자루를 날랐다지.\n여기서 저 달을 보셨을지도 모르겠군."},
