@@ -2145,14 +2145,14 @@ const C9_DUNE := [
 
 ## 마지막 왕진 뒤: 서휘가 풍차로 데려간다
 const C9_TULIP_GO := [
-	{"bg": "holland_tulip_town", "who": "", "text": "마지막 집까지 인사를 마치고 나오자,\n해가 어느새 서쪽으로 기울고 있었다."},
+	{"bg": "holland_tulip_town", "who": "", "text": "마지막 집까지 인사를 마치고 나오자,\n오후 해가 조금 기울어 있었다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원, 배는 내일 들어온다.\n…오늘 저녁은 비워 둬라."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 아직 짐도 다 못 쌌는데요…"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "짐은 밤에 싸도 된다. 따라와라.\n보여 줄 데가 있다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "보여 줄 데요? 어딘데요?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…언덕 위 풍차."},
-	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "풍차요? 풍차지기 할아버지, 어디 또 편찮으세요?\n약 보따리 가져올게요!"},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "…아무도 안 아프다. 보따리는 두고 와."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "풍차요? 풍차지기 할아버지, 어디 또 편찮으세요?\n약부터 챙길게요!"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…아무도 안 아프다. 그냥 따라와."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 뭐 하러 가는데요?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…….\n…가 보면 안다."},
 	{"who": "", "text": "서휘는 더 묻지 말라는 듯 앞장서 걸었다.\n{alias|은} 고개를 갸웃하며 그 뒤를 따랐다."},
@@ -2161,7 +2161,7 @@ const C9_TULIP_GO := [
 
 ## 떠나기 전날 저녁, 풍차 난간에서 달을 본다
 const C9_TULIP := [
-	{"bg": "mill_moon", "music": "heart_flutter", "who": "", "text": "좁은 계단을 올라 난간에 나서자,\n커다란 달이 떠올라 있었다."},
+	{"bg": "mill_moon", "music": "heart_flutter", "who": "", "text": "해가 진 뒤, 좁은 계단을 올라 난간에 나서자\n커다란 달이 떠 있었다."},
 	{"who": "", "text": "난간마다 등잔이 켜져 있고,\n작은 탁자에는 빵과 치즈가 차려져 있었다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "와…! 풍차 위에 이런 데가 있었어요?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "두 해 동안 여기로 몇 번이나 왕진을 왔는데.\n넌 늘 약 보따리 들고 뛰어다니느라 한 번도 안 올라와 보더군."},
