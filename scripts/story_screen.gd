@@ -142,6 +142,7 @@ const SCENE_ILLUST := ["wedding", "family", "wedding_dogyeol", "family_dogyeol",
 func _is_ill(n: String) -> bool:
 	return n in SCENE_ILLUST or n.begins_with("item_")
 var cur_bg := ""
+var bg_fx: Control = null
 
 ## 장소·계절이 크게 바뀔 때: 화면이 어두웠다가 천천히 밝아진다 (비슷한 그림이 미끄러지듯 바뀌어 보이지 않게)
 func _fade_in() -> void:
@@ -165,6 +166,13 @@ func _set_bg(name: String) -> void:
 	box.offset_top = -SCENE_BOX_H if _is_ill(name) else -BOX_H
 	if not same_bg and (BG_MUSIC.has(name) or not name.begins_with("item_")):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
 		main.bgm(BG_MUSIC.get(name, "story"))
+	if bg_fx == null:   # 배경 위 움직임 (꽃잎·등불) — 배경 바로 위, 인물 뒤
+		bg_fx = preload("res://scripts/bg_fx.gd").new()
+		bg_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(bg_fx)
+		move_child(bg_fx, bg.get_index() + 1)
+	bg_fx.setup(name)
 	var t: Texture2D = main.backdrop(name)
 	if t:
 		bg.texture = t
