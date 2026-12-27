@@ -1,24 +1,29 @@
 extends Control
-## 배경 위에 얹는 움직임: 흩날리는 꽃잎, 일렁이는 등불, 물 위의 반짝임, 달무리, 별, 별똥별
+## 배경 위에 얹는 움직임: 흩날리는 꽃잎과 단풍잎, 일렁이는 등불, 물 위의 반짝임, 달무리, 별, 별똥별
 ## 좌표는 배경 그림(941×1672) 기준
 const FX := {
+	"wedding": {"leaves": 26, "faces": [[297, 415, 125], [695, 499, 125]]},
+	"wedding_dogyeol": {"leaves": 26, "faces": [[293, 396, 125], [704, 499, 125]]},
 	"mill_moon": {"petals": 44, "wind": 0.13, "moon": [680, 313, 235], "lamps": [[115, 715, 150], [118, 913, 95], [302, 897, 95], [515, 897, 95], [713, 897, 95], [942, 908, 95], [773, 1007, 75], [861, 647, 120], [405, 808, 45]],
 		"water": [407, 798, 689, 923], "stars": [[683, 58], [455, 321], [882, 3], [479, 266], [421, 239], [278, 353], [913, 84], [896, 100], [738, 29], [328, 332], [856, 122], [646, 148], [582, 132], [938, 166], [876, 18], [824, 12], [798, 70], [796, 157], [724, 148], [550, 152], [540, 178], [522, 230], [514, 204], [373, 273], [936, 106], [826, 133], [785, 46], [779, 115], [763, 116], [760, 131], [717, 89], [609, 201], [578, 230], [390, 357], [940, 153], [934, 1], [926, 141], [873, 108], [866, 42], [824, 60], [816, 88], [802, 5], [788, 93], [776, 51], [667, 130]],
 		"meteor": [860, 60, -330, 190]},
 }
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
+const LEAF := preload("res://assets/ui/leaf_maple.png")
+const LEAF_COLORS := [Color(1, 1, 1), Color(1, 0.86, 0.8), Color(0.92, 0.78, 0.76), Color(1, 1.1, 0.9)]
 const IMG := Vector2(941, 1672)
 var cfg: Dictionary = {}
 var t := 0.0
 var petals: Array = []
 var sparks: Array = []
+var leaves: Array = []
 var glow: GradientTexture2D
 
 func setup(name: String) -> void:
 	cfg = FX.get(name, {})
 	visible = not cfg.is_empty()
 	set_process(visible)
-	petals.clear(); sparks.clear()
+	petals.clear(); sparks.clear(); leaves.clear()
 	if not visible:
 		queue_redraw()
 		return
@@ -32,6 +37,9 @@ func setup(name: String) -> void:
 		glow.width = 128; glow.height = 128
 	for i in int(cfg.get("petals", 0)):
 		petals.append({"x": randf(), "y": randf(), "v": randf_range(0.035, 0.075), "s": randf_range(5.0, 11.0) * (1.0 + 0.7 * randf() if cfg.has("wind") else 1.0), "p": randf() * TAU, "w": randf_range(0.7, 1.5)})
+	if cfg.has("leaves"):
+		for i in int(cfg["leaves"]):
+			leaves.append({"x": randf(), "y": randf(), "v": randf_range(0.05, 0.1), "s": randf_range(19.0, 36.0), "p": randf() * TAU, "w": randf_range(0.6, 1.3), "c": LEAF_COLORS[randi() % LEAF_COLORS.size()]})
 	if cfg.has("water"):
 		var w: Array = cfg["water"]
 		for i in 46:
@@ -53,6 +61,12 @@ func _process(d: float) -> void:
 			q["x"] += (0.018 + 0.03 * sin(t * q["w"] + q["p"])) * d
 		if q["y"] > 1.03:
 			q["y"] = -0.03; q["x"] = randf_range(-0.1, 1.0)
+	for q in leaves:
+		# 좌우로 크게 흔들리며 내려온다. 나무가 왼쪽 위에 있어 오른쪽 아래로 흐른다
+		q["y"] += q["v"] * (0.8 + 0.35 * sin(t * 2.0 * q["w"] + q["p"])) * d
+		q["x"] += (0.03 + 0.07 * cos(t * q["w"] + q["p"])) * d
+		if q["y"] > 1.04 or q["x"] > 1.08:
+			q["y"] = -0.04; q["x"] = randf_range(-0.25, 0.95)
 	queue_redraw()
 
 func _draw() -> void:
@@ -97,4 +111,14 @@ func _draw() -> void:
 		# 얇은 꽃잎: 끝이 살짝 갈라진 갸름한 모양이 바람에 뒤집히며 가늘어진다
 		draw_set_transform(c2, t * q["w"] + q["p"], Vector2(1.0, 0.16 + 0.44 * absf(turn)) * q["s"] * size.x / 1080.0 * 1.25)
 		draw_colored_polygon(PETAL, Color(1.0, 0.85, 0.88, 0.8))
+	for q in leaves:
+		var flip: float = cos(t * 1.7 * q["w"] + q["p"])
+		var sq: float = signf(flip) * maxf(0.22, absf(flip)) if flip != 0.0 else 0.22
+		var ls: float = q["s"] * size.x / 1080.0 * 1.35
+		draw_set_transform(Vector2(q["x"] * size.x, q["y"] * size.y), 0.9 * sin(t * q["w"] + q["p"]) + q["p"], Vector2(sq, 1.0) * ls)
+		var lc: Color = q["c"]
+		for fc in cfg.get("faces", []):   # 얼굴 위에서는 흐려져 가리지 않게
+			var dist: float = (Vector2(q["x"] * size.x, q["y"] * size.y) - o).distance_to(Vector2(fc[0], fc[1]) * k) / k
+			lc.a = minf(lc.a, clampf((dist - fc[2]) / 50.0, 0.0, 1.0))
+		draw_texture_rect(LEAF, Rect2(-1, -1, 2, 2), false, lc.darkened(0.14) if flip < 0.0 else lc)
 	draw_set_transform(Vector2.ZERO)
