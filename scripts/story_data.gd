@@ -1597,7 +1597,7 @@ const C7_NIGHT_B := [
 
 ## 겨울 항구 맵을 지난 뒤: 책 → 다락방의 겨울 → 두 번째 해
 const C7_WINTER := [
-	{"bg": "holland_coast", "who": "", "text": "겨울 항구 창고 앞.\n서휘가 커다란 보따리를 안고 기다리고 있었다."},
+	{"bg": "holland_winter", "who": "", "text": "겨울 항구 창고 앞.\n서휘가 커다란 보따리를 안고 기다리고 있었다."},
 	{"who": "", "text": "{alias|이} 다가가자, 서휘가 무거운 보따리를 풀었다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "바닷가 큰 도시 의학교에서 구해 왔다. 해부서와 약학서다.\n네 스승이 보고 싶어 했다던 그 책이지."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "…이 귀한 걸 어떻게…"},
