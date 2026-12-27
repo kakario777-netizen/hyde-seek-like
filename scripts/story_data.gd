@@ -2235,7 +2235,7 @@ const C9_SHIP := [
 	{"who": "선장", "pic": "dutch_captain", "text": "어서 오게, 선의. 두 해 만이구먼.\n얼굴이 훤해졌어."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "선장님! 그동안 잘 지내셨어요?\n편지 받고 얼마나 반가웠는지 몰라요."},
 	{"who": "선장", "pic": "dutch_captain", "text": "나야 늘 바다 위지. 자네야말로 큰일을 했더군.\n역병 마을을 살린 동양 의원 이야기가 큰 항구까지 자자했네."},
-	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 거기까지요?\n…저 혼자 한 게 아니에요. 서휘랑 마을 사람들이 다 같이 했어요."},
+	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 거기까지요?\n…저 혼자 한 게 아니에요. 마을 사람들이 다 같이 해낸 거예요."},
 	{"who": "선장", "pic": "dutch_captain", "text": "허허, 여전하구먼.\n이번 뱃길도 잘 부탁하네."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "저야말로 잘 부탁드려요, 선장님."},
 	{"who": "선장", "pic": "dutch_captain", "text": "…가만. 자네, 이제 내 말을 다 알아듣지 않나!\n그때는 손짓 발짓에, 얀이 옆에서 진땀을 뺐는데."},
