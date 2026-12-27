@@ -367,15 +367,15 @@ var sap_next := 0
 var glare_next := 0
 var poison_turns := 0   # 중독: 내 차례 시작마다 체력 -POISON_DMG
 const POISON_DMG := 3
-## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 맵마다 한 번, 체력이 10 이하가 되면 10 회복
-const CHARM_AT := 10
+## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 맵마다 한 번, 체력이 최대 체력의 20% 이하가 되면 10 회복
+const CHARM_AT := 0.2   # 최대 체력의 20%
 const CHARM_HEAL := 10
 const CHARM_COL := Color("7fe6dc")   # 바다빛
 var charm_ready := false
 var charm_lbl: Label
 
 func _check_charm() -> void:
-	if not charm_ready or main.hp <= 0 or main.hp > CHARM_AT:
+	if not charm_ready or main.hp <= 0 or main.hp > main.max_hp * CHARM_AT:
 		return
 	charm_ready = false
 	main.flags[main.charm_key()] = true
