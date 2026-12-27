@@ -85,6 +85,8 @@ func _ready() -> void:
 		for k in restore.get("visited", []):
 			visited[int(k)] = true
 		errand_names = restore.get("errand", []).duplicate()
+		if stage_cfg.get("holes", false):   # 막은 굴 수만큼은 이미 싸운 것
+			holes_fought = maxi(int(restore.get("holes_fought", 0)), range(tiles.size()).filter(func(i): return tiles[i]["type"] == "patient" and cleared.has(i)).size())
 		if pos >= tiles.size():
 			pos = main_len - 2
 		if not restore.has("visited"):
@@ -897,6 +899,10 @@ func _randomize_layout(s: int) -> void:
 			continue
 		var j: int = cand[rng.randi() % cand.size()]
 		tiles[i]["type"] = tiles[j]["type"]; tiles[j]["type"] = "rest"
+	if stage_cfg.get("no_blockers", false):   # 쥐굴 맵: 굴 앞에서 이미 싸우니 길막이는 없앤다 (다른 칸 자리는 그대로)
+		for t in tiles:
+			if t["type"] in ["walpae", "pojol"]:
+				t["type"] = "empty"
 	if rng.randi() % 2 == 1:   # 길을 좌우로 뒤집기
 		for t in tiles:
 			var x = t["x"]; t["x"] = t["y"]; t["y"] = x
@@ -1328,7 +1334,7 @@ func _wrap_words(t: String, max_c: int) -> String:
 
 func get_state() -> Dictionary:
 	return {"seed": map_seed, "pos": pos, "turns": turns_left, "herbs": herbs_got, "talk_idx": talk_idx,
-		"cleared": cleared.keys(), "guards_done": guards_done.keys(), "visited": visited.keys(), "errand": errand_names, "days_left": turns_left}
+		"holes_fought": holes_fought, "cleared": cleared.keys(), "guards_done": guards_done.keys(), "visited": visited.keys(), "errand": errand_names, "days_left": turns_left}
 
 func place_name() -> String:
 	return stage_cfg.get("name", "")
