@@ -2146,11 +2146,11 @@ const C9_DUNE := [
 ## 마지막 왕진 뒤: 서휘가 풍차로 데려간다
 const C9_TULIP_GO := [
 	{"bg": "holland_tulip_town", "who": "", "text": "마지막 집까지 인사를 마치고 나오자,\n오후 해가 조금 기울어 있었다."},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원, 배는 내일 들어온다.\n…오늘 저녁은 비워 둬라."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원, 배는 내일 들어온다.\n…그러니 남은 오늘은 나한테 내줘라."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "네? 아직 짐도 다 못 쌌는데요…"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "짐은 밤에 싸도 된다. 따라와라.\n보여 줄 데가 있다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "보여 줄 데요? 어딘데요?"},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "…언덕 위 풍차."},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "…언덕 위 풍차.\n지금 나서면 해 질 무렵엔 닿는다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "풍차요? 풍차지기 할아버지, 어디 또 편찮으세요?\n약부터 챙길게요!"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…아무도 안 아프다. 그냥 따라와."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 뭐 하러 가는데요?"},
