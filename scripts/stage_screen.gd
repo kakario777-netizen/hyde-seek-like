@@ -1945,6 +1945,7 @@ func _gate_art() -> String:
 	return "res://assets/ui/tiles/deco_gate.png"
 
 func _pick_ev(pool: Array) -> Dictionary:
+	pool = pool.filter(func(e): return not e.has("sail"))   # 순풍(칸 더 가기)은 큰 바다 지도에서만
 	if stage_cfg.has("place"):   # 실내·잠입 맵: 그곳 전용 칸이라 그대로 고른다
 		return pool.pick_random()
 	if not stage_cfg.has("me_name"):

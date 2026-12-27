@@ -48,11 +48,14 @@ func _ready() -> void:
 	nodes = data["nodes"]
 	map_scale = data.get("scale", 1.8)
 	if not restore.is_empty():
+		_remap_old_save()
 		pos = int(restore.get("pos", 0))
 		days_left = int(restore.get("days_left", days_left))
 		talk_idx = int(restore.get("talk_idx", 0))
 		for k in restore.get("cleared", []):
 			cleared[int(k)] = true
+	if voyage_days():
+		days_left = _days_to_goal()
 
 	var bt: Texture2D = main.backdrop("title" if cfg.get("world", false) else "alley")
 	if bt:
@@ -134,8 +137,30 @@ func _intro() -> void:
 	_deal()
 	busy = false
 
+## 바다 지도(7·9장): 칸마다 걸리는 날(days)이 있고, 남은 날은 목적지까지 남은 칸들의 합. 도착하면 0일이 된다
+func voyage_days() -> bool:
+	return cfg.get("world", false)
+
+func _days_to_goal() -> int:
+	var d := 0
+	for k in range(pos + 1, nodes.size()):
+		d += int(nodes[k].get("days", 1))
+	return d
+
+## 칸을 늘리기 전(65칸) 저장: 옛 칸 번호(old)를 새 번호로 바꿔 같은 자리에서 이어 한다
+func _remap_old_save() -> void:
+	if not voyage_days() or restore.has("n"):
+		return
+	var to := {}
+	for k in nodes.size():
+		if nodes[k].has("old"): to[int(nodes[k]["old"])] = k
+	restore = restore.duplicate(true)
+	restore["pos"] = to.get(int(restore.get("pos", 0)), 0)
+	restore["cleared"] = restore.get("cleared", []).map(func(k): return to.get(int(k), 0))
+	restore["n"] = nodes.size()
+
 func get_state() -> Dictionary:
-	return {"pos": pos, "days_left": days_left, "talk_idx": talk_idx, "cleared": cleared.keys()}
+	return {"n": nodes.size(), "pos": pos, "days_left": days_left, "talk_idx": talk_idx, "cleared": cleared.keys()}
 
 func place_name() -> String:
 	for i in range(pos, -1, -1):
@@ -184,6 +209,7 @@ func _make_marker(i: int) -> Control:
 		badge.add_child(main.tex_rect(main.icon(ic), Vector2(34, 34)))
 		badge.position = Vector2(-20, -(sz.y / 2) - 46)
 		m.add_child(badge)
+		m.set_meta("badge", badge)
 	if nodes[i].has("name"):
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", main.plaque_style())
@@ -203,7 +229,32 @@ func _place_plaques() -> void:
 	for i in markers:
 		var h: float = markers[i].get_meta("half", 27.0) if markers[i].has_meta("half") else (27.0 if _ntype(i) in ["goal", "start", "story", "boss", "voyage"] else 20.0)
 		var c := _node_px(i)
-		blocks.append(Rect2(c.x - h, c.y - h - 48, h * 2, h * 2 + 48))
+		blocks.append(Rect2(c.x - h, c.y - h, h * 2, h * 2))
+	# 아이콘: 위쪽을 먼저, 막혀 있으면 길 옆 빈 쪽으로 — 다른 칸·아이콘에 가려지지 않게
+	var land := Rect2(Vector2.ZERO, world.size).grow(-4)
+	for i in markers:
+		if not markers[i].has_meta("badge"):
+			continue
+		var bg: Control = markers[i].get_meta("badge")
+		var bs := bg.size
+		var c := _node_px(i)
+		var h := 27.0 if _ntype(i) in ["goal", "start", "story", "boss", "voyage"] else 20.0
+		var best_p := bg.position; var best_o := INF
+		for far in [0.0, 10.0, 22.0]:
+			for a in [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180]:
+				var dir := Vector2.UP.rotated(deg_to_rad(a))
+				var reach: float = (h + bs.x / 2 + 3 + far) / maxf(absf(dir.x), absf(dir.y))
+				var r := Rect2(c + dir * reach - bs / 2, bs)
+				var ov := r.get_area() - r.intersection(land).get_area()
+				for b in blocks:
+					ov += r.grow(1).intersection(b).get_area()
+				ov += far * 0.5
+				if ov < best_o - 0.01:
+					best_o = ov; best_p = r.position - c
+			if best_o <= far * 0.5 + 0.01:
+				break
+		bg.position = best_p
+		blocks.append(Rect2(c + best_p, bs))
 	for i in markers:
 		var m: Control = markers[i]
 		if not m.has_meta("plaque"):
@@ -404,7 +455,7 @@ func _build_hud() -> void:
 
 func _update_hud() -> void:
 	day_label.text = "남은 날  %d일" % days_left
-	day_label.add_theme_color_override("font_color", main.LIGHT if days_left > 7 else Color("ff8a70"))
+	day_label.add_theme_color_override("font_color", main.LIGHT if days_left > 7 or voyage_days() else Color("ff8a70"))
 	hp_label.text = "체력 %d/%d    엽전 %d    약병 %d" % [main.hp, main.max_hp, main.coins, main.potions + main.potions_small]
 	place_label.text = "%s 부근 · %s까지 %d칸" % [place_name(), cfg.get("goal", "화엄골"), nodes.size() - 1 - pos]
 
@@ -458,15 +509,28 @@ func _play(steps: int, chosen: Button) -> void:
 	lift.tween_property(chosen, "modulate", Color(1.15, 1.05, 0.9), 0.25)
 	await lift.finished
 	await get_tree().create_timer(0.25).timeout
-	days_left -= 1
+	if not voyage_days():
+		days_left -= 1
 	_update_hud()
 	hint_label.text = "%s 걸음 나아갑니다…" % main.STEP_WORD[steps]
 	_focus(_node_px(pos), true, 0.35)
 	await get_tree().create_timer(0.35).timeout
+	await _advance(steps)
+	_resolve()
+
+## 순풍: 남은 창을 닫으면 배가 몇 칸 더 미끄러져 간다
+func _drift(steps: int) -> void:
+	hint_label.text = "순풍을 타고 나아갑니다…"
+	await _advance(steps)
+	_resolve()
+
+func _advance(steps: int) -> void:
 	for s in steps:
 		if pos >= nodes.size() - 1:
 			break
 		pos += 1
+		if voyage_days():
+			days_left = _days_to_goal()
 		var target := _node_px(pos)
 		_focus(target, true, HOP_TIME + STEP_PAUSE)
 		if _at_sea(pos) != on_ship:
@@ -496,7 +560,6 @@ func _play(steps: int, chosen: Button) -> void:
 		if (t in ENEMY_TYPES or t == "story" or t == "boss" or t == "voyage") and not cleared.has(pos):
 			break   # 적이나 이야기 칸에서는 멈춘다
 	await get_tree().create_timer(LAND_PAUSE).timeout
-	_resolve()
 
 func _resolve() -> void:
 	var t := _ntype(pos)
@@ -672,7 +735,10 @@ func _apply_event(ev: Dictionary) -> void:
 		var idx := pos
 		main.popup(ev["text"], "맞서 싸운다", func(): _fight(ev["battle"], idx), ev["title"], "walpae")
 	else:
-		main.popup(ev["text"], "계속 간다", _end_turn, ev["title"], ev.get("pic", ""))
+		var after := _end_turn
+		if ev.has("sail"):
+			after = func(): _drift(int(ev["sail"]))
+		main.popup(ev["text"], "계속 간다", after, ev["title"], ev.get("pic", ""))
 
 ## 바다 위 이벤트는 사람 그림 없이 설명만
 func _sea_ev(ev: Dictionary) -> Dictionary:
@@ -694,7 +760,7 @@ func _end_turn() -> void:
 	main.last_dialog_bg = ""   # 앞 이야기(섬·항구)에서 본 장소 그림이 다음 큰 판 싸움 배경으로 남지 않게
 	_update_hud()
 	main.bgm("travel")
-	if days_left <= 0:
+	if days_left <= 0 and not voyage_days():
 		main.sfx("gong")
 		main.game_over("기한이 다 지났다.\n\"게 섰거라! 통금 시각에 어딜 쏘다니느냐!\"\n뒤쫓아 온 순라꾼에게 붙잡히고 말았다…", "sunra")
 		return

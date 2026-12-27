@@ -98,7 +98,7 @@ const CHAPTERS := {
 				"talks": [{"who": "나무꾼", "text": "아이고, 종사관 나리 아니십니까. 오늘은 혼자가 아니시구먼요.\n…두 분 참 잘 어울리십니다, 허허."},
 					{"who": "윤도결", "pic": "jongsagwan_blush", "text": "…걸음이 빠르군. 천천히 가자.\n오늘은 쫓을 사람도 없으니."}]}],
 		"goal_text": "숲을 빠져나오자, 작은 폭포가 쏟아지는 맑은 소가 나타났다.\n윤도결만 아는 숨은 계곡이었다.", "goal_title": "숨은 계곡", "goal_pic": "", "goal_bg": "dogyeol_valley"},
-	7: {"title": "제7장  만리길", "world": true, "board": "board6", "days": 36, "goal": "화란", "intro": "CH6_INTRO", "end": "CH6_END",
+	7: {"title": "제7장  만리길", "world": true, "board": "board6", "days": 210, "goal": "화란", "intro": "CH6_INTRO", "end": "CH6_END",
 		"goal_text": "멀리 바닷가에 풍차가 보인다.\n서쪽 끝 나라, 화란에 닿았다!", "goal_title": "화란", "goal_pic": "", "goal_bg": "holland_coast"},
 	8: {"title": "제8장  화란의 봄", "goal": "풍차 언덕", "intro": "CH7_INTRO", "end": "CH7_END", "stage_ally": "seohwi",
 		"stages": [{"map": "s7_c", "goal": "배를 댄 포구에서 해안길을 따라\n바닷가 작은 마을로 가라.", "name": "화란 해안길", "after": "C7_MEET", "ally": "", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
@@ -129,7 +129,7 @@ const CHAPTERS := {
 					{"who": "빵집 주인", "pic": "dutch_baker", "text": "우리 꼬마는 요즘 감기 한 번 안 걸리오.\n…배웅은 항구에서 제대로 하리다!", "coin": 6}]},
 			{"map": "s9_t", "goal": "서휘를 따라 항구 마을을 지나\n풍차 언덕 아래까지 가라.", "name": "튤립 밭 가는 길", "after": "C9_TULIP", "music": "holland_town", "ally_pic": "seohwi_dutch", "foes": {"walpae": "rat", "pojol": "rat"}},
 			{"map": "h_port", "goal": "짐을 지고 항구 마을을 지나\n상선이 기다리는 부두까지 가라.", "ally_pic": "seohwi_dutch", "name": "화란 항구, 떠나는 날", "after": "C9_SHIP", "start_lines": "C9_PORT_START", "foes": {"walpae": "haejeok", "pojol": "haejeok"}},
-			{"board": "board7", "world": true, "days": 36, "name": "귀향의 만리길", "goal": "한양", "after": "C9_RETURN", "after_story": true, "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
+			{"board": "board7", "world": true, "days": 210, "name": "귀향의 만리길", "goal": "한양", "after": "C9_RETURN", "after_story": true, "ally_pic": "seohwi_dutch", "foes": {"walpae": "haejeok", "pojol": "haejeok"},
 				"goal_text": "강 건너 산마루 너머로 낯익은 산세가 보인다.\n마침내 조선 땅에 돌아왔다!", "goal_title": "조선 땅", "goal_pic": "", "goal_bg": "spring_path",
 				"talks": [{"who": "얀", "pic": "redhair_sailor", "text": "의원님, 등주까지는 이 배가 꼭 모셔다드릴게요!\n…멀미약은 이번에도 의원님 거 주세요.", "coin": 6},
 					{"who": "선장", "pic": "dutch_captain", "text": "갈 때 받은 선의 품삯일세. 올 때 몫까지 미리 주지.\n조선에 닿거든 좋은 약방 차리게나.", "coin": 4},
@@ -1220,7 +1220,7 @@ const C7_YANJING_POST := [
 ]
 
 const C7_SEA_PRE := [
-	{"who": "", "bg": "deck", "music": "dread_shadow", "text": "광주를 떠난 지 스무 날, 천축 앞바다.\n해 질 녘 수평선 끝에서 검은 돛 하나가 다가오고 있었다."},
+	{"who": "", "bg": "deck", "music": "dread_shadow", "text": "광주를 떠난 지 두 달, 천축 앞바다.\n해 질 녘 수평선 끝에서 검은 돛 하나가 다가오고 있었다."},
 	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의원, 저 배엔 깃발이 없다.\n아까부터 계속 우리를 따라온다!\n(얀이 수평선의 검은 돛을 가리키며 목소리를 낮췄다.)"},
 	{"who": "선장", "pic": "dutch_captain", "text": "해적선이다! 모두 갑판으로!\n(선장이 칼을 뽑아 들고 고래고래 소리친다.)"},
 	{"who": "", "text": "쇠갈고리가 뱃전에 철컥 걸리더니,\n칼을 문 사내들이 하나둘 갑판 위로 기어올랐다."},
@@ -1385,7 +1385,7 @@ const CH6_END := [
 	{"bg": "dutch_classroom", "who": "서휘", "pic": "seohwi_dutch", "text": "(아이들 상처를 싸맬 때마다 그 손이 떠오른다.\n고약을 바르며 '가만있어 봐요' 하던 목소리도.)"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "(…내의원 의녀가 되었으니 이제 궁 밖으로 나올 일도 없겠지.\n바보 같군. 다시 볼 수 없는 사람을 이렇게 그리워하다니.)"},
 	{"who": "", "text": "그 무렵 마을엔 역병이 번지기 시작했고, 서휘는 매일 밤 앓는 아이들 곁을 지켰다.\n…바다 건너에서 한 척의 배가 다가오고 있다는 것도 모른 채."},
-	{"bg": "holland_coast", "who": "", "text": "마침내 화란 바닷가.\n석 달의 뱃길 끝에, 풍차가 늘어선 해안이 눈앞에 펼쳐졌다."},
+	{"bg": "holland_coast", "who": "", "text": "한양을 떠난 지 일곱 달, 마침내 화란 바닷가.\n긴긴 뱃길 끝에, 풍차가 늘어선 해안이 눈앞에 펼쳐졌다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "(의원님, 보고 계세요?\n세상엔 우리가 모르는 약초도, 우리가 모르는 병도 이렇게 많았어요.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "(…의원님이 그토록 와 보고 싶어 하시던 화란이에요.\n의원님 대신, 제가 왔어요.)"},
 	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의원… 정말 내리는 거냐?\n계속 우리 배 의원 하면 안 되냐?"},
@@ -2203,7 +2203,7 @@ const C9_SHIP := [
 	{"who": "", "text": "두 해 동안 모자 아래 감춰 두었던 얼굴이 노을빛에 드러났다.\n앳된 소녀의 얼굴은 간데없고, 의젓한 처녀가 서 있었다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "……이, 이게 누구야?\n우리 선의가… 처자였단 말인가!"},
 	{"who": "", "text": "선장이 물고 있던 곰방대를 갑판에 툭 떨어뜨렸다."},
-	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의, 의원님이… 여자였어요?!\n석 달을 같은 배에서 지냈는데, 하나도 몰랐어요!"},
+	{"who": "얀", "pic": "redhair_sailor_sad", "text": "의, 의원님이… 여자였어요?!\n반년 넘게 같은 배에서 지냈는데, 하나도 몰랐어요!"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "속여서 미안해요, 선장님, 얀.\n그땐 사내아이인 척해야만 했어요."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "…이제 숨을 일이 없으니까요.\n조선에는 {name|로} 돌아가고 싶어서."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……"},
@@ -2230,7 +2230,7 @@ const C9_PIRATE_POST := [
 
 ## 폭풍 뒤 고백 → 돌아오는 길 회상 → 압록강 → 허 의원 묘 → 숭례문(CH9_INTRO 뒷부분)
 const C9_SEA_NIGHT := [
-	{"bg": "deck_night", "who": "", "text": "화란을 떠나 한 달째 되는 밤. 잔잔한 바다 위, 갑판으로 별이 쏟아졌다."},
+	{"bg": "deck_night", "who": "", "text": "화란을 떠나 넉 달째 되는 밤. 잔잔한 바다 위, 갑판으로 별이 쏟아졌다."},
 	{"music": "heart_flutter", "who": "서휘", "pose": "seohwi_dutch", "text": "…{name}. 이것 기억하나?"},
 	{"bg": "item_mumyeong_deck", "who": "", "text": "서휘가 품에서 꺼낸 것은 낡은 무명천 조각이었다.\n흑룡파와 싸운 골목에서, {name|이} 찢어진 서휘의 손등을 싸매 주었던 바로 그 천."},
 	{"bg": "deck_night", "who": "{name}", "pose": "hero_adult_ribbon", "text": "…그걸 여태 가지고 있었어요?\n다 해져서 실밥이 다 풀렸는데."},
@@ -2326,7 +2326,7 @@ const C9_PORT_RET := [
 ]
 
 const C9_ARRIVE := [
-	{"bg": "spring_path", "who": "", "text": "압록강을 건너 한 달 남짓. 마침내 도성 밖 산자락에 닿았다.\n저 산마루 너머가 한양이었다."},
+	{"bg": "spring_path", "who": "", "text": "압록강을 건너 보름 남짓. 마침내 도성 밖 산자락에 닿았다.\n저 산마루 너머가 한양이었다."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "서휘, 이 차림 그대로 고향 땅을 밟긴 좀 그래요.\n저 아래 마을 장터에 잠깐 다녀올게요."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…그럼 나도 들를 데가 있다.\n해 지기 전에 이 산길 어귀에서 다시 만나지."},
 	{"who": "", "flag": "grown", "text": "{name|은} 산 아래 마을 포목전에 들러, 선장이 준 품삯으로 치마저고리 한 벌을 샀다.\n오래 입은 사내 옷은 곱게 개어 보따리 깊숙이 넣었다."},
