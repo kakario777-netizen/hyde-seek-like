@@ -528,7 +528,7 @@ func _play(b: Button, e: Dictionary) -> void:
 		e_charge = max(0, e_charge - int(c["slow"]))
 		main.sfx("powder" if e["id"] == "gochu" else "whoosh")
 		if before != e_charge:
-			_plaque_msg("기세가 꺾였다!", BREAK_COL)
+			_plaque_msg("막혔다!  기세가 꺾였다!" if acting and intent_lbl.text == "막혔다!" else "기세가 꺾였다!", BREAK_COL)
 		_pick_intent()
 	if c.has("coin"):
 		main.coins += int(c["coin"])
@@ -547,7 +547,10 @@ func _hit_enemy(dmg: int) -> void:
 		e_block -= absorbed
 		through = dmg - absorbed
 	e_hp = max(0, e_hp - through)
-	_float_text("-%d" % through if through > 0 else "막혔다", "foe", Color("ffdf6a"))
+	if through > 0:
+		_float_text("-%d" % through, "foe", Color("ffdf6a"))
+	else:
+		_plaque_msg("막혔다!", BLOCK_COL)
 	enemy_sprite.modulate = Color(1.7, 1.6, 1.5)
 	var tw := create_tween()
 	tw.tween_property(enemy_sprite, "position", enemy_base + Vector2(18, 0), 0.06)
@@ -620,24 +623,21 @@ func _ally_turn() -> void:
 	await get_tree().create_timer(BEAT).timeout
 
 # ── 상대 차례 ───────────────────────────────────────────
-## 예고 이름표에 지금 일어난 일을 잠깐 적는다 (예고는 금빛, 쓴 기술은 하늘빛, 기세 꺾임은 연둣빛). 끝나면 다음 예고로 돌아간다.
+## 예고 이름표에 지금 일어난 일을 잠깐 적는다 (예고는 금빛, 쓴 기술은 하늘빛, 기세 꺾임은 연둣빛, 막힘은 은빛). 끝나면 다음 예고로 돌아간다.
 const ACT_COL := Color("8fe3ff")
 const BREAK_COL := Color("b4f77f")
+const BLOCK_COL := Color("e6e6e6")   # 내 공격이 막힘: 은빛
 var plaque_tw: Tween
 func _plaque_msg(text: String, col: Color) -> void:
 	if plaque_tw and plaque_tw.is_valid():
 		plaque_tw.kill()
 	acting = true
 	intent_lbl.text = text
-	intent_lbl.add_theme_font_size_override("font_size", 32)
+	intent_lbl.add_theme_font_size_override("font_size", 28)
 	intent_lbl.add_theme_color_override("font_color", col)
-	ip_panel.offset_left = -250.0; ip_panel.offset_right = 250.0
-	ip_panel.size.x = 500.0
-	ip_panel.pivot_offset = ip_panel.size / 2.0
+	ip_panel.offset_left = -250.0; ip_panel.offset_right = 250.0   # 칸 크기는 예고 때와 똑같이, 글과 색만 바뀐다
 	plaque_tw = ip_panel.create_tween()
-	plaque_tw.tween_property(ip_panel, "scale", Vector2(1.25, 1.25), 0.12).set_ease(Tween.EASE_OUT)
-	plaque_tw.tween_interval(0.85)
-	plaque_tw.tween_property(ip_panel, "scale", Vector2.ONE, 0.2)
+	plaque_tw.tween_interval(1.1)
 	plaque_tw.tween_callback(func():
 		acting = false
 		_refresh_intent())
