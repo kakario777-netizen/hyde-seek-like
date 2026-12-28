@@ -704,7 +704,7 @@ const TITLES := [
 	["윤도결의 반려", "윤도결과 혼례를 올리기"],
 	["두 길을 걸은 의원", "서휘 결말과 윤도결 결말을 둘 다 보기 (여러 판에 걸쳐 모음)"],
 	["한양의 의원", "다른 칭호 없이 끝내기"],
-	["한양 숨바꼭질의 주인", "다른 칭호를 모두 모으기 (「한양의 의원」 제외)"],
+	["허씨 약방의 주인", "다른 칭호를 모두 모으기 (「한양의 의원」 제외)"],
 ]
 
 func _title_ok(name: String) -> bool:
@@ -746,7 +746,7 @@ func earned_titles() -> Array:
 	var out: Array = []
 	var spouse: Array = []
 	for t in TITLES:
-		if not t[0] in ["한양의 의원", "한양 숨바꼭질의 주인"] and _title_ok(t[0]):
+		if not t[0] in ["한양의 의원", "허씨 약방의 주인"] and _title_ok(t[0]):
 			(spouse if t[0].ends_with("의 반려") else out).append(t[0])
 	if out.is_empty():
 		out.append("한양의 의원")
@@ -754,10 +754,10 @@ func earned_titles() -> Array:
 	var book := title_book()
 	var all_ok := true
 	for t in TITLES:
-		if not t[0] in ["한양 숨바꼭질의 주인", "한양의 의원"] and not (book.has(t[0]) or t[0] in out or t[0] in spouse):
+		if not t[0] in ["허씨 약방의 주인", "한양의 의원"] and not (book.has(t[0]) or t[0] in out or t[0] in spouse):
 			all_ok = false
 	if all_ok:
-		out.push_front("한양 숨바꼭질의 주인")
+		out.push_front("허씨 약방의 주인")
 	return out + spouse   # 반려 칭호는 대표 칭호가 되지 않고 모음에만 들어간다
 
 func ending_title() -> String:
@@ -770,7 +770,12 @@ func title_book() -> Dictionary:
 	if not FileAccess.file_exists(TITLE_BOOK):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(TITLE_BOOK))
-	return d if d is Dictionary else {}
+	if not d is Dictionary:
+		return {}
+	if d.has("한양 숨바꼭질의 주인"):   # 옛 게임 이름으로 받은 칭호를 새 이름으로 잇는다
+		d["허씨 약방의 주인"] = d["한양 숨바꼭질의 주인"]
+		d.erase("한양 숨바꼭질의 주인")
+	return d
 
 func _record_titles() -> Array:
 	var book := title_book()
@@ -849,7 +854,7 @@ func show_records(cb: Callable) -> void:
 	var top := _top_card()
 	var cu: Dictionary = stats.get("cards", {})
 	var card_txt := "%s (%d회)" % [GameData.CARDS[top]["name"], int(cu[top])] if top != "" else "—"
-	var t := "━━ 한양 숨바꼭질 · 완 ━━\n%s\n\n" % hero_name
+	var t := "━━ 허씨 약방 · 완 ━━\n%s\n\n" % hero_name
 	t += "플레이 시간   %s\n" % fmt_time(play_sec)
 	t += "달인 탕약   %d첩\n" % (int(stats.get("brew_small", 0)) + int(stats.get("brew_big", 0)))
 	t += "모은 약초   %d뿌리\n" % int(stats.get("herbs", 0))

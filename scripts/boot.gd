@@ -33,7 +33,7 @@ func _ready() -> void:
 	vb.add_theme_constant_override("separation", 20)
 	add_child(vb)
 	var t := Label.new()
-	t.text = "한양 숨바꼭질"
+	t.text = "허씨 약방"
 	t.add_theme_font_size_override("font_size", 52)
 	t.add_theme_color_override("font_color", Color("d9b45a"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

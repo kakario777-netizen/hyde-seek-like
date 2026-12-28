@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="한양 숨바꼭질"
+config/name="허씨 약방"
 run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.png"

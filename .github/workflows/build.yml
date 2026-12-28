@@ -80,7 +80,7 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: 빌드 ${{ github.run_number }}
-          body: 한양 숨바꼭질 자동 빌드 (${{ github.sha }})
+          body: 허씨 약방 자동 빌드 (${{ github.sha }})
           files: |
             build/hanyang-hide.apk
             build/hyde.pck
@@ -94,7 +94,7 @@ jobs:
           token: ${{ secrets.RELEASES_TOKEN }}
           tag_name: build-${{ github.run_number }}
           name: 빌드 ${{ github.run_number }}
-          body: 한양 숨바꼭질 빌드 ${{ github.run_number }}
+          body: 허씨 약방 빌드 ${{ github.run_number }}
           files: |
             build/hanyang-hide.apk
             build/hyde.pck

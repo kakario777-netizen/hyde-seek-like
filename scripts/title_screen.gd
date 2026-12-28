@@ -92,23 +92,17 @@ func _ready() -> void:
 
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vb.offset_top = 140; vb.offset_bottom = -120
+	vb.offset_top = 66 if cleared else 140;   # 완주 뒤 그림은 모자·현판과 겹치지 않게 조금 위로
+	vb.offset_bottom = -120
 	vb.add_theme_constant_override("separation", 18)
 	add_child(vb)
 
 	var sub: Label = main.ink_text(main.make_label("조선 활극 보드 어드벤처", 32, main.GOLD, true), 8)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
-	var title: Label = main.ink_text(main.make_label("한양 숨바꼭질", 104, main.LIGHT, true), 22)
+	var title: Label = main.ink_text(main.make_label("허씨 약방", 124, main.LIGHT, true), 22)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
-	if cleared:
-		var done: Label = main.ink_text(main.make_label("완주 %d번" % int(main.title_book().get("_clears", 0)), 30, main.GOLD, true), 8)
-		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT   # 그림 속 허 의원 얼굴을 가리지 않게 오른쪽으로
-		var drow := MarginContainer.new()
-		drow.add_theme_constant_override("margin_right", 40)
-		drow.add_child(done)
-		vb.add_child(drow)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(spacer)
@@ -137,7 +131,7 @@ func _ready() -> void:
 	setb.pressed.connect(func(): main.open_settings())
 	main.bgm("yakbang_day" if cleared else "title")
 
-	var ver: Label = main.ink_text(main.make_label("v2.3 · 빌드 %d" % load("res://scripts/boot.gd").running_build(), 24, Color("e0d0b0")), 6)
+	var ver: Label = main.ink_text(main.make_label("v2.3 · 빌드 %d" % load("res://scripts/boot.gd").running_build() + (" · 완주 %d번" % int(book.get("_clears", 0)) if cleared else ""), 24, Color("e0d0b0")), 6)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(ver)
 	var cr: Label = main.ink_text(main.make_label("아이콘 game-icons.net(CC BY 3.0)\n질감 ambientCG(CC0) · 글꼴 송명·고운바탕(OFL)", 18, Color("cbb898")), 4)
