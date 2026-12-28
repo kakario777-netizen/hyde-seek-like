@@ -2495,12 +2495,7 @@ func _slot_label(slot: String) -> String:
 	var where := "제%d장 시작" % int(d.get("chapter", 1)) if d.get("phase", "") != "board" else "제%d장 · %s" % [int(d.get("chapter", 1)), d.get("place", "")]
 	return "%s · %s\n%s\n%s · 플레이 %s" % [head, d.get("hero_name", ""), where, str(d.get("time", "")).replace("T", " ").left(16), fmt_time(float(d.get("play_sec", 0.0)))]
 
-func delete_save(slot: String) -> bool:
-	if FileAccess.file_exists(_save_path(slot)):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(_save_path(slot)))
-	return not FileAccess.file_exists(_save_path(slot))
-
-## mode: "save" 또는 "load". 줄마다 오른쪽 [삭제] 단추로 그 칸만 지운다 (한 번 더 묻는다)
+## mode: "save" 또는 "load"
 func open_slots(mode: String, cb := Callable()) -> void:
 	var o := _overlay("저장하기" if mode == "save" else "불러오기")
 	var layer: CanvasLayer = o[0]
@@ -2527,7 +2522,6 @@ func _fill_slot_row(row: HBoxContainer, slot: String, mode: String, layer: Canva
 	for c in row.get_children():
 		row.remove_child(c)
 		c.queue_free()
-	var empty := not FileAccess.file_exists(_save_path(slot))
 	var b := make_button(_slot_label(slot), 23)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size = Vector2(0, 132)
@@ -2543,21 +2537,6 @@ func _fill_slot_row(row: HBoxContainer, slot: String, mode: String, layer: Canva
 		else:
 			layer.queue_free()
 			load_game(slot))
-	if empty or slot == "auto":
-		return   # 빈 칸과 자동 저장에는 삭제 단추를 두지 않는다
-	var del := make_button("삭제", 24)
-	del.custom_minimum_size = Vector2(112, 132)
-	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		del.add_theme_color_override(k, RED)
-	row.add_child(del)
-	var head := "%s번 칸" % slot
-	del.pressed.connect(func():
-		var info := _slot_label(slot).split("\n")
-		popup_choices("%s\n%s\n\n이 저장을 삭제할까요?\n삭제하면 되돌릴 수 없습니다." % [info[1], info[2].get_slice(" · ", 0)],
-			[{"text": "그만둔다"}, {"text": "삭제한다"}], func(k: int):
-				if k == 1:
-					msg.text = "%s을 삭제했습니다." % head if delete_save(slot) else "삭제하지 못했습니다. 다시 해 주세요."
-					_fill_slot_row(row, slot, mode, layer, msg), head))
 
 func open_menu() -> void:
 	var o := _overlay("메뉴")
