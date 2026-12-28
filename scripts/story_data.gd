@@ -154,6 +154,10 @@ const CHAPTERS := {
 			{"map": "s9_d", "goal": "다래와 함께\n산마루 양지바른 비탈까지 가라.", "name": "산마루 도라지밭 가는 길", "ally": "darae", "ally_pic": "darae_casual", "ally_chibi": "darae_travel", "after": "C9_DORAJI_RET", "after_story": true, "foes": {"walpae": "walpae", "pojol": "walpae"},
 				"talks": [{"who": "약초 캐는 할머니", "text": "아이고, 다래 아가씨가 삼 년 내내 물 주던 그 밭에 가는구먼.\n어여 가 봐요. 올해 꽃이 아주 곱게 폈어. 이것도 가져가고.", "herb": 2},
 					{"who": "나무꾼", "text": "허허, 그 비탈 도라지밭 말이오? 누가 손대면 저 아가씨가\n불같이 화를 내서 나도 근처엔 얼씬 안 했소.", "good": "shoes"}]},
+			{"map": "s9_m", "goal": "약재를 마저 사서\n북촌 어귀 약방까지 돌아가라.", "name": "운종가에서 약방 가는 길", "ally": "", "after": "C9_MARKET_RET", "after_story": true, "start_lines": "C9_MARKET_START", "extra_guards": 0, "foes": {"walpae": "walpae", "pojol": "walpae"},
+				"talks": [{"who": "엿장수", "text": "아까 그 엿판 말이오, 우리 조카 녀석 거라오!\n금발 포졸 나리가 세워 주셨다고 신이 났소. 엿 한 가락 받아요.", "gift": "엿 한 가락", "heal": 10},
+					{"who": "지게꾼", "text": "약재 사러 나오셨소? 마침 산에서 캐 온 황기가 있는데.\n새 포졸 나리가 왈패를 혼내 주니 속이 다 시원하오. 그냥 가져가시오.", "gift": "황기", "herb": 2},
+					{"who": "주막 주모", "text": "어머, 그 새 포졸 봤어? 무뚝뚝해도 인물은 훤하데!\n…아는 사이야? 얼굴 빨개진 것 좀 봐. 이거 들고 가.", "potion": 1}]},
 			{"map": "s10_isle", "goal": "다래와 함께 바닷길을 건너\n남쪽 유배 섬까지 가라.", "name": "남쪽 유배 섬 가는 길", "after": "C10_ISLE", "after_story": true, "ally": "darae", "ally_pic": "darae_casual", "ally_chibi": "darae_travel",
 				"talks": [{"who": "섬 뱃사람", "pic": "baetsaram", "text": "저 언덕 초가 노인 말이오? 귀양 온 몸인데도 섬사람들 병은 다 봐 준다오.\n우리 애 종기도 그 양반이 짜 줬지. 이 해송 진액 한 병 가져가시오.", "gift": "해송 진액", "potion": 1}],
 				"foes": {"walpae": "haejeok", "pojol": "haejeok"}},
@@ -213,7 +217,8 @@ static func lines(key: String) -> Array:
 		"C9_PALACE_RET": return C9_KING + C9_DARAE + C9_CALL
 		"C9_BRIDGE": return C9_BRIDGE
 		"C9_PODO_RET": return C9_PODO.slice(0, 11) + C9_DG_GATE + C9_DORAJI_GO
-		"C9_DORAJI_RET": return C9_DORAJI + C9_PODO.slice(11) + C9_SHOP + C10_LETTER
+		"C9_DORAJI_RET": return C9_DORAJI + C9_PODO.slice(11)
+		"C9_MARKET_RET": return C9_MARKET_NIGHT + C9_SHOP + C10_LETTER
 		"C9_SHOP_WED": return C9_SHOP + C10_WED
 		"C3_HEUK_ORDER": return C3_HEUK + C3_ORDER
 		"C3_FIELD_BREW": return C3_FIELD + C3_BREW
@@ -2580,23 +2585,47 @@ const C9_PODO := [
 	{"who": "서휘", "text": "…잠깐. 왜 나리 비스킷이 내 것보다 많지."},
 	{"who": "{name}", "text": "서휘는 화란에서 실컷 먹었잖아요."},
 	{"who": "윤도결", "text": "…잘 먹겠다. 누가 챙겨 준 아침은 참 오랜만이군.\n서휘. 비스킷 한 개는 나눠 주마. 오늘 열 번 일어난 값이다."},
-	{"bg": "mountain", "who": "", "text": "해 질 녘, 둘은 산을 내려왔다.\n{name|은} 다래와 헤어져 약방으로 돌아갔다."},
-	{"bg": "podocheong", "who": "", "text": "그 뒤로 서휘는 하루도 빠짐없이 새벽 포도청으로 나갔다.\n저녁이면 멍든 얼굴로 약방에 들러 고약을 얻어 갔다."},
-	{"bg": "yakbang_calm", "who": "", "text": "처음엔 사흘이면 바닥나던 고약 단지가,\n열흘이 지나고 스무 날이 지나자 좀처럼 줄지 않았다."},
-	{"bg": "jangteo", "who": "", "text": "그렇게 한 달이 지난 어느 날.\n{name|은} 약재를 사러 운종가 장터에 들렀다."},
+	{"bg": "yakbang_calm", "music": "yakbang_day", "who": "", "text": "그날 저녁, 약방.\n포도청에서 돌아온 서휘가 온몸에 멍이 든 채 들어섰다."},
+	{"who": "{name}", "pose": "hero_adult_surprised", "text": "이게 다 뭐예요!\n팔이며 어깨며, 성한 데가 없잖아요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…열 번 넘어졌으니까.\n내일은 아홉 번만 넘어지면 된다."},
+	{"who": "{name}", "pose": "hero_adult", "text": "그런 셈은 그만하고 팔부터 이리 줘요.\n고약 붙여 줄게요."},
+	{"who": "", "text": "열흘째 밤."},
+	{"who": "{name}", "pose": "hero_adult", "text": "오늘은 몇 번 넘어졌어요?"},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "다섯 번. …나리도 한 번 넘어졌다."},
+	{"who": "{name}", "pose": "hero_adult_surprised", "text": "나리가요?!"},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "젖은 흙에 미끄러진 거라고 우기더군."},
+	{"who": "", "text": "스무 날째 밤."},
+	{"who": "{name}", "pose": "hero_adult", "text": "어, 오늘은 새로 든 멍이 하나도 없네요.\n이제 고약은 안 발라도 되겠어요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…어깨가 좀 결린다."},
+	{"who": "{name}", "pose": "hero_adult", "text": "방금까지 멀쩡하다고 했잖아요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…지금부터 결린다."},
+	{"who": "", "text": "그리고 한 달째 되던 밤."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "내일 첫 순찰을 나간다. 운종가다."},
+	{"who": "{name}", "pose": "hero_adult", "text": "정말요? 축하해요, 서휘!\n마침 저도 내일 장터에 약재 사러 가는데, 멀리서 보고 갈게요."},
+	{"who": "서휘", "pose": "seohwi_podo", "text": "…보지 마라."},
+]
+
+## 도라지밭 뒤 한 달이 지나, 운종가 장터: 서휘의 첫 순찰 (장터 맵 첫머리)
+const C9_MARKET_START := [
+	{"bg": "jangteo", "who": "", "text": "이튿날, 운종가 장터.\n{name|은} 약재를 고르며 자꾸만 길 쪽을 흘끔거렸다."},
 	{"who": "", "text": "그때, 장터 골목 끝에서 아이 우는 소리가 났다."},
 	{"who": "", "text": "종로 왈패 둘이 엿 파는 아이의 좌판을 걷어차고 있었다.\n그리고 그 앞으로, 포졸 옷을 입은 서휘와 윤도결이 걸어 나왔다."},
-	{"who": "{name}", "pose": "hero_adult_surprised", "text": "(서휘…!\n오늘이 처음 순찰 나가는 날이랬지.)"},
-	{"who": "종로 왈패", "pose": "walpae", "text": "어라? 이 금발 눈깔은… 청안파 두목 아니냐?\n도망간 놈이 포졸 옷을 입고 나타났네! 하하!"},
-	{"who": "서휘", "pose": "seohwi_podo", "text": "…도망간 게 아니라 돌아온 거다.\n그 아이 좌판, 원래대로 세워 놔라. 지금."},
+	{"who": "{name}", "pic": "hero_adult_surprised", "text": "(서휘…!\n정말 포졸 옷을 입고 나왔네.)"},
+	{"who": "종로 왈패", "pic": "walpae", "text": "어라? 이 금발 눈깔은… 청안파 두목 아니냐?\n도망간 놈이 포졸 옷을 입고 나타났네! 하하!"},
+	{"who": "서휘", "pic": "seohwi_podo", "text": "…도망간 게 아니라 돌아온 거다.\n그 아이 좌판, 원래대로 세워 놔라. 지금."},
 	{"who": "", "text": "잔당이 주먹을 휘둘렀다. 서휘는 피하지 않고 받아 낸 뒤,\n새벽마다 배운 그대로 팔을 꺾어 땅에 눌렀다. 단 한 수였다."},
-	{"who": "윤도결", "pose": "jongsagwan", "text": "…내가 나설 틈도 없군.\n포박해라, 서 포졸. 네가 잡은 놈이다."},
-	{"who": "{name}", "pose": "hero_adult", "text": "(…첫날엔 열 번이나 넘어지더니.\n서휘, 정말 포졸이 다 됐네.)"},
-	{"who": "밤톨", "pose": "bamtol_happy", "text": "형님!! 봤어요? 봤지, 얘들아?!\n우리 형님이 포졸이 돼서 왈패를 잡았어!"},
-	{"who": "서휘", "pose": "seohwi_podo", "text": "…시끄럽다. 순찰 중이다.\n…그래도, 좌판 세우는 건 너희가 도와라."},
+	{"who": "윤도결", "pic": "jongsagwan", "text": "…내가 나설 틈도 없군.\n포박해라, 서 포졸. 네가 잡은 놈이다."},
+	{"who": "{name}", "pic": "hero_adult", "text": "(…첫날엔 열 번이나 넘어지더니.\n서휘, 정말 포졸이 다 됐네.)"},
+	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님!! 봤어요? 봤지, 얘들아?!\n우리 형님이 포졸이 돼서 왈패를 잡았어!"},
+	{"who": "서휘", "pic": "seohwi_podo", "text": "…시끄럽다. 순찰 중이다.\n…그래도, 좌판 세우는 건 너희가 도와라."},
 	{"who": "", "text": "엿판을 주워 담던 서휘가 고개를 들다, 사람들 틈의 {name|과} 눈이 마주쳤다.\n서휘는 헛기침을 하고 얼른 고개를 돌렸다. 귀 끝이 빨갰다."},
-	{"who": "", "text": "그날 밤, 서휘는 멍든 팔을 하고 약방 문을 두드렸다."},
-	{"bg": "yakbang_calm", "who": "{name}", "pose": "hero_adult", "text": "요즘은 고약 찾는 일이 뜸하더니.\n…이리 와요. 붙여 줄게요."},
+	{"who": "{name}", "pic": "hero_adult", "text": "(풋. 못 본 척해 줘야지.\n해 지기 전에 약재부터 마저 사서 돌아가자.)"},
+]
+
+## 장터 맵 끝: 그날 밤 약방
+const C9_MARKET_NIGHT := [
+	{"bg": "yakbang_calm", "music": "yakbang_day", "who": "", "text": "그날 밤, 서휘는 멍든 팔을 하고 약방 문을 두드렸다."},
+	{"bg": "yakbang_calm", "who": "{name}", "pose": "hero_adult", "text": "오늘은 진짜 멍이네요.\n…이리 와요. 붙여 줄게요."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…낮에, 장터에 있었지. 다 봤나."},
 	{"who": "{name}", "pose": "hero_adult", "text": "봤죠. 금발 포졸 나리가 아이들 좌판 지키는 거.\n…귀까지 빨개져서 고개 돌리는 것도요."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…그건 잊어라."},
@@ -3146,7 +3175,7 @@ const ALL := {
 	"C4_CASTLE": C4_CASTLE, "C4_F1_PRE": C4_F1_PRE, "C4_F1_POST": C4_F1_POST, "C4_F1": C4_F1, "C4_F2_PRE": C4_F2_PRE, "C4_F2_POST": C4_F2_POST, "C4_F2": C4_F2, "C4_F3_PRE": C4_F3_PRE, "C4_F3_POST": C4_F3_POST, "C4_F3": C4_F3, "C4_F5_PRE": C4_F5_PRE, "C4_F5_POST": C4_F5_POST, "C4_F4": C4_F4,
 	"C7_SICK": C7_SICK, "C7_SICK_B": C7_SICK_B, "C7_WINTER": C7_WINTER, "C7_SCURVY": C7_SCURVY, "C7_VISIT_START": C7_VISIT_START,
 	"C3_HEUK": C3_HEUK,
-	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C4_F3_START": C4_F3_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
+	"CH1_AFTER_SHADOW": CH1_AFTER_SHADOW, "C2_DG_FIGHT": C2_DG_FIGHT, "C2_DG_FLEE": C2_DG_FLEE, "C3_DG_FIGHT": C3_DG_FIGHT, "C3_DG_AFTER": C3_DG_AFTER, "C3_GLOOM": C3_GLOOM, "C3_SHADOW": C3_SHADOW, "C3_SNEAK_START": C3_SNEAK_START, "C4_F1_START": C4_F1_START, "C4_F3_START": C4_F3_START, "C5_PARTING": C5_PARTING, "C10_JR_START": C10_JR_START, "C10_JR_GO": C10_JR_GO, "C10_JR": C10_JR, "C5_GLOOM_START": C5_GLOOM_START, "C7_DRESS": C7_DRESS, "C9_PORT_START": C9_PORT_START, "C9_MARKET_START": C9_MARKET_START, "C3_SHADOW_FLEE": C3_SHADOW_FLEE, "C4_MASK1": C4_MASK1, "C4_MASK1_FLEE": C4_MASK1_FLEE, "C4_MASK2": C4_MASK2, "C4_MASK2_FLEE": C4_MASK2_FLEE, "C5_SHADOW": C5_SHADOW, "C5_SHADOW_FLEE": C5_SHADOW_FLEE, "CH6F_INTRO": CH6F_INTRO, "C6_RAIN": C6_RAIN, "C6F_LESSON": C6F_LESSON, "C6_HILL": C6_HILL, "CH6F_END": CH6F_END, "C9_LEAVE": C9_LEAVE, "C9_SHIP": C9_SHIP, "C9_DUNE": C9_DUNE, "C9_LEAVE2": C9_LEAVE2, "C9_TULIP_GO": C9_TULIP_GO, "C9_SEA_NIGHT": C9_SEA_NIGHT, "C9_ISLAND_RET": C9_ISLAND_RET, "C9_YANJING_RET": C9_YANJING_RET, "C9_FERRY_RET": C9_FERRY_RET, "C9_PORT_RET": C9_PORT_RET, "C9_ARRIVE": C9_ARRIVE, "C9_PIRATE_PRE": C9_PIRATE_PRE, "C9_PIRATE_POST": C9_PIRATE_POST, "C9_SPAR_PRE": C9_SPAR_PRE, "C4_GATE_PRE": C4_GATE_PRE, "C4_GATE_POST": C4_GATE_POST, "C9_SPAR_POST": C9_SPAR_POST, "CH9_INTRO": CH9_INTRO, "C9_MEM": C9_MEM, "CH9_END": CH9_END, "C10_CLUE": C10_CLUE, "C10_HALL": C10_HALL, "C10_MAPO_START": C10_MAPO_START, "C10_CHOICE": C10_CHOICE, "C10_WED": C10_WED, "C10_JEONG1_PRE": C10_JEONG1_PRE, "C10_JEONG1_POST": C10_JEONG1_POST, "C10_JEONG_PRE": C10_JEONG_PRE, "C10_JEONG_POST": C10_JEONG_POST,
 	"CH2_INTRO": CH2_INTRO, "C2_DOGYEOL": C2_DOGYEOL, "C4_PLAGUE": C4_PLAGUE, "C4_RAINY": C4_RAINY, "CH2_GOAL": CH2_GOAL, "CH2_END": CH2_END,
 	"CH3_INTRO": CH3_INTRO, "C3_DOGYEOL": C3_DOGYEOL, "C3_CHASE": C3_CHASE, "C3_NEWDEN": C3_NEWDEN, "C3_TRUTH": C3_TRUTH, "C3_BREW": C3_BREW, "C3_BOSS": C3_BOSS, "C3_BOSS_WIN": C3_BOSS_WIN, "CH3_END": CH3_END,
 	"CH4_INTRO": CH4_INTRO, "C4_STREAM": C4_STREAM, "C4_CLUE": C4_CLUE, "C4_PREP": C4_PREP, "CH4_GOAL": CH4_GOAL, "CH4_END": CH4_END, "CH4_AFTER_DUEL": CH4_AFTER_DUEL,

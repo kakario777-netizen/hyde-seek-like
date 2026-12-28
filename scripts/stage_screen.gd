@@ -984,6 +984,9 @@ func _must_pass(skip: int) -> bool:
 func _char_ok(i: int, guard: bool, occupied: Array, reserved: Dictionary, dist_start: Array, gg := 4) -> bool:
 	if tiles[i]["type"] != "empty" or reserved.has(i) or dist_start[i] < 3 or dist_goal[i] < 2:
 		return false
+	for gi in tiles.size():   # 대문 그림 바로 앞에 서면 대문과 겹쳐 보이므로 비워 둠
+		if tiles[gi]["type"] == "goal" and _covers(i, gi):
+			return false
 	for o in occupied:
 		var need := gg if (guard and o[1]) else 2   # 감시꾼끼리는 붉은 칸이 겹치지 않게 더 띄움
 		if _cheb(i, o[0]) < need:

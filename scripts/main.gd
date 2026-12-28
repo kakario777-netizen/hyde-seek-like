@@ -2356,7 +2356,7 @@ func _save_path(slot: String) -> String:
 	return "user://save_%s.json" % slot
 
 func snapshot() -> Dictionary:
-	var d := {"ver": 2, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
+	var d := {"ver": 2, "s9m": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
 		"coins": coins, "potions": potions, "potions_small": potions_small, "herbs": herbs, "deck": deck, "chapter": chapter, "flags": flags,
 		"next_energy": next_energy, "next_guard": next_guard, "goods": goods,
 		"time": Time.get_datetime_string_from_system(false, true), "play_sec": play_sec, "stats": stats}
@@ -2418,6 +2418,8 @@ func load_game(slot: String) -> void:
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장
 		flags["hp_plus10"] = true; max_hp += 10; hp += 10
 	stage_idx = int(d.get("stage_idx", 0))
+	if chapter == 9 and stage_idx >= 10 and not d.has("s9m"):   # 장터 맵(s9_m)이 끼기 전 저장: 뒤 맵 자리를 한 칸 밀어 맞춤
+		stage_idx += 1
 	next_energy = int(d.get("next_energy", 0)); next_guard = int(d.get("next_guard", 0))
 	deck = []
 	for e in d.get("deck", []):
