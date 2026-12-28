@@ -620,8 +620,7 @@ func _ally_turn() -> void:
 func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
-	var act := intent
-	_float_text(act["n"] + "!", "foe", Color("ff9a80") if act.get("heavy", false) else main.LIGHT)
+	var act := intent   # 무슨 기술인지는 "다음 수" 이름표에 이미 보이므로 글씨로 또 띄우지 않는다
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -646,7 +645,6 @@ func _enemy_turn() -> void:
 		if dmg > 0: took_dmg = true
 		if act.get("sp", "") == "drain" and dmg > 0:
 			e_hp = min(int(enemy["hp"]), e_hp + dmg)
-			_float_text("+%d" % dmg, "foe", Color("9ae08a"))
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
 			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
@@ -664,7 +662,6 @@ func _enemy_turn() -> void:
 	else:
 		e_block += int(act["v"])
 		main.sfx("block")
-		_float_text("막기 +%d" % act["v"], "foe", Color("b8d4f0"))
 	e_turn_no += 1
 	if act.get("heavy", false):
 		e_charge = 0
