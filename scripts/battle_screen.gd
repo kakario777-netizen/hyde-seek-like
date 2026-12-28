@@ -259,11 +259,29 @@ func _ready() -> void:
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(flash)
 
-	banner = main.ink_text(main.make_label("", 80, main.LIGHT, true), 20)
+	banner = main.ink_text(main.make_label("", 92, main.LIGHT, true), 24)
 	banner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 차례 글씨 뒤에 까는 어두운 띠 (양끝은 옅게 사라지고 위아래에 금빛 줄)
+	for b in [[Color(0.05, 0.03, 0.02), 0.82, -74.0, 74.0], [main.GOLD, 0.95, -74.0, -71.0], [main.GOLD, 0.95, 71.0, 74.0]]:
+		var gr := Gradient.new()
+		var c0: Color = b[0]
+		gr.offsets = PackedFloat32Array([0.0, 0.22, 0.78, 1.0])
+		gr.colors = PackedColorArray([Color(c0, 0.0), Color(c0, b[1]), Color(c0, b[1]), Color(c0, 0.0)])
+		var gt := GradientTexture2D.new()
+		gt.gradient = gr; gt.width = 256; gt.height = 4
+		var band := TextureRect.new()
+		band.texture = gt
+		band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		band.stretch_mode = TextureRect.STRETCH_SCALE
+		band.show_behind_parent = true
+		band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		band.anchor_right = 1.0; band.anchor_top = 0.5; band.anchor_bottom = 0.5
+		band.offset_top = b[2]; band.offset_bottom = b[3]
+		banner.add_child(band)
+	banner.modulate.a = 0.0
 	add_child(banner)
 
 	for e in main.deck:
@@ -332,6 +350,7 @@ func _bar(col: Color, h: int) -> ProgressBar:
 
 func _show_banner(text: String) -> void:
 	banner.text = text
+	banner.add_theme_color_override("font_color", Color("ffb09a") if text == "상대의 차례" or text.begins_with("패배") else Color("ffe9a8"))   # 나는 금빛, 상대는 붉은빛
 	banner.modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(banner, "modulate:a", 1.0, 0.25)
@@ -749,7 +768,7 @@ func _refresh() -> void:
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
 ## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
-## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 적의 "다음 수" 이름표 바로 아래. 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
+## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 적의 가슴께(얼굴을 가리지 않는 높이). 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
 const FLOAT_LINE := 60.0
 var float_slots := {"me": [null, null], "foe": [null, null]}
 
@@ -770,7 +789,7 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 	add_child(l)
 	# 글자 길이와 상관없이 가운데 정렬, 화면 밖으로 나가지 않게
 	var sz: Vector2 = l.get_minimum_size()
-	var y: float = my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE if side == "me" else ip_panel.position.y + ip_panel.size.y + 8.0 + k * FLOAT_LINE
+	var y: float = my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE if side == "me" else enemy_base.y + enemy_sprite.size.y * 0.27 + k * FLOAT_LINE
 	l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), y)
 	# 숫자(-12, +5)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
 	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
