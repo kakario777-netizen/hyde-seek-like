@@ -2412,13 +2412,6 @@ func load_game(slot: String) -> void:
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장
 		flags["hp_plus10"] = true; max_hp += 10; hp += 10
 	stage_idx = int(d.get("stage_idx", 0))
-	if chapter == 7 and not flags.has("gift_potion10"):   # 임시: 난이도를 고치는 동안 막힌 저장에 한 번만 약병 10개
-		flags["gift_potion10"] = true; potions += 10
-		# 받은 약병이 이 맵에서 쓰러져도 남도록, 지금 주머니를 맵 시작 주머니로 삼는다
-		var sb: Dictionary = d.get("sub", {}) if d.get("sub") is Dictionary else {}
-		_mark_map_items()
-		flags["map_in"]["key"] = "charm@%d/%d/%s" % [chapter, stage_idx, str(sb.get("map", sb.get("name", "")))]
-		_toast.call_deferred("약병 10개를 받았습니다", 2.6)
 	next_energy = int(d.get("next_energy", 0)); next_guard = int(d.get("next_guard", 0))
 	deck = []
 	for e in d.get("deck", []):
