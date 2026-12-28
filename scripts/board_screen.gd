@@ -600,7 +600,7 @@ func _resolve() -> void:
 			_apply_event(_sea_ev(main.pick_event(GameData.SEA_DEBUFFS if _at_sea(pos) else GameData.DEBUFFS)))
 		"trap":
 			_clear(pos)
-			_apply_event(_sea_ev(main.pick_event(GameData.SEA_TRAPS if _at_sea(pos) else GameData.TRAPS)))
+			_apply_event(_sea_ev(main.pick_event((GameData.SEA_TRAPS if main.chapter < 9 else GameData.SEA_TRAPS.filter(func(ev): return not ev.has("battle"))) if _at_sea(pos) else GameData.TRAPS)))
 		"rest":
 			_clear(pos)
 			main.flags.erase(main.charm_key())   # 바다 지도는 길어서, 쉬거나 들르는 곳마다 조개 부적이 다시 찬다
@@ -666,7 +666,12 @@ func _fight_talk(eid: String) -> Array:
 	if eid != "haejeok":
 		return []
 	if str(cfg.get("ally_pic", "")).begins_with("seohwi"):
-		return [{"who": "서휘", "pic": "seohwi_dutch", "text": "또 해적이군.\n…내 뒤에 있어라."},
+		# 돌아오는 뱃길의 해적은 실제로 많았던 두 곳에만: 카나리아 앞(북아프리카 바르바리 해적), 바타비아~광주(남중국해 해적)
+		var where := "바르바리 해적이에요!\n이 앞바다는 놈들 앞마당이나 다름없어요!"
+		if pos > nodes.size() / 2:
+			where = "남쪽 바다 해적이에요!\n섬 그늘에 숨어서 상선만 노리는 놈들이에요!"
+		return [{"who": "얀", "pic": "redhair_sailor_sad", "text": where},
+			{"who": "서휘", "pic": "seohwi_dutch", "text": "또 해적이군.\n…내 뒤에 있어라."},
 			{"who": "{name}", "pic": "hero_adult_ribbon", "text": "이번엔 같이 싸워요.\n갈 때는 저 혼자서도 막아 냈다고요!"}]
 	var gz := -1   # 광주 항구에서 얀이 처음 나서기 전(등주→광주 뱃길)에는 얀 대신 선장만
 	for k in nodes.size():
