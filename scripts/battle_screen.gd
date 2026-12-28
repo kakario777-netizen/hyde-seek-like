@@ -702,6 +702,7 @@ func _enemy_turn() -> void:
 	await _check_charm()
 	await get_tree().create_timer(BEAT).timeout
 	if main.hp <= 0:
+		await get_tree().create_timer(0.5).timeout   # 체력이 다 깎이는 모습까지 보여 주고
 		over = true
 		main.sfx("gong")
 		if opts.get("lose_ok", false):
@@ -774,9 +775,54 @@ func _refresh_intent() -> void:
 	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
 	_plaque_color(Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
 
+## 체력 막대: 바로 깎이지 않고, 줄어든 만큼 다른 색으로 바뀐 채 잠깐 머물다가 천천히 깎인다. 회복은 천천히 차오른다.
+const HP_LOST := {"foe": Color("ffd66b"), "me": Color("ff6b4a")}
+var hp_shown := {}   # 지금 막대에 보이는 체력
+var hp_goal := {}
+var hp_ghost := {}
+var hp_tw := {}
+func _hp_draw(side: String) -> void:
+	var foe := side == "foe"
+	var bar: ProgressBar = e_hp_bar if foe else p_hp_bar
+	var mx: float = maxf(1.0, float(enemy["hp"] if foe else main.max_hp))
+	var shown: float = hp_shown[side]
+	var goal: float = hp_goal[side]
+	bar.value = minf(shown, goal) / mx if shown > goal else shown / mx
+	var g: ColorRect = hp_ghost[side]
+	g.visible = shown > goal + 0.01
+	g.anchor_left = clampf(goal / mx, 0.0, 1.0); g.anchor_right = clampf(shown / mx, 0.0, 1.0)
+	g.offset_left = 0; g.offset_right = 0
+	var n := int(ceil(shown - 0.001))
+	if foe:
+		e_hp_lbl.text = "체력 %d / %d" % [n, enemy["hp"]]
+	else:
+		p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [n, main.max_hp, draw_pile.size()]
+
+func _hp_to(side: String, v: int) -> void:
+	if not hp_shown.has(side):   # 싸움 시작: 움직임 없이 바로
+		var g := ColorRect.new()
+		g.color = HP_LOST[side]
+		g.anchor_bottom = 1.0; g.offset_top = 3; g.offset_bottom = -3
+		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		(e_hp_bar if side == "foe" else p_hp_bar).add_child(g)
+		hp_ghost[side] = g
+		hp_shown[side] = float(v); hp_goal[side] = float(v)
+	elif int(hp_goal[side]) != v:
+		hp_goal[side] = float(v)
+		if hp_tw.has(side) and hp_tw[side].is_valid():
+			hp_tw[side].kill()
+		var from: float = hp_shown[side]
+		var tw := create_tween()
+		hp_tw[side] = tw
+		if float(v) < from:
+			tw.tween_interval(0.35)
+		tw.tween_method(func(x: float):
+			hp_shown[side] = x
+			_hp_draw(side), from, float(v), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_hp_draw(side)
+
 func _refresh() -> void:
-	e_hp_bar.value = float(e_hp) / float(enemy["hp"])
-	e_hp_lbl.text = "체력 %d / %d" % [e_hp, enemy["hp"]]
+	_hp_to("foe", e_hp)
 	e_block_lbl.text = "막기 %d" % e_block if e_block > 0 else ""
 	for i in charge_row.get_child_count():
 		var seg: Panel = charge_row.get_child(i)
@@ -787,8 +833,7 @@ func _refresh() -> void:
 		seg.add_theme_stylebox_override("panel", sb)
 	if not acting:
 		_refresh_intent()
-	p_hp_bar.value = float(main.hp) / float(main.max_hp)
-	p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [main.hp, main.max_hp, draw_pile.size()]
+	_hp_to("me", main.hp)
 	energy_lbl.text = "기력 " + "●".repeat(energy) + "○".repeat(max(0, BASE_ENERGY - energy))
 	charm_lbl.modulate.a = 1.0 if charm_ready else 0.0
 	shield_lbl.text = "막기 %d" % shield if shield > 0 else ""
@@ -829,10 +874,13 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 	var sz: Vector2 = l.get_minimum_size()
 	if side == "me":
 		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE)
-	else:   # 적 상태창 안: 이름 줄과 체력 숫자 줄의 가운데 오른쪽 빈 자리
+	else:   # 적 상태창 안: 이름 줄과 체력 숫자 줄의 맨 오른쪽
 		var row: Control = nm_lbl if k == 0 else e_hp_lbl
 		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
-		l.position = Vector2(size.x * 0.6 - sz.x / 2.0, ry - sz.y / 2.0)
+		var right: float = e_hp_bar.global_position.x - global_position.x + e_hp_bar.size.x
+		if k == 0 and e_block > 0:   # "막기 10"이 아직 남아 있으면 그 왼쪽에
+			right -= e_block_lbl.get_minimum_size().x + 18.0
+		l.position = Vector2(right - sz.x, ry - sz.y / 2.0)
 	# 체력 숫자(체력 -12)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
 	var num := t.begins_with("체력 ")
 	var hold := stay if stay > 0.0 else (0.9 if num else 1.4)
