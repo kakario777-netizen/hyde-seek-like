@@ -528,7 +528,7 @@ func _play(b: Button, e: Dictionary) -> void:
 		e_charge = max(0, e_charge - int(c["slow"]))
 		main.sfx("powder" if e["id"] == "gochu" else "whoosh")
 		if before != e_charge:
-			_float_text("기세가 꺾였다!", "foe", Color("f0c040"))
+			_plaque_msg("기세가 꺾였다!", BREAK_COL)
 		_pick_intent()
 	if c.has("coin"):
 		main.coins += int(c["coin"])
@@ -620,21 +620,25 @@ func _ally_turn() -> void:
 	await get_tree().create_timer(BEAT).timeout
 
 # ── 상대 차례 ───────────────────────────────────────────
-## 적이 기술을 쓰는 순간: "다음 수" 이름표가 기술 이름으로 바뀌며 커졌다 돌아온다 (적의 몸 위에는 글씨를 띄우지 않음)
-func _act_plaque(act: Dictionary) -> void:
+## 예고 이름표에 지금 일어난 일을 잠깐 적는다 (예고는 금빛, 쓴 기술은 하늘빛, 기세 꺾임은 연둣빛). 끝나면 다음 예고로 돌아간다.
+const ACT_COL := Color("8fe3ff")
+const BREAK_COL := Color("b4f77f")
+var plaque_tw: Tween
+func _plaque_msg(text: String, col: Color) -> void:
+	if plaque_tw and plaque_tw.is_valid():
+		plaque_tw.kill()
 	acting = true
-	intent_lbl.text = act["n"] + "!"
+	intent_lbl.text = text
 	intent_lbl.add_theme_font_size_override("font_size", 32)
+	intent_lbl.add_theme_color_override("font_color", col)
 	ip_panel.offset_left = -250.0; ip_panel.offset_right = 250.0
 	ip_panel.size.x = 500.0
 	ip_panel.pivot_offset = ip_panel.size / 2.0
-	ip_panel.modulate = Color(1.7, 1.2, 1.05) if act.get("heavy", false) else Color(1.5, 1.4, 1.2)
-	var tw := ip_panel.create_tween()
-	tw.tween_property(ip_panel, "scale", Vector2(1.25, 1.25), 0.12).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.75)
-	tw.tween_property(ip_panel, "scale", Vector2.ONE, 0.2)
-	tw.parallel().tween_property(ip_panel, "modulate", Color.WHITE, 0.2)
-	tw.tween_callback(func():
+	plaque_tw = ip_panel.create_tween()
+	plaque_tw.tween_property(ip_panel, "scale", Vector2(1.25, 1.25), 0.12).set_ease(Tween.EASE_OUT)
+	plaque_tw.tween_interval(0.85)
+	plaque_tw.tween_property(ip_panel, "scale", Vector2.ONE, 0.2)
+	plaque_tw.tween_callback(func():
 		acting = false
 		_refresh_intent())
 
@@ -642,7 +646,7 @@ func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
 	var act := intent
-	_act_plaque(act)
+	_plaque_msg(act["n"] + "!" + ("  막기 +%d" % act["v"] if act["t"] != "atk" else ""), ACT_COL)
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -685,7 +689,6 @@ func _enemy_turn() -> void:
 	else:
 		e_block += int(act["v"])
 		main.sfx("block")
-		_float_text("막기 +%d" % act["v"], "foe", Color("b8d4f0"))
 	e_turn_no += 1
 	if act.get("heavy", false):
 		e_charge = 0
