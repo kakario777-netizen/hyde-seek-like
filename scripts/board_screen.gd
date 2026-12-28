@@ -748,6 +748,10 @@ func _sea_ev(ev: Dictionary) -> Dictionary:
 		return ev
 	var e := ev.duplicate()
 	e.erase("pic")
+	if main.chapter >= 9 and int(e.get("hp", 0)) < 0:   # 돌아오는 뱃길: 체력이 늘어난 만큼 해로운 칸도 더 아프게
+		var h: int = roundi(int(e["hp"]) * 1.6)
+		e["text"] = str(e["text"]).replace("체력 %d" % int(e["hp"]), "체력 %d" % h)
+		e["hp"] = h
 	return e
 
 func _clear(i: int) -> void:
