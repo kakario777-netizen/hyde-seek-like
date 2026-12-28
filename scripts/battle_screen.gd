@@ -374,8 +374,8 @@ func _show_banner(text: String) -> void:
 ## 보스 미세 조정: "적@장" → 배수. 5장 궁궐 길 검은 사내 약병 1개, 약방 4개 썼다는 실제 기록에 맞춰 계산 (1장은 그대로)
 const BOSS_TUNE := {
 	"dogyeol@2": 1.10, "seohwi@2": 1.12,
-	"dogyeol@3": 1.12, "heukdu1@3": 1.15, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
-	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 1.04,
+	"dogyeol@3": 1.12, "shadow_s@3": 1.50, "heukdu1@3": 1.05, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
+	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 0.92,
 	"shadow_s@5": 1.55, "shadow@5": 0.78,
 	"cheong_merchant@7": 1.20, "pirate_boss@7": 0.95, "haejeok@7": 0.71, "rat@8": 1.25,
 	"jeong_shadow1@9": 1.12, "jeong_shadow@9": 0.94}
