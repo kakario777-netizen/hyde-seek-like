@@ -1390,8 +1390,21 @@ func smart_breaks(t: String, fsize: int, width: float, max_lines := 4) -> String
 		lines += max(1, int(ceil(w / max(1.0, width))))
 	return broken if lines <= max_lines else t
 
+const FIG_SIZE := {
+	"mapo_thug": 0.8, "merchant_gang": 0.88, "sanjeok": 0.9, "heukdu": 0.95, "pirate_captain": 0.92, "baetsaram": 0.88,
+	"seohwi_dutch": 0.94, "seohwi_dutch_sad": 0.94, "seohwi_dutch_sick": 0.94,
+	"redhair_sailor": 0.93, "redhair_sailor_sad": 0.9,
+	"bamtol": 0.86, "bamtol_happy": 0.86, "bamtol_scared": 0.86,
+	"jigekkun": 0.9, "jigekkun_concern": 0.9, "jigekkun_worried": 0.85,
+	"yakjae": 0.92, "yakjae_concern": 0.92, "yeotjangsu": 0.88, "yeotjangsu_worried": 0.88,
+	"muljangsu": 0.9, "anak": 0.88, "village_man": 0.85}
+
 ## 대화 그림 키 비율: 남자 어른 1.0 기준, 주인공·여자는 조금 작게, 아이는 더 작게
 func fig_scale(name: String) -> float:
+	# 따로 안 적으면 1.0(제일 크게)이 되므로, 새 인물 그림을 넣으면 꼭 여기에 적는다 (tools/lineup.py 로 모두 세워 놓고 비교)
+	# 기준: 갓 쓴 윤도결 1.0, 맨머리 어른 남자 키 950~975, 얼굴 크기가 서로 비슷하게
+	if FIG_SIZE.has(name):
+		return FIG_SIZE[name]
 	if name == "dutch_child_sick":
 		return 0.38   # 주저앉은 아이 (아래 아이 크기보다 먼저 봐야 함)
 	if name.begins_with("dutch_child") or name.begins_with("island_child") or name == "children" or name.begins_with("maknae") or name.begins_with("suni"):
@@ -1428,7 +1441,6 @@ func fig_scale(name: String) -> float:
 	if name.begins_with("dutch_baker"): return 0.84
 	if name.begins_with("dutch_miller"): return 0.8
 	if name == "cheong_merchant": return 0.9   # 가짜 인삼 장수: 팔을 벌린 넓은 자세라 줄임
-	if name == "village_man": return 0.92   # 정려 마을 사내(순이 아버지): 고개 숙인 자세, 다른 어른 키에 맞춤
 	if name == "village_halmeoni": return 0.66   # 약초 캐는·정려 마을 할머니: 머리가 큰 그림이라 다른 인물 얼굴 크기에 맞춰 줄임
 	if name.begins_with("maria_healer"): return 0.8   # 카나리아 마리아 할머니: 등이 굽은 작은 할머니
 	if name == "yanjing_elder": return 0.82   # 연경 노인: 등이 굽은 할아버지
@@ -1755,7 +1767,7 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 				var bottom_y: float = panel.global_position.y - 6   # 발끝이 대화창 테두리에 가리지 않게
 				fig.anchor_top = 0.0; fig.anchor_bottom = 0.0
 				fig.offset_bottom = bottom_y
-				fig.offset_top = 40 + (bottom_y - 40) * (1.0 - fsc)
+				fig.offset_top = bottom_y - 1040.0 * fsc   # 이야기 화면과 똑같은 크기로
 		panel.item_rect_changed.connect(fit)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 18)
