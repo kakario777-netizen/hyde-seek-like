@@ -1700,8 +1700,8 @@ const EPILOGUE := [
 	{"if": "wed_dogyeol", "bg": "family_dogyeol", "who": "", "text": "남산 아래, 작은 한옥 한 채.\n대문 위에는 북촌 옛 약방에서 옮겨 온 '허씨 약방' 현판이 걸려 있었다."},
 	{"ifnot": "wed_dogyeol", "who": "", "text": "마당엔 금빛 머리칼과 검은 머리칼의 아이들이 뛰어놀고,\n약방 안에선 오늘도 가난한 이에게 약값을 받지 않는다."},
 	{"if": "wed_dogyeol", "who": "", "text": "마당엔 아비를 꼭 닮은 짙은 눈썹의 사내아이가 뛰어놀고,\n약방 안에선 오늘도 가난한 이에게 약값을 받지 않는다."},
-	{"ifnot": "wed_dogyeol", "music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "얘들아, 이모 왔다! 오늘은 도라지 캐러 가자!"},
-	{"if": "wed_dogyeol", "music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "꼬마 대장, 이모 왔다! 오늘은 도라지 캐러 가자!"},
+	{"ifnot": "wed_dogyeol", "music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "얘들아, 이모 왔다! 오늘은 도라지 캐러 가자!"},
+	{"if": "wed_dogyeol", "music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "꼬마 대장, 이모 왔다! 오늘은 도라지 캐러 가자!"},
 	{"ifnot": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan", "text": "…아이들 눈이 꼭 제 아비를 닮았군. 웃는 얼굴은 어미를 닮았고.\n이 집 앞이 내 순찰 길이다. 무슨 일 있으면 불러라."},
 	{"if": "wed_dogyeol", "who": "서휘", "text": "…저 녀석 눈썹이 꼭 제 아비를 닮았군. 웃는 얼굴은 어미를 닮았고.\n순찰 돌다 종종 들르마. 무슨 일 있으면 불러라."},
 	{"ifnot": "wed_dogyeol", "who": "", "text": "해 질 녘, 마당에서 뛰놀던 딸아이가 대문 위 현판을 가리켰다."},
@@ -2430,17 +2430,17 @@ const C9_KING := [
 ]
 
 const C9_DARAE := [
-	{"bg": "palace", "who": "", "text": "광화문을 나서자, 문 앞에서 기다리던 의녀 차림의 다래가 달려와 {name}의 두 볼을 잡아당겼다."},
-	{"music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "야, 이 바보야! 어제 숭례문에선 반가워서 말도 제대로 못 했는데…"},
-	{"who": "다래", "pose": "darae_adult", "text": "너 없는 동안 이 다래님이 궁 안 약을 혼자 다 달였거든?\n고뿔에 체기에 대비마마 두통까지! 손목이 남아나질 않았어!"},
-	{"who": "{name}", "pose": "hero_adult_court", "text": "아야야… 알았어, 알았어! 고생 많았어, 다래야."},
-	{"who": "다래", "pose": "darae_adult", "text": "…사실은 많이 힘들었어. 밤에 혼자 약 달이다가,\n네가 있었으면 하고 몇 번이나 생각했는지 몰라."},
-	{"who": "다래", "pose": "darae_adult", "text": "근데 이제 네가 와 줬으니까,\n둘이서 훨씬 더 많은 사람들을 낫게 해 줄 수 있겠다!"},
-	{"who": "{name}", "pose": "hero_adult_court", "text": "응. 이번엔 혼자 두지 않을게. 같이 하자, 다래야."},
-	{"who": "{name}", "pose": "hero_adult_court", "text": "다래야, 정말 고마워. 네가 궁을 지켜 줘서 마음 놓고 다녀올 수 있었어."},
-	{"who": "다래", "pose": "darae_adult", "text": "…치. 그런 말 하면 울잖아, 바보야.\n…잘 왔어. 정말, 잘 돌아왔어."},
-	{"who": "다래", "pose": "darae_adult", "text": "아, 그리고 도라지! 내일 아침에 꼭 캐러 가는 거다?\n삼 년이나 기다렸어. 이번엔 진짜 약속이야!"},
-	{"who": "{name}", "pose": "hero_adult_court", "text": "응, 약속. 삼 년 전에 심은 그 뿌리,\n이번엔 같이 캐자."},
+	{"bg": "palace_yard", "who": "", "text": "{name|은} 의녀복을 벗고 평소 옷으로 갈아입은 뒤 광화문을 나섰다.\n문 앞에서 기다리던 다래가 달려와 두 볼을 잡아당겼다."},
+	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "야, 이 바보야! 어제 숭례문에선 반가워서 말도 제대로 못 했는데…"},
+	{"who": "다래", "pose": "darae_casual", "text": "너 없는 동안 이 다래님이 궁 안 약을 혼자 다 달였거든?\n고뿔에 체기에 대비마마 두통까지! 손목이 남아나질 않았어!"},
+	{"who": "{name}", "pose": "hero_adult", "text": "아야야… 알았어, 알았어! 고생 많았어, 다래야."},
+	{"who": "다래", "pose": "darae_casual", "text": "…사실은 많이 힘들었어. 밤에 혼자 약 달이다가,\n네가 있었으면 하고 몇 번이나 생각했는지 몰라."},
+	{"who": "다래", "pose": "darae_casual", "text": "근데 이제 네가 와 줬으니까,\n둘이서 훨씬 더 많은 사람들을 낫게 해 줄 수 있겠다!"},
+	{"who": "{name}", "pose": "hero_adult", "text": "응. 이번엔 혼자 두지 않을게. 같이 하자, 다래야."},
+	{"who": "{name}", "pose": "hero_adult", "text": "다래야, 정말 고마워. 네가 궁을 지켜 줘서 마음 놓고 다녀올 수 있었어."},
+	{"who": "다래", "pose": "darae_casual", "text": "…치. 그런 말 하면 울잖아, 바보야.\n…잘 왔어. 정말, 잘 돌아왔어."},
+	{"who": "다래", "pose": "darae_casual", "text": "아, 그리고 도라지! 내일 아침에 꼭 캐러 가는 거다?\n삼 년이나 기다렸어. 이번엔 진짜 약속이야!"},
+	{"who": "{name}", "pose": "hero_adult", "text": "응, 약속. 삼 년 전에 심은 그 뿌리,\n이번엔 같이 캐자."},
 ]
 
 ## 궁에서 나온 뒤: 윤도결의 부름
@@ -2609,7 +2609,7 @@ const C9_SPAR_POST := [
 const C9_SHOP := [
 	{"bg": "yakbang_calm", "who": "", "text": "낮에는 내의원, 해가 지면 북촌 어귀의 옛 약방.\n오래 비어 있던 허 의원의 약방에 다시 불이 켜졌다."},
 	{"who": "", "text": "{name|은} 약장을 닦고, 당귀와 익모초를 칸칸이 채웠다.\n열다섯 살 그날, 뒷산 밭에서 캐 왔던 바로 그 약초들이었다."},
-	{"who": "다래", "pose": "darae_adult", "text": "말려 둔 도라지 가져왔어!\n'삼 년 기다린 칸'은 내가 채운다?"},
+	{"who": "다래", "pose": "darae_casual", "text": "말려 둔 도라지 가져왔어!\n'삼 년 기다린 칸'은 내가 채운다?"},
 	{"who": "", "text": "서휘가 화란에서 가져온 가죽 왕진 가방을 약장 옆에 걸었다.\n조선의 약장과 화란의 가방이 나란히 놓였다."},
 	{"who": "", "text": "약방 마당 한쪽에는, 카나리아에서 품고 온 용혈수 묘목을 심었다.\n바다 건너 마리아 할머니의 약이 조선 땅에 뿌리를 내렸다."},
 	{"who": "{name}", "pose": "hero_adult", "text": "가난한 이에게는 약값을 받지 않습니다.\n…허 의원님이 늘 하시던 말씀이에요. 이 약방도 그렇게 할 거예요."},
@@ -3228,11 +3228,11 @@ const C10_LETTER := [
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "(흑심단 처방… 불길 속에서 이것만 건지셨구나.)"},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "…의원님.\n저도 이제 알아요. 화란에서 아이들을 살린 거… 어머니 아버지가 못다 한 일을 제가 이어 간 거였네요."},
 	{"who": "", "text": "그때 약방 문이 벌컥 열렸다. 등불을 든 다래였다."},
-	{"music": "darae_cheer", "who": "다래", "pose": "darae_adult", "text": "{name|아}, 아직 안 잤…\n…너 울었어? 무슨 일이야?"},
+	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "{name|아}, 아직 안 잤…\n…너 울었어? 무슨 일이야?"},
 	{"who": "", "text": "{name|은} 편지를 보여 주었다. 다래는 '백운'이라는 이름에서 한참 눈을 떼지 못했다."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "다래야. 나, 백운 할아버님을 찾아가 봐야겠어.\n청나라 약재가 섞인 독을 아시는 분은 그분뿐이래."},
-	{"who": "다래", "pose": "darae_adult", "text": "…할아버지, 남쪽 섬에 유배 가신 지 삼 년째야.\n나… 한 번도 못 갔어. 무서워서. 미워서."},
-	{"who": "다래", "pose": "darae_adult", "text": "그런데… 이번엔 나도 용기 내 볼게. 언제까지 피하기만 할 순 없잖아.\n{name|아}. …나도 같이 가도 돼?"},
+	{"who": "다래", "pose": "darae_casual", "text": "…할아버지, 남쪽 섬에 유배 가신 지 삼 년째야.\n나… 한 번도 못 갔어. 무서워서. 미워서."},
+	{"who": "다래", "pose": "darae_casual", "text": "그런데… 이번엔 나도 용기 내 볼게. 언제까지 피하기만 할 순 없잖아.\n{name|아}. …나도 같이 가도 돼?"},
 	{"who": "{name}", "pose": "hero_adult", "text": "당연하지. 이번엔 혼자 두지 않는다고 했잖아."},
 	{"who": "", "text": "【목표】\n다래와 함께 남쪽 바다를 건너\n백운이 유배된 섬의 초가까지 가라."},
 ]
