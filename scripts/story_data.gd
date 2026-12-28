@@ -2588,7 +2588,7 @@ const C9_PODO := [
 	{"bg": "yakbang_calm", "music": "yakbang_day", "who": "", "text": "그날 저녁, 약방.\n포도청에서 돌아온 서휘가 온몸에 멍이 든 채 들어섰다."},
 	{"who": "{name}", "pose": "hero_adult_surprised", "text": "이게 다 뭐예요!\n팔이며 어깨며, 성한 데가 없잖아요."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…열 번 넘어졌으니까.\n내일은 아홉 번만 넘어지면 된다."},
-	{"who": "{name}", "pose": "hero_adult", "text": "그런 셈은 그만하고 팔부터 이리 줘요.\n고약 붙여 줄게요."},
+	{"who": "{name}", "pose": "hero_adult", "text": "그런 셈은 그만하고 팔부터 이리 줘요.\n고약 발라 줄게요."},
 	{"who": "", "text": "열흘째 밤."},
 	{"who": "{name}", "pose": "hero_adult", "text": "오늘은 몇 번 넘어졌어요?"},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "다섯 번. …나리도 한 번 넘어졌다."},
@@ -2625,7 +2625,7 @@ const C9_MARKET_START := [
 ## 장터 맵 끝: 그날 밤 약방
 const C9_MARKET_NIGHT := [
 	{"bg": "yakbang_calm", "music": "yakbang_day", "who": "", "text": "그날 밤, 서휘는 멍든 팔을 하고 약방 문을 두드렸다."},
-	{"bg": "yakbang_calm", "who": "{name}", "pose": "hero_adult", "text": "오늘은 진짜 멍이네요.\n…이리 와요. 붙여 줄게요."},
+	{"bg": "yakbang_calm", "who": "{name}", "pose": "hero_adult", "text": "오늘은 진짜 멍이네요.\n…이리 와요. 약 발라 줄게요."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…낮에, 장터에 있었지. 다 봤나."},
 	{"who": "{name}", "pose": "hero_adult", "text": "봤죠. 금발 포졸 나리가 아이들 좌판 지키는 거.\n…귀까지 빨개져서 고개 돌리는 것도요."},
 	{"who": "서휘", "pose": "seohwi_podo", "text": "…그건 잊어라."},
