@@ -331,11 +331,6 @@ func _bar(col: Color, h: int) -> ProgressBar:
 	return b
 
 func _show_banner(text: String) -> void:
-	# 차례 알림 자리에 아직 떠 있는 글은 먼저 지워서 글씨가 겹치지 않게
-	var br := banner.get_global_rect()
-	for l in get_tree().get_nodes_in_group("battle_float"):
-		if l.position.y - 60.0 < br.end.y and l.position.y + l.size.y > br.position.y:
-			create_tween().tween_property(l, "self_modulate:a", 0.0, 0.12)
 	banner.text = text
 	banner.modulate.a = 0.0
 	var tw := create_tween()
@@ -390,9 +385,9 @@ func _check_charm() -> void:
 	main.sfx("potion")
 	flash.color = Color(1.0, 0.75, 0.5, 0.4)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.8)
-	_float_text("조개 부적이 빛난다! 체력 +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 1.0)
+	_float_text("조개 부적이 빛난다! 체력 +%d" % h, "me", CHARM_COL, 2.0)
 	_refresh()
-	await get_tree().create_timer(1.4).timeout   # 글이 다 사라진 뒤에 다음 차례 알림이 나오게
+	await get_tree().create_timer(2.3).timeout   # 글이 다 사라진 뒤에 다음 차례 알림이 나오게
 
 func _pick_intent() -> void:
 	if is_mid and e_turn_no % 3 == 2 and e_charge < int(enemy["charge"]):
@@ -434,7 +429,7 @@ func _begin_my_turn(bonus := 0) -> void:
 		await _show_banner("나의 차례")
 	energy = max(1, BASE_ENERGY + bonus - sap_next)
 	if sap_next > 0:
-		_float_text("기력을 빼앗겼다! (-%d)" % sap_next, Vector2(size.x / 2, size.y * 0.6), Color("ff9a80"))
+		_float_text("기력을 빼앗겼다! (-%d)" % sap_next, "me", Color("ff9a80"))
 		sap_next = 0
 	if poison_turns > 0:   # 독으로는 쓰러지지 않음 (체력 1 남김)
 		poison_turns -= 1
@@ -443,13 +438,13 @@ func _begin_my_turn(bonus := 0) -> void:
 		main.sfx("hurt")
 		flash.color = Color(0.5, 0.1, 0.6, 0.3)
 		create_tween().tween_property(flash, "color:a", 0.0, 0.45)
-		_float_text("독이 퍼진다! -%d" % pd, Vector2(size.x / 2, size.y * 0.62), Color("c890f0"))
+		_float_text("독이 퍼진다! -%d" % pd, "me", Color("c890f0"))
 		_refresh()
 		await get_tree().create_timer(0.5).timeout
 		await _check_charm()
 	var hand_n: int = HAND_SIZE - glare_next
 	if glare_next > 0:
-		_float_text("애체 빛에 눈이 부시다! (상소 -1장)", Vector2(size.x / 2, size.y * 0.55), Color("ffe08a"))
+		_float_text("애체 빛에 눈이 부시다! (상소 -1장)", "me", Color("ffe08a"))
 		glare_next = 0
 	for i in hand_n:
 		_draw_one()
@@ -481,7 +476,7 @@ func _play(b: Button, e: Dictionary) -> void:
 		return
 	var c: Dictionary = GameData.stats(e["id"], e["lv"])
 	if energy < int(c["cost"]):
-		_float_text("기력이 모자라요", Vector2(size.x / 2, size.y * 0.62), Color("f0a080"))
+		_float_text("기력이 모자라요", "me", Color("f0a080"))
 		var sh := create_tween()
 		sh.tween_property(b, "position:x", b.position.x + 10, 0.05)
 		sh.tween_property(b, "position:x", b.position.x, 0.05)
@@ -505,17 +500,17 @@ func _play(b: Button, e: Dictionary) -> void:
 	if c.has("block"):
 		shield += int(c["block"])
 		main.sfx("block")
-		_float_text("막기 +%d" % c["block"], Vector2(size.x / 2, size.y * 0.62), Color("b8d4f0"))
+		_float_text("막기 +%d" % c["block"], "me", Color("b8d4f0"))
 	if c.has("slow"):
 		var before := e_charge
 		e_charge = max(0, e_charge - int(c["slow"]))
 		main.sfx("powder" if e["id"] == "gochu" else "whoosh")
 		if before != e_charge:
-			_float_text("기세가 꺾였다!", Vector2(size.x / 2, size.y * 0.22), Color("f0c040"))
+			_float_text("기세가 꺾였다!", "foe", Color("f0c040"))
 		_pick_intent()
 	if c.has("coin"):
 		main.coins += int(c["coin"])
-		_float_text("엽전 +%d" % c["coin"], Vector2(size.x / 2 + 80, size.y * 0.45), Color("f0c040"))
+		_float_text("엽전 +%d" % c["coin"], "me", Color("f0c040"))
 	await get_tree().create_timer(0.4).timeout
 	if e_hp <= 0:
 		_win()
@@ -530,7 +525,7 @@ func _hit_enemy(dmg: int) -> void:
 		e_block -= absorbed
 		through = dmg - absorbed
 	e_hp = max(0, e_hp - through)
-	_float_text("-%d" % through if through > 0 else "막혔다", enemy_sprite.position + Vector2(enemy_sprite.size.x / 2, 120), Color("ffdf6a"))
+	_float_text("-%d" % through if through > 0 else "막혔다", "foe", Color("ffdf6a"))
 	enemy_sprite.modulate = Color(1.7, 1.6, 1.5)
 	var tw := create_tween()
 	tw.tween_property(enemy_sprite, "position", enemy_base + Vector2(18, 0), 0.06)
@@ -562,10 +557,10 @@ func _drink(big: bool) -> void:
 	var before: int = main.hp
 	main.hp = min(main.max_hp, main.hp + (main.potion_heal() if big else 20))
 	main.sfx("potion")
-	_float_text("+%d" % (main.hp - before), Vector2(size.x / 2, size.y * 0.62), Color("8fd0a0"))
+	_float_text("+%d" % (main.hp - before), "me", Color("8fd0a0"))
 	if poison_turns > 0:
 		poison_turns = 0
-		_float_text("중독이 풀렸다!", Vector2(size.x / 2, size.y * 0.56), Color("c890f0"))
+		_float_text("중독이 풀렸다!", "me", Color("c890f0"))
 	_refresh()
 
 func _end_my_turn() -> void:
@@ -592,7 +587,7 @@ func _end_my_turn() -> void:
 
 func _ally_turn() -> void:
 	await _show_banner(ally["name"] + "의 차례")
-	_float_text(ally.get("line", ""), Vector2(size.x / 2, size.y * 0.25), Color("f0c040"))
+	_float_text(ally.get("line", ""), "me", Color("f0c040"))
 	await get_tree().create_timer(0.35).timeout
 	main.sfx("punch_heavy")
 	_hit_enemy(int(ally.get("dmg", 5)))
@@ -607,7 +602,7 @@ func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
 	var act := intent
-	_float_text(act["n"] + "!", Vector2(size.x / 2, size.y * 0.25), Color("ff9a80") if act.get("heavy", false) else main.LIGHT)
+	_float_text(act["n"] + "!", "foe", Color("ff9a80") if act.get("heavy", false) else main.LIGHT)
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -632,10 +627,10 @@ func _enemy_turn() -> void:
 		if dmg > 0: took_dmg = true
 		if act.get("sp", "") == "drain" and dmg > 0:
 			e_hp = min(int(enemy["hp"]), e_hp + dmg)
-			_float_text("+%d" % dmg, enemy_sprite.position + Vector2(enemy_sprite.size.x / 2, 120), Color("9ae08a"))
+			_float_text("+%d" % dmg, "foe", Color("9ae08a"))
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
-			_float_text("중독되었다! (%d턴)" % poison_turns, Vector2(size.x / 2, size.y * 0.58), Color("c890f0"))
+			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
 		if act.get("sp", "") == "sap":
 			sap_next = 1
 		if act.get("sp", "") == "glare":
@@ -644,13 +639,13 @@ func _enemy_turn() -> void:
 		if dmg > 0:
 			flash.color = Color(0.7, 0.08, 0.05, 0.45 if act.get("heavy", false) else 0.3)
 			create_tween().tween_property(flash, "color:a", 0.0, 0.45)
-			_float_text("-%d" % dmg, Vector2(size.x / 2, size.y * 0.66), Color("ff6a5a"))
+			_float_text("-%d" % dmg, "me", Color("ff6a5a"))
 		else:
-			_float_text("모두 막아냈다!", Vector2(size.x / 2, size.y * 0.66), Color("b8d4f0"))
+			_float_text("모두 막아냈다!", "me", Color("b8d4f0"))
 	else:
 		e_block += int(act["v"])
 		main.sfx("block")
-		_float_text("막기 +%d" % act["v"], enemy_sprite.position + Vector2(enemy_sprite.size.x / 2, 160), Color("b8d4f0"))
+		_float_text("막기 +%d" % act["v"], "foe", Color("b8d4f0"))
 	e_turn_no += 1
 	if act.get("heavy", false):
 		e_charge = 0
@@ -753,21 +748,34 @@ func _refresh() -> void:
 			k.mouse_filter = Control.MOUSE_FILTER_IGNORE if gone else Control.MOUSE_FILTER_STOP
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
-func _float_text(t: String, at: Vector2, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
+## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
+## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 적의 "다음 수" 이름표 바로 아래. 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
+const FLOAT_LINE := 60.0
+var float_slots := {"me": [null, null], "foe": [null, null]}
+
+func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
+	var slots: Array = float_slots[side]
+	var k := -1
+	for i in slots.size():
+		if not is_instance_valid(slots[i]) or slots[i].is_queued_for_deletion():
+			k = i
+			break
+	if k < 0:   # 두 줄이 다 찼으면 먼저 뜬 글을 지우고 그 자리에
+		k = 0 if slots[0].get_meta("born") <= slots[1].get_meta("born") else 1
+		slots[k].queue_free()
 	var l: Label = main.ink_text(main.make_label(t, 44, col, true), 12)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_to_group("battle_float")
+	l.set_meta("born", Time.get_ticks_msec())
+	slots[k] = l
 	add_child(l)
-	# 글자 길이와 상관없이 가운데 정렬 (긴 기술 이름이 한쪽으로 치우치지 않게), 화면 밖으로 나가지 않게
-	var w: float = l.get_minimum_size().x
-	l.position = Vector2(clampf(at.x - w / 2.0, 12.0, maxf(12.0, size.x - w - 12.0)), at.y)
-	# 숫자(-12, +5)는 빠르게, 기술 이름·알림 글은 읽을 수 있게 천천히 사라진다
+	# 글자 길이와 상관없이 가운데 정렬, 화면 밖으로 나가지 않게
+	var sz: Vector2 = l.get_minimum_size()
+	var y: float = my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE if side == "me" else ip_panel.position.y + ip_panel.size.y + 8.0 + k * FLOAT_LINE
+	l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), y)
+	# 숫자(-12, +5)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
 	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
-	var dur := 0.9 if num else 2.0
-	var hold := 0.4 if num else 1.2
-	if stay > 0.0:
-		hold = stay; dur = stay + 0.4
-	var tw := create_tween()
-	tw.tween_property(l, "position:y", at.y - (100 if num else 60), dur)
-	tw.parallel().tween_property(l, "modulate:a", 0.0, dur - hold).set_delay(hold)
+	var hold := stay if stay > 0.0 else (0.8 if num else 1.4)
+	var tw := l.create_tween()
+	tw.tween_interval(hold)
+	tw.tween_property(l, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(l.queue_free)
