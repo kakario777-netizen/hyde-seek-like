@@ -1394,7 +1394,7 @@ const FIG_SIZE := {
 	"mapo_thug": 0.8, "merchant_gang": 0.88, "sanjeok": 0.9, "heukdu": 0.95, "pirate_captain": 0.92, "baetsaram": 0.88,
 	"seohwi_dutch": 0.94, "seohwi_dutch_sad": 0.94, "seohwi_dutch_sick": 0.94,
 	"redhair_sailor": 0.93, "redhair_sailor_sad": 0.9,
-	"bamtol": 0.86, "bamtol_happy": 0.86, "bamtol_scared": 0.86,
+	"bamtol": 0.92, "bamtol_happy": 0.92, "bamtol_scared": 0.92,
 	"jigekkun": 0.9, "jigekkun_concern": 0.9, "jigekkun_worried": 0.85,
 	"yakjae": 0.92, "yakjae_concern": 0.92, "yeotjangsu": 0.88, "yeotjangsu_worried": 0.88,
 	"muljangsu": 0.9, "anak": 0.88, "village_man": 0.85}
@@ -1409,7 +1409,9 @@ func fig_scale(name: String) -> float:
 		return 0.38   # 주저앉은 아이 (아래 아이 크기보다 먼저 봐야 함)
 	if name.begins_with("dutch_child") or name.begins_with("island_child") or name == "children" or name.begins_with("maknae") or name.begins_with("suni"):
 		return 0.66
-	if name.begins_with("hero_adult") or name == "hero_dutch_hair_blush":
+	if name.begins_with("hero_adult"):
+		return 0.86   # 어른 주인공: 서휘·윤도결 어깨 위쯤 오는 키
+	if name == "hero_dutch_hair_blush":
 		return 0.92
 	if (name.begins_with("hero_disguise") and not name.begins_with("hero_disguise_hair")) or (name.begins_with("hero_dutch") and not name.begins_with("hero_dutch_hair")):
 		return 0.88   # 남장 주인공 (패랭이 포함 원래 크기)
@@ -1424,11 +1426,11 @@ func fig_scale(name: String) -> float:
 	if name == "daebi_smile":
 		return 0.72
 	# 어른 다래: 그림마다 얼굴 크기가 달라서, 서서 우는 모습 얼굴 크기에 맞춤
-	if name == "darae_adult_cry": return 0.9
-	if name == "darae_adult_court_cry": return 0.9
-	if name == "darae_adult": return 0.9
-	if name == "darae_casual": return 0.9
-	if name == "darae_casual_pout": return 0.87   # 뾰로통한 다래: 머리가 조금 커서 얼굴 크기에 맞춤
+	if name == "darae_adult_cry": return 0.85
+	if name == "darae_adult_court_cry": return 0.85
+	if name == "darae_adult": return 0.85
+	if name == "darae_casual": return 0.85
+	if name == "darae_casual_pout": return 0.82   # 뾰로통한 다래: 머리가 조금 커서 얼굴 크기에 맞춤
 	if name == "darae_court": return 0.82   # 주인공(0.82)과 같은 키
 	if name == "gyosu_uigwan": return 0.93   # 교수 의관: 얼굴이 커서 정 의관·허 의원 얼굴 크기에 맞춤
 	if name == "gungnyeo": return 0.82   # 궁녀: 다래·주인공 키에 맞춤
