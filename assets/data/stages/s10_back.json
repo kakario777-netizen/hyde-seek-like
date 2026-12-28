@@ -2,7 +2,7 @@
  "id": "s10_back",
  "name": "궁으로 돌아가는 길",
  "tile": "palace",
- "bg": "gyeongbok_road",
+ "bg": "donhwamun",
  "turns": 21,
  "tiles": [
   {

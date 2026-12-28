@@ -54,7 +54,7 @@ const CHAPTERS := {
 		"end_battle": "darae", "end_after": "CH4_AFTER_DUEL"},
 	5: {"title": "제5장  의녀", "goal": "허 의원 약방", "intro": "CH5_INTRO", "end": "CH5_END",
 		"stages": [{"map": "s5_0", "foes": {"walpae": "walpae", "pojol": "mob"}, "name": "한양으로 돌아가는 길", "after": "CH5_SUMMON", "ally": ""},
-			{"map": "s5_g", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "경복궁 가는 길", "after": "CH5_PALACE", "ally": "dogyeol"},
+			{"map": "s5_g", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "창덕궁 가는 길", "after": "CH5_PALACE", "ally": "dogyeol"},
 			{"map": "s5_e", "hero_chibi": "hero", "goal": "다래와 함께 혜민서 앞 앓는 백성들을 진맥하고\n약을 지어 준 뒤, 처방을 적어 돌아와라.", "foes": {}, "name": "혜민서 의녀 시험", "after": "CH5_TRAIN_POST", "ally": "darae",
 				"patients": 4, "patient_pic": "addict", "patient_who": "앓는 백성", "patient_thanks": "고맙습니다, 의녀님… 한결 낫네요…",
 				"patient_texts": ["혜민서 처마 밑에 사내 하나가 배를 움켜쥐고 쪼그려 앉아 있다.\n얼굴이 누렇게 떴다.\n\n\"어제 먹은 게 얹혀서… 명치가 꽉 막혔소…\"", "어미 등에 업힌 아이가 쉴 새 없이 콜록거린다.\n이마가 따끈하다.\n\n\"밤마다 기침을 해서 한숨도 못 잤어요…\"", "지팡이를 짚은 노인이 허리를 펴지 못하고 서 있다.\n\n\"허리가… 허리가 끊어질 것 같구먼…\"", "아낙 하나가 벽에 기대 숨을 몰아쉰다.\n뺨이 벌겋게 달아올랐다.\n\n\"사흘째 열이 안 내려요… 아이들 밥도 못 해 줬는데…\""]},
@@ -139,7 +139,7 @@ const CHAPTERS := {
 				"talks": [{"who": "나무꾼", "text": "허 의원님 묘 말이오? 이 길로 쭉 올라가면 매화나무 아래요.\n누군가 철마다 와서 벌초를 해 두더이다. 갈 때마다 깨끗하지.", "good": "shoes"},
 					{"who": "약초 캐는 할머니", "text": "허 의원님이 키운 그 아이라고? 아이고, 이리 곱게 컸구먼.\n그 양반 덕에 우리 영감이 살았지. 이 도라지 가져가요.", "herb": 2},
 					{"who": "서휘", "pic": "seohwi", "text": "…이 산길, 허 의원 어른도 약초 캐러 자주 오르셨겠군.\n발밑에 감초가 지천이다.", "gift": "감초", "herb": 2}]},
-			{"map": "s9_k", "goal": "운종가를 지나\n경복궁 광화문까지 가라.", "name": "경복궁 가는 길", "ally": "", "after": "C9_PALACE_RET", "after_story": true, "foes": {"walpae": "walpae", "pojol": "walpae"},
+			{"map": "s9_k", "goal": "운종가를 지나\n창덕궁 돈화문까지 가라.", "name": "창덕궁 가는 길", "ally": "", "after": "C9_PALACE_RET", "after_story": true, "foes": {"walpae": "walpae", "pojol": "walpae"},
 				"talks": [{"who": "지게꾼", "text": "아이고, 허 의원님 댁 아가씨 아니오? 바다 건너 갔다더니 정말 돌아왔구먼!\n산에서 캐 온 칡뿌리 한 토막 들고 가시오. 오늘은 공짜요.", "gift": "칡뿌리", "herb": 2},
 					{"who": "엿장수", "text": "어이쿠, 그때 그 약초꾼… 아니, 아가씨였어요?\n하하, 어쩐지 엿을 그리 맛있게 먹더라. 그때 엿값 더 받은 거, 이제 돌려줄게요.", "coin": 2},
 					{"who": "약방 손님이던 아낙", "text": "의원님! 우리 아이 기침 고쳐 주신 거 기억하세요?\n이제 저만큼 컸어요. 다시 약방 여시면 제일 먼저 갈게요!", "gift": "따뜻한 시루떡", "heal": 12}]},
@@ -209,7 +209,7 @@ static func lines(key: String) -> Array:
 			return GameData.PROLOGUE_B.slice(_gate_idx(), n - 1) + GameData.STORY1 + GameData.STORY2 + [GameData.PROLOGUE_B[n - 1]]
 		"C9_TULIP": return C9_TULIP + C9_LEAVE2
 		"C9_RETURN": return C9_ARRIVE
-		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 15) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 경복궁 광화문까지 가라."}]
+		"C9_GRAVE_RET": return C9_GRAVE + CH9_INTRO.slice(2, 15) + [{"who": "", "text": "이튿날 아침. {name|은} 홀로 입궐 길에 나섰다.\n【목표】\n운종가를 지나 창덕궁 돈화문까지 가라."}]
 		"C9_PALACE_RET": return C9_KING + C9_DARAE + C9_CALL
 		"C9_BRIDGE": return C9_BRIDGE
 		"C9_PODO_RET": return C9_PODO.slice(0, 11) + C9_DG_GATE + C9_DORAJI_GO
@@ -809,11 +809,11 @@ const CH5_SUMMON := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "{name}, 기다리고 있었다.\n너의 누명은 모두 벗겨졌다. 그리고… 전하께서 너를 부르신다."},
 	{"who": "{name}", "pose": "hero", "text": "전하께서… 저를요?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "그래. 궁까지 내가 함께 가마.\n…가자."},
-	{"who": "", "text": "【목표】\n윤도결과 함께 경복궁 강녕전까지 가라.", "end": true},
+	{"who": "", "text": "【목표】\n윤도결과 함께 창덕궁 희정당까지 가라.", "end": true},
 ]
 
 const CH5_PALACE := [
-	{"bg": "gangnyeong", "music": "palace", "who": "", "text": "경복궁 강녕전.\n{name|은} 윤도결의 뒤를 따라 임금 앞에 엎드렸다."},
+	{"bg": "gangnyeong", "music": "palace", "who": "", "text": "창덕궁 희정당.\n{name|은} 윤도결의 뒤를 따라 임금 앞에 엎드렸다."},
 	{"who": "{name}", "pose": "hero", "text": "(손끝이 떨려…\n의원님, 제가 지금 전하 앞에 있어요.)"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "전하, 포도청 종사관 윤도결이옵니다.\n분부하신 대로 약방 의원 허씨의 제자를 데려왔사옵니다."},
 	{"who": "임금", "pose": "king", "text": "고개를 들라.\n그리 떨 것 없느니라."},
@@ -841,8 +841,8 @@ const CH5_PALACE := [
 	{"who": "임금", "pose": "king", "text": "허허, 의녀가 되기도 전에 첫 청이 동무 걱정이라. 좋다, 허락하노라.\n그 아이도 궁에 들여, 그대와 함께 의녀 교습을 받게 하라."},
 	{"who": "{name}", "pose": "hero", "text": "성은이 망극하옵니다, 전하…!"},
 	{"who": "임금", "pose": "king", "text": "먼 길 오느라 고단했을 터이니, 이만 물러가 쉬거라."},
-	{"who": "", "text": "두 사람은 깊이 절을 올리고, 뒷걸음으로 조용히 강녕전을 물러 나왔다."},
-	{"bg": "palace_yard", "who": "", "text": "강녕전이 멀찍이 보이는 궁궐 뜰.\n주위에 아무도 없는 것을 보고서야, {name|은} 참았던 숨을 크게 내쉬었다."},
+	{"who": "", "text": "두 사람은 깊이 절을 올리고, 뒷걸음으로 조용히 희정당을 물러 나왔다."},
+	{"bg": "palace_yard", "who": "", "text": "희정당이 멀찍이 보이는 궁궐 뜰.\n주위에 아무도 없는 것을 보고서야, {name|은} 참았던 숨을 크게 내쉬었다."},
 	{"who": "{name}", "pose": "hero", "text": "하아… 다리에 힘이 다 풀렸어요.\n저, 전하 앞에서 이상한 말은 안 했죠?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "아니, 아주 잘했다. 그리 떨면서도 동무부터 챙기더구나.\n…전하께서도 그 마음을 어여삐 보신 게다."},
 	{"who": "", "text": "윤도결이 낮게 웃었다."},
@@ -1954,7 +1954,7 @@ const C6_RAIN := [
 	{"who": "{name}", "pose": "hero", "text": "의원님이 끝내 못 가 본 곳… 화란.\n…의원님 대신, 제가 가서 배워 올게요."},
 	{"who": "{name}", "pose": "hero", "text": "(…서휘도 그 나라에 있을까. 아니, 그건 핑계가 아니야.)"},
 	{"who": "{name}", "pose": "hero", "text": "…이제 다시 걸을 수 있어요.\n의원님이 보지 못한 넓은 세상을, 의원님 대신 보고 싶어."},
-	{"bg": "gangnyeong", "who": "", "text": "경복궁 강녕전. {name|은} 임금 앞에 엎드렸다."},
+	{"bg": "gangnyeong", "who": "", "text": "창덕궁 희정당. {name|은} 임금 앞에 엎드렸다."},
 	{"who": "임금", "pose": "king", "text": "바다 건너 화란까지 의술을 배우러 가겠다고? 아니 된다.\n그대는 과인이 믿고 몸을 맡기는 의녀다. 궁을 비우는 것을 허락할 수 없노라."},
 	{"who": "{name}", "pose": "hero_court", "text": "전하…"},
 	{"who": "", "text": "그때, 뒤에 서 있던 종사관 윤도결이 무릎을 꿇었다."},
@@ -2004,7 +2004,7 @@ const C6_HILL := [
 	{"who": "{name}", "pose": "hero", "text": "약초는 해가 잘 드는 데 심고, 물은 흙이 마를 때만 줘.\n뿌리 약초는 삼 년은 기다려야 해. 조급하면 안 돼."},
 	{"who": "다래", "pose": "friend", "text": "삼 년… 그럼 이 도라지가 다 자랄 때쯤엔 너도 돌아와 있겠다."},
 	{"who": "{name}", "pose": "hero", "text": "응. 약속할게."},
-	{"bg": "gangnyeong", "who": "", "text": "며칠 뒤, 경복궁 강녕전.\n{name|은} 다래와 나란히 임금 앞에 엎드렸다."},
+	{"bg": "gangnyeong", "who": "", "text": "며칠 뒤, 창덕궁 희정당.\n{name|은} 다래와 나란히 임금 앞에 엎드렸다."},
 	{"who": "{name}", "pose": "hero_court", "text": "전하, 분부하신 대로 궁에서 쓸 약을 넉넉히 지어 두었사옵니다.\n환심단의 처방, 약초 보는 법, 약 달이는 법까지… 제가 아는 모든 것을 다래에게 전하였사옵니다."},
 	{"who": "다래", "pose": "darae_court", "text": "황공하옵니다, 전하.\n이제 궁 안 사람들의 약은 소녀가 책임지고 달이겠사옵니다."},
 	{"who": "임금", "pose": "king", "text": "허허, 약속을 지켰구나.\n내의원 의관들도 다래의 솜씨를 칭찬하더구나. 더는 그대를 붙잡을 핑계가 없도다."},
@@ -2413,7 +2413,7 @@ const C9_GRAVE := [
 ## 돌아온 뒤: 임금 알현 → 다래의 장난 → 수표교에서 윤도결의 부탁 → 포도청 수련 맵
 const C9_KING := [
 	{"bg": "gangnyeong", "who": "", "text": "궁에 들기 전, {name|은} 화란 옷을 벗고\n오랜만에 의녀복으로 갈아입었다."},
-	{"who": "", "text": "경복궁 강녕전.\n{name|은} 홀로 임금 앞에 엎드렸다."},
+	{"who": "", "text": "창덕궁 희정당.\n{name|은} 홀로 임금 앞에 엎드렸다."},
 	{"who": "임금", "pose": "king", "text": "허허, {name}! 먼 길 무사히 잘 돌아왔구나.\n그동안 참으로 수고 많았다."},
 	{"who": "임금", "pose": "king", "text": "바다 건너 화란이라니… 그곳에서 무슨 일이 있었는지 궁금하구나.\n어디 하나도 빼놓지 말고 들려주거라."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "예, 전하. 역병이 도는 화란의 마을에서 아픈 아이들을 돌보았사옵니다.\n끓인 물과 깨끗한 손으로 병을 막는 서양의 법도 배워 왔사옵니다."},
@@ -2430,8 +2430,8 @@ const C9_KING := [
 ]
 
 const C9_DARAE := [
-	{"bg": "palace_yard", "who": "", "text": "{name|은} 의녀복을 벗고 평소 옷으로 갈아입은 뒤 광화문을 나섰다.\n문 앞에서 기다리던 다래가 달려와 두 볼을 잡아당겼다."},
-	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "야, 이 바보야! 어제 숭례문에선 반가워서 말도 제대로 못 했는데…"},
+	{"bg": "donhwamun", "who": "", "text": "{name|은} 의녀복을 벗고 평소 옷으로 갈아입은 뒤 돈화문을 나섰다.\n문 앞에서 기다리던 다래가 달려와 두 볼을 잡아당겼다."},
+	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual_pout", "text": "야, 이 바보야! 어제 숭례문에선 반가워서 말도 제대로 못 했는데…"},
 	{"who": "다래", "pose": "darae_casual", "text": "너 없는 동안 이 다래님이 궁 안 약을 혼자 다 달였거든?\n고뿔에 체기에 대비마마 두통까지! 손목이 남아나질 않았어!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "아야야… 알았어, 알았어! 고생 많았어, 다래야."},
 	{"who": "다래", "pose": "darae_casual", "text": "…사실은 많이 힘들었어. 밤에 혼자 약 달이다가,\n네가 있었으면 하고 몇 번이나 생각했는지 몰라."},
@@ -2445,7 +2445,7 @@ const C9_DARAE := [
 
 ## 궁에서 나온 뒤: 윤도결의 부름
 const C9_CALL := [
-	{"who": "", "text": "다래와 헤어져 광화문을 나서려는데,\n포졸 하나가 숨을 몰아쉬며 달려왔다."},
+	{"who": "", "text": "다래와 헤어져 돈화문을 나서려는데,\n포졸 하나가 숨을 몰아쉬며 달려왔다."},
 	{"who": "포졸", "pose": "pojol", "text": "의녀님! 종사관 나리께서 오늘 밤 청계천 수표교로 오시랍니다.\n서휘 공도 함께 모시고 오라 하셨습니다."},
 	{"who": "{name}", "pose": "hero_adult_surprised", "text": "나리가…? 어제 숭례문에선 아무 말씀 없으셨는데.\n무슨 일이지?"},
 	{"who": "", "text": "서휘는 아침부터 허 의원의 옛 약방에 들러,\n오래 비어 있던 방을 치워 두겠다고 했다. {name|은} 그 길로 약방으로 향했다."},
@@ -2530,8 +2530,12 @@ const C9_DG_GATE := [
 ]
 
 const C9_DORAJI_GO := [
-	{"bg": "podocheong", "who": "", "text": "포도청 대문을 나서자, 담벼락 아래 다래가 바구니를 끼고 서 있었다."},
-	{"who": "다래", "pose": "darae_casual", "text": "오늘 아침이라며! 새벽에 포도청 간다는 말은 없었거든?\n…뭐, 그래도 안 도망갔으니 봐준다. 가자, 산마루로!"},
+	{"bg": "podocheong", "who": "", "text": "포도청 대문을 나서자, 담벼락 아래 다래가 바구니를 내려놓고 팔짱을 낀 채 서 있었다."},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "오늘 아침이라며!\n새벽에 포도청 간다는 말은 없었거든?"},
+	{"who": "{name}", "pose": "hero_adult_surprised", "text": "미, 미안! 보따리만 전해 주고\n바로 가려고 했어."},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "흥. 한참 기다렸단 말이야."},
+	{"who": "{name}", "pose": "hero_adult", "text": "대신 네 몫은 제일 크게 싸 왔는데."},
+	{"who": "다래", "pose": "darae_casual", "text": "…진짜? 뭐, 안 도망갔으니 봐준다.\n가자, 산마루로!"},
 	{"who": "", "text": "【목표】\n다래와 함께 산마루 양지바른 비탈까지 가라."},
 ]
 
@@ -2545,7 +2549,7 @@ const C9_DORAJI := [
 	{"who": "다래", "pose": "darae_casual", "text": "—기침과 가래에 좋아. 쓴맛도 덜하고.\n…나도 다 외웠거든?"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야. 이 도라지, 약방 다시 열면\n약장 첫 칸에 넣자."},
 	{"who": "다래", "pose": "darae_casual", "text": "좋아! 그럼 그 칸 이름은\n'삼 년 기다린 칸'이다?"},
-	{"who": "다래", "pose": "darae_casual", "text": "…근데 {name|아}, 잊은 거 없지?\n화란 다녀오면 나랑 맛있는 거 먹기로 한 약속!"},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "…근데 {name|아}, 잊은 거 없지?\n화란 다녀오면 나랑 맛있는 거 먹기로 한 약속!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "잊을 리가 있어? 그래서 새벽에 다 싸 왔지.\n화란 빵집 아저씨가 싸 준 치즈랑 비스킷, 그리고 네가 좋아하는 약과."},
 	{"bg": "item_bojagi_hill", "who": "", "text": "둘은 도라지꽃 옆에 나란히 앉아 보자기를 풀었다.\n발아래로 봄볕에 반짝이는 한양이 내려다보였다."},
 	{"who": "다래", "text": "(치즈를 한 입 베어 물고) …뭐야 이거, 꼬릿한데 맛있어!\n삼 년 기다린 보람이 있네."},
@@ -2626,11 +2630,11 @@ const CH9_INTRO := [
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야! 나도 보고 싶었어."},
 	{"who": "다래", "pose": "darae_casual", "text": "…근데 너, 얼굴이 왜 이렇게 변했어? 볼살 다 어디 갔어.\n완전 처녀네, 처녀!\n(다래가 두 손으로 {name}의 얼굴을 감싸 쥐고 이리저리 돌려 보았다.)"},
 	{"who": "{name}", "pose": "hero_adult", "text": "너야말로! 약재 냄새 풍기며 뛰어다니던 꼬맹이 어디 갔어?\n…다래, 진짜 예뻐졌다."},
-	{"who": "다래", "pose": "darae_casual", "text": "치, 그런 말은 어디서 배웠대?\n화란 가서 말솜씨만 늘었나 봐."},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "치, 그런 말은 어디서 배웠대?\n화란 가서 말솜씨만 늘었나 봐."},
 	{"who": "{name}", "pose": "hero_adult", "text": "…서휘도 같이 왔어. 너도 아는 사람이지?"},
 	{"who": "다래", "pose": "darae_casual", "text": "알지, 알다마다! 다리 밑 청안파 두목!\n…근데 그 쌀쌀맞던 사람이 왜 이렇게 순해졌어? {name|아}, 너 대체 무슨 약을 먹인 거야?"},
 	{"who": "서휘", "pose": "seohwi", "text": "…오랜만이다, 다래. 여전히 시끄럽군."},
-	{"who": "다래", "pose": "darae_casual", "text": "어머, 말하는 것 좀 봐! 몇 년 만에 만나서 한다는 소리가!\n…흥. 그래도 무사히 돌아와서 다행이네."},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "어머, 말하는 것 좀 봐! 몇 년 만에 만나서 한다는 소리가!\n…흥. 그래도 무사히 돌아와서 다행이네."},
 	{"who": "다래", "pose": "darae_casual", "text": "아 맞다, 그 도라지 말이야! 올봄에 꽃이 피었어!\n너 돌아오면 같이 캐려고 아껴 뒀지!"},
 	{"who": "다래", "pose": "darae_casual", "text": "…아, 근데 그 전에! 며칠 전에 도결 나리가 그러는데,\n의주 나루에서 네가 강을 건넜다는 기별이 포도청에 왔대."},
 	{"who": "다래", "pose": "darae_casual", "text": "그 얘길 전하께서도 들으시고, 돌아오는 대로 입궐하라고 하셨대.\n도라지는 궁에 다녀와서 같이 캐자. 도망가면 안 돼!"},
@@ -3512,16 +3516,17 @@ const C10_CHOICE := [
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_blush", "text": "…천천히 바꿔라.\n평생이 남았다."},
 	{"if": "wed_dogyeol", "who": "", "text": "윤도결이 {name}의 손가락에 가락지를 끼워 주었다.\n폭포 소리 사이로, 윤도결의 귀가 또 붉어졌다."},
 	{"bg": "yakbang_calm", "music": "darae_cheer", "who": "", "text": "이튿날 아침. 소식을 들은 다래가 약방 문을 박차고 들어왔다."},
-	{"who": "다래", "pose": "darae_casual", "text": "혼인?! 진짜?!\n…으아아, 이런 건 내가 제일 먼저 알았어야지!"},
+	{"who": "다래", "pose": "darae_casual", "text": "혼인?! 진짜?!"},
+	{"who": "다래", "pose": "darae_casual_pout", "text": "…으아아, 이런 건\n내가 제일 먼저 알았어야지!"},
 	{"who": "다래", "pose": "darae_casual", "text": "잔치 음식은 내가 다 맡을 거야.\n도라지 무침은 한 소쿠리 가득! 약과도 산더미처럼!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야, 지금 우는 거야, 웃는 거야?"},
 	{"who": "다래", "pose": "darae_adult_cry", "text": "둘 다!\n…잘됐다, 정말. 허 의원님도 하늘에서 보고 계실 거야."},
 ]
 
 ## 정려가 선 산골 마을 (혼례 전, 고른 짝과 함께)
-## 강녕전을 물러 나온 회랑: 서휘와 윤도결이 둘 다 할 말이 있다며 약방으로 오겠다고 한다
+## 희정당을 물러 나온 회랑: 서휘와 윤도결이 둘 다 할 말이 있다며 약방으로 오겠다고 한다
 const C10_HALL := [
-	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "강녕전을 물러 나와 긴 회랑에 들어서자,\n윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
+	{"bg": "corridor", "music": "yakbang_day", "who": "", "text": "희정당을 물러 나와 긴 회랑에 들어서자,\n윤도결이 걸음을 늦춰 {name}의 곁에 섰다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그래서였군.\n네가 아픈 사람 앞에서 한 번도 물러서지 않던 게."},
 	{"who": "{name}", "pose": "hero_adult_court", "text": "…저도 편지를 읽고서야 알았어요.\n제가 왜 그렇게 고집스러웠는지."},
 	{"who": "", "text": "회랑 끝, 기둥에 기대 서 있던 사내가 몸을 일으켰다. 서휘였다."},
@@ -3645,7 +3650,7 @@ const C10_CURE := [
 	{"who": "{name}", "pose": "hero_adult_court", "text": "…저도 그래요, 마마.\n다래가 곁에 있어 줘서, 여기까지 올 수 있었어요."},
 	{"who": "", "text": "대비마마가 두 사람을 번갈아 바라보며, 흡족한 듯 천천히 고개를 끄덕였다."},
 	{"who": "", "text": "수라상을 물릴 무렵, 내관 하나가 종종걸음으로 대비전에 들었다."},
-	{"who": "내관", "pose": "naegwan", "text": "두 의녀님, 전하께서 강녕전으로 드시랍니다."},
+	{"who": "내관", "pose": "naegwan", "text": "두 의녀님, 전하께서 희정당으로 드시랍니다."},
 	{"who": "대비", "pose": "daebi_smile", "text": "주상이 기다리겠구나. 어서 가 보거라."},
 	{"bg": "gangnyeong", "who": "임금", "pose": "king", "text": "의녀 {name}, 의녀 다래, 그리고 종사관 윤도결.\n그대들이 아니었으면 과인은 어머니를 잃고, 죄 없는 자를 벌할 뻔하였다."},
 	{"who": "임금", "pose": "king", "text": "의녀 다래의 누명은 깨끗이 씻겼느니라.\n오늘부터 다시 내의원으로 돌아와, {name|과} 함께 궁 안의 약을 돌보라."},

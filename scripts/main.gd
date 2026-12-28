@@ -1058,7 +1058,7 @@ const DISGUISED := [2, 3, 4, 7, 8]
 ## 지금 장에 맞는 주인공 전신 그림 (남장·의녀·어른·평상복)
 ## 지금 남장 중인가 (마지막 장도 화란에 있는 동안 — 마지막 왕진 길·떠나는 항구 — 은 아직 남장)
 func disguised() -> bool:
-	# 5장도 궁궐에 들어가기 전(한양으로 돌아가는 길·경복궁 가는 길)까지는 남장
+	# 5장도 궁궐에 들어가기 전(한양으로 돌아가는 길·창덕궁 가는 길)까지는 남장
 	return chapter in DISGUISED or (chapter == 9 and not grown()) or (chapter == 5 and stage_idx == 0)
 
 func hero_pose() -> String:
@@ -1415,6 +1415,7 @@ func fig_scale(name: String) -> float:
 	if name == "darae_adult_court_cry": return 0.9
 	if name == "darae_adult": return 0.9
 	if name == "darae_casual": return 0.9
+	if name == "darae_casual_pout": return 0.87   # 뾰로통한 다래: 머리가 조금 커서 얼굴 크기에 맞춤
 	if name == "darae_court": return 0.82   # 주인공(0.82)과 같은 키
 	if name == "gyosu_uigwan": return 0.93   # 교수 의관: 얼굴이 커서 정 의관·허 의원 얼굴 크기에 맞춤
 	if name == "gungnyeo": return 0.82   # 궁녀: 다래·주인공 키에 맞춤
@@ -1531,7 +1532,7 @@ func shrink_overlay(parent: Control, name: String, under: TextureRect) -> void:
 	parent.add_child(t)
 	parent.move_child(t, under.get_index() + 1)
 
-const BG_FALLBACK := {"palace_yard": "gangnyeong", "gyeongbok_road": "jangteo", "new_home": "mountain", "dutch_classroom": "dutch_child_room", "stream_day": "jangteo", "grave_path": "grave", "yakbang_calm": "yakbang", "palace_night": "palace", "naeuiwon": "yakbang", "mapo_warehouse": "den",
+const BG_FALLBACK := {"palace_yard": "gangnyeong", "donhwamun": "palace_yard", "new_home": "mountain", "dutch_classroom": "dutch_child_room", "stream_day": "jangteo", "grave_path": "grave", "yakbang_calm": "yakbang", "palace_night": "palace", "naeuiwon": "yakbang", "mapo_warehouse": "den",
 	"flash_plague": "village_outside", "flash_carried": "mountain", "flash_seohwi_parents": "island", "flash_dogyeol": "alley"}
 
 func backdrop(name: String) -> Texture2D:

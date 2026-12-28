@@ -1,8 +1,8 @@
 {
  "id": "s5_g",
- "name": "경복궁 가는 길",
+ "name": "창덕궁 가는 길",
  "tile": "palace",
- "bg": "gyeongbok_road",
+ "bg": "donhwamun",
  "turns": 21,
  "tiles": [
   {
