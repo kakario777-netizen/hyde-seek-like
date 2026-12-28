@@ -331,6 +331,11 @@ func _bar(col: Color, h: int) -> ProgressBar:
 	return b
 
 func _show_banner(text: String) -> void:
+	# 차례 알림 자리에 아직 떠 있는 글은 먼저 지워서 글씨가 겹치지 않게
+	var br := banner.get_global_rect()
+	for l in get_tree().get_nodes_in_group("battle_float"):
+		if l.position.y - 60.0 < br.end.y and l.position.y + l.size.y > br.position.y:
+			create_tween().tween_property(l, "self_modulate:a", 0.0, 0.12)
 	banner.text = text
 	banner.modulate.a = 0.0
 	var tw := create_tween()
@@ -379,15 +384,15 @@ func _check_charm() -> void:
 		return
 	charm_ready = false
 	main.flags[main.charm_key()] = true
-	await get_tree().create_timer(0.6).timeout   # 맞은 숫자를 먼저 보여 주고
+	await get_tree().create_timer(0.5).timeout   # 맞은 숫자를 먼저 보여 주고
 	var h: int = mini(main.max_hp - main.hp, CHARM_HEAL)
 	main.hp += h
 	main.sfx("potion")
 	flash.color = Color(1.0, 0.75, 0.5, 0.4)
 	create_tween().tween_property(flash, "color:a", 0.0, 0.8)
-	_float_text("조개 부적이 빛난다! 체력 +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 2.6)
+	_float_text("조개 부적이 빛난다! 체력 +%d" % h, Vector2(size.x / 2, size.y * 0.5), CHARM_COL, 1.0)
 	_refresh()
-	await get_tree().create_timer(2.4).timeout
+	await get_tree().create_timer(1.4).timeout   # 글이 다 사라진 뒤에 다음 차례 알림이 나오게
 
 func _pick_intent() -> void:
 	if is_mid and e_turn_no % 3 == 2 and e_charge < int(enemy["charge"]):
@@ -751,6 +756,7 @@ func _refresh() -> void:
 func _float_text(t: String, at: Vector2, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
 	var l: Label = main.ink_text(main.make_label(t, 44, col, true), 12)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_to_group("battle_float")
 	add_child(l)
 	# 글자 길이와 상관없이 가운데 정렬 (긴 기술 이름이 한쪽으로 치우치지 않게), 화면 밖으로 나가지 않게
 	var w: float = l.get_minimum_size().x
@@ -760,7 +766,7 @@ func _float_text(t: String, at: Vector2, col: Color, stay := 0.0) -> void:   # s
 	var dur := 0.9 if num else 2.0
 	var hold := 0.4 if num else 1.2
 	if stay > 0.0:
-		hold = stay; dur = stay + 0.8
+		hold = stay; dur = stay + 0.4
 	var tw := create_tween()
 	tw.tween_property(l, "position:y", at.y - (100 if num else 60), dur)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, dur - hold).set_delay(hold)
