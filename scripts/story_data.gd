@@ -160,7 +160,7 @@ const CHAPTERS := {
 					{"who": "주막 주모", "text": "어머, 그 새 포졸 봤어? 무뚝뚝해도 인물은 훤하데!\n…아는 사이야? 얼굴 빨개진 것 좀 봐. 이거 들고 가.", "potion": 1}]},
 			{"map": "s10_isle", "goal": "다래와 함께 바닷길을 건너\n남쪽 유배 섬까지 가라.", "name": "남쪽 유배 섬 가는 길", "after": "C10_ISLE", "after_story": true, "ally": "darae", "ally_pic": "darae_casual", "ally_chibi": "darae_travel",
 				"talks": [{"who": "섬 뱃사람", "pic": "baetsaram", "text": "저 언덕 초가 노인 말이오? 귀양 온 몸인데도 섬사람들 병은 다 봐 준다오.\n우리 애 종기도 그 양반이 짜 줬지. 이 해송 진액 한 병 가져가시오.", "gift": "해송 진액", "potion": 1}],
-				"foes": {"walpae": "haejeok", "pojol": "haejeok"}},
+				"foes": {"walpae": "bada_dojeok", "pojol": "bada_dojeok"}},
 			{"map": "s10_back", "goal": "다래와 함께\n궁으로 돌아가라.", "name": "궁으로 돌아가는 길", "after": "C10_BACKED", "after_story": true, "ally": "darae", "ally_pic": "darae_casual", "ally_chibi": "darae_travel"},
 			{"map": "s10_podo", "goal": "다래의 누명을 벗길 증거를 찾아\n새벽 포도청까지 가라.", "name": "포도청 가는 새벽길", "after": "C10_PODO", "after_story": true, "ally": "",
 				"foes": {"walpae": "walpae", "pojol": "walpae"}},

@@ -1896,8 +1896,6 @@ func _spot_talk(eid: String, g: int) -> Array:
 			{"who": "{name}", "pic": "hero_sad", "text": "……"},
 			{"who": e["name"], "pic": e["sprite"], "text": "…이게 사람을 무시하나!"}]
 	var key: String = eid + "_deck" if _on_deck() and SPOT_REPLY.has(eid + "_deck") else eid
-	if key == "haejeok" and main.chapter == 9 and not _in_holland():   # 조선으로 돌아온 뒤의 해적: 말이 통한다
-		key = "haejeok_home"
 	var sp: Array = SPOT_REPLY.get(key, [])
 	if sp.is_empty():
 		return []
@@ -2074,10 +2072,10 @@ const SPOT_REPLY := {
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "약밖에 없어요. 정말이에요!\n(빈손을 펴 보이며 고개를 저었다.)"},
 			{"who": "E", "pic": "", "text": "그럼 그 약이라도 내놔!\n(사내가 봇짐을 향해 손을 뻗었다.)"},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(아픈 사람들이 기다리고 있어. 뺏길 수 없어!)"}]],
-	"haejeok_home": [[{"who": "E", "pic": "", "text": "저기 봇짐 든 사람, 이리 와 봐!\n이 섬엔 무슨 볼일이지?"},
-			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(칼을 차고 있어… 섬사람이 아니야!)"},
+	"bada_dojeok": [[{"who": "E", "pic": "", "text": "저기 봇짐 든 사람, 이리 와 봐!\n이 섬엔 무슨 볼일이지?"},
+			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(갈고리를 들고 있어… 섬사람이 아니야!)"},
 			{"who": "E", "pic": "", "text": "대답이 없는 걸 보니 켕기는 게 있군.\n짐부터 풀어 봐라!"},
-			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아픈 사람한테 갈 약이에요. 못 드려요!"}],
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "약재랑 편지뿐이에요. 절대 못 드려요!"}],
 		[{"who": "E", "pic": "", "text": "숨어 봤자 소용없다.\n이 바닷길은 우리가 다 보고 있거든!"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "약밖에 없어요. 그냥 보내 주세요."},
 			{"who": "E", "pic": "", "text": "약도 팔면 돈이지. 이리 내놔!"},
@@ -2133,6 +2131,8 @@ const BLOCK_REPLY := {
 	"merchant_gang": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그냥 지나가는 길이에요. 비켜 주세요!\n(손을 내저으며 길 저편을 가리켰다.)"},
 		{"who": "패거리", "pic": "merchant_gang", "text": "흐흐, 여긴 우리 구역이다. 지나가려면 엽전부터 내놔라!\n(패거리가 손가락으로 엽전 세는 시늉을 하고는 몽둥이를 툭툭 쳤다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(돈을 내놓으라는 거구나… 줄 순 없어!)"}],
+	"bada_dojeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "섬에 계신 분을 뵈러 가는 길이에요. 비켜 주세요!"},
+		{"who": "바다 도적", "pic": "mapo_thug", "text": "흐흐, 이 섬에 발을 들였으면 뱃삯은 우리한테도 내야지!"}],
 	"haejeok": [{"who": "{alias}", "pic": "hero_disguise_angry", "text": "아픈 사람들한테 가져갈 약이에요. 비켜요!\n(약 보따리를 꼭 끌어안고 고개를 세차게 저었다.)"},
 		{"who": "뱃사람", "pic": "haejeok_young", "text": "흐흐, 그 보따리에 든 거 전부 내놔라!\n(사내가 히죽거리며 약 보따리를 낚아채려 손을 뻗었다.)"},
 		{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(말은 못 알아듣겠지만… 보따리를 뺏으려는 거야!)"}],
@@ -2166,6 +2166,7 @@ const BLOCK_LINES := {
 	"sanjeok": "산적이 뛰쳐나왔다!\n\"가진 것 다 내놓고 가라!\"",
 	"mob": "청심보명단에 중독된 사내가 달려든다!\n\"약… 약을 내놔…!\"",
 	"haejeok": "칼을 찬 뱃사람 무리가 길을 막았다!\n\"이방인, 가진 걸 내놔라!\"\n(사내들이 손바닥을 내밀며 봇짐을 가리켰다.)",
+	"bada_dojeok": "갈고리를 든 바다 도적이 갯바위 뒤에서 튀어나왔다!\n\"뭍에서 온 손님이군. 짐은 여기 두고 가라!\"",
 	"rat": "역병을 옮기는 쥐떼가 우르르 몰려왔다!",
 	"qing_soldier": "청나라 군졸이 창을 가로막고 길을 막아섰다!\n\"멈춰라! 거기 조선 놈, 그 봇짐을 풀어 봐라!\"\n(군졸이 창끝으로 봇짐을 툭툭 가리켰다.)",
 	"merchant_gang": "험상궂은 패거리가 길을 막아섰다!\n\"어이, 이방인! 그냥은 못 지나간다!\"\n(패거리가 히죽거리며 손바닥을 내밀었다.)",

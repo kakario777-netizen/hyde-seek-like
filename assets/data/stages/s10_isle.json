@@ -2,7 +2,7 @@
  "id": "s10_isle",
  "name": "남쪽 유배 섬 가는 길",
  "tile": "dirt",
- "bg": "exile_hut",
+ "bg": "gunsan_port",
  "turns": 20,
  "tiles": [
   {
