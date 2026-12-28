@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da8plc2gmt667"
-path="res://.godot/imported/hero_adult_ribbon_blush.png-f90e3770d0478e0de243aa82015dc4dd.ctex"
+uid="uid://0mk45qvcae4b"
+path="res://.godot/imported/hero_dutch_hair_blush.png-8db1d3ea5530daf22d94010254198f6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/chars/hero_adult_ribbon_blush.png"
-dest_files=["res://.godot/imported/hero_adult_ribbon_blush.png-f90e3770d0478e0de243aa82015dc4dd.ctex"]
+source_file="res://assets/chars/hero_dutch_hair_blush.png"
+dest_files=["res://.godot/imported/hero_dutch_hair_blush.png-8db1d3ea5530daf22d94010254198f6d.ctex"]
 
 [params]
 
