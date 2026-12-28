@@ -1259,8 +1259,7 @@ func _build_tray() -> void:
 func _map_music() -> String:
 	if stage_cfg.has("music"):
 		return str(stage_cfg["music"])   # 맵별로 따로 정한 음악
-	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	if main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]:
+	if _in_holland():
 		return "holland_town"   # 화란 장(8장)의 맵은 모두 화란 노래
 	return "travel"
 
@@ -1937,13 +1936,13 @@ const SUNRA_TALKS := [
 ## 화란 땅 맵인지 (8장 전부, 마지막 장의 화란 맵들)
 func _in_holland() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	return main.chapter == 8 or b in ["holland", "holland_coast", "holland_winter", "holland_spring_hill", "holland_summer_hill", "mill_moon", "holland_port", "dutch_classroom", "dutch_child_room", "dutch_mill_hut"]
+	return main.chapter == 8 or b.begins_with("holland") or b.begins_with("dutch_") or b in ["mill_moon", "tulip_field"]   # 화란 그림은 이름으로 알아본다 (새 그림이 늘어도 빠지지 않게)
 
 ## 도착 칸의 문: 화란 땅에서는 화란식 벽돌문 (그림이 아직 없으면 원래 문)
 func _gate_art() -> String:
 	var dutch := "res://assets/ui/tiles/deco_gate_dutch.png"
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	if (_in_holland() or b in ["holland_tulip_town", "tulip_field"]) and ResourceLoader.exists(dutch):
+	if _in_holland() and ResourceLoader.exists(dutch):
 		return dutch
 	# 7장 뱃길에 들르는 다른 나라 맵(등주·광주·바타비아·천축 앞바다·카나리아): 어디에나 어울리는 나무 부두 문
 	var pier := "res://assets/ui/tiles/deco_gate_pier.png"
