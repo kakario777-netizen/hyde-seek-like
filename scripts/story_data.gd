@@ -813,7 +813,16 @@ const CH5_SUMMON := [
 ]
 
 const CH5_PALACE := [
-	{"bg": "gangnyeong", "music": "palace", "who": "", "text": "창덕궁 희정당.\n{name|은} 윤도결의 뒤를 따라 임금 앞에 엎드렸다."},
+	{"bg": "donhwamun", "music": "palace", "who": "", "text": "창덕궁 돈화문 앞.\n활짝 열린 문 너머로 너른 궁궐 마당이 보였다."},
+	{"who": "{name}", "pose": "hero", "text": "어릴 때 의원님을 따라\n경복궁 담장 옆을 지난 적이 있어요."},
+	{"who": "{name}", "pose": "hero", "text": "거긴 주춧돌만 남고 풀이 무성했는데…\n여긴 정말 다르네요."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "임진년에 왜적이 쳐들어왔을 때 모두 불타 버렸다.\n이 창덕궁도 그때 잿더미가 되었지."},
+	{"who": "{name}", "pose": "hero_surprised", "text": "여기도요? 이렇게 고운 궁이…"},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "난리가 끝나고 이곳부터 다시 지었다.\n그 뒤로는 임금께서 여기 머물며 나랏일을 보신다."},
+	{"who": "{name}", "pose": "hero", "text": "다 타 버린 자리에서 다시 일어선 거네요."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "…너도 그러지 않았느냐.\n누명을 쓰고도 끝내 일어섰으니."},
+	{"who": "윤도결", "pose": "jongsagwan", "text": "들어가자. 이 문을 지나 안으로 한참 더 가야 희정당이다.\n전하께서 그곳에서 기다리신다."},
+	{"bg": "gangnyeong", "who": "", "text": "궁궐 안쪽 깊은 곳, 희정당.\n{name|은} 윤도결의 뒤를 따라 임금 앞에 엎드렸다."},
 	{"who": "{name}", "pose": "hero", "text": "(손끝이 떨려…\n의원님, 제가 지금 전하 앞에 있어요.)"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "전하, 포도청 종사관 윤도결이옵니다.\n분부하신 대로 약방 의원 허씨의 제자를 데려왔사옵니다."},
 	{"who": "임금", "pose": "king", "text": "고개를 들라.\n그리 떨 것 없느니라."},
