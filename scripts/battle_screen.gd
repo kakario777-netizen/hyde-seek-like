@@ -124,6 +124,9 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.anchor_right = 1.0; bg.anchor_bottom = 1.0
 	add_child(bg)
+	var fx: Control = main.make_fx(bgname)   # 꽃잎·눈 날리기: 배경 위, 적 뒤
+	if fx:
+		add_child(fx)
 	if main.raining:
 		add_child(main.make_rain())   # 비 오는 맵·장면이면 싸움 중에도 비가 내린다 (배경 위, 인물·버튼 아래)
 	var low := ColorRect.new()

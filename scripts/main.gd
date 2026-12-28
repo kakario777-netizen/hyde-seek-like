@@ -25,6 +25,17 @@ var hero_name := "연이"
 var raining := false      # 지금 대화·장면에 비가 내리는가 (대사의 "rain" 키로 켜고 끔)
 var stage_rain := false   # 지금 맵이 비 오는 맵인가
 
+## 배경 그림에 맞는 날리기 효과(꽃잎·단풍·눈·꽃씨). 없는 배경이거나 비가 오면 null
+func make_fx(bg: String) -> Control:
+	var FX: Script = load("res://scripts/bg_fx.gd")
+	if raining or not FX.FX.has(bg):
+		return null
+	var f: Control = FX.new()
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	f.setup(bg)
+	return f
+
 func make_rain() -> Control:
 	return load("res://scripts/rain_fx.gd").new()
 var max_hp := 50
@@ -1710,6 +1721,9 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		dim.color = Color(0.08, 0.05, 0.03, 0.3 if bt else 0.62)
 		dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		layer.add_child(dim)
+	var fx: Control = make_fx(bg) if bt else null   # 꽃잎·눈 날리기: 어둡게 덮은 막보다 앞, 인물 뒤
+	if fx:
+		layer.add_child(fx)
 	var pt: Texture2D = illust(pic) if pic != "" and title != "전투" and not scene_ill else null
 	var fig: AspectRatioContainer = null
 	if pt:

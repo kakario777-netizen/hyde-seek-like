@@ -172,7 +172,7 @@ func _set_bg(name: String) -> void:
 		bg_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg_fx)
 		move_child(bg_fx, bg.get_index() + 1)
-	bg_fx.setup(name)
+	bg_fx.setup("" if main.raining else name)
 	var t: Texture2D = main.backdrop(name)
 	if t:
 		bg.texture = t
