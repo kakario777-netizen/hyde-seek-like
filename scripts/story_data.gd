@@ -3599,7 +3599,7 @@ const C10_HALL := [
 	{"who": "서휘", "pose": "seohwi_podo", "text": "(윤도결을 흘끗 보며)\n…종사관 나리도?"},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "(헛기침) …먼저 가 보겠다.\n포도청에 정리할 일이 남았다."},
 	{"who": "", "text": "두 사람은 회랑 양쪽으로 각자 걸음을 옮겼다.\n{name|은} 그 자리에 한참 멍하니 서 있었다."},
-	{"who": "{name}", "pose": "hero_adult_court_tense", "text": "(두 사람이 동시에… 할 말이 있다고?\n…대체 무슨 말이길래.)"},
+	{"who": "{name}", "pose": "hero_adult_court_surprised", "text": "(두 사람이 동시에… 할 말이 있다고?\n…대체 무슨 말이길래.)"},
 	{"who": "", "text": "【목표】\n해 질 녘, 궁을 나서\n허 의원의 약방까지 가라."},
 ]
 
