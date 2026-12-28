@@ -154,6 +154,7 @@ func _ready() -> void:
 	tv.add_child(nrow)
 	var nm: Label = main.make_label(enemy["name"], 36, main.GOLD, true)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm_lbl = nm
 	nrow.add_child(nm)
 	e_block_lbl = main.make_label("", 26, Color("b8d4f0"), true)
 	nrow.add_child(e_block_lbl)
@@ -188,6 +189,8 @@ func _ready() -> void:
 	add_child(ip)
 	intent_lbl = main.make_label("", 28, main.GOLD, true)
 	intent_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intent_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	intent_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ip.add_child(intent_lbl)
 
 	# 나
@@ -617,10 +620,29 @@ func _ally_turn() -> void:
 	await get_tree().create_timer(BEAT).timeout
 
 # ── 상대 차례 ───────────────────────────────────────────
+## 적이 기술을 쓰는 순간: "다음 수" 이름표가 기술 이름으로 바뀌며 커졌다 돌아온다 (적의 몸 위에는 글씨를 띄우지 않음)
+func _act_plaque(act: Dictionary) -> void:
+	acting = true
+	intent_lbl.text = act["n"] + "!"
+	intent_lbl.add_theme_font_size_override("font_size", 32)
+	ip_panel.offset_left = -250.0; ip_panel.offset_right = 250.0
+	ip_panel.size.x = 500.0
+	ip_panel.pivot_offset = ip_panel.size / 2.0
+	ip_panel.modulate = Color(1.7, 1.2, 1.05) if act.get("heavy", false) else Color(1.5, 1.4, 1.2)
+	var tw := ip_panel.create_tween()
+	tw.tween_property(ip_panel, "scale", Vector2(1.25, 1.25), 0.12).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.75)
+	tw.tween_property(ip_panel, "scale", Vector2.ONE, 0.2)
+	tw.parallel().tween_property(ip_panel, "modulate", Color.WHITE, 0.2)
+	tw.tween_callback(func():
+		acting = false
+		_refresh_intent())
+
 func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
-	var act := intent   # 무슨 기술인지는 "다음 수" 이름표에 이미 보이므로 글씨로 또 띄우지 않는다
+	var act := intent
+	_act_plaque(act)
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -645,6 +667,7 @@ func _enemy_turn() -> void:
 		if dmg > 0: took_dmg = true
 		if act.get("sp", "") == "drain" and dmg > 0:
 			e_hp = min(int(enemy["hp"]), e_hp + dmg)
+			_float_text("+%d" % dmg, "foe", Color("9ae08a"))
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
 			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
@@ -662,6 +685,7 @@ func _enemy_turn() -> void:
 	else:
 		e_block += int(act["v"])
 		main.sfx("block")
+		_float_text("막기 +%d" % act["v"], "foe", Color("b8d4f0"))
 	e_turn_no += 1
 	if act.get("heavy", false):
 		e_charge = 0
@@ -726,6 +750,19 @@ func _win() -> void:
 			if on_win.is_valid():
 				on_win.call()), "", "", "", true)
 
+var acting := false   # 적이 기술을 쓰는 중 (이름표에 기술 이름이 떠 있음)
+func _refresh_intent() -> void:
+	intent_lbl.text = _intent_text()
+	# 긴 예고(특수기 설명 등)는 글자를 줄여 화면 안 한 줄에 맞춘다
+	var isz := 28
+	while isz > 20 and intent_lbl.get_theme_font("font").get_string_size(intent_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, isz).x > 600:
+		isz -= 1
+	intent_lbl.add_theme_font_size_override("font_size", isz)
+	# 창은 늘 화면 가운데: 글 폭에 맞춰 양쪽을 똑같이 (최소 500)
+	var iw: float = max(500.0, ip_panel.get_combined_minimum_size().x)
+	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
+	intent_lbl.add_theme_color_override("font_color", Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
+
 func _refresh() -> void:
 	e_hp_bar.value = float(e_hp) / float(enemy["hp"])
 	e_hp_lbl.text = "체력 %d / %d" % [e_hp, enemy["hp"]]
@@ -737,16 +774,8 @@ func _refresh() -> void:
 		sb.border_color = main.GOLD; sb.set_border_width_all(2)
 		sb.bg_color = Color("d9602a") if i < e_charge else Color("2a1a10")
 		seg.add_theme_stylebox_override("panel", sb)
-	intent_lbl.text = _intent_text()
-	# 긴 예고(특수기 설명 등)는 글자를 줄여 화면 안 한 줄에 맞춘다
-	var isz := 28
-	while isz > 20 and intent_lbl.get_theme_font("font").get_string_size(intent_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, isz).x > 600:
-		isz -= 1
-	intent_lbl.add_theme_font_size_override("font_size", isz)
-	# 창은 늘 화면 가운데: 글 폭에 맞춰 양쪽을 똑같이 (최소 500)
-	var iw: float = max(500.0, ip_panel.get_combined_minimum_size().x)
-	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
-	intent_lbl.add_theme_color_override("font_color", Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
+	if not acting:
+		_refresh_intent()
 	p_hp_bar.value = float(main.hp) / float(main.max_hp)
 	p_hp_lbl.text = "체력 %d / %d · 남은 상소 %d" % [main.hp, main.max_hp, draw_pile.size()]
 	energy_lbl.text = "기력 " + "●".repeat(energy) + "○".repeat(max(0, BASE_ENERGY - energy))
@@ -765,8 +794,9 @@ func _refresh() -> void:
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
 ## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
-## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 적의 가슴께(얼굴을 가리지 않는 높이). 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
+## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 안(첫 줄은 이름 옆, 둘째 줄은 체력 숫자 옆). 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
 const FLOAT_LINE := 60.0
+var nm_lbl: Label   # 적 이름 줄
 var float_slots := {"me": [null, null], "foe": [null, null]}
 
 func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
@@ -779,15 +809,19 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 	if k < 0:   # 두 줄이 다 찼으면 먼저 뜬 글을 지우고 그 자리에
 		k = 0 if slots[0].get_meta("born") <= slots[1].get_meta("born") else 1
 		slots[k].queue_free()
-	var l: Label = main.ink_text(main.make_label(t, 44, col, true), 12)
+	var l: Label = main.ink_text(main.make_label(t, 44 if side == "me" else [40, 24][k], col, true), 12 if side == "me" else [8, 5][k])
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_meta("born", Time.get_ticks_msec())
 	slots[k] = l
 	add_child(l)
 	# 글자 길이와 상관없이 가운데 정렬, 화면 밖으로 나가지 않게
 	var sz: Vector2 = l.get_minimum_size()
-	var y: float = my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE if side == "me" else enemy_base.y + enemy_sprite.size.y * 0.27 + k * FLOAT_LINE
-	l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), y)
+	if side == "me":
+		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE)
+	else:   # 적 상태창 안: 이름 줄과 체력 숫자 줄의 가운데 오른쪽 빈 자리
+		var row: Control = nm_lbl if k == 0 else e_hp_lbl
+		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
+		l.position = Vector2(size.x * 0.6 - sz.x / 2.0, ry - sz.y / 2.0)
 	# 숫자(-12, +5)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
 	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
 	var hold := stay if stay > 0.0 else (0.8 if num else 1.4)
