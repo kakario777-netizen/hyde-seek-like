@@ -191,6 +191,8 @@ func _ready() -> void:
 	intent_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intent_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	intent_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plaque_line = main.tex_box("plaque_line", 22, 14)   # 테두리 금줄만 떼어 낸 그림: 글씨와 같은 색으로 물들여 덧그린다
+	ip.draw.connect(func(): plaque_line.draw(ip.get_canvas_item(), Rect2(Vector2.ZERO, ip.size)))
 	ip.add_child(intent_lbl)
 
 	# 나
@@ -460,7 +462,7 @@ func _begin_my_turn(bonus := 0) -> void:
 		main.sfx("hurt")
 		flash.color = Color(0.5, 0.1, 0.6, 0.3)
 		create_tween().tween_property(flash, "color:a", 0.0, 0.45)
-		_float_text("독이 퍼진다! -%d" % pd, "me", Color("c890f0"))
+		_float_text("독이 퍼진다! 체력 -%d" % pd, "me", Color("c890f0"))
 		_refresh()
 		await get_tree().create_timer(0.5).timeout
 		await _check_charm()
@@ -548,7 +550,7 @@ func _hit_enemy(dmg: int) -> void:
 		through = dmg - absorbed
 	e_hp = max(0, e_hp - through)
 	if through > 0:
-		_float_text("-%d" % through, "foe", Color("ffdf6a"))
+		_float_text("체력 -%d" % through, "foe", Color("ffdf6a"))
 	else:
 		_plaque_msg("막혔다!", BLOCK_COL)
 	enemy_sprite.modulate = Color(1.7, 1.6, 1.5)
@@ -582,7 +584,7 @@ func _drink(big: bool) -> void:
 	var before: int = main.hp
 	main.hp = min(main.max_hp, main.hp + (main.potion_heal() if big else 20))
 	main.sfx("potion")
-	_float_text("+%d" % (main.hp - before), "me", Color("8fd0a0"))
+	_float_text("체력 +%d" % (main.hp - before), "me", Color("8fd0a0"))
 	if poison_turns > 0:
 		poison_turns = 0
 		_float_text("중독이 풀렸다!", "me", Color("c890f0"))
@@ -628,16 +630,16 @@ const ACT_COL := Color("8fe3ff")
 const BREAK_COL := Color("b4f77f")
 const BLOCK_COL := Color("e6e6e6")   # 내 공격이 막힘: 은빛
 var plaque_tw: Tween
-func _plaque_msg(text: String, col: Color) -> void:
+func _plaque_msg(text: String, col: Color, hold := 1.1) -> void:
 	if plaque_tw and plaque_tw.is_valid():
 		plaque_tw.kill()
 	acting = true
 	intent_lbl.text = text
 	intent_lbl.add_theme_font_size_override("font_size", 28)
-	intent_lbl.add_theme_color_override("font_color", col)
+	_plaque_color(col)
 	ip_panel.offset_left = -250.0; ip_panel.offset_right = 250.0   # 칸 크기는 예고 때와 똑같이, 글과 색만 바뀐다
 	plaque_tw = ip_panel.create_tween()
-	plaque_tw.tween_interval(1.1)
+	plaque_tw.tween_interval(hold)
 	plaque_tw.tween_callback(func():
 		acting = false
 		_refresh_intent())
@@ -646,7 +648,7 @@ func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
 	var act := intent
-	_plaque_msg(act["n"] + "!" + ("  막기 +%d" % act["v"] if act["t"] != "atk" else ""), ACT_COL)
+	_plaque_msg(act["n"] + "!" + ("  막기 +%d" % act["v"] if act["t"] != "atk" else ""), ACT_COL, 1.8)   # 피해 글씨가 떠 있는 동안 기술 이름도 남아 있게
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -671,7 +673,7 @@ func _enemy_turn() -> void:
 		if dmg > 0: took_dmg = true
 		if act.get("sp", "") == "drain" and dmg > 0:
 			e_hp = min(int(enemy["hp"]), e_hp + dmg)
-			_float_text("+%d" % dmg, "foe", Color("9ae08a"))
+			_float_text("체력 +%d" % dmg, "foe", Color("9ae08a"))
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
 			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
@@ -683,7 +685,7 @@ func _enemy_turn() -> void:
 		if dmg > 0:
 			flash.color = Color(0.7, 0.08, 0.05, 0.45 if act.get("heavy", false) else 0.3)
 			create_tween().tween_property(flash, "color:a", 0.0, 0.45)
-			_float_text("-%d" % dmg, "me", Color("ff6a5a"))
+			_float_text("체력 -%d" % dmg, "me", Color("ff6a5a"))
 		else:
 			_float_text("모두 막아냈다!", "me", Color("b8d4f0"))
 	else:
@@ -753,6 +755,12 @@ func _win() -> void:
 			if on_win.is_valid():
 				on_win.call()), "", "", "", true)
 
+var plaque_line: StyleBoxTexture
+func _plaque_color(col: Color) -> void:   # 이름표의 글씨와 테두리를 같은 색으로
+	intent_lbl.add_theme_color_override("font_color", col)
+	plaque_line.modulate_color = col
+	ip_panel.queue_redraw()
+
 var acting := false   # 적이 기술을 쓰는 중 (이름표에 기술 이름이 떠 있음)
 func _refresh_intent() -> void:
 	intent_lbl.text = _intent_text()
@@ -764,7 +772,7 @@ func _refresh_intent() -> void:
 	# 창은 늘 화면 가운데: 글 폭에 맞춰 양쪽을 똑같이 (최소 500)
 	var iw: float = max(500.0, ip_panel.get_combined_minimum_size().x)
 	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
-	intent_lbl.add_theme_color_override("font_color", Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
+	_plaque_color(Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
 
 func _refresh() -> void:
 	e_hp_bar.value = float(e_hp) / float(enemy["hp"])
@@ -825,9 +833,9 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 		var row: Control = nm_lbl if k == 0 else e_hp_lbl
 		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
 		l.position = Vector2(size.x * 0.6 - sz.x / 2.0, ry - sz.y / 2.0)
-	# 숫자(-12, +5)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
-	var num := t.length() <= 5 and (t.begins_with("-") or t.begins_with("+"))
-	var hold := stay if stay > 0.0 else (0.8 if num else 1.4)
+	# 체력 숫자(체력 -12)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
+	var num := t.begins_with("체력 ")
+	var hold := stay if stay > 0.0 else (0.9 if num else 1.4)
 	var tw := l.create_tween()
 	tw.tween_interval(hold)
 	tw.tween_property(l, "modulate:a", 0.0, 0.3)
