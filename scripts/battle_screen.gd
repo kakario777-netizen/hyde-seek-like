@@ -237,9 +237,9 @@ func _ready() -> void:
 	info.add_child(p_hp_lbl)
 	energy_lbl = main.make_label("", 30, Color("f0c040"), true)
 	info.add_child(energy_lbl)
-	charm_ready = main.flags.get("c7_gave", false) and not main.flags.has(main.charm_key()) and not opts.has("me_name")
+	charm_ready = main.charm_ready() and not opts.has("me_name")
 	charm_lbl = main.make_label("조개 부적", 24, CHARM_COL, true)   # 아직 안 쓴 동안만 보인다
-	charm_lbl.visible = charm_ready   # 기력 바로 아래 (부적이 없거나 이 맵에서 이미 썼으면 칸을 차지하지 않음)
+	charm_lbl.visible = charm_ready   # 기력 바로 아래 (부적이 없거나 아직 다시 차지 않았으면 칸을 차지하지 않음)
 	info.add_child(charm_lbl)
 	var btns := VBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
@@ -397,7 +397,7 @@ var sap_next := 0
 var glare_next := 0
 var poison_turns := 0   # 중독: 내 차례 시작마다 체력 -POISON_DMG
 const POISON_DMG := 3
-## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 맵마다 한 번, 체력이 최대 체력의 20% 이하가 되면 10 회복
+## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 두세 맵에 한 번, 체력이 최대 체력의 20% 이하가 되면 10 회복
 const CHARM_AT := 0.2   # 최대 체력의 20%
 const CHARM_HEAL := 10
 const CHARM_COL := Color("7fe6dc")   # 바다빛
@@ -408,7 +408,7 @@ func _check_charm() -> void:
 	if not charm_ready or main.hp <= 0 or main.hp > main.max_hp * CHARM_AT:
 		return
 	charm_ready = false
-	main.flags[main.charm_key()] = true
+	main.charm_used()
 	await get_tree().create_timer(0.5).timeout   # 맞은 숫자를 먼저 보여 주고
 	var h: int = mini(main.max_hp - main.hp, CHARM_HEAL)
 	main.hp += h

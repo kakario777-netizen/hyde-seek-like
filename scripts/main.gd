@@ -464,7 +464,7 @@ func is_world_board() -> bool:
 
 func start_board() -> void:
 	hp = max_hp
-	flags.erase(charm_key())
+	_charm_enter()
 	_mark_map_items()
 	last_dialog_bg = ""
 	next_energy = 0; next_guard = 0
@@ -521,13 +521,29 @@ const FINAL_COMP := {
 		{"who": "윤도결", "pose": "jongsagwan", "text": "가라. 포졸들과 내가 뒤를 막는다.\n허 의원은 네가 데려와라."}],
 }
 
-## 조개 부적을 이 맵에서 썼는지 적어 두는 이름 (맵을 새로 시작하면 지운다)
+## 지금 맵을 가리키는 이름
 func charm_key() -> String:
 	return "charm@%d/%d/%s" % [chapter, stage_idx, str(sub_stage.get("map", sub_stage.get("name", "")))]
 
+## 조개 부적은 한 번 빛나면 두세 맵 뒤에 다시 찬다 (charm_rest: 앞으로 몇 맵을 더 지나야 하는지)
+func charm_ready() -> bool:
+	return bool(flags.get("c7_gave", false)) and int(flags.get("charm_rest", 0)) <= 0
+
+func charm_used() -> void:
+	flags["charm_rest"] = randi_range(2, 3)
+
+## 새 맵에 들어설 때 하나씩 줄인다. 쓰러져서 같은 맵을 다시 할 때는 그 맵에 처음 들어왔을 때로 되돌린다
+func _charm_enter() -> void:
+	if flags.get("charm_map", "") == charm_key():
+		flags["charm_rest"] = int(flags.get("charm_in", 0))
+		return
+	flags["charm_map"] = charm_key()
+	flags["charm_rest"] = maxi(0, int(flags.get("charm_rest", 0)) - 1)
+	flags["charm_in"] = flags["charm_rest"]
+
 func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 	# 싸움 직전 주머니 상태를 기억해 둔다 — 지고 "다시 하기"를 누르면 약병을 쓰기 전으로 되돌린다
-	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs, "charm": flags.has(charm_key())}
+	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs, "charm_rest": int(flags.get("charm_rest", 0))}
 	var comp := companion()
 	if enemy_id in ["shadow_s", "seohwi"]:
 		comp = ""   # 화엄골 대숲의 한밤 / 약방 서휘 첫 대결: 동행(다래)은 곁에 없다 (동행 대사 없음)
@@ -623,7 +639,7 @@ func start_voyage(cfg: Dictionary, on_done: Callable, restore := {}) -> void:
 	sub_stage = cfg
 	voyage_done = on_done
 	if restore.is_empty():   # 불러오기가 아니라 새로 들어갈 때
-		flags.erase(charm_key())
+		_charm_enter()
 		_mark_map_items()
 		hp = max_hp   # 바다 지도에서 작은 맵으로 들어갈 때도 체력을 다 채운다
 	var s := StageScreen.new()
@@ -931,7 +947,7 @@ func game_over(reason: String, pic := "") -> void:
 				potions = int(battle_snap["potions"])
 				potions_small = int(battle_snap["potions_small"])
 				herbs = int(battle_snap["herbs"])
-				if not battle_snap.get("charm", false): flags.erase(charm_key())
+				flags["charm_rest"] = int(battle_snap.get("charm_rest", 0))
 			stat_add("losses")
 			cb.call()
 			return

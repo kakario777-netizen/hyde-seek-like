@@ -603,11 +603,9 @@ func _resolve() -> void:
 			_apply_event(_sea_ev(main.pick_event((GameData.SEA_TRAPS if main.chapter < 9 else GameData.SEA_TRAPS.filter(func(ev): return not ev.has("battle"))) if _at_sea(pos) else GameData.TRAPS)))
 		"rest":
 			_clear(pos)
-			main.flags.erase(main.charm_key())   # 바다 지도는 길어서, 쉬거나 들르는 곳마다 조개 부적이 다시 찬다
 			_apply_event(main.rest_event("deck" if _at_sea(pos) else ""))
 		"story":
 			_clear(pos)
-			main.flags.erase(main.charm_key())
 			var lines: Array = StoryData.lines(nodes[pos].get("sid", nodes[pos]["type"]))
 			main.dialog_chain(lines, _end_turn)
 		"voyage":
@@ -618,7 +616,6 @@ func _resolve() -> void:
 				main.popup(vn.get("pre_text", "새로운 땅에 닿았다."), "들어간다", func():
 					main.start_voyage(vn["stage"], func():
 						cleared[vidx] = true
-						main.flags.erase(main.charm_key())
 						_dim_marker(vidx)
 						_end_turn()), vn.get("name", ""), "", vn["stage"].get("bg", ""))
 			if vn.has("pre"):   # 맵에 들어가기 전 이야기 (예: 광주 항구 선장의 부탁)
