@@ -337,6 +337,9 @@ func _layout() -> void:
 	enemy_sprite.pivot_offset = sz * Vector2(0.5, 1.0)
 	enemy_base = Vector2((size.x - sz.x) / 2.0, bottom - sz.y).floor()
 	enemy_sprite.position = enemy_base
+	if banner:   # 차례·싸움 시작·승리 글씨: "다음 수" 이름표와 내 상태창 사이 그림의 한가운데
+		banner.offset_top = tbot + 8 + (ip_panel.size.y if ip_panel else 70.0)
+		banner.offset_bottom = ptop - size.y
 
 func _bar(col: Color, h: int) -> ProgressBar:
 	var b := ProgressBar.new()
@@ -524,7 +527,6 @@ func _play(b: Button, e: Dictionary) -> void:
 	if c.has("block"):
 		shield += int(c["block"])
 		main.sfx("block")
-		_float_text("막기 +%d" % c["block"], "me", Color("b8d4f0"))
 	if c.has("slow"):
 		var before := e_charge
 		e_charge = max(0, e_charge - int(c["slow"]))
@@ -648,7 +650,7 @@ func _enemy_turn() -> void:
 	main.sfx("whoosh", -6.0)
 	await _show_banner("상대의 차례")
 	var act := intent
-	_plaque_msg(act["n"] + "!" + ("  막기 +%d" % act["v"] if act["t"] != "atk" else ""), ACT_COL, 1.8)   # 피해 글씨가 떠 있는 동안 기술 이름도 남아 있게
+	_plaque_msg(act["n"] + "!", ACT_COL, 1.8 if act["t"] == "atk" else 1.1)   # 피해 글씨가 떠 있는 동안 기술 이름도 남아 있게
 	await get_tree().create_timer(BEAT).timeout
 	if act["t"] == "atk":
 		var tw := create_tween()
@@ -775,8 +777,9 @@ func _refresh_intent() -> void:
 	ip_panel.offset_left = -iw / 2.0; ip_panel.offset_right = iw / 2.0
 	_plaque_color(Color("ff9a80") if (intent.get("heavy", false) or intent.has("sp")) else main.GOLD)
 
-## 체력 막대: 바로 깎이지 않고, 줄어든 만큼 다른 색으로 바뀐 채 잠깐 머물다가 천천히 깎인다. 회복은 천천히 차오른다.
+## 체력 막대: 바로 깎이지 않고, 줄어든 만큼 다른 색으로 바뀐 채 잠깐 머물다가 천천히 깎인다. 회복은 찰 만큼 연둣빛으로 먼저 보여 주고 천천히 차오른다.
 const HP_LOST := {"foe": Color("ffd66b"), "me": Color("ff6b4a")}
+const HP_GAIN := Color("b9f58a")
 var hp_shown := {}   # 지금 막대에 보이는 체력
 var hp_goal := {}
 var hp_ghost := {}
@@ -787,10 +790,11 @@ func _hp_draw(side: String) -> void:
 	var mx: float = maxf(1.0, float(enemy["hp"] if foe else main.max_hp))
 	var shown: float = hp_shown[side]
 	var goal: float = hp_goal[side]
-	bar.value = minf(shown, goal) / mx if shown > goal else shown / mx
+	bar.value = minf(shown, goal) / mx
 	var g: ColorRect = hp_ghost[side]
-	g.visible = shown > goal + 0.01
-	g.anchor_left = clampf(goal / mx, 0.0, 1.0); g.anchor_right = clampf(shown / mx, 0.0, 1.0)
+	g.visible = absf(shown - goal) > 0.01
+	g.color = HP_LOST[side] if shown > goal else HP_GAIN
+	g.anchor_left = clampf(minf(shown, goal) / mx, 0.0, 1.0); g.anchor_right = clampf(maxf(shown, goal) / mx, 0.0, 1.0)
 	g.offset_left = 0; g.offset_right = 0
 	var n := int(ceil(shown - 0.001))
 	if foe:
@@ -814,8 +818,7 @@ func _hp_to(side: String, v: int) -> void:
 		var from: float = hp_shown[side]
 		var tw := create_tween()
 		hp_tw[side] = tw
-		if float(v) < from:
-			tw.tween_interval(0.35)
+		tw.tween_interval(0.35)
 		tw.tween_method(func(x: float):
 			hp_shown[side] = x
 			_hp_draw(side), from, float(v), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
