@@ -1328,7 +1328,7 @@ const C9_CANARY_RET := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…이 섬 말은 나도 한마디도 모르겠는데.\n둘이 잘도 통하는군."},
 	{"who": "마리아 할머니", "pic": "maria_healer_smile", "text": "이 푸른 눈 총각은 누구우? …옳거니, 자네 짝이구먼!\n(할머니가 서휘와 {name|을} 번갈아 가리키더니, 두 손을 꼭 맞잡아 보이며 껄껄 웃었다.)"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…방금 그 손짓은 무슨 뜻이지?"},
-	{"who": "{name}", "pic": "hero_dutch_hair_blush", "text": "아, 아무것도 아니에요!\n(할머니께 얼른 손사래를 쳐 보였지만, 귀까지 빨개졌다.)"},
+	{"who": "{name}", "pic": "hero_dutch_hair_blush", "text": "아, 아무것도 아니에요!\n(할머니께 얼른 고개를 저어 보였지만, 귀까지 빨개졌다.)"},
 	{"bg": "item_dragon_seedling", "who": "마리아 할머니", "pic": "maria_healer_smile", "text": "자네 나라 약장 한 칸에, 우리 섬 약도 하나 넣어 두우.\n(할머니가 작은 화분 하나를 내밀더니, 해 뜨는 동쪽 하늘을 가리켰다.)"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "용혈수 묘목…! 고맙습니다, 마리아 할머니.\n조선 약방 마당에 꼭 심을게요.\n(화분을 품에 안고, 동쪽 바다를 가리킨 뒤 땅을 파서 심는 시늉을 했다.)"},
 	{"who": "", "text": "(마리아 할머니의 선물: 약초 +4)", "herb": 4},
