@@ -1113,8 +1113,9 @@ func apply_line_effects(line: Dictionary) -> void:
 	if line.has("guard"): next_guard += int(line["guard"])
 	if line.has("maxhp"): max_hp += int(line["maxhp"])
 	if line.has("heal"): hp = min(max_hp, hp + int(line["heal"]))
+	if line.has("good"): goods[line["good"]] = goods_count(line["good"]) + 1
 	if line.has("flag"): flags[line["flag"]] = true
-	if line.has("coin") or line.has("potion") or line.has("herb") or line.has("maxhp"):
+	if line.has("good") or line.has("coin") or line.has("potion") or line.has("herb") or line.has("maxhp"):
 		sfx("good")
 
 ## 맵 대화칸: 이야기 대화창(이름 바로 아래 4줄, 화면 눌러 넘김) + 받은 것은 따로 한 줄
@@ -1125,9 +1126,13 @@ func talk_chain(talk: Dictionary, cb: Callable) -> void:
 	if talk.has("coin"): got.append("엽전 +%d냥" % talk["coin"])
 	if talk.has("potion"): got.append("약병 +%d" % talk["potion"])
 	if talk.has("herb"): got.append("약초 +%d" % talk["herb"])
+	if talk.has("heal"): got.append("체력 +%d" % talk["heal"])
+	if talk.has("good"):   # 보따리 물건 (짚신·삿갓 등)
+		for g in SHOP_GOODS:
+			if g["id"] == talk["good"]: got.append("%s 1개\n%s" % [g["name"], str(g["desc"]).replace("\n", " ")])
 	if not got.is_empty():
-		var r := {"who": "", "text": "(" + " · ".join(got) + ")"}
-		for k in ["coin", "potion", "herb"]:
+		var r := {"who": "", "text": "(" + ((str(talk["gift"]) + ": ") if talk.has("gift") else "") + " · ".join(got) + ")"}
+		for k in ["coin", "potion", "herb", "heal", "good"]:
 			if talk.has(k): r[k] = talk[k]
 		lines.append(r)
 	dialog_chain(lines, cb)
