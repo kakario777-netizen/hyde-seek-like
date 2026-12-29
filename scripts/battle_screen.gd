@@ -860,7 +860,7 @@ func _refresh() -> void:
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
 ## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
-## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 안(첫 줄은 이름 옆, 둘째 줄은 체력 숫자 옆). 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
+## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 이름 줄의 맨 오른쪽 한 자리. me는 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
 const FLOAT_LINE := 60.0
 var nm_lbl: Label   # 적 이름 줄
 var float_slots := {"me": [null, null], "foe": [null, null]}
@@ -872,10 +872,14 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 		if not is_instance_valid(slots[i]) or slots[i].is_queued_for_deletion():
 			k = i
 			break
+	if side == "foe":   # 적은 늘 맨 위 오른쪽 한 자리: 잇달아 때리면 앞 숫자를 지우고 그 자리에
+		k = 0
+		if is_instance_valid(slots[0]):
+			slots[0].queue_free()
 	if k < 0:   # 두 줄이 다 찼으면 먼저 뜬 글을 지우고 그 자리에
 		k = 0 if slots[0].get_meta("born") <= slots[1].get_meta("born") else 1
 		slots[k].queue_free()
-	var l: Label = main.ink_text(main.make_label(t, 44 if side == "me" else [40, 24][k], col, true), 12 if side == "me" else [8, 5][k])
+	var l: Label = main.ink_text(main.make_label(t, 44 if side == "me" else 40, col, true), 12 if side == "me" else 8)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_meta("born", Time.get_ticks_msec())
 	slots[k] = l
@@ -884,11 +888,11 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 	var sz: Vector2 = l.get_minimum_size()
 	if side == "me":
 		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE)
-	else:   # 적 상태창 안: 이름 줄과 체력 숫자 줄의 맨 오른쪽
-		var row: Control = nm_lbl if k == 0 else e_hp_lbl
+	else:   # 적 상태창 안: 이름 줄의 맨 오른쪽
+		var row: Control = nm_lbl
 		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
 		var right: float = e_hp_bar.global_position.x - global_position.x + e_hp_bar.size.x
-		if k == 0 and e_block > 0:   # "막기 10"이 아직 남아 있으면 그 왼쪽에
+		if e_block > 0:   # "막기 10"이 아직 남아 있으면 그 왼쪽에
 			right -= e_block_lbl.get_minimum_size().x + 18.0
 		l.position = Vector2(right - sz.x, ry - sz.y / 2.0)
 	# 체력 숫자(체력 -12)는 짧게, 기술 이름·알림 글은 읽을 수 있게 조금 더
