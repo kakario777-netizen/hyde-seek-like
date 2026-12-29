@@ -12,7 +12,6 @@ const FX := {
 	"island_grave": {"petals": 13, "tint": Color(0.88, 0.2, 0.22, 0.95), "big": 2.0},
 	"dutch_grave": {"petals": 24, "tint": Color(0.93, 0.72, 0.98, 0.92), "big": 1.3},
 	"holland_winter": {"snow": 95}, "flash_carried": {"snow": 70, "tint": Color(1.0, 0.97, 0.9)},
-	"mungyeong_pass": {"leaves": 18}, "jumak_street": {"leaves": 14}, "gunsan_port": {"leaves": 10},
 	"family": {"leaves": 20, "faces": [[215, 330, 115], [350, 310, 105], [700, 510, 125], [495, 960, 110]]},
 	"family_dogyeol": {"leaves": 20, "faces": [[210, 330, 120], [350, 245, 105], [720, 540, 125]]},
 	"holland_spring_hill": {"fluff": 24}, "holland_summer_hill": {"fluff": 26}, "dutch_father_house": {"fluff": 16},

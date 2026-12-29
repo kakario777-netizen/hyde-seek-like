@@ -198,7 +198,7 @@ static func talks(ch: int) -> Array:
 ## PROLOGUE_B 에서 숭례문이 열리는 줄의 자리 (그 앞까지가 한양 탈출 전, 그 뒤가 성문 밖)
 static func _gate_idx() -> int:
 	for i in GameData.PROLOGUE_B.size():
-		if GameData.PROLOGUE_B[i].get("bg", "") == "sungnyemun" and i > 0:
+		if GameData.PROLOGUE_B[i].get("bg", "") == "sungnyemun_summer" and i > 0:
 			return i
 	return GameData.PROLOGUE_B.size() - 1
 
