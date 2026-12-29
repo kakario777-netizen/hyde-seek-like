@@ -467,7 +467,7 @@ func start_board() -> void:
 	_charm_enter()
 	_mark_map_items()
 	last_dialog_bg = ""
-	next_energy = 0; next_guard = 0
+	next_energy = 0; next_guard = int(flags.get("story_guard", 0))   # 이야기에서 받은 막기는 다음 맵 첫 전투까지 남긴다
 	board = BoardScreen.new() if is_world_board() else StageScreen.new()
 	phase = "board"
 	_swap(board)
@@ -1142,7 +1142,9 @@ func apply_line_effects(line: Dictionary) -> void:
 	if line.has("coin"): coins += int(line["coin"])
 	if line.has("potion"): potions += int(line["potion"])
 	if line.has("herb"): herbs = mini(HERB_MAX, herbs + int(line["herb"]))
-	if line.has("guard"): next_guard += int(line["guard"])
+	if line.has("guard"):
+		next_guard += int(line["guard"])
+		flags["story_guard"] = int(flags.get("story_guard", 0)) + int(line["guard"])
 	if line.has("maxhp"): max_hp += int(line["maxhp"])
 	if line.has("heal"): hp = min(max_hp, hp + int(line["heal"]))
 	if line.has("good"): goods[line["good"]] = goods_count(line["good"]) + 1

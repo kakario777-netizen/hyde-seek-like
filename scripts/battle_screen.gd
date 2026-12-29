@@ -312,6 +312,7 @@ func _start() -> void:
 	await _show_banner("맞서 싸워라!")
 	shield = main.next_guard
 	main.next_guard = 0
+	main.flags.erase("story_guard")
 	var bonus: int = main.next_energy
 	main.next_energy = 0
 	_begin_my_turn(bonus)
