@@ -74,6 +74,7 @@ func _ready() -> void:
 	name_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_tag)
 	name_lbl = main.make_label("", 32, main.GOLD, true)
+	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER   # 글자를 이름 칸 한가운데에
 	name_tag.add_child(name_lbl)
 
 	text_lbl = main.make_label("", 33)
