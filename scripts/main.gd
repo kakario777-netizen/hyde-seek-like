@@ -543,7 +543,7 @@ func _charm_enter() -> void:
 
 func start_battle(enemy_id: String, on_win: Callable, opts := {}) -> void:
 	# 싸움 직전 주머니 상태를 기억해 둔다 — 지고 "다시 하기"를 누르면 약병을 쓰기 전으로 되돌린다
-	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs, "charm_rest": int(flags.get("charm_rest", 0))}
+	battle_snap = {"potions": potions, "potions_small": potions_small, "herbs": herbs, "charm_rest": int(flags.get("charm_rest", 0)), "story_guard": int(flags.get("story_guard", 0))}
 	var comp := companion()
 	if enemy_id in ["shadow_s", "seohwi"]:
 		comp = ""   # 화엄골 대숲의 한밤 / 약방 서휘 첫 대결: 동행(다래)은 곁에 없다 (동행 대사 없음)
@@ -948,6 +948,8 @@ func game_over(reason: String, pic := "") -> void:
 				potions_small = int(battle_snap["potions_small"])
 				herbs = int(battle_snap["herbs"])
 				flags["charm_rest"] = int(battle_snap.get("charm_rest", 0))
+				if int(battle_snap.get("story_guard", 0)) > 0:   # 이야기에서 받은 막기도 다시 하면 되살린다
+					next_guard = int(battle_snap["story_guard"]); flags["story_guard"] = next_guard
 			stat_add("losses")
 			cb.call()
 			return
