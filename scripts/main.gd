@@ -1443,7 +1443,9 @@ func fig_scale(name: String) -> float:
 		return FIG_SIZE[name]
 	if name == "dutch_child_sick":
 		return 0.38   # 주저앉은 아이 (아래 아이 크기보다 먼저 봐야 함)
-	if name.begins_with("dutch_child") or name.begins_with("island_child") or name == "children" or name.begins_with("maknae") or name.begins_with("suni"):
+	if name.begins_with("maknae"):
+		return 0.72   # 도토리: 남장 주인공 턱쯤 오는 키
+	if name.begins_with("dutch_child") or name.begins_with("island_child") or name == "children" or name.begins_with("suni"):
 		return 0.66
 	if name.begins_with("hero_adult"):
 		return 0.86   # 어른 주인공: 서휘·윤도결 어깨 위쯤 오는 키
