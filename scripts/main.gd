@@ -1203,7 +1203,7 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 		return
 	var line: Dictionary = lines[i]
 	if not line.has("choices") and not line.get("_paged", false) and not line["text"].begins_with("【목표】"):
-		var pages: Array = paginate(smart_breaks(fmt(line["text"]), 30, 530.0), 30, 530.0, 4)
+		var pages: Array = paginate(fmt(line["text"]), 30, 520.0, 4)
 		if pages.size() > 1:
 			lines = lines.duplicate()
 			lines.remove_at(i)
@@ -1894,53 +1894,79 @@ func popup(text: String, button_text := "확인", cb := Callable(), title := "",
 ## 긴 글을 창에 들어가는 줄 수(max_lines)씩 나눈다. 다 들어가면 그대로 한 장.
 ## 문단(\n)째로 넣다가 넘치면 다음 장으로, 한 문단이 너무 길면 줄 단위로 자른다.
 func paginate(t: String, fsize: int, width: float, max_lines := 4) -> Array:
-	var font: Font = ThemeDB.fallback_font
-	var wrap := func(para: String) -> Array:
-		var out := []
-		var cur := ""
-		for word in para.split(" "):
-			var cand: String = word if cur == "" else cur + " " + word
-			if cur == "" or font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x <= width:
-				cur = cand
-			else:
-				out.append(cur)
-				cur = word
-		out.append(cur)
-		return out
-	var paras := []
-	var total := 0
-	for para in t.split("\n"):
-		var wl: Array = wrap.call(para)
-		paras.append(wl)
-		total += wl.size()
-	if total <= max_lines:
+	# 창에 다 안 들어가는 글은 한 줄만 남지 않게, 줄 수가 비슷하도록 나눈다.
+	# 자르는 자리는 써 둔 줄바꿈 → 문장 끝 → 쉼표 순으로 좋다. (낱말 사이는 다른 길이 없을 때만)
+	if _line_n(t, fsize, width) <= max_lines:
 		return [t]
-	var pages := []
-	var cur_lines := []
-	var cur_paras := []
-	for wl in paras:
-		if cur_lines.size() + wl.size() <= max_lines:
-			cur_lines.append_array(wl)
-			cur_paras.append(" ".join(wl))
-			continue
-		if not cur_paras.is_empty():
-			pages.append("\n".join(cur_paras))
-			cur_lines = []; cur_paras = []
-		if wl.size() <= max_lines:
-			cur_lines.append_array(wl)
-			cur_paras.append(" ".join(wl))
-		else:   # 한 문단이 창보다 길면 줄 단위로 나눈다
-			var k := 0
-			while k < wl.size():
-				var chunk: Array = wl.slice(k, k + max_lines)
-				if chunk.size() == max_lines or k + max_lines < wl.size():
-					pages.append(" ".join(chunk))
-				else:
-					cur_lines = chunk.duplicate(); cur_paras = [" ".join(chunk)]
-				k += max_lines
-	if not cur_paras.is_empty():
-		pages.append("\n".join(cur_paras))
-	return pages
+	for depth in [1, 2, 3]:
+		var units: Array = _page_units(t, depth)   # [글, 앞 글과 잇는 말("\n"/" "), 여기서 자를 때의 벌점]
+		var n := units.size()
+		var cost := {}   # "i,j" → 줄 수
+		var least := int(ceil(_line_n(t, fsize, width) / float(max_lines)))
+		for pc in [least, least + 1]:
+			var avg: float = _line_n(t, fsize, width) / float(pc)
+			var best: Array = []
+			var prev: Array = []
+			for k in pc + 1:
+				var r1 := []; r1.resize(n + 1); r1.fill(INF); best.append(r1)
+				var r2 := []; r2.resize(n + 1); r2.fill(-1); prev.append(r2)
+			best[0][0] = 0.0
+			for k in range(1, pc + 1):
+				for b in range(k, n + 1):
+					for a in range(b - 1, k - 2, -1):
+						var key := a * 1000 + b
+						if not cost.has(key):
+							cost[key] = _line_n(_join_units(units, a, b), fsize, width)
+						var ln: int = cost[key]
+						if ln > max_lines:
+							break
+						if best[k - 1][a] == INF:
+							continue
+						var c: float = best[k - 1][a] + (ln - avg) * (ln - avg) + (units[a][2] if a > 0 else 0.0) + (6.0 if ln == 1 else 0.0)
+						if c < best[k][b]:
+							best[k][b] = c
+							prev[k][b] = a
+			if best[pc][n] == INF or (best[pc][n] >= 6.0 and depth < 3):   # 한 줄짜리가 남으면 더 잘게 나눠 다시
+				continue
+			var pages := []
+			var e := n
+			for k in range(pc, 0, -1):
+				pages.push_front(_join_units(units, prev[k][e], e))
+				e = prev[k][e]
+			return pages
+	return [t]
+
+func _line_n(t: String, fsize: int, width: float) -> int:
+	return space_wrap(t, fsize, width).split("\n").size()
+
+func _join_units(units: Array, a: int, b: int) -> String:
+	var out := ""
+	for k in range(a, b):
+		out += (units[k][1] if k > a else "") + units[k][0]
+	return out
+
+## 글을 자를 수 있는 토막으로: 1 = 줄바꿈·문장 끝, 2 = 쉼표까지, 3 = 띄어쓰기까지
+func _page_units(t: String, depth: int) -> Array:
+	var out := []
+	for para in t.split("\n"):
+		var cur := ""
+		var glue := "\n"; var pen := 0.0
+		for w in para.split(" ", false):
+			cur = w if cur == "" else cur + " " + w
+			var tail: String = w.rstrip("\"'」)”’")
+			var next := -1.0
+			if tail.ends_with(".") or tail.ends_with("?") or tail.ends_with("!") or (tail.ends_with("…") and depth >= 2):
+				next = 0.6
+			elif depth >= 2 and tail.ends_with(","):
+				next = 1.6
+			elif depth >= 3:
+				next = 4.0
+			if next >= 0.0:
+				out.append([cur, glue, pen])
+				cur = ""; glue = " "; pen = next
+		if cur != "":
+			out.append([cur, glue, pen])
+	return out
 
 ## 이야기 한 줄을 여러 장으로 나눌 때: 첫 장은 배경·음악·인물, 마지막 장은 보상 등 효과
 func split_line(line: Dictionary, pages: Array) -> Array:

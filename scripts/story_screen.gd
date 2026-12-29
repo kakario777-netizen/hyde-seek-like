@@ -264,12 +264,13 @@ func _next() -> void:
 		_finish()
 		return
 	var line: Dictionary = lines[idx]
-	# 창에 4줄이 넘으면 창을 늘리지 않고 다음 장으로 넘겨서 이어 보여 준다
+	# 창에 다 안 들어가는 글은 비슷한 길이로 나눠 이어 보여 준다
 	if not line.has("choices") and not line.get("_paged", false):
 		var raw0: String = str(line.get("text", ""))
 		if not (raw0.begins_with("― ") and raw0.ends_with(" ―")):
 			var tw_px: float = text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 16.0 - 160.0
-			var pages: Array = main.paginate(main.smart_breaks(main.fmt(raw0), 33, tw_px - 6.0, 4), 33, tw_px - 6.0, 4)
+			var mid: bool = str(line.get("who", "")) == "" and str(line.get("pose", line.get("pic", ""))) == "" and line.get("box", "") != "bottom" and not _is_ill(line.get("bg", cur_bg))
+			var pages: Array = main.paginate(main.fmt(raw0), 33, tw_px - 6.0, 6 if mid else 4)   # 가운데 해설 창은 글 길이에 맞춰 커지니 여섯 줄까지 한 번에
 			if pages.size() > 1:
 				lines = lines.duplicate()
 				lines.remove_at(idx)
@@ -294,7 +295,7 @@ func _next() -> void:
 		main.raining = bool(line["rain"])
 	rain_fx.visible = main.raining
 	main.line_music(line)
-	text_lbl.text = line["text"] if line.get("_paged", false) else main.smart_breaks(main.fmt(line["text"]), 33, (text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 176.0) - 6.0, 4)
+	text_lbl.text = main.smart_breaks(main.fmt(line["text"]), 33, (text_lbl.size.x if text_lbl.size.x > 100.0 else get_viewport_rect().size.x - 176.0) - 6.0, 4)
 	if _is_ill(cur_bg) or line.get("box", "") == "bottom":   # 한 장면 그림 위(또는 배경을 가리지 않게 아래로 지정한 줄): 대화창은 아래에
 		box.anchor_top = 1.0; box.anchor_bottom = 1.0
 		box.offset_top = -BOX_H; box.offset_bottom = -16   # 대사창과 같은 크기 (넘김 표시가 붉은 테두리 안에)
