@@ -330,7 +330,7 @@ func _debug_capture() -> void:
 				show_goods()
 			elif args.has("buy"):
 				await get_tree().create_timer(0.3).timeout
-				var bs: Array = get_tree().root.find_children("*", "Button", true, false).filter(func(b): return b.text.ends_with("냥"))
+				var bs: Array = get_tree().root.find_children("*", "Button", true, false).filter(func(b): return b.text.ends_with("푼"))
 				bs[1].pressed.emit()
 		"reward":
 			start_board()
@@ -711,7 +711,7 @@ const TITLES := [
 	["골목의 해결사", "일반 적 50명 쓰러뜨리기 (대장 제외)"],
 	["한양 왈패들의 악몽", "일반 적 120명 쓰러뜨리기 (대장 제외)"],
 	["팔도에 이름난 주먹 의원", "일반 적 200명 쓰러뜨리기 (대장 제외)"],
-	["발 빠른 의원", "남은 시각 보너스를 300냥 이상 받기"],
+	["발 빠른 의원", "남은 시각 보너스를 300푼 이상 받기"],
 	["들키지 않는 그림자", "감시꾼 눈에 한 번도 들키지 않고 끝내기"],
 	["참견쟁이 의원", "동네 사람 말 거는 칸 40번 밟기"],
 	["느긋한 여행자", "플레이 시간 10시간 넘기기"],
@@ -874,8 +874,8 @@ func show_records(cb: Callable) -> void:
 	t += "플레이 시간   %s\n" % fmt_time(play_sec)
 	t += "달인 탕약   %d첩\n" % (int(stats.get("brew_small", 0)) + int(stats.get("brew_big", 0)))
 	t += "모은 약초   %d뿌리\n" % int(stats.get("herbs", 0))
-	t += "모은 엽전   %d냥\n" % int(stats.get("coin_in", 0))
-	t += "쓴 엽전   %d냥\n" % int(stats.get("coin_out", 0))
+	t += "모은 엽전   %d푼\n" % int(stats.get("coin_in", 0))
+	t += "쓴 엽전   %d푼\n" % int(stats.get("coin_out", 0))
 	t += "가장 많이 올린 상소   %s\n" % card_txt
 	t += "이긴 전투   %d번 · 쓰러진 전투 %d번" % [int(stats.get("wins", 0)), int(stats.get("losses", 0))]
 	_record_titles()   # 칭호 모음은 뺐지만, 어떤 엔딩을 봤는지 기록은 남긴다(처음 화면 그림에 씀)
@@ -1159,7 +1159,7 @@ func talk_chain(talk: Dictionary, cb: Callable) -> void:
 	var lines := [{"who": talk["who"], "pic": talk.get("pic", ""), "text": talk["text"]}]
 	lines.append_array(talk.get("more", []))   # 왕진처럼 몇 마디 주고받는 대화
 	var got := []
-	if talk.has("coin"): got.append("엽전 +%d냥" % talk["coin"])
+	if talk.has("coin"): got.append("엽전 +%d푼" % talk["coin"])
 	if talk.has("potion"): got.append("약병 +%d" % talk["potion"])
 	if talk.has("herb"): got.append("약초 +%d" % talk["herb"])
 	if talk.has("heal"): got.append("체력 +%d" % talk["heal"])
@@ -2033,12 +2033,12 @@ func coin_plaque() -> Array:
 	var l := make_label("", 32, GOLD, true)
 	hb.add_child(l)
 	var upd := func():
-		l.text = "엽전 %d냥 · 약초 %d · 약병 %d" % [coins, herbs, potions + potions_small]
+		l.text = "엽전 %d푼 · 약초 %d · 약병 %d" % [coins, herbs, potions + potions_small]
 	upd.call()
 	return [p, upd]
 
 # ── 보따리: 같은 상소 두 장을 엽전 내고 합치기 ──────────────
-const UPGRADE_COST := [0, 5, 10, 15, 20]   # ★1→★2 5냥 … ★4→★5 20냥
+const UPGRADE_COST := [0, 5, 10, 15, 20]   # ★1→★2 5푼 … ★4→★5 20푼
 
 ## ── 약탕관: 약초 4개 + 엽전으로 탕약 달이기 ──────────────
 const BREW_HERBS := 4
@@ -2084,7 +2084,7 @@ func show_brew(cb := Callable()) -> void:
 	vb.add_child(msg)
 	var btns: Array = []
 	var refresh := func():
-		info.text = "가진 약초 %d개 · 엽전 %d냥\n탕약(약병) %d병" % [herbs, coins, potions]
+		info.text = "가진 약초 %d개 · 엽전 %d푼\n탕약(약병) %d병" % [herbs, coins, potions]
 		for k in cells.size():
 			cells[k].modulate = Color(1, 1, 1, 1) if k < herbs else Color(0.3, 0.3, 0.3, 0.35)
 		for b in btns:
@@ -2093,7 +2093,7 @@ func show_brew(cb := Callable()) -> void:
 			cb.call()
 	for br in BREWS:
 		var need: int = int(br["herbs"])
-		var b := make_button(("%s 달이기 (체력 %d 회복)\n약초 %d개 사용" % [br["name"], potion_heal(), need]) + ("" if int(br["cost"]) == 0 else " · %d냥" % br["cost"]), 26)
+		var b := make_button(("%s 달이기 (체력 %d 회복)\n약초 %d개 사용" % [br["name"], potion_heal(), need]) + ("" if int(br["cost"]) == 0 else " · %d푼" % br["cost"]), 26)
 		b.set_meta("need", need)
 		b.custom_minimum_size = Vector2(0, 104)
 		vb.add_child(b)
@@ -2104,7 +2104,7 @@ func show_brew(cb := Callable()) -> void:
 				msg.add_theme_color_override("font_color", RED)
 				return
 			if coins < int(br["cost"]):
-				msg.text = "엽전이 모자랍니다 (%d냥 필요)" % br["cost"]
+				msg.text = "엽전이 모자랍니다 (%d푼 필요)" % br["cost"]
 				msg.add_theme_color_override("font_color", RED)
 				return
 			herbs -= need
@@ -2167,7 +2167,7 @@ func show_bag(cb := Callable()) -> void:
 		for ch in grid.get_children():
 			ch.queue_free()
 		cp[1].call()
-		info.text = "상소 %d장 · 같은 상소(같은 ★) 두 장을 누르면\n엽전을 내고 한 장으로 합쳐집니다\n★2 5냥 · ★3 10냥 · ★4 15냥 · ★5 20냥" % deck.size()
+		info.text = "상소 %d장 · 같은 상소(같은 ★) 두 장을 누르면\n엽전을 내고 한 장으로 합쳐집니다\n★2 5푼 · ★3 10푼 · ★4 15푼 · ★5 20푼" % deck.size()
 		if state["msg"] != "":
 			info.text = state["msg"]
 		var sel: int = state["sel"]
@@ -2207,7 +2207,7 @@ func _bag_tap(i: int, state: Dictionary) -> void:
 	var cost: int = UPGRADE_COST[int(a["lv"])]
 	if coins < cost:
 		state["sel"] = -1
-		state["msg"] = "엽전이 모자랍니다! (합치기 %d냥 · 지금 %d냥)" % [cost, coins]
+		state["msg"] = "엽전이 모자랍니다! (합치기 %d푼 · 지금 %d푼)" % [cost, coins]
 		return
 	coins -= cost
 	var nlv: int = int(a["lv"]) + 1
@@ -2218,7 +2218,7 @@ func _bag_tap(i: int, state: Dictionary) -> void:
 	sfx("upgrade")
 	_sort_deck()
 	state["sel"] = -1
-	state["msg"] = "%s %s 완성! (엽전 -%d냥)" % [GameData.CARDS[id]["name"], "★".repeat(nlv), cost]
+	state["msg"] = "%s %s 완성! (엽전 -%d푼)" % [GameData.CARDS[id]["name"], "★".repeat(nlv), cost]
 
 # ── 장터 ────────────────────────────────────────────────
 const CARD_PRICE := 4
@@ -2233,7 +2233,7 @@ const SHOP_GOODS := [
 	{"id": "hat", "name": "삿갓 그늘", "price": 15, "icon": "debuff", "desc": "감시꾼에게\n한 번 들켜도 무사"},
 	{"id": "charm", "name": "호신 부적", "price": 17, "icon": "buff", "desc": "다음 전투 시작 때\n막기 10"},
 	{"id": "pill", "name": "각성 환", "price": 19, "icon": "yak", "desc": "다음 전투 첫 차례\n기력 +1"},
-	{"id": "ginseng", "name": "백 년 묵은 산삼", "price": 25, "icon": "herb", "desc": "최대 체력 +5\n(장마다 1개)"},
+	{"id": "ginseng", "name": "산더덕", "price": 25, "icon": "herb", "desc": "최대 체력 +5\n(장마다 1개)"},
 ]
 var goods := {}   # 가지고 있는 물건 개수
 
@@ -2340,18 +2340,18 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 	var d := make_label(g["desc"], 21, INK_SOFT)
 	d.custom_minimum_size = Vector2(0, 58)
 	v.add_child(d)
-	var buy := make_button("%d냥" % g["price"], 24)
+	var buy := make_button("%d푼" % g["price"], 24)
 	buy.custom_minimum_size = Vector2(0, 56)
 	v.add_child(buy)
 	if g["id"] == "ginseng" and int(flags.get("ginseng_ch", 0)) == chapter:
 		buy.disabled = true; buy.text = "이번 장에 샀음"; pc.modulate = Color(0.8, 0.8, 0.8)
 	buy.pressed.connect(func():
 		if coins < int(g["price"]):
-			msg.text = "엽전이 모자랍니다 (%s %d냥)" % [g["name"], g["price"]]
+			msg.text = "엽전이 모자랍니다 (%s %d푼)" % [g["name"], g["price"]]
 			msg.add_theme_color_override("font_color", RED)
 			return
 		if g["id"] == "ginseng" and int(flags.get("ginseng_ch", 0)) == chapter:
-			msg.text = "백 년 묵은 산삼은 이번 장에 이미 샀습니다."
+			msg.text = "산더덕은 이번 장에 이미 샀습니다."
 			msg.add_theme_color_override("font_color", RED)
 			return
 		if g["id"] == "herb_bundle" and herbs + 2 > HERB_MAX:
@@ -2369,7 +2369,7 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 		elif g["id"] == "ginseng":
 			flags["ginseng_ch"] = chapter
 			max_hp += 5; hp += 5
-			msg.text = "백 년 묵은 산삼을 달여 먹었다! 최대 체력 +5 (지금 %d)" % max_hp
+			msg.text = "산더덕을 노릇하게 구워 먹었다! 최대 체력 +5 (지금 %d)" % max_hp
 		else:
 			goods[g["id"]] = goods_count(g["id"]) + 1
 			msg.text = "%s 샀습니다! (가진 것 %d개)" % [josa(str(g["name"]), "을", "를"), goods_count(g["id"])]

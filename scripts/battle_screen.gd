@@ -740,7 +740,7 @@ func _win() -> void:
 	if main.hp <= 5: main.stat_add("close_call")
 	main.sfx("victory")
 	main.coins += int(enemy["coin"])
-	var gain := "엽전 +%d냥" % enemy["coin"]
+	var gain := "엽전 +%d푼" % enemy["coin"]
 	if enemy.get("boss", false) and main.chapter <= 2:   # 초반(1~2장) 큰 싸움 보상: 약병 1개
 		main.potions += 1
 		gain += " · 약병 +1"
@@ -750,7 +750,7 @@ func _win() -> void:
 	await _show_banner("승리!")
 	if opts.get("no_reward", false):
 		if enemy["coin"] > 0 or gain.contains("약병"):
-			main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0냥 · ")], "계속", func():
+			main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0푼 · ")], "계속", func():
 				main.end_battle(self)
 				if on_win.is_valid():
 					on_win.call(), "", "", "", true)
@@ -759,7 +759,7 @@ func _win() -> void:
 			if on_win.is_valid():
 				on_win.call()
 		return
-	main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0냥 · ")], "전리품 챙기기", func():
+	main.popup("%s 물리쳤다!\n\n(%s)" % [main.josa(enemy["name"], "을", "를"), gain.trim_prefix("엽전 +0푼 · ")], "전리품 챙기기", func():
 		main.choose_reward(func():
 			main.end_battle(self)
 			if on_win.is_valid():

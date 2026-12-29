@@ -1041,7 +1041,7 @@ func _treat_patient() -> void:
 			_after_land(false))
 		return
 	var ch: Array = [{"text": "약초 1개로 탕약을 달여 준다" + ("" if main.herbs >= 1 else " (약초 없음)")},
-		{"text": "엽전 3냥으로 약재를 사서 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
+		{"text": "엽전 3푼으로 약재를 사서 달여 준다" + ("" if main.coins >= 3 else " (엽전 부족)")},
 		{"text": "물수건으로 열을 식혀 준다 (남은 시각 -1)" if forced else "갈 길이 바빠 지나친다"}]
 	var thanks: String = stage_cfg.get("patient_thanks", "고맙소, 동양 의원님…")
 	main.popup_choices(text, ch, func(k: int):
@@ -1052,7 +1052,7 @@ func _treat_patient() -> void:
 		elif k == 1 and main.coins >= 3:
 			main.coins -= 3
 			_clear(at); main.sfx("good")
-			main.popup("근처 약재상에서 열 내리는 약재를 사 와 탕약을 달여 먹였다.\n%s가 겨우 웃어 보였다.\n\n(엽전 -3냥)" % who, "다행이다", func(): _after_land(false), who, pic)
+			main.popup("근처 약재상에서 열 내리는 약재를 사 와 탕약을 달여 먹였다.\n%s가 겨우 웃어 보였다.\n\n(엽전 -3푼)" % who, "다행이다", func(): _after_land(false), who, pic)
 		elif k == 2 and forced:
 			turns_left = max(0, turns_left - 1)
 			_clear(at); main.sfx("good")
@@ -1560,9 +1560,9 @@ func _pick_errand(i: int) -> void:
 		var pay: int = mini(price, main.coins)
 		main.coins -= pay
 		_update_hud()
-		var msg := "%s 값 -%d냥" % [nm, pay]
+		var msg := "%s 값 -%d푼" % [nm, pay]
 		if pay < price:
-			msg += "\n(모자란 %d냥은 외상)" % (price - pay)
+			msg += "\n(모자란 %d푼은 외상)" % (price - pay)
 		var pl: Label = main.make_label(msg, 26, main.GOLD, true)
 		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		pl.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.03))
@@ -2239,7 +2239,7 @@ func _stage_clear() -> void:
 	main.stat_add("time_bonus", bonus)
 	var stages: Array = cfg.get("stages", [])
 	var last: bool = main.stage_idx >= stages.size() - 1
-	var msg: String = "〈%s〉 통과!\n\n남은 시각 보너스 엽전 +%d냥\n이번 길에서 캔 약초 %d/%d (약초 주머니 %d개)" % [stage_cfg["name"], bonus, herbs_got, herbs_total, main.herbs]
+	var msg: String = "〈%s〉 통과!\n\n남은 시각 보너스 엽전 +%d푼\n이번 길에서 캔 약초 %d/%d (약초 주머니 %d개)" % [stage_cfg["name"], bonus, herbs_got, herbs_total, main.herbs]
 	if errand_names.size() > 0:
 		var eparts := []
 		for nm in errand_names:
