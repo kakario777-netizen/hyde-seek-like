@@ -47,16 +47,38 @@ func apply_volume() -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), _db(sfx_volume))
 
 ## 배경음 바꾸기 (같은 곡이면 그대로)
+## 장면이 넘어가는 순간 곡 이름이 잠깐 다른 것으로 바뀌었다 돌아와도 끊기지 않게, 곡이 정해진 뒤에 튼다
+const SETTLE := 0.15
+const RESUME_SEC := 600.0   # 이 시간 안에 같은 곡으로 돌아오면 듣던 데서 이어서
+const FROM_START := ["battle", "boss_battle", "title"]   # 늘 처음부터 트는 곡
+var playing_bgm := ""       # 실제로 흐르는 곡 (current_bgm 은 틀기로 한 곡)
+var settle := -1.0
+var left_at := {}           # 곡 → [멈춘 자리, 멈춘 시각]
+
 func bgm(name: String) -> void:
 	if name == current_bgm:
 		return
 	current_bgm = name
+	settle = SETTLE
+
+func _process(delta: float) -> void:
+	if settle < 0.0:
+		return
+	settle -= delta
+	if settle < 0.0 and current_bgm != playing_bgm:
+		_switch(current_bgm)
+
+func _switch(name: String) -> void:
 	var s: AudioStream = _load("bgm", name) if name != "" else null
 	# 곡이 빠르게 연달아 바뀌어도 새 곡이 끊기지 않게: 앞 페이드를 멈추고, 맡은 플레이어를 직접 기억한다
 	if fade_tw and fade_tw.is_valid():
 		fade_tw.kill()
 	var old: AudioStreamPlayer = cur_p if cur_p else bgm_a
 	var nw: AudioStreamPlayer = bgm_b if old == bgm_a else bgm_a
+	var now := Time.get_ticks_msec() / 1000.0
+	if old.playing and playing_bgm != "":
+		left_at[playing_bgm] = [old.get_playback_position(), now]
+	playing_bgm = name
 	nw.stop()
 	fade_tw = create_tween().set_parallel()
 	if old.playing:
@@ -67,9 +89,12 @@ func bgm(name: String) -> void:
 		return
 	if s is AudioStreamOggVorbis:
 		s.loop = true
+	var from := 0.0
+	if left_at.has(name) and not name in FROM_START and now - left_at[name][1] < RESUME_SEC:
+		from = left_at[name][0]
 	nw.stream = s
 	nw.volume_db = -40.0
-	nw.play()
+	nw.play(from)
 	fade_tw.tween_property(nw, "volume_db", 0.0, FADE)
 	fade_tw.chain().tween_callback(old.stop)
 

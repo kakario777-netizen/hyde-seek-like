@@ -133,8 +133,19 @@ func _ready() -> void:
 	tap.modulate.a = 0.6
 	gv.add_child(tap)
 
+	booting = true
 	_set_bg("yakbang")
+	cur_bg = ""
+	booting = false
+	first_bg = true
 	_next()
+	if cur_bg == "" and not ended:   # 배경을 정하지 않고 시작하는 이야기: 곧장 이어진 게 아니면 기본 음악 (전투·길 음악이 남지 않게)
+		cur_bg = "yakbang"
+		if not lines[idx].has("music") and not main.SCENE_MUSIC.has(line_pic(lines[idx])) and Time.get_ticks_msec() - prev_end > 1500:
+			main.bgm("story")
+
+func line_pic(l: Dictionary) -> String:
+	return str(l.get("pic", l.get("pose", "")))
 
 const BG_MUSIC := {"alley": "night", "title": "story", "yakbang": "story", "jangteo": "story", "byeolchae": "night", "yakbang_calm": "yakbang_day", "wedding": "wedding_feast", "wedding_dogyeol": "wedding_feast", "palace": "palace", "gangnyeong": "palace", "deck": "sea_voyage", "deck_night": "sea_voyage", "ferry": "sea_voyage", "port": "sea_voyage", "holland": "holland_town", "holland_coast": "holland_town", "holland_winter": "holland_town", "holland_spring_hill": "holland_town", "holland_summer_hill": "holland_town", "mill_moon": "holland_town", "dutch_mill_hut": "holland_town", "seohwi_note": "holland_town", "seohwi_note_spring": "holland_town", "captain_letter": "holland_town", "stream_day": "yakbang_day", "dutch_child_room": "holland_town", "dutch_classroom": "holland_town", "holland_port": "holland_town", "holland_tulip_town": "holland_town", "tulip_field": "holland_town", "dutch_father_house": "lonely_night", "dutch_grave": "sad_farewell", "island": "holland_town", "exile_hut": "lonely_night", "island_grave": "sad_farewell", "uigeumbu": "lonely_night", "daebi_room": "dread_shadow", "naeuiwon": "dread_shadow", "mapo_warehouse": "dread_shadow", "palace_night": "dread_shadow", "flash_plague": "lonely_night", "flash_carried": "lonely_night", "flash_seohwi_parents": "sad_farewell", "flash_dogyeol": "lonely_night", "heo_letter": "lonely_night"}
 
@@ -143,6 +154,10 @@ const SCENE_ILLUST := ["wedding", "family", "wedding_dogyeol", "family_dogyeol",
 func _is_ill(n: String) -> bool:
 	return n in SCENE_ILLUST or n.begins_with("item_")
 var cur_bg := ""
+var booting := false        # 화면을 막 만들며 임시 배경을 까는 중: 음악은 건드리지 않는다
+var first_bg := false
+static var prev_bg := ""    # 바로 앞 이야기가 끝난 배경과 때
+static var prev_end := 0
 var bg_fx: Control = null
 
 ## 장소·계절이 크게 바뀔 때: 화면이 어두웠다가 천천히 밝아진다 (비슷한 그림이 미끄러지듯 바뀌어 보이지 않게)
@@ -159,13 +174,15 @@ func _fade_in() -> void:
 	tw.tween_callback(f.queue_free)
 
 func _set_bg(name: String) -> void:
-	var same_bg := name == cur_bg   # 같은 배경을 다시 깔 땐 흐르던 음악을 그대로 둔다
+	# 같은 배경을 다시 깔 땐 흐르던 음악을 그대로 둔다 (바로 앞 이야기가 이 배경에서 끝나고 곧장 이어질 때도)
+	var same_bg := name == cur_bg or (first_bg and name == prev_bg and Time.get_ticks_msec() - prev_end < 1500)
+	first_bg = false
 	cur_bg = name
 	if _is_ill(name):
 		_show_pose("")
 	# 혼례·가족 같은 한 장면 그림 위에서는 인물 전신 없이, 대화창을 낮게 깔아 그림을 가리지 않는다
 	box.offset_top = -SCENE_BOX_H if _is_ill(name) else -BOX_H
-	if not same_bg and (BG_MUSIC.has(name) or not name.begins_with("item_")):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
+	if not booting and not same_bg and (BG_MUSIC.has(name) or not name.begins_with("item_")):   # 아이템 그림은 음악을 바꾸지 않는다 (흐르던 음악 그대로)
 		main.bgm(BG_MUSIC.get(name, "holland_town" if name.begins_with("holland") or name.begins_with("dutch_") else "story"))
 	if bg_fx == null:   # 배경 위 움직임 (꽃잎·등불) — 배경 바로 위, 인물 뒤
 		bg_fx = preload("res://scripts/bg_fx.gd").new()
@@ -242,6 +259,7 @@ func _wrapped_lines(t: String) -> int:
 
 func _finish() -> void:
 	ended = true
+	prev_bg = cur_bg; prev_end = Time.get_ticks_msec()
 	if on_done.is_valid():
 		on_done.call()
 
