@@ -66,7 +66,7 @@ func _ready() -> void:
 		var tier := 0 if main.chapter <= 4 else (1 if main.chapter <= 6 else 2)
 		hk *= [1.0, 1.15, 1.30][tier]
 		dk *= [1.0, 1.12, 1.22][tier]
-		# 2장부터 보스는 한 판에 약병 2~3개는 쓰도록 더 단단하고 아프게 (1장 화엄골 검은 사내는 그대로)
+		# 2장부터 보스는 한 판에 약병 2~3개는 쓰도록 더 단단하고 아프게 (1장 화엄골 검은 사내는 BOSS_TUNE에서 맞춘다)
 		if main.chapter >= 2 and enemy_id != "darae":
 			hk *= 1.15 if main.chapter == 2 else 1.3   # 2장은 조금만
 			dk *= 1.1 if main.chapter == 2 else 1.25
@@ -106,6 +106,8 @@ func _ready() -> void:
 
 	var bg := TextureRect.new()
 	var bgname: String = BATTLE_BG.get(enemy_id, "alley")
+	if enemy_id == "shadow_s" and main.chapter == 1:
+		bgname = "jiri_night"   # 화엄골 초당 앞 산길 (5장은 한양 궁궐 길)
 	# 백운의 성 안에서 싸울 때는 그 층 배경(성 안) 그대로
 	if main.board != null and is_instance_valid(main.board) and "data" in main.board and main.board.data is Dictionary:
 		var sbg: String = main.board.data.get("bg", "")
@@ -372,8 +374,9 @@ func _show_banner(text: String) -> void:
 
 # ── 상대 예고 ───────────────────────────────────────────
 ## 마지막 대결(장 끝 보스)들 — 여기는 강화·특수기 제외
-## 보스 미세 조정: "적@장" → 배수. 5장 궁궐 길 검은 사내 약병 1개, 약방 4개 썼다는 실제 기록에 맞춰 계산 (1장은 그대로)
+## 보스 미세 조정: "적@장" → 배수. 5장 궁궐 길 검은 사내 약병 1개, 약방 4개 썼다는 실제 기록에 맞춰 계산 (1장 검은 사내는 약병 0개로 이겼다는 기록에 맞춰 올림)
 const BOSS_TUNE := {
+	"shadow_s@1": 1.40,
 	"dogyeol@2": 1.10, "seohwi@2": 1.12,
 	"dogyeol@3": 1.12, "shadow_s@3": 1.50, "heukdu1@3": 1.05, "heukdu2@3": 1.04, "seohwi2@3": 1.10,
 	"baegun_mask@4": 1.10, "seohwi3@4": 1.15, "heukdu@4": 0.92,
