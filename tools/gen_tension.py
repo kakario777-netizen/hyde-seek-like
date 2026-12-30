@@ -29,7 +29,7 @@ def ggum(f,d=1.3,br=.45):   # 거문고: 술대로 치는 낮은 현
     n=int(SR*d); p=int(SR/f); buf=rng.uniform(-1,1,p); buf=np.convolve(buf,np.ones(4)/4,'same'); o=np.zeros(n); reps=n//p+1; cur=buf.copy()
     for r in range(reps):
         o[r*p:(r+1)*p]=cur[:max(0,min(p,n-r*p))]; cur=.5*(cur+np.roll(cur,1))*.994
-    t=np.arange(n)/SR; o*=np.exp(-t*2.6); k=int(.012*SR); o[:k]+=rng.normal(0,1,k)*np.linspace(.35,0,k); return o
+    t=np.arange(n)/SR; o*=np.exp(-t*2.6); k=int(.012*SR); o[:k]+=rng.normal(0,1,k)*np.linspace(.12,0,k); o*=np.exp(-t*2.2); return lp(lp(o,420),520)*1.5   # 띵 하는 윗소리를 걷어 낸 둔한 줄 소리
 def jing(d=6,g=1):
     t=tt(d); return sum(np.sin(2*np.pi*f*t+p)*a*np.exp(-t*q) for f,a,p,q in ((87,1,0,.7),(174.4,.55,1,.9),(259,.3,2,1.3),(389,.2,3,1.9),(523,.1,1,2.6)))*(1-np.exp(-t*25))*(1+.2*np.sin(2*np.pi*2.7*t))
 # 낮게 깔리는 아쟁 (레 ↔ 미♭ 반음으로 조여 오는 느낌)
@@ -44,15 +44,15 @@ for i in range(BARS):
         for k,g in enumerate((.3,.38,.46,.56)): put(buk(.5,58),t+(3+k*.25)*b,g)
     if i>=4:
         for k in range(16): put(tick(),t+k*b/4,(.34 if k%4==0 else .17 if k%2==0 else .10)*(1.15 if i>=8 else .8),.45*math.sin(k))
-    if i>=8 and i%2==1: put(rim(),t+1.5*b,.34,-.4); put(rim(),t+3.5*b,.40,.4)
+    if i>=8 and i%2==1: put(buk(.45,74,.5),t+1.5*b,.30,-.35); put(buk(.45,66,.5),t+3.5*b,.34,.35)   # 쇳소리 없이 작은북으로
 # 거문고 음형
 riff=[(0,0),(.75,0),(1.5,3),(2,1),(2.75,0),(3.5,-2)]
 for i in range(2,BARS):
     for p,n in riff:
         if (i%4==3 and p>2.6): continue
-        put(ggum(semi(12+n+(prog[i] if prog[i] in(1,3) else 0)),1.4),(i*4+p)*b,.95 if p in(0,2) else .70,-.15+.3*(p%1))
+        put(ggum(semi(12+n+(prog[i] if prog[i] in(1,3) else 0)),1.4),(i*4+p)*b,.62 if p in(0,2) else .42,-.15+.3*(p%1))
 # 징과 밀려드는 소리
-for i in (0,8): put(jing(),i*4*b,.42)
+for i in (0,8): put(lp(jing(),330),i*4*b,.36)
 for i in (7,15):
     d=4*b; t=tt(d); s=bpf(rng.normal(0,1,len(t)),300,1800)*(t/d)**2.6; put(s,i*4*b,.32,.0)
 # 울림, 이음매 없이 반복 (꼬리를 앞에 겹침)
