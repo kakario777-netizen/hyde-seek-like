@@ -7,7 +7,7 @@ const WHITE := Color(1.0, 0.93, 0.95, 0.95)   # 매화
 const FX := {
 	"dogyeol_valley": {"petals": 52, "tint": Color(1.0, 0.62, 0.84, 0.95), "big": 2.0},
 	"spring_path": {"petals": 34, "tint": PINK, "big": 1.7}, "grave": {"petals": 36, "tint": WHITE, "big": 1.8},
-	"donhwamun": {"petals": 26, "tint": PINK, "big": 1.7}, "palace_yard": {"petals": 24, "tint": PINK, "big": 1.7}, "podocheong": {"petals": 20, "tint": WHITE, "big": 1.7},
+	"donhwamun": {"petals": 26, "tint": PINK, "big": 1.7}, "podocheong": {"petals": 20, "tint": WHITE, "big": 1.7},
 	"stream_day": {"petals": 30, "tint": PINK, "big": 1.7}, "new_home": {"petals": 24, "tint": PINK, "big": 1.7}, "sungnyemun": {"petals": 20, "tint": PINK, "big": 1.6}, "holland_port": {"petals": 20, "tint": WHITE, "big": 1.6},
 	"island_grave": {"petals": 13, "tint": Color(0.88, 0.2, 0.22, 0.95), "big": 2.0},
 	"dutch_grave": {"petals": 24, "tint": Color(0.93, 0.72, 0.98, 0.92), "big": 1.3},

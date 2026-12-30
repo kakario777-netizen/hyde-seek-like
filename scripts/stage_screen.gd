@@ -612,7 +612,7 @@ func _enemy_id(t: String) -> String:
 
 func _in_mountain() -> bool:
 	var b: String = str(stage_cfg.get("bg", data.get("bg", "")))
-	return b in ["mountain", "mungyeong_pass", "jiri_foothill", "namsan_cliff", "spring_path", "byeolchae"]
+	return b in ["mountain", "mountain_spring", "mungyeong_pass", "jiri_foothill", "namsan_cliff", "spring_path", "byeolchae"]
 
 ## 들어올 때마다 길 모양·사건·적 배치를 새로 섞는다 (저장하면 같은 배치로 이어짐)
 ## 칸 수는 그대로 두고, 길 2~3군데를 두 갈래로 갈라졌다 다시 합쳐지게 만든다.
