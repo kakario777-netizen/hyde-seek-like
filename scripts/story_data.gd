@@ -2284,7 +2284,7 @@ const C9_SHIP := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "……"},
 	{"who": "얀", "pic": "redhair_sailor", "text": "…선생님, 숨은 쉬셔야죠. 넋이 나가셨어요."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "시, 시끄럽다. …바람이 차서 그런 거다."},
-	{"who": "서휘", "pic": "seohwi_dutch", "text": "(…언제 이렇게 어른이 된 거지.\n그때도 고왔지만… 지금은 더하군.)"},
+	{"who": "서휘", "pic": "seohwi_dutch", "text": "(…언제 이렇게 어른이 된 거지.)"},
 ]
 
 const C9_PIRATE_PRE := [
@@ -2305,22 +2305,22 @@ const C9_PIRATE_POST := [
 
 ## 폭풍 뒤 고백 → 돌아오는 길 회상 → 압록강 → 허 의원 묘 → 숭례문(CH9_INTRO 뒷부분)
 const C9_SEA_NIGHT := [
-	{"bg": "deck_night", "who": "", "text": "화란을 떠나 넉 달째 되는 밤. 잔잔한 바다 위, 갑판으로 별이 쏟아졌다."},
-	{"music": "heart_flutter", "who": "서휘", "pose": "seohwi_dutch", "text": "…{name}. 이것 기억하나?"},
+	{"bg": "deck_night", "who": "", "text": "화란을 떠나 해가 바뀌었다. 바다 위에서 맞는 새해 첫 밤.\n갑판으로 별이 쏟아졌다."},
+	{"who": "서휘", "pose": "seohwi_dutch", "text": "…{name}. 이것 기억하나?"},
 	{"bg": "item_mumyeong_deck", "who": "", "text": "서휘가 품에서 꺼낸 것은 낡은 무명천 조각이었다.\n흑룡파와 싸운 골목에서, {name|이} 찢어진 서휘의 손등을 싸매 주었던 바로 그 천."},
 	{"bg": "deck_night", "who": "{name}", "pose": "hero_adult_ribbon", "text": "…그걸 여태 가지고 있었어요?\n다 해져서 실밥이 다 풀렸는데."},
-	{"who": "서휘", "pose": "seohwi_dutch", "text": "화란에서 몇 해를 사는 동안, 한 번도 버리지 못했다.\n아이들 상처를 싸맬 때마다 네 손이 떠올라서."},
-	{"who": "서휘", "pose": "seohwi_dutch", "text": "버리려고 몇 번이나 꺼냈지.\n…그런데 그때마다 결국 다시 품에 넣게 되더군."},
-	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "(그 낡은 천 조각 하나를… 바다 건너까지 품고 다녔구나.)"},
-	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "…그날 손등 상처, 흉은 안 졌어요?\n제대로 꿰매지도 못하고 천으로만 싸맸었는데."},
-	{"who": "", "text": "서휘가 말없이 손등을 내밀었다.\n별빛 아래, 희미한 흉터 한 줄이 남아 있었다."},
-	{"who": "서휘", "pose": "seohwi_dutch", "text": "흉이 남아서 다행이다.\n덕분에 그날을 잊을 수가 없었으니."},
+	{"who": "서휘", "pose": "seohwi_dutch", "text": "다친 자리를 누가 싸매 준 건 처음이었다.\n…고마워서, 버릴 수가 없었지."},
+	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "…그날 손등 상처, 흉은 안 졌어요?"},
+	{"who": "", "text": "서휘가 말없이 손등을 내밀었다.\n{name|이} 별빛에 비춰 보려고 고개를 숙였다."},
+	{"who": "서휘", "pose": "seohwi_dutch", "text": "(…이상하군. 늘 보던 얼굴인데.)"},
+	{"music": "heart_flutter", "who": "", "text": "쿵.\n파도 소리 사이로, 제 심장 소리가 들렸다."},
+	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "서휘? 맥이 왜 이렇게 빨라요?\n어디 아파요?"},
+	{"who": "서휘", "pose": "seohwi_dutch", "text": "…배가 흔들려서 그렇다."},
+	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "오늘 바다, 잔잔한데요."},
+	{"who": "서휘", "pose": "seohwi_dutch", "text": "……"},
 	{"who": "서휘", "pose": "seohwi_dutch", "text": "조선에 닿으면… 허 의원 어른 묘 앞에서 꼭 드리고 싶은 말이 있다."},
 	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "…무슨 말인데요? 궁금하게."},
 	{"who": "서휘", "pose": "seohwi_dutch", "text": "그건 그때 하지. 어른께 먼저 여쭙는 게 순서니까."},
-	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "치, 치사해요. 그럼 저도 그때 대답할게요."},
-	{"who": "서휘", "pose": "seohwi_dutch", "text": "…대답할 말이 벌써 정해져 있는 것처럼 말하는군."},
-	{"who": "{name}", "pose": "hero_adult_ribbon", "text": "그, 그런 거 아니에요! 바람이 차서 그런 거예요!"},
 	{"who": "", "text": "서휘가 낮게 웃었다. 잔잔한 파도 소리 위로,\n둘의 웃음소리가 별빛 사이로 흩어졌다."},
 ]
 
@@ -2760,7 +2760,10 @@ const CH9_END := [
 const C3_HEUK := [
 	{"bg": "alley", "who": "", "text": "흑룡파 왈패들이 꽁무니를 빼고 달아난 골목.\n서휘가 피 묻은 주먹을 털었다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "가만있어 봐요. 손등 찢어졌잖아요."},
+	{"who": "서휘", "pic": "seohwi", "text": "…됐다. 이런 건 그냥 두면 낫는다."},
+	{"who": "{alias}", "pic": "hero_disguise", "text": "그냥 두면 덧나요. 손 이리 줘요."},
 	{"who": "", "text": "{alias|은} 서휘의 손에 고약을 바르고, 품에 지니고 다니던 새 무명천을 감아 주었다."},
+	{"who": "서휘", "pic": "seohwi", "text": "(…다친 자리를 누가 싸매 준 건, 처음이군.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…이상해요. 아까 흑룡파한테 맞은 아이를 업고 뛰던 거 봤어요.\n마음은 따뜻한 사람 같은데… 왜 청안파에서 도둑질을 해요?"},
 	{"who": "서휘", "pic": "seohwi", "text": "……"},
 	{"who": "", "text": "서휘는 한참을 머뭇거리다, 애체를 고쳐 쓰며 입을 열었다."},
