@@ -531,6 +531,7 @@ func _play(b: Button, e: Dictionary) -> void:
 	await tw.finished
 	card_row.remove_child(b)
 	b.queue_free()
+	_float_text("%s!  %s" % [c["name"], String(c["desc"]).replace("\n", " · ")], "me", CARD_COL.get(e["id"], main.GOLD), 0.0, true)
 	if c.has("dmg"):
 		main.sfx(HIT_SFX.get(e["id"], "punch"))
 		_hit_enemy(int(c["dmg"]))
@@ -546,7 +547,6 @@ func _play(b: Button, e: Dictionary) -> void:
 		_pick_intent()
 	if c.has("coin"):
 		main.coins += int(c["coin"])
-		_float_text("엽전 +%d" % c["coin"], "me", Color("f0c040"))
 	await get_tree().create_timer(0.4).timeout
 	if e_hp <= 0:
 		_win()
@@ -865,11 +865,28 @@ func _refresh() -> void:
 
 ## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
 ## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 이름 줄의 맨 오른쪽 한 자리. me는 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
-const FLOAT_LINE := 60.0
+const FLOAT_LINE := 78.0
+const ME_BOX := Vector2(500, 70)   # 내 알림 칸: 적 "다음 수" 이름표와 같은 크기
+const CARD_COL := {"jumeok": Color("ffc27a"), "baldda": Color("ff9d5c"), "pum": Color("8fd0ff"), "gyeot": Color("ffa9c8"), "gochu": Color("b4f77f"), "nalchi": Color("f0c040")}
 var nm_lbl: Label   # 적 이름 줄
 var float_slots := {"me": [null, null], "foe": [null, null]}
 
-func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # stay: 또렷하게 머무는 시간(초)
+## 네모칸 이름표 (글씨와 테두리가 같은 색) — 적 이름표와 같은 그림
+func _me_box(t: String, col: Color) -> PanelContainer:
+	var b := PanelContainer.new()
+	b.add_theme_stylebox_override("panel", main.plaque_style())
+	var line: StyleBoxTexture = main.tex_box("plaque_line", 22, 14)
+	line.modulate_color = col
+	b.draw.connect(func(): line.draw(b.get_canvas_item(), Rect2(Vector2.ZERO, b.size)))
+	var l: Label = main.make_label(t, 28, col, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(l)
+	b.custom_minimum_size = ME_BOX
+	return b
+
+func _float_text(t: String, side: String, col: Color, stay := 0.0, card := false) -> void:   # stay: 또렷하게 머무는 시간(초), card: 내가 쓴 기술 (앞 기술 칸을 바꿔 가며 한 칸만)
 	var slots: Array = float_slots[side]
 	var k := -1
 	for i in slots.size():
@@ -880,18 +897,26 @@ func _float_text(t: String, side: String, col: Color, stay := 0.0) -> void:   # 
 		k = 0
 		if is_instance_valid(slots[0]):
 			slots[0].queue_free()
+	if card:
+		for i in slots.size():
+			if is_instance_valid(slots[i]) and not slots[i].is_queued_for_deletion() and slots[i].has_meta("card"):
+				k = i
+				slots[i].queue_free()
 	if k < 0:   # 두 줄이 다 찼으면 먼저 뜬 글을 지우고 그 자리에
 		k = 0 if slots[0].get_meta("born") <= slots[1].get_meta("born") else 1
 		slots[k].queue_free()
-	var l: Label = main.ink_text(main.make_label(t, 44 if side == "me" else 40, col, true), 12 if side == "me" else 8)
+	var l: Control = _me_box(t, col) if side == "me" else main.ink_text(main.make_label(t, 40, col, true), 8)
+	if card:
+		l.set_meta("card", true)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_meta("born", Time.get_ticks_msec())
 	slots[k] = l
 	add_child(l)
 	# 글자 길이와 상관없이 가운데 정렬, 화면 밖으로 나가지 않게
-	var sz: Vector2 = l.get_minimum_size()
+	var sz: Vector2 = l.get_combined_minimum_size()
 	if side == "me":
-		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 18.0 - sz.y - k * FLOAT_LINE)
+		l.size = sz
+		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 12.0 - sz.y - k * FLOAT_LINE)
 	else:   # 적 상태창 안: 이름 줄의 맨 오른쪽
 		var row: Control = nm_lbl
 		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
