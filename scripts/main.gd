@@ -2228,8 +2228,8 @@ const POTION_PRICE := 10
 
 ## 보따리장수가 파는 물건
 const SHOP_GOODS := [
-	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 9, "icon": "herb", "desc": "약초 2개\n4개를 모으면 탕약 한 병"},
-	{"id": "potion_big", "name": "탕약", "price": 17, "icon": "potion", "desc": "약병 1개\n최대 체력의 60% 회복"},
+	{"id": "herb_bundle", "name": "약초 꾸러미", "price": 9, "stock": 3, "icon": "herb", "desc": "약초 2개\n4개를 모으면 탕약 한 병"},
+	{"id": "potion_big", "name": "탕약", "price": 17, "stock": 3, "icon": "potion", "desc": "약병 1개\n최대 체력의 60% 회복"},
 	{"id": "shoes", "name": "새 짚신", "price": 16, "icon": "step", "desc": "다음 맵 남은 시각 +3"},
 	{"id": "smoke", "name": "연막 주머니", "price": 18, "icon": "gochu", "desc": "길막이 하나를\n싸우지 않고 지나감"},
 	{"id": "hat", "name": "삿갓 그늘", "price": 15, "icon": "debuff", "desc": "감시꾼에게\n한 번 들켜도 무사"},
@@ -2342,7 +2342,10 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 	var d := make_label(g["desc"], 21, INK_SOFT)
 	d.custom_minimum_size = Vector2(0, 58)
 	v.add_child(d)
-	var buy := make_button("%d푼" % g["price"], 24)
+	var stock := [int(g.get("stock", 1))]   # 한 번 만날 때 살 수 있는 수 (약초 꾸러미·탕약은 3개, 나머지는 1개)
+	var price_txt := func() -> String:
+		return ("%d푼 · %d개 남음" % [g["price"], stock[0]]) if int(g.get("stock", 1)) > 1 else "%d푼" % g["price"]
+	var buy := make_button(price_txt.call(), 24)
 	buy.custom_minimum_size = Vector2(0, 56)
 	v.add_child(buy)
 	if g["id"] == "ginseng" and int(flags.get("ginseng_ch", 0)) == chapter:
@@ -2375,11 +2378,14 @@ func _goods_tile(g: Dictionary, msg: Label, refresh: Callable) -> Control:
 		else:
 			goods[g["id"]] = goods_count(g["id"]) + 1
 			msg.text = "%s 샀습니다! (가진 것 %d개)" % [josa(str(g["name"]), "을", "를"), goods_count(g["id"])]
-		# 장수를 만날 때마다 물건마다 하나씩만
 		show_have.call()
-		buy.disabled = true
-		buy.text = "샀음"
-		pc.modulate = Color(0.8, 0.8, 0.8)
+		stock[0] -= 1
+		if stock[0] > 0:
+			buy.text = price_txt.call()
+		else:
+			buy.disabled = true
+			buy.text = "다 샀음" if int(g.get("stock", 1)) > 1 else "샀음"
+			pc.modulate = Color(0.8, 0.8, 0.8)
 		msg.add_theme_color_override("font_color", INK_SOFT)
 		refresh.call())
 	return pc
@@ -2437,7 +2443,7 @@ func _save_path(slot: String) -> String:
 	return "user://save_%s.json" % slot
 
 func snapshot() -> Dictionary:
-	var d := {"ver": 2, "s9m": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
+	var d := {"ver": 2, "s9m": true, "gift5": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
 		"coins": coins, "potions": potions, "potions_small": potions_small, "herbs": herbs, "deck": deck, "chapter": chapter, "flags": flags,
 		"next_energy": next_energy, "next_guard": next_guard, "goods": goods,
 		"time": Time.get_datetime_string_from_system(false, true), "play_sec": play_sec, "stats": stats}
@@ -2493,6 +2499,9 @@ func load_game(slot: String) -> void:
 	max_hp = int(d.get("max_hp", 40)); hp = int(d.get("hp", max_hp))
 	coins = int(d.get("coins", 0)); potions = int(d.get("potions", 2))
 	potions += int(d.get("potions_small", 0)); potions_small = 0   # 묽은 탕약은 없어짐: 남은 것은 약병으로
+	if not d.has("gift5"):   # 임시 선물: 약병을 늘리기 전에 저장한 판은 불러올 때 한 번만 약병 5개
+		potions += 5
+		_toast.call_deferred("약병 5개를 받았습니다!", 2.4, "potion")
 	herbs = mini(int(d.get("herbs", 0)), HERB_MAX)
 	chapter = int(d.get("chapter", 1)); flags = d.get("flags", {})
 	track_stats = true
