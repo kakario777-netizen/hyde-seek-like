@@ -833,7 +833,7 @@ const CH5_SUMMON := [
 ]
 
 const CH5_PALACE := [
-	{"bg": "donhwamun", "music": "palace", "who": "", "text": "창덕궁 돈화문 앞.\n활짝 열린 문 너머로 너른 궁궐 마당이 보였다."},
+	{"bg": "donhwamun_summer", "music": "palace", "who": "", "text": "창덕궁 돈화문 앞.\n활짝 열린 문 너머로 너른 궁궐 마당이 보였다."},
 	{"who": "{name}", "pose": "hero", "text": "어릴 때 의원님을 따라\n경복궁 담장 옆을 지난 적이 있어요."},
 	{"who": "{name}", "pose": "hero", "text": "거긴 주춧돌만 남고 풀이 무성했는데…\n여긴 정말 다르네요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "임진년에 왜적이 쳐들어왔을 때 모두 불타 버렸다.\n이 창덕궁도 그때 잿더미가 되었지."},
