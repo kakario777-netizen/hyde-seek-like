@@ -689,7 +689,6 @@ func _enemy_turn() -> void:
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
 			poison_fresh = true
-			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
 		if act.get("sp", "") == "sap":
 			sap_next = 1
 		if act.get("sp", "") == "glare":
@@ -699,6 +698,8 @@ func _enemy_turn() -> void:
 			flash.color = Color(0.7, 0.08, 0.05, 0.45 if act.get("heavy", false) else 0.3)
 			create_tween().tween_property(flash, "color:a", 0.0, 0.45)
 			_float_text("체력 -%d" % dmg, "me", Color("ff6a5a"))
+			if act.has("poison"):
+				_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
 		else:
 			_float_text("모두 막아냈다!", "me", Color("b8d4f0"))
 	else:
@@ -864,12 +865,13 @@ func _refresh() -> void:
 			k.self_modulate = Color(1, 1, 1) if (gone or energy >= int(GameData.stats(en["id"], en["lv"])["cost"])) else Color(0.6, 0.6, 0.6)
 
 ## 싸움 글씨: 움직이지 않고 정해진 자리에 뜬다.
-## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 이름 줄의 맨 오른쪽 한 자리. me는 두 줄까지 나란히, 그 이상이면 오래된 글을 바꾼다.
-const FLOAT_LINE := 78.0
+## me = 주인공 상태창 바로 위("나의 차례" 아래), foe = 맨 위 적 상태창 이름 줄의 맨 오른쪽 한 자리. 둘 다 늘 한 칸만.
 const ME_BOX := Vector2(500, 70)   # 내 알림 칸: 적 "다음 수" 이름표와 같은 크기
 const CARD_COL := {"jumeok": Color("ffc27a"), "baldda": Color("ff9d5c"), "pum": Color("8fd0ff"), "gyeot": Color("ffa9c8"), "gochu": Color("b4f77f"), "nalchi": Color("f0c040")}
 var nm_lbl: Label   # 적 이름 줄
-var float_slots := {"me": [null, null], "foe": [null, null]}
+var float_now := {"me": null, "foe": null}   # 지금 떠 있는 글 (각각 한 칸)
+const ME_GAP := 850   # 내 알림이 잇달아 생기면 앞 글을 이만큼(1000분의 1초) 보여 주고 바꾼다
+var me_next_at := 0
 
 ## 네모칸 이름표 (글씨와 테두리가 같은 색) — 적 이름표와 같은 그림
 func _me_box(t: String, col: Color) -> PanelContainer:
@@ -886,37 +888,28 @@ func _me_box(t: String, col: Color) -> PanelContainer:
 	b.custom_minimum_size = ME_BOX
 	return b
 
-func _float_text(t: String, side: String, col: Color, stay := 0.0, card := false) -> void:   # stay: 또렷하게 머무는 시간(초), card: 내가 쓴 기술 (앞 기술 칸을 바꿔 가며 한 칸만)
-	var slots: Array = float_slots[side]
-	var k := -1
-	for i in slots.size():
-		if not is_instance_valid(slots[i]) or slots[i].is_queued_for_deletion():
-			k = i
-			break
-	if side == "foe":   # 적은 늘 맨 위 오른쪽 한 자리: 잇달아 때리면 앞 숫자를 지우고 그 자리에
-		k = 0
-		if is_instance_valid(slots[0]):
-			slots[0].queue_free()
-	if card:
-		for i in slots.size():
-			if is_instance_valid(slots[i]) and not slots[i].is_queued_for_deletion() and slots[i].has_meta("card"):
-				k = i
-				slots[i].queue_free()
-	if k < 0:   # 두 줄이 다 찼으면 먼저 뜬 글을 지우고 그 자리에
-		k = 0 if slots[0].get_meta("born") <= slots[1].get_meta("born") else 1
-		slots[k].queue_free()
+func _float_text(t: String, side: String, col: Color, stay := 0.0, card := false) -> void:   # stay: 또렷하게 머무는 시간(초), card: 내가 쓴 기술 (기다리지 않고 바로 바뀜)
+	if side == "me":   # 늘 한 칸: 앞 글을 잠깐 보여 준 뒤 그 자리에서 새 글로 바뀐다
+		var now := Time.get_ticks_msec()
+		if not card and now < me_next_at:
+			create_tween().tween_callback(_show_float.bind(t, side, col, stay)).set_delay((me_next_at - now) / 1000.0)
+			me_next_at += ME_GAP
+			return
+		me_next_at = now if card else now + ME_GAP
+	_show_float(t, side, col, stay)
+
+func _show_float(t: String, side: String, col: Color, stay: float) -> void:
+	if is_instance_valid(float_now[side]):   # 적도 나도 한 자리: 앞 글을 지우고 그 자리에
+		float_now[side].queue_free()
 	var l: Control = _me_box(t, col) if side == "me" else main.ink_text(main.make_label(t, 40, col, true), 8)
-	if card:
-		l.set_meta("card", true)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.set_meta("born", Time.get_ticks_msec())
-	slots[k] = l
+	float_now[side] = l
 	add_child(l)
 	# 글자 길이와 상관없이 가운데 정렬, 화면 밖으로 나가지 않게
 	var sz: Vector2 = l.get_combined_minimum_size()
 	if side == "me":
 		l.size = sz
-		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 12.0 - sz.y - k * FLOAT_LINE)
+		l.position = Vector2(clampf((size.x - sz.x) / 2.0, 12.0, maxf(12.0, size.x - sz.x - 12.0)), my_panel.position.y - 12.0 - sz.y)
 	else:   # 적 상태창 안: 이름 줄의 맨 오른쪽
 		var row: Control = nm_lbl
 		var ry: float = row.global_position.y - global_position.y + row.size.y / 2.0
