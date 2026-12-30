@@ -400,6 +400,7 @@ var e_turn_no := 0
 var sap_next := 0
 var glare_next := 0
 var poison_turns := 0   # 중독: 내 차례 시작마다 체력 -POISON_DMG
+var poison_fresh := false   # 방금 독 공격을 맞음: 바로 다음 내 차례는 건너뛰고 그다음 차례부터 깎인다 (연달아 두 번 깎이지 않게)
 const POISON_DMG := 3
 ## 조개 부적(7장 섬마을에서 귀한 약을 준 보답): 두세 맵에 한 번, 체력이 최대 체력의 20% 이하가 되면 10 회복
 const CHARM_AT := 0.2   # 최대 체력의 20%
@@ -465,7 +466,9 @@ func _begin_my_turn(bonus := 0) -> void:
 	if sap_next > 0:
 		_float_text("기력을 빼앗겼다! (-%d)" % sap_next, "me", Color("ff9a80"))
 		sap_next = 0
-	if poison_turns > 0:   # 독으로는 쓰러지지 않음 (체력 1 남김)
+	if poison_fresh:
+		poison_fresh = false
+	elif poison_turns > 0:   # 독으로는 쓰러지지 않음 (체력 1 남김)
 		poison_turns -= 1
 		var pd: int = min(POISON_DMG, main.hp - 1)
 		main.hp -= pd
@@ -685,6 +688,7 @@ func _enemy_turn() -> void:
 			_float_text("체력 +%d" % dmg, "foe", Color("9ae08a"))
 		if act.has("poison") and dmg > 0:
 			poison_turns = int(act["poison"])
+			poison_fresh = true
 			_float_text("중독되었다! (%d턴)" % poison_turns, "me", Color("c890f0"))
 		if act.get("sp", "") == "sap":
 			sap_next = 1
