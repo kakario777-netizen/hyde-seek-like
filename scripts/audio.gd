@@ -50,7 +50,7 @@ func apply_volume() -> void:
 ## 장면이 넘어가는 순간 곡 이름이 잠깐 다른 것으로 바뀌었다 돌아와도 끊기지 않게, 곡이 정해진 뒤에 튼다
 const SETTLE := 0.15
 const RESUME_SEC := 600.0   # 이 시간 안에 같은 곡으로 돌아오면 듣던 데서 이어서
-const FROM_START := ["battle", "boss_battle", "title"]   # 늘 처음부터 트는 곡
+const FROM_START := ["battle", "boss_battle", "tension", "title"]   # 늘 처음부터 트는 곡
 var playing_bgm := ""       # 실제로 흐르는 곡 (current_bgm 은 틀기로 한 곡)
 var settle := -1.0
 var left_at := {}           # 곡 → [멈춘 자리, 멈춘 시각]
