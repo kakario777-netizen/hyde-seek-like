@@ -33,7 +33,7 @@ const CHAPTERS := {
 			{"map": "s3_k", "goal": "서휘와 함께 청계천 하류 소금 창고로 숨어들어\n흑룡파 두목을 쓰러뜨리고 아이들을 구하라.", "name": "소금 창고의 아이들", "after": "C3_HK2", "ally": "seohwi", "after_battle": {"battle": "heukdu2", "pre": "C3_HK2_PRE", "post": "C3_HK2_POST", "after_last": true}},
 			{"map": "s3_2", "goal": "종로 뒷골목 약재전에서\n감초와 대추를 사서 왈패 소굴로 돌아가라.", "name": "종로 뒷골목", "after": "C3_TRUTH", "errand": ["감초", "대추"], "errand_price": {"감초": 5, "대추": 3}, "errand_stop": true},
 			{"map": "s3_3", "goal": "서휘가 기다리는\n남산 아래 공터로 가라.", "name": "남산 아래 결투", "after": "C3_GLOOM", "after_battle": {"battle": "seohwi2", "pre": "C3_BOSS", "post": "C3_BOSS_WIN", "after_last": true}},
-			{"map": "s3_e", "goal": "서휘와 함께 대대장의 복면 호위꾼 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "place": "den", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
+			{"map": "s3_e", "goal": "서휘와 함께 지키는 자들의 눈을 피해\n소굴 안쪽 방 벽장까지 숨어들어라.", "name": "소굴 안쪽 방으로", "bg": "den2_night", "ally": "seohwi", "start_lines": "C3_SNEAK_START", "place": "den", "foes": {"walpae": "masked_guard", "pojol": "masked_guard"}}],
 		"goal_text": "광통교 아래 새 소굴.\n마침내 안쪽 방 앞에 다다랐다…", "goal_title": "새 소굴", "goal_pic": "", "goal_bg": "den2_night"},
 	4: {"title": "제4장  대대장", "goal": "천수각", "intro": "CH4_INTRO", "end": "CH4_END",
 		"stages": [{"map": "s4_0", "goal": "서휘와 함께 성 밖 병든 마을을 돌며\n앓는 이들을 살펴라.", "foes": {"walpae": "walpae", "pojol": "pojol"}, "name": "성 밖 병든 마을", "after": "C4_PLAGUE", "ally": "seohwi"},
@@ -558,15 +558,17 @@ const C3_GLOOM := [
 	{"bg": "den2_night", "who": "", "text": "며칠 뒤, 달도 없는 그믐밤.\n서휘가 {alias|을} 소굴 뒤편 어두운 골목으로 조용히 불러냈다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…오늘 밤이다.\n그 어른이 곧 안쪽 방에서 손님을 맞는다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "안쪽 방 앞엔 지키는 사람들이 있잖아요.\n들키면 어떡해요?"},
-	{"who": "서휘", "pose": "seohwi", "text": "그 어른이 데려온 복면 호위꾼들이 곳곳을 돌고 있다.\n마주치면… 소리 나기 전에 재빨리 쓰러뜨려야지."},
-	{"who": "서휘", "pose": "seohwi", "text": "그 방 벽장은 내가 어릴 때 숨던 곳이라, 호위꾼들은 모른다.\n손님이 들기 전에 거기까지만 가면 된다. 내 뒤만 따라와라."},
+	{"who": "서휘", "pose": "seohwi", "text": "오늘은 그 어른이 따로 사람을 세워 뒀을 거다.\n마주치면… 소리 나기 전에 재빨리 쓰러뜨려야지."},
+	{"who": "서휘", "pose": "seohwi", "text": "그 방 벽장은 내가 어릴 때 숨던 곳이라, 지키는 놈들은 모른다.\n손님이 들기 전에 거기까지만 가면 된다. 내 뒤만 따라와라."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(…무슨 말이 오가든, 오늘 밤 다 알게 되겠지.)"},
 ]
 
 ## 3장 「소굴 안쪽 방으로」 맵을 시작할 때
 const C3_SNEAK_START := [
-	{"who": "", "text": "소굴 뒤편 어두운 복도.\n저 멀리 복면 쓴 사내들이 등불을 들고 오가는 게 보였다."},
-	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "서휘… 저 복면 쓴 사람들, 소굴 사람들이 아니죠?\n한 번도 본 적 없는 얼굴들이에요."},
+	{"who": "", "text": "소굴 뒤편 어두운 복도.\n저 멀리서 등불이 흔들리며 다가왔다.\n둘은 얼른 벽에 붙어 숨을 죽였다."},
+	{"who": "???", "pose": "masked_henchman", "text": "…안쪽 방엔 아무도 들이지 마라.\n쥐새끼 한 마리도."},
+	{"who": "", "text": "복면 쓴 사내들이 등불을 들고\n모퉁이 너머로 멀어졌다."},
+	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "서휘… 저 복면 쓴 사람들, 우리 소굴 사람이 아니죠?\n저런 차림은 처음 봐요."},
 	{"who": "서휘", "pose": "seohwi", "text": "…그 어른이 따로 부리는 자들이다.\n나도 저렇게 많이 데려온 건 처음 본다."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "(손이 떨려…\n저 방에서 무슨 말이 오갈지, 알게 되는 게 무서워.)"},
 	{"who": "", "text": "그때, 서휘가 말없이 {alias}의 떨리는 손을 부드럽게 잡아 주었다.\n따뜻한 손이었다. 떨리던 손이 조금씩 잦아들었다."},
