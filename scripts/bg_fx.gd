@@ -37,15 +37,25 @@ const FX := {
 	"window_snow": {"win": [[752, 247, 905, 506]]}, "seohwi_note": {"win": [[456, 268, 733, 430], [812, 268, 905, 460]]},
 	"none": {},
 }
-## 효과가 나오는 맵 (맵 id → FX 이름). 맵에는 눈·낙엽·꽃잎·꽃씨처럼 흩날리는 것만 넣고, 새·나비·잠자리·반딧불은 대화 장면에서만 나온다
+## 효과가 나오는 맵: 전체의 절반쯤 (맵 id → FX 이름). 맵에는 눈·낙엽·꽃잎·꽃씨처럼 흩날리는 것만 넣는다 (새·곤충은 대화와 전투에서만)
+## 이야기 속 계절: 1~3장 초여름 / 4장 장마와 한여름 / 5장 처음 두 맵은 늦여름, 의녀 시험부터 이른 봄 / 6장 늦봄, 산마루부터 이듬해 봄
+## 8장 늦가을 → 첫눈 → 한겨울 → (이웃 마을) 여름 / 9장 봄, 무악재는 늦여름, 마지막 혼례 길은 가을
 const MAP_FX := {
-	"s3_h": "seed", "s5_0": "jangteo_autumn", "s5_2": "petal", "s5_n": "petal",
+	"s1_0": "seed", "s1_2": "seed", "s2_1": "seed", "s3_h": "seed",
+	"s5_e": "petal", "s5_1": "petal", "s5_2": "petal", "s5_n": "petal", "s5_3": "petal_night", "s5_t": "petal",
 	"s6_f": "seed", "s6_2": "petal", "s6_p": "seed",
-	"s7_1": "elm", "s7_s": "holland_night", "s7_2": "elm", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "holland_summer_hill",
-	"s9_f": "seed", "s9_h": "holland_tulip_town", "h_port": "holland_tulip_town", "s9_g": "petal", "s9_k": "petal", "s9_b": "petal_night", "s9_d": "seed",
-	"s9_1": "jangteo_autumn",
+	"s7_1": "elm", "s7_r": "holland_night", "s7_s": "holland_night", "s7_2": "elm", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "holland_summer_hill",
+	"s9_f": "seed", "s9_h": "holland_tulip_town", "s9_t": "holland_tulip_town", "h_port": "holland_tulip_town", "s9_g": "petal", "s9_k": "petal", "s9_b": "petal_night", "s9_w": "petal_night", "s9_d": "seed", "s9_m": "petal",
+	"s10_ferry": "seed", "s9_1": "jangteo_autumn",
 }
-const LIVING := ["bfly", "firefly", "dragonfly", "swallow", "gull", "geese"]   # 살아 움직이는 것: 대화할 때만
+## 그 맵에서 싸울 때 새·곤충이 지나가는 곳 (계절에 맞춰). 여기 없으면 맵에서 날리던 것이 싸움에도 그대로 이어진다
+const BATTLE_FX := {
+	"s1_0": "butterfly", "s1_1": "swallow", "s2_3": "firefly", "s3_1": "firefly", "s3_3": "firefly",
+	"s4_h": "butterfly", "s4_2": "gull", "s4_p": "butterfly", "s4_3": "dragonfly", "s5_0": "dragonfly", "s5_g": "swallow",
+	"s5_1": "butterfly", "s5_t": "swallow", "s6_f": "swallow", "s6_p": "butterfly", "s7_c": "geese", "s7_v": "butterfly",
+	"h_port": "gull", "s9_k": "swallow", "s9_d": "butterfly", "s10_isle": "gull", "s9_j": "dragonfly",
+}
+const LIVING := ["bfly", "firefly", "dragonfly", "swallow", "gull", "geese"]   # 살아 움직이는 것: 맵에는 넣지 않는다
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
 const LEAF_ELM := preload("res://assets/ui/leaf_elm.png")   # 화란 운하 옆 느릅나무 잎
@@ -71,12 +81,10 @@ var glow: GradientTexture2D
 static var keep := {}   # 배경별로 날리던 자리를 기억: 대사가 넘어가 창이 새로 떠도 꽃잎이 튀지 않고 이어진다
 
 var fx_name := ""
-## 이 배경의 이야기(talk)·전투(battle)에서 날리는지. 전투는 눈 말고는 비워 둔다
+## 이 자리(talk 대화 / battle 전투 / map 맵)에서 나오는 효과인지. 맵에만 새·곤충을 뺀다
 static func shows(name: String, where := "talk") -> bool:
 	if not FX.has(name) or FX[name].is_empty():
 		return false
-	if where == "battle":
-		return FX[name].has("snow")
 	return where != "map" or not LIVING.any(func(k): return FX[name].has(k))
 
 func setup(name: String, where := "talk") -> void:

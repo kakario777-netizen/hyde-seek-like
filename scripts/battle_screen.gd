@@ -148,9 +148,13 @@ func _ready() -> void:
 	ground_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ground_clip)
 	ground_clip.add_child(ground_bg)
-	var fx: Control = main.make_fx(bgname, "battle")   # 꽃잎·눈 날리기: 배경 위, 적 뒤
-	if fx == null and main.board != null and is_instance_valid(main.board) and "data" in main.board:   # 눈 오는 맵이면 싸움 중에도 눈이 내린다
-		fx = main.make_fx(str(preload("res://scripts/bg_fx.gd").MAP_FX.get(str(main.board.data.get("id", "")), "")), "battle")
+	# 꽃잎·낙엽·눈·새·곤충: 배경 위, 적 뒤. 맵 길에서 싸우면 그 맵의 것을, 이야기 속 싸움이면 그 배경의 것을 쓴다
+	var fxn: String = bgname
+	if main.board != null and is_instance_valid(main.board) and main.board.has_method("_here_bg") and main.board._here_bg() == bgname:
+		var FXS: Script = preload("res://scripts/bg_fx.gd")
+		var mid := str(main.board.data.get("id", ""))
+		fxn = FXS.BATTLE_FX.get(mid, FXS.MAP_FX.get(mid, ""))
+	var fx: Control = main.make_fx(fxn, "battle")
 	if fx:
 		add_child(fx)
 	if main.raining:
