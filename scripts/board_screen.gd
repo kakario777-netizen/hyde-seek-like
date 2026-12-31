@@ -573,6 +573,8 @@ func _resolve() -> void:
 			var pool: Array = cfg.get("talks", StoryData.talks(main.chapter))
 			if _at_sea(pos):   # 바다 위에선 마을 사람 대신 배 안 사람들 (그림 없이)
 				pool = StoryData.SEA_TALKS if main.chapter < 9 else StoryData.SEA_TALKS.filter(func(t): return t["who"] != "얀") + StoryData.SEA_TALKS_HOME   # 돌아올 때는 화란말로 이야기해 얀이 공손하다
+			if main.chapter < 9 and pos < _guangzhou():   # 광주에 닿기 전에는 얀을 아직 만나지 않았다
+				pool = StoryData.SEA_TALKS_EARLY
 			var talk: Dictionary = pool[talk_idx % pool.size()].duplicate()
 			talk_idx += 1
 			if main.chapter >= 9 and _at_sea(pos):   # 돌아오는 길엔 화란말이 통하니 얀·선장의 몸짓 설명은 뺀다
@@ -658,6 +660,13 @@ func _resolve() -> void:
 		_:
 			_end_turn()
 
+## 얀을 처음 만나는 광주 항구의 자리 (없으면 -1)
+func _guangzhou() -> int:
+	for k in nodes.size():
+		if str(nodes[k].get("name", "")) == "광주(廣州) 항구":
+			return k
+	return -1
+
 ## 바다에서 해적을 만났을 때 오가는 말 (갈 때: 얀·선장 / 올 때: 서휘)
 func _fight_talk(eid: String) -> Array:
 	if eid != "haejeok":
@@ -670,10 +679,7 @@ func _fight_talk(eid: String) -> Array:
 		return [{"who": "얀", "pic": "redhair_sailor_sad", "text": where},
 			{"who": "서휘", "pic": "seohwi_dutch", "text": "또 해적이군.\n…내 뒤에 있어라."},
 			{"who": "{name}", "pic": "hero_adult_ribbon", "text": "이번엔 같이 싸워요.\n갈 때는 저 혼자서도 막아 냈다고요!"}]
-	var gz := -1   # 광주 항구에서 얀이 처음 나서기 전(등주→광주 뱃길)에는 얀 대신 선장만
-	for k in nodes.size():
-		if str(nodes[k].get("name", "")) == "광주(廣州) 항구": gz = k
-	if gz >= 0 and pos < gz:
+	if pos < _guangzhou():   # 광주 항구에서 얀이 처음 나서기 전(등주→광주 뱃길)에는 얀 대신 선장만
 		return [{"who": "선장", "pic": "dutch_captain", "text": "해적이다! 자네는 선실로 들어가 있게!\n(선장이 선실 문을 가리키며 {alias}의 등을 떠밀었다.)"},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "선실엔 앓아누운 선원들이 있어요.\n숨어 있을 수만은 없어요!\n(손을 저어 보이고, 선실 문 앞을 막아섰다.)"},
 			{"who": "선장", "pic": "dutch_captain", "text": "허, 고집하고는. 칼 쥘 수 있는 놈은 다 갑판으로!\n(선장이 칼을 뽑아 들고 {alias}에게 고개를 끄덕였다.)"}]

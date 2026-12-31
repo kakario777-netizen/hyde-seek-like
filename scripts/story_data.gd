@@ -3217,6 +3217,10 @@ const SEA_TALKS := [
 	{"who": "선장", "pic": "dutch_captain", "text": "바람이 좋군. 이걸로 약상자 좀 채워 두게.\n(선장이 부푼 돛을 가리키더니, 약병 하나를 건넸다.)", "potion": 1},
 	{"who": "얀", "pic": "redhair_sailor", "text": "의원, 조선말 하나만 더 가르쳐 줘라!\n이 생강은 배운 값이다.", "gift": "말린 생강", "herb": 2},
 ]
+## 등주 → 광주 뱃길: 얀은 아직 앓아누워 있어 만나기 전이다
+const SEA_TALKS_EARLY := [
+	{"who": "선장", "pic": "dutch_captain", "text": "애송이 의원, 솜씨 좀 보자고.\n(선장이 앓는 선원들 쪽을 턱짓하더니, 약병 하나를 건넸다.)", "potion": 1},
+]
 const SEA_TALKS_HOME := [
 	{"who": "얀", "pic": "redhair_sailor", "text": "갈매기가 또 제 모자를 물어 갔는데, 동전이 나왔어요!\n이건 의원님 몫이에요.", "coin": 2},
 	{"who": "얀", "pic": "redhair_sailor", "text": "서휘 선생님이 뱃멀미 하시는 거 처음 봐요!\n이 말린 과일은 입막음 값이에요!", "gift": "말린 과일", "heal": 12},
@@ -3230,9 +3234,9 @@ const TALKS_EXTRA := {
 		{"who": "엿장수", "pic": "yeotjangsu", "text": "산 위까지 엿 팔러 왔어요!\n두 의녀님 덕에 오늘 엿판 다 팔았어요. 이건 길삯에 보태세요!", "coin": 3},
 	],
 	7: [
-		{"who": "붉은 머리 선원", "pic": "redhair_sailor", "text": "뱃멀미엔 생강이 제일이라오.\n(선원이 생강 한 조각을 내밀고 씹는 흉내를 냈다.)", "gift": "생강 한 조각", "herb": 1},
+		{"who": "얀", "pic": "redhair_sailor", "text": "의원, 뱃멀미엔 생강이 제일이다.\n한 조각 씹어 둬라!", "gift": "생강 한 조각", "herb": 1},
 		{"who": "화란 선장", "pic": "dutch_captain", "text": "조선에서 온 의원이라고? 뱃삯에 보태시오.\n(선장이 엄지를 세우더니, 동전 몇 닢을 쥐여 주었다.)", "coin": 3},
-		{"who": "붉은 머리 선원", "pic": "redhair_sailor", "text": "검은 깃발이 보이면 갑판 아래로 숨으시오!\n(선원이 갑판 아래를 가리키고는 비스킷을 내밀었다.)", "gift": "딱딱한 비스킷", "heal": 10},
+		{"who": "얀", "pic": "redhair_sailor", "text": "검은 깃발이 보이면 갑판 아래로 숨어라!\n자, 이 비스킷이나 먹고.", "gift": "딱딱한 비스킷", "heal": 10},
 		{"who": "화란 선장", "pic": "dutch_captain", "text": "물은 꼭 끓여 마시게. 약재도 넉넉히 사 두고.\n(선장이 불 지피는 시늉을 하더니, 동전 주머니를 건넸다.)", "coin": 4},
 	],
 	8: [
