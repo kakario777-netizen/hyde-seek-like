@@ -2,7 +2,7 @@
  "id": "s5_g",
  "name": "창덕궁 가는 길",
  "tile": "stone",
- "bg": "jangteo",
+ "bg": "palace_road",
  "turns": 21,
  "tiles": [
   {
