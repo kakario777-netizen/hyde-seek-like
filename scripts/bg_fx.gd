@@ -19,25 +19,32 @@ const FX := {
 	"mill_moon": {"petals": 44, "wind": 0.13, "moon": [680, 313, 235], "lamps": [[115, 715, 150], [118, 913, 95], [302, 897, 95], [515, 897, 95], [713, 897, 95], [942, 908, 95], [773, 1007, 75], [861, 647, 120], [405, 808, 45]],
 		"water": [407, 798, 689, 923], "stars": [[683, 58], [455, 321], [882, 3], [479, 266], [421, 239], [278, 353], [913, 84], [896, 100], [738, 29], [328, 332], [856, 122], [646, 148], [582, 132], [938, 166], [876, 18], [824, 12], [798, 70], [796, 157], [724, 148], [550, 152], [540, 178], [522, 230], [514, 204], [373, 273], [936, 106], [826, 133], [785, 46], [779, 115], [763, 116], [760, 131], [717, 89], [609, 201], [578, 230], [390, 357], [940, 153], [934, 1], [926, 141], [873, 108], [866, 42], [824, 60], [816, 88], [802, 5], [788, 93], [776, 51], [667, 130]],
 		"meteor": [860, 60, -330, 190]},
-	# ── 가끔: gust [부는 초, 쉬는 초]. 이야기에서는 아래 배경에, 맵에서는 MAP_FX에 적힌 맵에만 나온다
+	# ── 가끔: gust [부는 초, 쉬는 초]. 새·곤충이 나오는 곳에는 꽃잎·낙엽·씨앗을 함께 넣지 않는다
 	"spring_path": {"petals": 24, "tint": PINK, "big": 1.7, "gust": [8, 22]},
 	"donhwamun": {"petals": 18, "tint": PINK, "big": 1.7, "gust": [7, 24]}, "podocheong": {"petals": 16, "tint": WHITE, "big": 1.7, "gust": [7, 24]},
 	"holland_tulip_town": {"petals": 16, "tint": WHITE, "big": 1.6, "gust": [7, 24]},
 	"jangteo_autumn": {"leaves": 12, "gust": [8, 18]}, "holland_autumn": {"leaves": 12, "elm": true, "gust": [8, 20]},
 	"holland_night": {"leaves": 9, "elm": true, "dim": Color(0.5, 0.48, 0.62), "gust": [8, 20]},
 	"holland_winter": {"snow": 80, "gust": [16, 12]}, "holland_winter_road": {"snow": 80, "gust": [16, 12]},
-	"holland_spring_hill": {"fluff": 12, "gust": [8, 18]}, "mountain_spring": {"fluff": 10, "gust": [7, 20]},
-	"mountain": {"bfly": 2}, "jiri_foothill": {"bfly": 2}, "bukchon_alley": {"bfly": 1}, "holland_summer_hill": {"bfly": 2},
-	"palace_road": {"swallow": 2}, "river_road": {"swallow": 2}, "palace_yard": {"swallow": 2},
+	"holland_spring_hill": {"fluff": 12, "gust": [8, 18]}, "holland_summer_hill": {"fluff": 10, "gust": [7, 20]}, "mountain_spring": {"fluff": 10, "gust": [7, 20]},
+	"mountain": {"bfly": 1}, "palace_yard": {"swallow": 2}, "donhwamun_summer": {"swallow": 2},
 	"jiri_night": {"firefly": 12}, "jeongryeo": {"dragonfly": 2}, "holland_coast": {"geese": 7}, "gunsan_port": {"gull": 2},
+	# ── 배경과 상관없이 골라 쓰는 것: 대사의 "fx" 키나 MAP_FX에서 부른다 (none 은 일부러 비움)
+	"petal": {"petals": 18, "tint": PINK, "big": 1.6, "gust": [8, 20]}, "petal_night": {"petals": 16, "tint": Color(0.74, 0.7, 0.86, 0.9), "big": 1.5, "gust": [9, 18]},
+	"seed": {"fluff": 10, "gust": [7, 20]}, "elm": {"leaves": 10, "elm": true, "gust": [8, 20]}, "first_snow": {"snow": 46}, "holland_first_snow": {"snow": 46},
+	"butterfly": {"bfly": 1}, "firefly": {"firefly": 12}, "dragonfly": {"dragonfly": 2}, "swallow": {"swallow": 2}, "gull": {"gull": 2}, "geese": {"geese": 7},
+	"sea_stars": {"stars": [[455, 300], [505, 345], [560, 312], [480, 420], [612, 395], [655, 350], [522, 470], [700, 425], [735, 332], [590, 455], [440, 372], [560, 390], [765, 470], [640, 500], [490, 520], [715, 385], [545, 545]], "meteor": [775, 335, -215, 105]},
+	"window_snow": {"win": [[752, 247, 905, 506]]}, "seohwi_note": {"win": [[456, 268, 733, 430], [812, 268, 905, 460]]},
+	"none": {},
 }
-## 효과가 나오는 맵: 전체의 3분의 1쯤만 골라 둔다 (맵 id → FX 이름). 여기 없는 맵은 일부러 비워 둔 것
+## 효과가 나오는 맵: 전체의 절반쯤 골라 둔다 (맵 id → FX 이름). 여기 없는 맵은 일부러 비워 둔 것
 const MAP_FX := {
-	"s1_0": "jiri_foothill", "s3_3": "jiri_night", "s4_h": "jiri_foothill", "s4_2": "gunsan_port",
-	"s5_g": "palace_road", "s5_n": "spring_path", "s5_t": "bukchon_alley", "s6_2": "spring_path", "v_ferry": "river_road",
-	"s7_c": "holland_coast", "s7_s": "holland_night", "s7_2": "holland_autumn", "s7_3": "holland_winter_road", "s7_v": "holland_summer_hill",
-	"s9_f": "holland_spring_hill", "s9_h": "holland_tulip_town", "s9_g": "spring_path", "s9_k": "palace_road", "s9_d": "mountain_spring",
-	"s10_isle": "gunsan_port", "s9_j": "jeongryeo", "s9_1": "jangteo_autumn",
+	"s1_0": "butterfly", "s1_1": "swallow", "s2_3": "firefly", "s3_h": "seed", "s3_1": "firefly", "s3_3": "firefly",
+	"s4_h": "dragonfly", "s4_2": "gull", "s5_0": "dragonfly", "s5_g": "swallow", "s5_2": "petal", "s5_n": "petal", "s5_t": "swallow",
+	"s6_2": "petal", "s6_p": "seed", "v_ferry": "swallow",
+	"s7_c": "geese", "s7_1": "elm", "s7_s": "holland_night", "s7_2": "geese", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "butterfly",
+	"s9_f": "seed", "s9_h": "holland_tulip_town", "h_port": "gull", "s9_g": "petal", "s9_k": "swallow", "s9_b": "petal_night", "s9_d": "seed",
+	"s10_isle": "gull", "s9_j": "dragonfly", "s9_1": "jangteo_autumn",
 }
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
@@ -59,20 +66,21 @@ var leaves: Array = []
 var snow: Array = []
 var fluff: Array = []
 var flies: Array = []
+var win: Array = []   # 창밖에 내리는 눈 (창 안쪽 네모에만)
 var glow: GradientTexture2D
 static var keep := {}   # 배경별로 날리던 자리를 기억: 대사가 넘어가 창이 새로 떠도 꽃잎이 튀지 않고 이어진다
 
 var fx_name := ""
 ## 이 배경의 이야기(talk)·전투(battle)에서 날리는지. 전투는 눈 말고는 비워 둔다
 static func shows(name: String, where := "talk") -> bool:
-	return FX.has(name) and (where != "battle" or FX[name].has("snow"))
+	return FX.has(name) and not FX[name].is_empty() and (where != "battle" or FX[name].has("snow"))
 
 func setup(name: String, where := "talk") -> void:
 	fx_name = name
 	cfg = FX[name] if shows(name, where) else {}
 	visible = not cfg.is_empty()
 	set_process(visible)
-	petals = []; sparks = []; leaves = []; snow = []; fluff = []; flies = []
+	petals = []; sparks = []; leaves = []; snow = []; fluff = []; flies = []; win = []
 	if not visible:
 		queue_redraw()
 		return
@@ -86,9 +94,9 @@ func setup(name: String, where := "talk") -> void:
 		glow.width = 128; glow.height = 128
 	if keep.has(name):
 		var kp: Dictionary = keep[name]
-		petals = kp["petals"]; sparks = kp["sparks"]; leaves = kp["leaves"]; snow = kp["snow"]; fluff = kp["fluff"]; flies = kp["flies"]; t = kp["t"]
+		petals = kp["petals"]; sparks = kp["sparks"]; leaves = kp["leaves"]; snow = kp["snow"]; fluff = kp["fluff"]; flies = kp["flies"]; win = kp["win"]; t = kp["t"]
 		return
-	keep[name] = {"petals": petals, "sparks": sparks, "leaves": leaves, "snow": snow, "fluff": fluff, "flies": flies, "t": 0.0}
+	keep[name] = {"petals": petals, "sparks": sparks, "leaves": leaves, "snow": snow, "fluff": fluff, "flies": flies, "win": win, "t": 0.0}
 	for i in int(cfg.get("snow", 0)):
 		var far := randf()   # 0 멀리(작고 느림) ~ 1 가까이(크고 빠름)
 		snow.append({"x": randf_range(-0.1, 1.1), "y": randf(), "v": lerpf(0.05, 0.13, far), "s": lerpf(2.2, 6.4, far * far), "a": lerpf(0.55, 0.95, far), "p": randf() * TAU, "w": randf_range(0.5, 1.3)})
@@ -101,6 +109,9 @@ func setup(name: String, where := "talk") -> void:
 			leaves.append({"x": randf(), "y": randf(), "v": randf_range(0.05, 0.1), "s": randf_range(19.0, 36.0), "p": randf() * TAU, "w": randf_range(0.6, 1.3), "c": LEAF_COLORS[randi() % LEAF_COLORS.size()] * cfg.get("dim", Color.WHITE)})
 	for i in int(cfg.get("firefly", 0)):
 		flies.append({"at": Vector2(randf_range(0.05, 0.95), randf_range(0.28, 0.9)), "p": randf() * TAU, "w": randf_range(0.6, 1.2), "s": randf_range(15.0, 25.0)})
+	for r in cfg.get("win", []):
+		for i in int((r[2] - r[0]) / 7.5):
+			win.append({"r": r, "x": randf(), "y": randf(), "v": randf_range(0.07, 0.16), "s": randf_range(1.5, 3.4), "p": randf() * TAU, "a": randf_range(0.5, 0.95)})
 	if cfg.has("gust"):   # 처음엔 하늘이 비어 있다가 첫 바람이 불면 하나둘 날아온다
 		for q in petals + leaves + snow + fluff:
 			q["off"] = true; q["at"] = randf() * float(cfg["gust"][0])
@@ -148,6 +159,8 @@ func _process(d: float) -> void:
 		q["x"] += (-0.012 + 0.02 * sin(t * q["w"] + q["p"])) * d
 		if q["y"] > 1.02:
 			q["y"] = -0.02; q["x"] = randf_range(-0.05, 1.1); _park(q)
+	for q in win:
+		q["y"] = fposmod(q["y"] + q["v"] * d, 1.0)
 	for q in fluff:   # 꽃씨: 바람에 실려 옆으로 떠가며 오르내린다
 		if _rest(q, true):
 			continue
@@ -256,6 +269,12 @@ func _draw() -> void:
 	var k: float = maxf(size.x / IMG.x, size.y / IMG.y)
 	var o: Vector2 = (size - IMG * k) / 2.0
 	_fly_draw()
+	for q in win:
+		var r: Array = q["r"]
+		var wp := Vector2(lerpf(r[0], r[2], fposmod(q["x"] + 0.04 * sin(t * 0.8 + q["p"]), 1.0)), lerpf(r[1], r[3], q["y"]))
+		var ed: float = clampf(minf(q["y"], 1.0 - q["y"]) * 9.0, 0.0, 1.0)
+		draw_circle(o + wp * k, q["s"] * k * 1.5, Color(1, 1, 1, q["a"] * ed * 0.25))
+		draw_circle(o + wp * k, q["s"] * k, Color(1, 1, 1, q["a"] * ed))
 	for l in cfg.get("lamps", []):
 		var b: float = 0.72 + 0.16 * sin(t * 2.3 + l[0]) + 0.10 * sin(t * 5.1 + l[1])
 		var r: float = l[2] * k * (0.95 + 0.06 * sin(t * 1.7 + l[0]))

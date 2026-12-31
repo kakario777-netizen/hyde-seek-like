@@ -147,13 +147,14 @@ func _ready() -> void:
 func line_pic(l: Dictionary) -> String:
 	return str(l.get("pic", l.get("pose", "")))
 
-const BG_MUSIC := {"alley": "night", "alley_dark": "night", "title": "story", "yakbang": "story", "jangteo": "story", "jangteo_autumn": "story", "byeolchae": "night", "yakbang_calm": "yakbang_day", "wedding": "wedding_feast", "wedding_dogyeol": "wedding_feast", "palace": "palace", "gangnyeong": "palace", "deck": "sea_voyage", "deck_night": "sea_voyage", "ferry": "sea_voyage", "port": "sea_voyage", "holland": "holland_town", "holland_night": "holland_town", "holland_autumn": "holland_town", "holland_coast": "holland_town", "holland_winter": "holland_town", "holland_winter_road": "holland_town", "holland_spring_hill": "holland_town", "holland_summer_hill": "holland_town", "mill_moon": "holland_town", "dutch_mill_hut": "holland_town", "seohwi_note": "holland_town", "seohwi_note_spring": "holland_town", "captain_letter": "holland_town", "stream_day": "yakbang_day", "dutch_child_room": "holland_town", "dutch_classroom": "holland_town", "holland_port": "holland_town", "holland_tulip_town": "holland_town", "tulip_field": "holland_town", "dutch_father_house": "lonely_night", "dutch_grave": "sad_farewell", "island": "holland_town", "exile_hut": "lonely_night", "island_grave": "sad_farewell", "uigeumbu": "lonely_night", "daebi_room": "dread_shadow", "naeuiwon": "dread_shadow", "mapo_warehouse": "dread_shadow", "palace_night": "dread_shadow", "flash_plague": "lonely_night", "flash_carried": "lonely_night", "flash_seohwi_parents": "sad_farewell", "flash_dogyeol": "lonely_night", "heo_letter": "lonely_night"}
+const BG_MUSIC := {"alley": "night", "alley_dark": "night", "title": "story", "yakbang": "story", "jangteo": "story", "jangteo_autumn": "story", "byeolchae": "night", "yakbang_calm": "yakbang_day", "wedding": "wedding_feast", "wedding_dogyeol": "wedding_feast", "palace": "palace", "gangnyeong": "palace", "deck": "sea_voyage", "deck_night": "sea_voyage", "ferry": "sea_voyage", "port": "sea_voyage", "holland": "holland_town", "holland_night": "holland_town", "holland_autumn": "holland_town", "holland_first_snow": "holland_town", "holland_coast": "holland_town", "holland_winter": "holland_town", "holland_winter_road": "holland_town", "holland_spring_hill": "holland_town", "holland_summer_hill": "holland_town", "mill_moon": "holland_town", "dutch_mill_hut": "holland_town", "seohwi_note": "holland_town", "seohwi_note_spring": "holland_town", "captain_letter": "holland_town", "stream_day": "yakbang_day", "dutch_child_room": "holland_town", "dutch_classroom": "holland_town", "holland_port": "holland_town", "holland_tulip_town": "holland_town", "tulip_field": "holland_town", "dutch_father_house": "lonely_night", "dutch_grave": "sad_farewell", "island": "holland_town", "exile_hut": "lonely_night", "island_grave": "sad_farewell", "uigeumbu": "lonely_night", "daebi_room": "dread_shadow", "naeuiwon": "dread_shadow", "mapo_warehouse": "dread_shadow", "palace_night": "dread_shadow", "flash_plague": "lonely_night", "flash_carried": "lonely_night", "flash_seohwi_parents": "sad_farewell", "flash_dogyeol": "lonely_night", "heo_letter": "lonely_night"}
 
 ## 인물이 그려진 장면 일러스트: 이 배경일 땐 전신 인물을 띄우지 않음
 const SCENE_ILLUST := ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter", "seohwi_note", "seohwi_note_spring", "captain_letter", "item_mumyeong", "item_red_seeds", "item_ring_dogyeol", "item_maehwa_pin", "item_hasuo", "item_ring_seohwi", "item_hwansimdan", "item_heukssim", "item_yongnoe", "item_cheongsim", "item_shell_charm", "item_report"]
 func _is_ill(n: String) -> bool:
 	return n in SCENE_ILLUST or n.begins_with("item_")
 var cur_bg := ""
+var first_line := true
 var booting := false        # 화면을 막 만들며 임시 배경을 까는 중: 음악은 건드리지 않는다
 var first_bg := false
 static var prev_bg := ""    # 바로 앞 이야기가 끝난 배경과 때
@@ -190,7 +191,7 @@ func _set_bg(name: String) -> void:
 		bg_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg_fx)
 		move_child(bg_fx, bg.get_index() + 1)
-	bg_fx.setup("" if main.raining else name)
+	bg_fx.setup("" if main.raining else main.fx_for(name))
 	var t: Texture2D = main.backdrop(name)
 	if t:
 		bg.texture = t
@@ -299,6 +300,8 @@ func _next() -> void:
 	main.apply_line_effects(line)
 	if line.get("fade", false):
 		_fade_in()
+	main.note_fx(line, first_line)
+	first_line = false
 	if line.has("bg"):
 		_set_bg(line["bg"])
 	var who: String = main.fmt(line.get("who", ""))

@@ -255,7 +255,7 @@ const CH2_INTRO := [
 ]
 
 const C2_DOGYEOL := [
-	{"who": "", "bg": "checkpoint_road", "text": "어느 고을 어귀, 검문소.\n포졸들이 지나는 사람들을 하나하나 붙잡고 얼굴을 살피고 있었다."},
+	{"who": "", "bg": "checkpoint_road", "fx": "seed", "text": "어느 고을 어귀, 검문소.\n포졸들이 지나는 사람들을 하나하나 붙잡고 얼굴을 살피고 있었다."},
 	{"who": "", "text": "초소 기둥에 붙은 방 속 얼굴은 댕기 머리 소녀였다.\n{alias|은} 패랭이를 더 깊이 눌러 썼다."},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(약방 여아, 나이 열다섯, 키는 다섯 자, 마마 자국 없음… 상금 열 냥.\n…다래가 들었다던 그 방이야. 나를 찾는 방.)"},
 	{"who": "{alias}", "pic": "hero_disguise_sad", "text": "(그림 속 얼굴은 땋은 머리 계집아이야.\n괜찮아. 지금 나는 패랭이 쓴 약초꾼이니까.)"},
@@ -291,7 +291,7 @@ const C4_PLAGUE := [
 	{"who": "윤도결", "pic": "jongsagwan", "text": "(…하지만 오늘은 아니다.\n저 아이들 열이 다 내릴 때까지는, 저 아이가 있어야 한다.)"},
 	{"who": "", "text": "윤도결은 칼자루에서 손을 거두고, 말없이 마을 어귀를 등졌다.\n새벽안개 속으로 그의 발소리가 조용히 멀어져 갔다."},
 	{"who": "", "text": "(마을 사람들이 고맙다며 엽전을 쥐여 주었다: 엽전 +12푼)", "coin": 12},
-	{"bg": "ferry", "music": "night", "who": "", "text": "마을을 떠나 마포 나루에 닿았지만, 남쪽으로 가는 배는 한 척도 뜨지 않았다."},
+	{"bg": "ferry", "fx": "gull", "music": "night", "who": "", "text": "마을을 떠나 마포 나루에 닿았지만, 남쪽으로 가는 배는 한 척도 뜨지 않았다."},
 	{"who": "뱃사공", "text": "장마가 코앞이오. 이 비 그치기 전엔 서해로 나가는 배는 없소.\n보름은 기다려야 할 거요."},
 	{"who": "서휘", "pose": "seohwi", "text": "…할 수 없지. 배가 뜰 때까지 소굴에서 기다린다.\n그동안 대대장 돈이 어디로 빠져나가는지 알아보겠다.\n나루 사람들이라면 뭐라도 봤을 거다."},
 	{"bg": "den2", "music": "yakbang_day", "who": "", "text": "배를 기다리는 보름 남짓, 소굴에서의 날들이 조용히 흘렀다."},
@@ -305,7 +305,7 @@ const C4_PLAGUE := [
 ]
 
 const C4_RAINY := [
-	{"bg": "mountain", "who": "", "text": "산길을 한참 오르자, 산마루 약초밭이 나타났다.\n의원님과 함께 일군 밭에 도라지꽃이 보랏빛으로 한창이었다."},
+	{"bg": "mountain", "fx": "dragonfly", "who": "", "text": "산길을 한참 오르자, 산마루 약초밭이 나타났다.\n의원님과 함께 일군 밭에 도라지꽃이 보랏빛으로 한창이었다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "기침에는 도라지 뿌리가 제일이랬지.\n(…의원님이 계셨으면, 뭐부터 캐라고 하셨을까.)"},
 	{"who": "", "text": "{alias|은} 도라지 뿌리를 조심스레 캐고,\n울타리 가에 핀 금은화를 바구니 가득 땄다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(금은화는 열 내리는 데 좋고…\n이만하면 장마 동안 아이들 약은 넉넉하겠어.)"},
@@ -379,7 +379,7 @@ const CH3_INTRO := [
 
 ## 허 의원과 가꾸던 산마루 약초밭에서 황기·당귀를 캔다 (허 의원은 아직 살아 있음)
 const C3_FIELD := [
-	{"bg": "mountain", "who": "", "text": "도성 밖 나지막한 뒷산, 볕 잘 드는 산마루 비탈.\n싸리 울타리를 두른 작은 밭. 허 의원과 함께 가꾸던 약초밭이었다."},
+	{"bg": "mountain", "fx": "seed", "who": "", "text": "도성 밖 나지막한 뒷산, 볕 잘 드는 산마루 비탈.\n싸리 울타리를 두른 작은 밭. 허 의원과 함께 가꾸던 약초밭이었다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(여기 오는 것도 오랜만이야.\n의원님이랑 함께 오던 때가 까마득하게 느껴져.)"},
 	{"who": "", "text": "돌보는 손이 끊긴 밭에는 잡초가 무성했지만,\n그 사이로 황기 줄기가 무릎께까지 자라 있었다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(황기는 뿌리가 곧고 단단한 걸로.\n캘 땐 잔뿌리 하나 다치지 않게… 의원님이 늘 그러셨지.)"},
@@ -455,7 +455,7 @@ const C3_DOGYEOL := [
 ]
 
 const C3_CHASE := [
-	{"music": "tension", "bg": "stream_clear", "who": "", "text": "수표교 위. 서휘가 다리 난간에 몰려 있었다.\n앞은 윤도결, 뒤는 불어난 물살."},
+	{"music": "tension", "bg": "stream_clear", "fx": "firefly", "who": "", "text": "수표교 위. 서휘가 다리 난간에 몰려 있었다.\n앞은 윤도결, 뒤는 불어난 물살."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "끝이다, 서휘.\n다리 밑에서만 몇 해를 쫓았는지 모르겠군."},
 	{"who": "서휘", "pose": "seohwi", "text": "…나리도 참 한결같소.\n그 열심을 진짜 나쁜 놈 잡는 데 쓰면 좋을 텐데."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "(어떡하지… 맞다, 약 보따리에 산초 가루가 있어!)"},
@@ -465,7 +465,7 @@ const C3_CHASE := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "콜록… 패랭이…? 거기 서라!"},
 	{"who": "", "text": "둘은 자욱한 가루를 뚫고 골목 깊숙이 사라졌다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…또 놓쳤군.\n…그런데 방금 그 패랭이는…"},
-	{"bg": "alley", "who": "", "text": "한참을 내달린 끝에, 인적 없는 뒷골목.\n둘은 담벼락에 기대어 거친 숨을 몰아쉬었다."},
+	{"bg": "alley", "fx": "firefly", "who": "", "text": "한참을 내달린 끝에, 인적 없는 뒷골목.\n둘은 담벼락에 기대어 거친 숨을 몰아쉬었다."},
 	{"who": "서휘", "pose": "seohwi_sad", "text": "…하아. 바보 같은 짓을. 너까지 잡혔으면 어쩔 뻔했나.\n넌 지금 한양 곳곳에 방이 붙은 몸이라고."},
 	{"who": "{alias}", "pose": "hero_disguise_surprised", "text": "…알고 있었어요?\n제가 쫓기는 몸이라는 거."},
 	{"who": "서휘", "pose": "seohwi", "text": "방에 적힌 키며 차림새가 딱 너더군.\n패랭이에… 사내 옷 입은 계집아이라는 것까지."},
@@ -540,7 +540,7 @@ const C3_TRUTH := [
 ]
 
 const C3_BOSS := [
-	{"music": "tension", "bg": "namsan_night", "who": "", "text": "남산 아래 공터. 서휘가 등을 돌린 채 홀로 서 있었다."},
+	{"music": "tension", "bg": "namsan_night", "fx": "firefly", "who": "", "text": "남산 아래 공터. 서휘가 등을 돌린 채 홀로 서 있었다."},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "왔군. 그 어른께 여쭤봤다. 독이 아니라더군.\n네가 약을 망쳐 놓고 핑계를 댄 거라고. …덕분에 손님이 반으로 줄었다."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "그 사람 말만 믿는 거예요?\n아이들이 그 약 먹고 어떻게 되는지 직접 보고도요?"},
 	{"who": "서휘", "pic": "seohwi_sad", "text": "그 어른은 다리 밑에서 굶어 죽어 가던 나를 거둬 준 분이다.\n…너는 그 어른을 몰라."},
@@ -550,7 +550,7 @@ const C3_BOSS := [
 	{"who": "서휘", "pic": "seohwi_battle", "text": "…좋다. 네가 이기면, 네 말을 믿어 주지. 덤벼라."},
 ]
 const C3_BOSS_WIN := [
-	{"bg": "namsan_night", "who": "서휘", "pic": "seohwi", "text": "…하. 처음 왔을 때랑은 딴사람이로군.\n…네 눈은 거짓말하는 눈이 아니야. 그 어른께 다시 물어봤자 같은 대답일 거다."},
+	{"bg": "namsan_night", "fx": "firefly", "who": "서휘", "pic": "seohwi", "text": "…하. 처음 왔을 때랑은 딴사람이로군.\n…네 눈은 거짓말하는 눈이 아니야. 그 어른께 다시 물어봤자 같은 대답일 거다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "그럼… 제 말, 믿어 주는 거예요?"},
 	{"who": "서휘", "pic": "seohwi", "text": "약속은 약속이다.\n…다만, 내 눈으로 확인하기 전까진 그 어른을 버리지 않는다."},
 	{"who": "서휘", "pic": "seohwi", "text": "며칠 뒤 밤, 그 어른이 소굴 안쪽 방에서 귀한 손님을 만난다더군.\n그날 내 눈으로 직접 보겠다. …너도 와라."},
@@ -605,7 +605,7 @@ const CH3_END := [
 # ── 제4장 「대대장」 ─────────────────────────────────────
 const CH4_INTRO := [
 	{"bg": "den2_night", "who": "", "text": "― 제4장 「대대장」 ―"},
-	{"bg": "alley", "who": "", "text": "같은 밤, 소굴 뒷문 밖 인적 끊긴 골목.\n서휘는 한참을 말없이 담벼락에 기대어 서 있었다."},
+	{"bg": "alley", "fx": "firefly", "who": "", "text": "같은 밤, 소굴 뒷문 밖 인적 끊긴 골목.\n서휘는 한참을 말없이 담벼락에 기대어 서 있었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "…다 들었지. 대대장이 널 '허가 놈의 계집아이'라더군."},
 	{"who": "{alias}", "pose": "hero_disguise_sad", "text": "……"},
 	{"who": "서휘", "pose": "seohwi", "text": "방에 적힌 그 약방 계집아이가 너라는 건, 진작 알고 있었다.\n…하지만 대대장이 처음부터 널 한양에 보낸 거였을 줄이야."},
@@ -692,7 +692,7 @@ const C4_STREAM := [
 	{"bg": "den2_night", "who": "", "text": "밤이면 서휘는 나루에 나가 뱃길 소식을 물었고,\n{alias|은} 등잔 아래서 허 의원의 처방을 몇 번이고 되짚었다."},
 	{"who": "서휘", "pose": "seohwi", "text": "군산 객주에 가면 대대장 은자가 어디로 흘러갔는지 알 수 있을 거다.\n거기서부터는 위험해진다. 각오해 둬라."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "…네. 이번엔 도망치지 않을 거예요."},
-	{"bg": "ferry", "who": "", "text": "보름 남짓 지나, 마침내 장맛비가 그쳤다.\n마포 나루에서 서해로 나가는 첫 배가 닻을 올렸다."},
+	{"bg": "ferry", "fx": "gull", "who": "", "text": "보름 남짓 지나, 마침내 장맛비가 그쳤다.\n마포 나루에서 서해로 나가는 첫 배가 닻을 올렸다."},
 	{"who": "서휘", "pose": "seohwi", "text": "드디어 뜨는군.\n군산 포구 객주부터 뒤진다. 대대장 은자가 흘러간 곳이니까."},
 	{"bg": "sea", "who": "", "text": "배는 서해 물길을 따라 남쪽으로 내려갔다.\n갑판에 기대어 멀어지는 한양을 바라보며, {alias|은} 품속 약 주머니를 꼭 쥐었다."},
 	{"who": "{alias}", "pose": "hero_disguise", "text": "(조금만 기다려 주세요, 의원님.\n꼭 해독약 처방을 찾아서 돌아올게요.)"},
@@ -713,7 +713,7 @@ const C4_CLUE := [
 ]
 
 const C4_PREP := [
-	{"bg": "jumak_street", "who": "", "text": "화엄골 아래 작은 산골 주막.\n{alias|은} 마당 한쪽에 약탕관을 걸고, 해 질 녘부터 밤새 불을 지폈다."},
+	{"bg": "jumak_street", "fx": "firefly", "who": "", "text": "화엄골 아래 작은 산골 주막.\n{alias|은} 마당 한쪽에 약탕관을 걸고, 해 질 녘부터 밤새 불을 지폈다."},
 	{"who": "", "text": "감초와 녹두가 약탕관 안에서 뭉근하게 끓어올랐다.\n쌉싸름하고 달큰한 냄새가 마당 가득 퍼졌다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…뭘 도우면 되지?"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그럼 이 부채로 불 좀 봐 주세요.\n너무 세면 약이 타고, 너무 약하면 안 졸아요."},
@@ -803,7 +803,7 @@ const CH4_AFTER_DUEL := [
 
 # ── 제5장 「의녀」 ─────────────────────────────────────
 const CH5_INTRO := [
-	{"bg": "jiri_foothill", "who": "", "text": "― 제5장 「의녀」 ―"},
+	{"bg": "jiri_foothill", "fx": "seed", "who": "", "text": "― 제5장 「의녀」 ―"},
 	{"who": "", "text": "백운은 윤도결과 포졸들에게 이끌려 먼저 한양으로 압송되었다.\n성에 붙잡혀 있던 화엄골 사람들도 하나둘 제 집으로 돌아갔다."},
 	{"who": "서휘", "pose": "seohwi", "text": "나는 먼저 간다. 다리 밑 아이들이 며칠째 굶고 있을지 몰라.\n…한양에서 보자, 의원."},
 	{"who": "", "text": "서휘는 그 길로 서둘러 산을 내려갔다.\n한양에 두고 온 아이들 생각에 걸음이 바빴다."},
@@ -814,7 +814,7 @@ const CH5_INTRO := [
 ]
 
 const CH5_SUMMON := [
-	{"bg": "jangteo", "who": "", "text": "며칠 뒤, 한양."},
+	{"bg": "jangteo", "fx": "swallow", "who": "", "text": "며칠 뒤, 한양."},
 	{"who": "", "text": "흑룡파 왈패들과 그 뒤에 숨은 대대장 백운을 쓰러뜨리고,\n청심보명단의 독을 밝혀낸 소녀 의원.\n그 소문은 바람보다 빨리 팔도에 퍼졌다."},
 	{"who": "", "text": "장터 사람들이 {name|을} 알아보고 하나둘 모여들었다."},
 	{"who": "주모", "pose": "jumo", "text": "아이고, 그 약방 아이 아니냐! 누명 벗었다며?\n장하다, 장해!"},
@@ -962,7 +962,7 @@ const C5_HEAL := [
 		"choices": [{"text": "약초를 넉넉히 챙긴다", "set": "c5_herb"}, {"text": "달여 둔 탕약을 챙긴다", "set": "c5_potion"}]},
 	{"if": "c5_herb", "who": "", "text": "(약초를 챙겨 들었다: 약초 +4)", "herb": 4},
 	{"if": "c5_potion", "who": "", "text": "(달여 둔 탕약을 챙겨 들었다: 약병 +1)", "potion": 1},
-	{"who": "", "bg": "jangteo", "text": "한낮, {name|은} 평소 옷으로 갈아입고 궁 밖으로 나섰다.\n장터 어귀에서 처녀들 몇이 까치발을 하고 수군거리고 있었다."},
+	{"who": "", "bg": "jangteo", "fx": "petal", "text": "한낮, {name|은} 평소 옷으로 갈아입고 궁 밖으로 나섰다.\n장터 어귀에서 처녀들 몇이 까치발을 하고 수군거리고 있었다."},
 	{"who": "장터 처녀 1", "pic": "jangteo_girls", "text": "저기 봐, 윤 종사관 나리야! 오늘도 순찰 나오셨네."},
 	{"who": "장터 처녀 2", "pic": "jangteo_girls", "text": "어머, 진짜네! 열여덟에 무과 장원, 스물에 포도청 종사관이래."},
 	{"who": "장터 처녀 1", "pic": "jangteo_girls", "text": "그것도 그건데, 얼굴 좀 봐.\n저 눈매에 저 어깨… 한양에서 저만한 인물이 또 어디 있어?"},
@@ -991,7 +991,7 @@ const C5_HEAL := [
 ]
 
 const C5_SEOHWI := [
-	{"who": "", "bg": "jangteo", "text": "종로 네거리. 낯익은 금빛 머리칼이 보였다.\n서휘가 막 짐을 부려 놓고 땀을 닦고 있었다."},
+	{"who": "", "bg": "jangteo", "fx": "petal", "text": "종로 네거리. 낯익은 금빛 머리칼이 보였다.\n서휘가 막 짐을 부려 놓고 땀을 닦고 있었다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "서휘? 서휘 맞죠!"},
 	{"who": "서휘", "pic": "seohwi", "text": "…이게 누구야. 의녀님 아니신가."},
 	{"who": "{name}", "pic": "hero_girl", "text": "의녀님은 무슨… 하던 대로 불러요.\n그런데 이 짐은 다 뭐예요?"},
@@ -1008,7 +1008,7 @@ const C5_SEOHWI := [
 ]
 
 const C5_PARTING := [
-	{"bg": "jangteo", "who": "", "text": "해가 기울 무렵, 남산을 내려와 장터 어귀.\n서휘가 문득 걸음을 멈추고 {name}의 손을 잡아끌었다."},
+	{"bg": "jangteo", "fx": "petal", "who": "", "text": "해가 기울 무렵, 남산을 내려와 장터 어귀.\n서휘가 문득 걸음을 멈추고 {name}의 손을 잡아끌었다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…손 내놔 봐라."},
 	{"who": "{name}", "pic": "hero_girl", "text": "네? 아, 이거요? 바위틈 잡다가 좀 긁힌 거예요.\n괜찮아요."},
 	{"who": "", "text": "서휘는 대꾸 없이 품에서 작은 고약 통을 꺼냈다.\n아이들 무릎이 까질 때마다 쓰려고 늘 지니고 다니는 것이었다."},
@@ -1023,7 +1023,7 @@ const C5_PARTING := [
 ]
 
 const C5_HASUO := [
-	{"bg": "namsan_cliff", "who": "", "text": "남산 절벽 아래. 올려다보니 아득한 바위벽 중턱,\n틈새로 굵은 덩굴이 늘어져 있었다."},
+	{"bg": "namsan_cliff", "fx": "petal", "who": "", "text": "남산 절벽 아래. 올려다보니 아득한 바위벽 중턱,\n틈새로 굵은 덩굴이 늘어져 있었다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "저기예요…! 잎 모양이 하수오예요.\n그런데 너무 높은 데 있네요."},
 	{"who": "서휘", "pic": "seohwi", "text": "내가 올라가마. 넌 여기서 기다…"},
 	{"who": "{name}", "pic": "hero_girl", "text": "아뇨, 뿌리가 끊어지면 약효가 없어요.\n캐는 건 제가 해야 해요."},
@@ -1064,7 +1064,7 @@ const C5_GLOOM_START := [
 	{"who": "{name}", "pic": "hero_court", "text": "응. 꼭 돌아올게, 다래야."},
 	{"who": "", "text": "{name|은} 의녀복을 벗어 곱게 개어 두고,\n궁에 들기 전 입던 치마저고리로 갈아입었다."},
 	{"who": "{name}", "pic": "hero_girl", "text": "(의원님께는… 예전 그 모습 그대로 가고 싶어.\n약방에서 같이 약초 다듬던, 그때 그 모습으로.)"},
-	{"bg": "palace_night", "who": "", "text": "내의원 문을 나서자, 횃불을 든 윤도결이 담장에 기대 서 있었다."},
+	{"bg": "palace_night", "fx": "petal_night", "who": "", "text": "내의원 문을 나서자, 횃불을 든 윤도결이 담장에 기대 서 있었다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "왔군. …눈 밑이 시커멓다.\n잠도 좀 자 두라 했을 텐데."},
 	{"who": "{name}", "pic": "hero_girl", "text": "약 빚느라고요. 대신 다 됐어요.\n하수오까지 넣은, 의원님만을 위한 환심단이에요."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "수고했다."},
@@ -1352,7 +1352,7 @@ const C7_CANARY := [
 ]
 
 const C9_CANARY_RET := [
-	{"bg": "canary_island", "who": "", "text": "돌아오는 뱃길, 배가 물과 식량을 싣느라 다시 카나리아에 닻을 내렸다.\n마리아 할머니께 인사라도 드리고 싶어 부두에 내리자,\n지팡이를 짚은 할머니가 느릿느릿 마중을 나와 있었다."},
+	{"bg": "canary_island", "fx": "gull", "who": "", "text": "돌아오는 뱃길, 배가 물과 식량을 싣느라 다시 카나리아에 닻을 내렸다.\n마리아 할머니께 인사라도 드리고 싶어 부두에 내리자,\n지팡이를 짚은 할머니가 느릿느릿 마중을 나와 있었다."},
 	{"who": "마리아 할머니", "pic": "maria_healer", "text": "……? 그때 그 조선 의원이우? 머리를 풀고 오니 몰라봤네!\n(할머니가 {name}의 얼굴을 한참 들여다보더니, 활짝 웃으며 손바닥을 마주 댔다.)"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "네, 할머니! 다시 뵈러 왔어요.\n(할머니 손바닥에 제 손을 마주 대며 활짝 웃었다.)"},
 	{"who": "마리아 할머니", "pic": "maria_healer_smile", "text": "자네가 두고 간 감초 덕에, 그해 겨울 마을 기침병을 다 이겨 냈다오!\n(할머니가 콜록콜록 기침하는 시늉을 하더니, 감초 한 조각을 들어 보이며 엄지를 치켜세웠다.)"},
@@ -1578,7 +1578,7 @@ const C7_MID := [
 
 ## 쥐 떼를 소탕하며 다락방에 닿은 밤
 const C7_NIGHT := [
-	{"bg": "dutch_child_room", "who": "", "text": "쥐 굴을 모두 막고 다락방에 닿았을 때는, 밤이 깊어 있었다."},
+	{"bg": "dutch_child_room", "fx": "none", "who": "", "text": "쥐 굴을 모두 막고 다락방에 닿았을 때는, 밤이 깊어 있었다."},
 	{"who": "", "text": "그때. 다락방 계단을 오르는 발소리와 함께, 문틈으로 등불 빛이 새어 들었다. 서휘였다."},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…자나?"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "(문을 열며) 아직요. 이 밤에 웬일이에요, 서휘?"},
@@ -1637,7 +1637,7 @@ const C7_WINTER := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "의원님 대신 배우러 왔다며. 빈손으로 돌려보낼 수는 없지."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그런데… 저는 화란 글자를 하나도 못 읽는걸요.\n이걸 어떻게 공부하죠?"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "그래서 내가 있는 거다.\n…겨울은 길다."},
-	{"bg": "dutch_child_room", "who": "", "text": "그날 밤부터, 다락방 작은 탁자 위에 등잔 하나가 늦도록 꺼지지 않았다."},
+	{"bg": "dutch_child_room", "fx": "window_snow", "who": "", "text": "그날 밤부터, 다락방 작은 탁자 위에 등잔 하나가 늦도록 꺼지지 않았다."},
 	{"bg": "item_heart_chart", "who": "서휘", "pic": "seohwi_dutch", "text": "이건 '하르트'. 심장이다.\n여기 이 그림 보이지? 피가 이 네 개의 방을 돌아 온몸으로 나간다고 적혀 있다."},
 	{"bg": "dutch_child_room", "who": "{alias}", "pic": "hero_disguise_surprised", "text": "네 개의 방…! 의원님이 맥을 짚을 때마다\n'피는 쉬지 않고 돈다' 하셨는데, 이렇게 생긴 거였구나…"},
 	{"who": "", "text": "서휘가 가죽 표지를 씌운 빈 공책 한 권과, 깃털 끝을 비스듬히 깎은 펜, 작은 잉크병을 내밀었다."},
@@ -1681,7 +1681,7 @@ const C7_VISIT_START := [
 ]
 
 const CH7_END := [
-	{"bg": "dutch_father_house", "music": "lonely_night", "who": "", "text": "왕진을 마치고 돌아가는 길.\n바닷가 끝 낡은 집 앞에서, 서휘는 한참 동안 움직이지 않았다."},
+	{"bg": "dutch_father_house", "fx": "seed", "music": "lonely_night", "who": "", "text": "왕진을 마치고 돌아가는 길.\n바닷가 끝 낡은 집 앞에서, 서휘는 한참 동안 움직이지 않았다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘? 아까부터 자꾸 이 집을 보던데…\n누구 집이에요?"},
 	{"who": "서휘", "pic": "seohwi_dutch_sad", "text": "…내 아버지가 살던 집이다."},
 	{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "찾은 거예요? 그런데 왜 아무 말도 안 했어요…"},
@@ -1782,7 +1782,7 @@ const CH1_AFTER_SHADOW := [
 ]
 
 const C2_DG_FIGHT := [
-	{"bg": "alley", "who": "", "text": "한양 도성 안, 종로 뒷골목.\n야경 시각이 지나 골목은 쥐 죽은 듯 고요했다."},
+	{"bg": "alley", "fx": "firefly", "who": "", "text": "한양 도성 안, 종로 뒷골목.\n야경 시각이 지나 골목은 쥐 죽은 듯 고요했다."},
 	{"who": "다래", "pic": "friend_worried", "text": "쉿! 저기… 등불이야!"},
 	{"music": "tension", "who": "{alias}", "pic": "hero_disguise_surprised", "text": "포졸이다…!\n다래야, 이쪽 담 그늘로!"},
 	{"who": "", "text": "두 아이는 담벼락에 몸을 붙이고 숨을 죽였다.\n등불이 골목 어귀를 천천히 지나갔다."},
@@ -1800,7 +1800,7 @@ const C2_DG_FIGHT := [
 ]
 
 const C2_DG_FLEE := [
-	{"music": "tension", "bg": "alley", "who": "", "text": "윤도결의 손끝이 패랭이 챙에 닿으려던 순간."},
+	{"music": "tension", "bg": "alley", "fx": "firefly", "who": "", "text": "윤도결의 손끝이 패랭이 챙에 닿으려던 순간."},
 	{"who": "다래", "pic": "friend_angry", "text": "얘한테서 손 떼요!"},
 	{"who": "", "text": "다래가 허리춤 주머니에서 고춧가루를 한 줌 쥐어, 윤도결 얼굴에 힘껏 뿌렸다."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "콜록… 고, 고춧가루냐…!"},
@@ -1819,7 +1819,7 @@ const C2_DG_FLEE := [
 ]
 
 const C3_DG_FIGHT := [
-	{"music": "tension", "bg": "stream_clear", "who": "", "text": "청계천 다리 위.\n약재 꾸러미를 든 {alias} 앞을 포졸들이 에워쌌다."},
+	{"music": "tension", "bg": "stream_clear", "fx": "firefly", "who": "", "text": "청계천 다리 위.\n약재 꾸러미를 든 {alias} 앞을 포졸들이 에워쌌다."},
 	{"who": "포졸", "pic": "pojol", "text": "나리! 이놈입니다, 패랭이 쓴 약초꾼!\n운종가에서 고춧가루를 뿌리고 달아난 바로 그 일행이랍니다."},
 	{"who": "포졸", "pic": "pojol", "text": "검문소에서 놓친 놈도, 고갯길에서 놓친 놈도 이놈이었습지요.\n방에 붙은 약방 사건 도망자와 한패가 틀림없습니다!"},
 	{"who": "윤도결", "pic": "jongsagwan_battle", "text": "…서두르지 마라. 아직 아무것도 밝혀진 건 없다.\n다만 패랭이 아래 그 눈, 검문소에서도 골목에서도 봤다. 이번엔 놓치지 않겠다."},
@@ -1830,7 +1830,7 @@ const C3_DG_FIGHT := [
 ]
 
 const C3_DG_AFTER := [
-	{"bg": "stream_clear", "who": "", "text": "{alias|은} 포졸들 사이를 빠져나가 다리 밑으로 몸을 날렸다."},
+	{"bg": "stream_clear", "fx": "firefly", "who": "", "text": "{alias|은} 포졸들 사이를 빠져나가 다리 밑으로 몸을 날렸다."},
 	{"who": "포졸", "pic": "pojol", "text": "나리! 다리 밑으로 뛰어내렸습니다!\n물살이 셉니다요!"},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "…물에 빠진 게 아니다.\n다리 기둥을 타고 저편으로 건너갔군."},
 	{"who": "윤도결", "pic": "jongsagwan", "text": "놓쳤군…\n도망자 주제에 발이 빠르구나. 다음엔 반드시 잡는다."},
@@ -1914,7 +1914,7 @@ const C5_SHADOW := [
 ]
 
 const C5_SHADOW_FLEE := [
-	{"bg": "palace_night", "who": "검은 사내", "pic": "shadow", "text": "크윽…! 그 약 냄새만 맡아도 머리가… 허가 놈이 깨어난다…!"},
+	{"bg": "palace_night", "fx": "petal_night", "who": "검은 사내", "pic": "shadow", "text": "크윽…! 그 약 냄새만 맡아도 머리가… 허가 놈이 깨어난다…!"},
 	{"who": "검은 사내", "pic": "shadow", "text": "…좋다, 꼬마야. 그믐밤, 허가의 약방으로 와라.\n모든 게 시작된 그곳에서 끝을 내 주마!"},
 	{"who": "", "text": "사내는 담을 넘어 달아났다.\n담벼락엔 붉은 손톱자국이 길게 남아 있었다."},
 	{"who": "", "text": "횃불을 든 윤도결이 골목 끝에서 달려왔다."},
@@ -2278,7 +2278,7 @@ const C9_SHIP := [
 	{"who": "얀", "pic": "redhair_sailor", "text": "정말요? 그럼 조선에 닿을 때쯤엔\n저도 조선 사람 다 되겠네요!"},
 	{"who": "얀", "pic": "redhair_sailor", "text": "그런데 옆에 이분… 금발에 동그란 안경…\n아! 그때 말한 그 조선말 하던 사내가 바로 당신이었구나!"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…몇 해 전 이 배에 탔었지. 그때 네가 돛대에서 떨어질 뻔한 것도 기억한다."},
-	{"bg": "deck", "who": "", "text": "배가 항구를 벗어나 먼바다로 나선 날 저녁.\n{name|은} 선실에서 펠트 모자를 벗고, 동여맨 머리를 풀었다."},
+	{"bg": "deck", "fx": "gull", "who": "", "text": "배가 항구를 벗어나 먼바다로 나선 날 저녁.\n{name|은} 선실에서 펠트 모자를 벗고, 동여맨 머리를 풀었다."},
 	{"who": "", "pic": "hero_adult_ribbon", "text": "긴 머리를 붉은 댕기로 묶고 갑판으로 나서자,\n바닷바람에 머리칼과 댕기가 함께 흩날렸다."},
 	{"who": "", "text": "두 해 동안 모자 아래 감춰 두었던 얼굴이 노을빛에 드러났다.\n앳된 소녀의 얼굴은 간데없고, 의젓한 처녀가 서 있었다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "……이, 이게 누구야?\n우리 선의가… 처자였단 말인가!"},
@@ -2309,7 +2309,7 @@ const C9_PIRATE_POST := [
 
 ## 폭풍 뒤 고백 → 돌아오는 길 회상 → 압록강 → 허 의원 묘 → 숭례문(CH9_INTRO 뒷부분)
 const C9_SEA_NIGHT := [
-	{"bg": "deck_night", "who": "", "text": "화란을 떠나 해가 바뀌었다. 바다 위에서 맞는 새해 첫 밤.\n갑판으로 별이 쏟아졌다."},
+	{"bg": "deck_night", "fx": "sea_stars", "who": "", "text": "화란을 떠나 해가 바뀌었다. 바다 위에서 맞는 새해 첫 밤.\n갑판으로 별이 쏟아졌다."},
 	{"who": "서휘", "pose": "seohwi_dutch", "text": "…{name}. 이것 기억하나?"},
 	{"bg": "item_mumyeong_deck", "who": "", "text": "서휘가 품에서 꺼낸 것은 낡은 무명천 조각이었다.\n흑룡파와 싸운 골목에서, {name|이} 찢어진 서휘의 손등을 싸매 주었던 바로 그 천."},
 	{"bg": "deck_night", "who": "{name}", "pose": "hero_adult_ribbon", "text": "…그걸 여태 가지고 있었어요?\n다 해져서 실밥이 다 풀렸는데."},
@@ -2329,7 +2329,7 @@ const C9_SEA_NIGHT := [
 ]
 
 const C9_ISLAND_RET := [
-	{"who": "", "bg": "island", "text": "바타비아. 물을 채우러 갈 때 들렀던 섬에 다시 닻을 내렸다.\n부두에 내리자마자 맨발의 아이 하나가 달려왔다."},
+	{"who": "", "bg": "island", "fx": "gull", "text": "바타비아. 물을 채우러 갈 때 들렀던 섬에 다시 닻을 내렸다.\n부두에 내리자마자 맨발의 아이 하나가 달려왔다."},
 	{"who": "섬마을 아이", "pic": "island_child", "text": "의원님! 의원님! 저 기억해요?\n(아이가 제 배를 문지르며 아파하는 시늉을 하더니, 제 가슴을 콩콩 두드렸다.)"},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "(배 아팠던 동생… 아, 그때 그 아이구나!)\n그래, 기억하지!"},
 	{"who": "섬마을 아이", "pic": "island_child", "text": "…어? 머리가 길어졌네? 의원님, 누나였어요?\n(아이가 {name}의 긴 머리채를 잡아 보더니 눈을 동그랗게 떴다.)"},
@@ -2347,7 +2347,7 @@ const C9_ISLAND_RET := [
 ]
 
 const C9_YANJING_RET := [
-	{"bg": "port", "who": "", "text": "등주 부두.\n처음 화란 배에 올랐던 그 부두에, 배가 다시 닻을 내렸다."},
+	{"bg": "port", "fx": "gull", "who": "", "text": "등주 부두.\n처음 화란 배에 올랐던 그 부두에, 배가 다시 닻을 내렸다."},
 	{"who": "선장", "pic": "dutch_captain", "text": "갈 때도 올 때도 우리 배의 선의였지.\n이건 그동안의 품삯일세. 조선에 가거든 좋은 약방 차리게."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "선장님, 얀… 정말 고마웠어요.\n두 분 덕분에 서쪽 끝까지 갔다가 돌아올 수 있었어요."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "선생님! 의원님 잘 지켜 드려야 해요.\n…또 넋 놓고 쳐다보다가 바다에 빠지지 마시고요!"},
@@ -2380,7 +2380,7 @@ const C9_YANJING_RET := [
 ]
 
 const C9_FERRY_RET := [
-	{"bg": "ferry", "who": "", "text": "마침내 압록강 나루.\n강 건너, 안개 너머로 조선의 산이 보였다."},
+	{"bg": "ferry", "fx": "swallow", "who": "", "text": "마침내 압록강 나루.\n강 건너, 안개 너머로 조선의 산이 보였다."},
 	{"who": "수문장", "pic": "sumunjang", "text": "멈춰라, 통행첩부터… 응? 이 얼굴…\n그때 그 고운 목소리의 조선 의원!"},
 	{"who": "수문장", "pic": "sumunjang", "text": "…허허, 이번엔 아가씨로구먼! 어쩐지 손이 희더라니.\n그때 맥 짚어 준 덕에 요즘은 속이 하나도 안 쓰리오."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "그때는 속여서 죄송했어요.\n사정이 있어서 사내로 다녀야 했거든요."},
@@ -2392,7 +2392,7 @@ const C9_FERRY_RET := [
 ]
 
 const C9_PORT_RET := [
-	{"bg": "port", "who": "", "text": "다시 찾은 광주 항구.\n화란 상선이 짐을 내리는 동안, 잠시 부두에 머물렀다."},
+	{"bg": "port", "fx": "gull", "who": "", "text": "다시 찾은 광주 항구.\n화란 상선이 짐을 내리는 동안, 잠시 부두에 머물렀다."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "의원님, 여기 기억나요? 제가 열병으로 저 부두에 누워 있던 데요.\n눈 떠 보니까 의원님이 제 이마에 물수건을 얹고 있었어요."},
 	{"who": "{name}", "pic": "hero_adult_ribbon", "text": "기억하지. 열이 내리자마자\n'나는 얀이다. 조선말은 좀 할 줄 안다!' 했잖아."},
 	{"who": "얀", "pic": "redhair_sailor", "text": "헤헤. 그때 제가 서휘 선생님 얘기 안 했으면…\n의원님, 그 바닷가 마을 못 찾아갔을지도 몰라요."},
@@ -2494,7 +2494,7 @@ const C9_CALL := [
 ]
 
 const C9_BRIDGE := [
-	{"bg": "stream_clear", "who": "", "text": "청계천 수표교 위.\n등불을 든 윤도결이 다리 끝에서 둘을 기다리고 있었다."},
+	{"bg": "stream_clear", "fx": "petal_night", "who": "", "text": "청계천 수표교 위.\n등불을 든 윤도결이 다리 끝에서 둘을 기다리고 있었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "{name}. 네가 한양을 떠나 화란으로 간 그날부터, 돌아오기를 매일 기다렸다.\n…할 말이 많지만, 오늘은 이것만 주마."},
 	{"who": "{name}", "pose": "hero_adult", "text": "나리가 없었으면 저는 누명을 쓴 채 끝났을 거예요.\n그 은혜는 평생 잊지 않을게요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "선물이다. 받아라."},
@@ -2633,7 +2633,7 @@ const C9_PODO := [
 
 ## 도라지밭 뒤 한 달이 지나, 운종가 장터: 서휘의 첫 순찰 (장터 맵 첫머리)
 const C9_MARKET_START := [
-	{"bg": "jangteo", "who": "", "text": "이튿날, 운종가 장터.\n{name|은} 약재를 고르며 자꾸만 길 쪽을 흘끔거렸다."},
+	{"bg": "jangteo", "fx": "petal", "who": "", "text": "이튿날, 운종가 장터.\n{name|은} 약재를 고르며 자꾸만 길 쪽을 흘끔거렸다."},
 	{"who": "", "text": "그때, 장터 골목 끝에서 아이 우는 소리가 났다."},
 	{"music": "tension", "who": "", "text": "종로 왈패 둘이 엿 파는 아이의 좌판을 걷어차고 있었다.\n그리고 그 앞으로, 포졸 옷을 입은 서휘와 윤도결이 걸어 나왔다."},
 	{"who": "{name}", "pic": "hero_adult_surprised", "text": "(서휘다…!\n첫 순찰인데 하필 왈패라니.)"},
@@ -2692,7 +2692,7 @@ const C9_SHOP := [
 const CH9_INTRO := [
 	{"bg": "sungnyemun", "who": "", "text": "― 제9장 「한양의 봄」 ―"},
 	{"who": "", "text": "몇 해가 흘렀다.\n열다섯 살 소녀는 어느덧 단아한 아가씨가 되어 있었다."},
-	{"bg": "jangteo", "who": "", "pose": "hero_adult", "text": "산을 내려온 {name|은}\n서휘와 함께 한양 숭례문을 들어섰다."},
+	{"bg": "jangteo", "fx": "petal", "who": "", "pose": "hero_adult", "text": "산을 내려온 {name|은}\n서휘와 함께 한양 숭례문을 들어섰다."},
 	{"music": "darae_cheer", "who": "다래", "pose": "darae_casual", "text": "{name|아}아아!!\n진짜… 진짜 너야? 바보, 편지라도 좀 하지! 보고 싶었단 말이야!"},
 	{"who": "{name}", "pose": "hero_adult", "text": "다래야! 나도 보고 싶었어."},
 	{"who": "다래", "pose": "darae_casual", "text": "…근데 너, 얼굴이 왜 이렇게 변했어? 볼살 다 어디 갔어.\n완전 처녀네, 처녀!\n(다래가 두 손으로 {name}의 얼굴을 감싸 쥐고 이리저리 돌려 보았다.)"},
@@ -2763,7 +2763,7 @@ const CH9_END := [
 ]
 
 const C3_HEUK := [
-	{"bg": "alley", "who": "", "text": "흑룡파 왈패들이 꽁무니를 빼고 달아난 골목.\n서휘가 피 묻은 주먹을 털었다."},
+	{"bg": "alley", "fx": "firefly", "who": "", "text": "흑룡파 왈패들이 꽁무니를 빼고 달아난 골목.\n서휘가 피 묻은 주먹을 털었다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "가만있어 봐요. 손등 찢어졌잖아요."},
 	{"who": "서휘", "pic": "seohwi", "text": "…됐다. 이런 건 그냥 두면 낫는다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "그냥 두면 덧나요. 손 이리 줘요."},
@@ -2809,7 +2809,7 @@ const C7_SICK := [
 ]
 
 const C7_SICK_B := [
-	{"bg": "dutch_mill_hut", "who": "", "text": "언덕 위, 멈춘 풍차 아래 작은 오두막.\n덥수룩한 수염의 노인이 느릿느릿 문을 열었다."},
+	{"bg": "dutch_mill_hut", "fx": "first_snow", "who": "", "text": "언덕 위, 멈춘 풍차 아래 작은 오두막.\n덥수룩한 수염의 노인이 느릿느릿 문을 열었다."},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "웬 동양 젊은이가 이 늙은이를 다 찾아왔나.\n(노인이 문틀에 기댄 채, {alias|을} 위아래로 훑어보았다.)"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "이 마을 의원이오, 영감님. 몸이 성치 않으시다길래 약을 가져왔소."},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "약은 됐네. 풍차도 나도 이제 다 낡았어.\n(노인이 손사래를 치며 문을 닫으려 했다.)"},
@@ -2824,10 +2824,10 @@ const C7_SICK_B := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "약이 정말 듣느냐고 묻는다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "우물가 아이도, 빵집 아이도 이 약 먹고 일어났어요.\n할아버지도 꼭 일어나실 거예요."},
 	{"who": "풍차지기", "pic": "dutch_miller_cold", "text": "…허, 그 말엔 못 당하겠군. 한 사발 줘 보게.\n(노인이 못 이기겠다는 듯 끙 하고 문을 활짝 열고, 손을 내밀었다.)"},
-	{"bg": "holland_autumn", "who": "", "text": "약초는 마을 여인들이 함께 다듬었다.\n앓아누웠던 우물가 아이의 어머니도 소매를 걷고 나섰다."},
+	{"bg": "holland_first_snow", "who": "", "text": "약초는 마을 여인들이 함께 다듬었다.\n앓아누웠던 우물가 아이의 어머니도 소매를 걷고 나섰다."},
 	{"who": "우물가 아이 엄마", "pic": "dutch_woman", "text": "이제 저도 일어설 수 있어요.\n뿌리 다듬는 건 저희가 할 테니, 의원님은 약 달이는 데만 마음 쓰세요.\n(아이 엄마가 소매를 걷어붙이고, 약초 바구니를 제 앞으로 끌어당겼다.)"},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "…고맙습니다. 한양 약방에서도 이렇게 다 같이 약초를 다듬었어요.\n어딜 가나 사람 사는 건 똑같네요."},
-	{"bg": "holland_autumn", "who": "", "text": "풍차 언덕에서 약초를 캐 돌아오는 길. 서휘는 자꾸 걸음이 뒤처졌다.\n바구니를 든 손이 가늘게 떨리고 있었다."},
+	{"bg": "holland_first_snow", "who": "", "text": "풍차 언덕에서 약초를 캐 돌아오는 길, 첫눈이 흩날렸다.\n자꾸 뒤처지는 서휘의 손이 가늘게 떨리고 있었다."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "서휘, 얼굴이 왜 그래요? 땀이…"},
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…언덕길이 가팔라서 그렇다. 별것 아니야.\n오늘 캔 약초부터 달이자. 교실에 열 오른 아이가 둘이나 있어."},
 	{"bg": "dutch_classroom", "music": "lonely_night", "who": "", "text": "그날 밤. 아이들에게 탕약을 다 먹이고 돌아서던 서휘가\n비틀거리더니 교실 바닥에 털썩 쓰러졌다."},
@@ -2867,8 +2867,8 @@ const C7_SICK_B := [
 	{"who": "서휘", "pic": "seohwi_dutch", "text": "…아저씨가 아니라 선생님이라니까.\n그런데 왜 내 얼굴은 이렇게 찡그리고 있지."},
 	{"who": "{alias}", "pic": "hero_disguise", "text": "똑같은데요, 뭘.\n…봐요. 곁에 머무는 사람한테는 이렇게 사람들이 모여요."},
 	{"who": "", "text": "그날 이후, 둘 사이엔 말하지 않아도 알 수 있는 무언가가 생겼다."},
-	{"who": "", "text": "가을이 저물고, 첫눈이 내리는 동안\n마을의 앓는 소리도 하나둘 잦아들었다."},
-	{"bg": "dutch_child_room", "who": "", "text": "역병이 물러간 겨울.\n서휘는 바닷가 큰 도시에 볼일이 있다며\n며칠째 마을을 비웠다."},
+	{"who": "", "text": "가을이 저물고, 겨울이 깊어 가는 동안\n마을의 앓는 소리도 하나둘 잦아들었다."},
+	{"bg": "dutch_child_room", "fx": "window_snow", "who": "", "text": "역병이 물러간 겨울.\n서휘는 바닷가 큰 도시에 볼일이 있다며\n며칠째 마을을 비웠다."},
 	{"who": "", "text": "그러던 어느 날,\n큰 도시에 다녀온 어부가\n서휘가 맡긴 쪽지를 전해 주었다."},
 	{"bg": "seohwi_note", "who": "서휘", "pic": "", "text": "(쪽지)\n\"모레 저녁 배로 돌아간다.\n네게 꼭 보여 줄 것이 있다.\n마을까지 들고 가는 것도 못 기다리겠군."},
 	{"who": "서휘", "pic": "", "text": "항구 창고 앞에서 기다리마.\n…겨울엔 그 길에 해적 떼가 어슬렁거리니,\n조심해서 와라.\""},
@@ -2877,7 +2877,7 @@ const C7_SICK_B := [
 ]
 
 const C4_CASTLE := [
-	{"bg": "castle", "who": "", "text": "산길을 올라 대숲을 빠져나오자, 화엄골 골짜기가 한눈에 들어왔다."},
+	{"bg": "castle", "fx": "swallow", "who": "", "text": "산길을 올라 대숲을 빠져나오자, 화엄골 골짜기가 한눈에 들어왔다."},
 	{"who": "", "text": "다래의 고향, 조용하던 산골 마을 위로—\n붉은 기와를 네 겹으로 올린 거대한 성이 우뚝 솟아 있었다."},
 	{"who": "서휘", "pic": "seohwi", "text": "…쌀가마에 숨긴 은이 다 저기로 들어갔군.\n청심보명단으로 번 돈으로 제 성을 쌓다니."},
 	{"who": "{alias}", "pic": "hero_disguise_angry", "text": "마을 사람들 말로는 사 층 꼭대기에 '백 노인'이 산대요.\n…층마다 지키는 자들이 있다고."},
@@ -3340,7 +3340,7 @@ const C10_EXILE := [
 
 ## 마포 나루: 등주 약재 상인에게 용뇌를 얻다
 const C10_YONGNOE := [
-	{"bg": "ferry", "music": "yakbang_day", "who": "", "text": "마포 나루. 붉은 돛을 단 청 상선 앞에서\n낯익은 사내가 짐을 부리고 있었다."},
+	{"bg": "ferry", "fx": "gull", "music": "yakbang_day", "who": "", "text": "마포 나루. 붉은 돛을 단 청 상선 앞에서\n낯익은 사내가 짐을 부리고 있었다."},
 	{"who": "약재 상인", "pose": "cheong_merchant", "text": "아니, 또 만났구려! 등주에서 헤어진 지 얼마나 됐다고,\n이 마포 나루에서 다 보는구먼."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "아는 사람이냐."},
 	{"who": "{name}", "pose": "hero_adult", "text": "등주에서 신세 진 약재 상인 어르신이에요.\n화란에서 돌아오는 길에 만났어요."},
@@ -3367,7 +3367,7 @@ const C10_MAPO_START := [
 	{"who": "방물장수", "pic": "", "text": "나리, 아씨께 하나 골라 드리시구려.\n한양 바닥에서 이만한 꽃 뒤꽂이 보기 어렵소."},
 	{"who": "{name}", "pic": "hero_adult_surprised", "text": "나, 나리? 지금 그럴 때가…"},
 	{"bg": "item_maehwa_pin", "who": "", "pic": "", "text": "윤도결은 대답 없이 분홍 매화가 새겨진 뒤꽂이 하나를 집어 값을 치렀다."},
-	{"bg": "mapo_market", "who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
+	{"bg": "mapo_market", "fx": "petal", "who": "윤도결", "pic": "jongsagwan", "text": "…흙 묻은 손으로 약초 뿌리만 만지는 사람한테도,\n꽃 하나쯤은 있어야지."},
 	{"who": "", "pic": "", "text": "윤도결이 서툰 손길로 {name}의 머리에 뒤꽂이를 꽂아 주었다.", "flag": "pin"},
 	{"who": "", "pic": "", "text": "한 걸음 물러나 {name|을} 바라보던 윤도결의 입가에,\n늘 굳게 다물려 있던 그 입가에 아주 엷은 미소가 스쳤다."},
 	{"who": "윤도결", "pic": "jongsagwan_smile", "text": "…잘 어울린다."},
@@ -3376,13 +3376,13 @@ const C10_MAPO_START := [
 ]
 
 const C10_YONGNOE2 := [
-	{"bg": "ferry", "music": "yakbang_day", "who": "", "text": "{name|이} 내민 인삼 다섯 뿌리를\n상인이 하나하나 이리저리 들여다보았다."},
+	{"bg": "ferry", "fx": "gull", "music": "yakbang_day", "who": "", "text": "{name|이} 내민 인삼 다섯 뿌리를\n상인이 하나하나 이리저리 들여다보았다."},
 	{"who": "약재 상인", "pose": "cheong_merchant", "text": "다섯 뿌리 모두 잔뿌리 끝까지 멀쩡하고, 향이 코를 찌르는구먼.\n…이게 진짜지."},
 	{"who": "약재 상인", "pose": "cheong_merchant", "text": "약속대로요. (상인이 작은 비단 봉지를 내밀었다)\n이 정도면 환약 몇 알, 탕약 며칠 치는 될 거요."},
 	{"bg": "item_yongnoe", "who": "", "text": "(용뇌 한 봉지를 얻었다)"},
 	{"bg": "ferry", "who": "약재 상인", "pose": "cheong_merchant", "text": "그런데 의원 양반, 요즘 조선 내의원 사람 하나가\n청나라 약재 중에 독한 것들만 골라 몰래 사 간다오. 마포 뒤쪽 창고를 빌려 쓴다던데… 조심하시오."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…정 의관이군. 장부에 적힌 창고가 바로 거기다.\n보름까지 그 창고에서 눈을 떼지 않겠다."},
-	{"bg": "jumak_street", "music": "yakbang_day", "who": "", "text": "그날부터 두 사람은 나루 앞 주막에 머물렀다.\n해가 지면 마당 평상에 마주 앉아, 함께 새 약을 빚었다."},
+	{"bg": "jumak_street", "fx": "petal_night", "music": "yakbang_day", "who": "", "text": "그날부터 두 사람은 나루 앞 주막에 머물렀다.\n해가 지면 마당 평상에 마주 앉아, 함께 새 약을 빚었다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "이리 다오. 절구질은 내가 하지.\n너는 빚는 데만 마음 써라."},
 	{"who": "{name}", "pose": "hero_adult_surprised", "text": "나리가요?\n…저, 나리. 그렇게 세게 찧으시면 다 튀어요!"},
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "(헛기침) …칼보다 어렵군."},
@@ -3406,7 +3406,7 @@ const C10_PODO_RET := [
 	{"who": "윤도결", "pose": "jongsagwan", "text": "지금 대비전은 정 의관이 틀어쥐고 있다. 다래와 한패라며 너도 들이지 말라더군.\n정 의관의 죄를 밝혀야 대비전 문이 열린다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "…그리고 네 말이 맞다면 더 분명하군. 대비전 탕약이 지나간 곳은 단 하나, 내의원 약재 창고다.\n정식으로 뒤지려면 의금부를 거쳐야 하는데, 그사이 정 의관이 다 치워 버릴 거다.\n밤에 몰래 들어가 뒤진다. …정 의관, 그자가 오늘 유난히 서둘렀다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "{name}, 같이 가자.\n약재를 알아보는 건 너다."},
-	{"bg": "palace_night", "music": "dread_shadow", "who": "", "text": "그날 밤, 인경이 울리고 궁궐의 불이 하나둘 꺼졌다.\n서쪽 쪽문 앞에서 윤도결이 짧게 기침을 하자, 문이 안에서 소리 없이 열렸다."},
+	{"bg": "palace_night", "fx": "petal_night", "music": "dread_shadow", "who": "", "text": "그날 밤, 인경이 울리고 궁궐의 불이 하나둘 꺼졌다.\n서쪽 쪽문 앞에서 윤도결이 짧게 기침을 하자, 문이 안에서 소리 없이 열렸다."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "이 문 수문장은 예전에 내게 목숨을 빚진 자다. 오늘 밤만 눈을 감아 주기로 했지.\n오래는 못 간다. 날이 밝기 전에 나와야 한다."},
 	{"who": "{name}", "pose": "hero_adult_tense", "text": "…낮엔 의녀라고 대문으로 드나들던 궁인데,\n이렇게 쪽문으로 숨어들게 될 줄은 몰랐어요."},
 	{"who": "윤도결", "pose": "jongsagwan", "text": "지금은 궁의 의녀가 아니라, 어의 정 의관이 들이지 말라는 사람이다.\n그리고 궁 안은 포도청 관할이 아니다. 들키면 너도 나도 끝이다. 내 뒤에서 떨어지지 마라."},
@@ -3593,7 +3593,7 @@ const C10_CHOICE := [
 	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…역시, 그렇게 되는군.\n괜찮다. 돌아올 곳은 이미 찾았으니까. 앞으로는 친구로 곁에 있겠다."},
 	{"if": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "종사관 나리. 그 사람 울리면,\n다래 고춧가루보다 매운 걸 보게 될 거다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan", "text": "…명심하지."},
-	{"if": "wed_seohwi", "bg": "stream_clear", "music": "heart_flutter", "who": "", "text": "사흘 뒤 저녁. 서휘가 {name|을} 청계천 수표교로 불러냈다.\n다리 아래로 물소리가 잔잔하게 흘렀다."},
+	{"if": "wed_seohwi", "bg": "stream_clear", "fx": "petal_night", "music": "heart_flutter", "who": "", "text": "사흘 뒤 저녁. 서휘가 {name|을} 청계천 수표교로 불러냈다.\n다리 아래로 물소리가 잔잔하게 흘렀다."},
 	{"if": "wed_seohwi", "who": "서휘", "pose": "seohwi", "text": "그날 밤엔 종사관 앞이라 급하게 말했지.\n…제대로 다시 하고 싶었다."},
 	{"if": "wed_seohwi", "bg": "item_ring_seohwi", "who": "", "text": "서휘가 품에서 낡은 가죽 주머니를 꺼냈다.\n안에는 가는 덩굴무늬가 새겨진 은가락지 한 쌍이 들어 있었다."},
 	{"if": "wed_seohwi", "bg": "stream_clear", "who": "서휘", "pose": "seohwi", "text": "화란을 떠나기 전, 마을 은세공 집에서 맞췄다.\n바다를 건너는 내내 품고 다녔지. 언제 꺼낼 수 있을지도 모르면서."},

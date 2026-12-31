@@ -26,7 +26,19 @@ var raining := false      # 지금 대화·장면에 비가 내리는가 (대사
 var stage_rain := false   # 지금 맵이 비 오는 맵인가
 
 ## 배경 그림에 맞는 날리기 효과(꽃잎·단풍·눈·꽃씨). 없는 배경이거나 비가 오면 null
+var scene_fx := {}   # 이 이야기에서 배경마다 따로 정한 효과 (대사의 "fx" 키). 없으면 배경 이름 그대로
+func note_fx(line: Dictionary, first := false) -> void:
+	if first and line.has("bg"):
+		scene_fx = {}
+	if line.has("fx") and line.has("bg"):
+		scene_fx[line["bg"]] = line["fx"]
+
+func fx_for(bg: String) -> String:
+	return scene_fx.get(bg, bg)
+
 func make_fx(bg: String, where := "talk") -> Control:
+	if where == "talk":
+		bg = fx_for(bg)
 	var FX: Script = load("res://scripts/bg_fx.gd")
 	if raining or not FX.shows(bg, where):
 		return null
@@ -1218,6 +1230,7 @@ func dialog_chain(lines: Array, cb: Callable, i := 0, bg := "") -> void:
 	var nbg: String = line.get("bg", bg)
 	if line.has("rain"):
 		raining = bool(line["rain"])
+	note_fx(line, i == 0)
 	if line.has("bg"):
 		last_dialog_bg = line["bg"]   # 싸우기 직전 대화 장소 = 전투 배경
 	apply_line_effects(line)

@@ -1,7 +1,7 @@
 {
  "id": "s7_m",
  "name": "풍차 언덕 가는 길",
- "tile": "grass",
+ "tile": "dirt",
  "bg": "holland_coast",
  "turns": 24,
  "tiles": [
