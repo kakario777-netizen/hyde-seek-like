@@ -101,15 +101,20 @@ func _ready() -> void:
 		for mv in enemy["moves"] + [enemy["heavy"]]:
 			if mv["t"] == "atk":
 				mv["v"] = int(round(mv["v"] * sqrt(tune)))
+	# 7장 졸개는 6장보다 갑자기 단단해져 8장보다도 셌다 → 6장과 8장 사이로 낮춘다
+	if not boss and main.chapter == 7:
+		enemy["hp"] = int(round(enemy["hp"] * 0.75))
+		for mv in enemy["moves"] + [enemy["heavy"]]:
+			mv["v"] = int(round(mv["v"] * 0.86))
 	# 졸개는 장마다 계속 세져서 8·9장에서는 대장만큼 단단해진다 → 7장 졸개와 비슷하게 낮춘다
 	if not boss and main.chapter >= 8:
 		var weak: Array = [0.73, 0.82] if main.chapter == 8 else [0.76, 0.81]   # 약병 하나로 두세 마리쯤 (9장은 네 마리라 쉬워서 올림)
 		enemy["hp"] = int(round(enemy["hp"] * weak[0]))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
 			mv["v"] = int(round(mv["v"] * weak[1]))
-	# 싸움 보상 엽전: 1~3푼 더 (뒤로 갈수록 조금씩) (보상 없는 싸움은 그대로 0)
+	# 싸움 보상 엽전: 2~6푼 더 (뒤로 갈수록 조금씩) (보상 없는 싸움은 그대로 0)
 	if int(enemy["coin"]) > 0:
-		enemy["coin"] = int(enemy["coin"]) + 1 + mini(main.chapter, 8) / 3
+		enemy["coin"] = int(enemy["coin"]) + 2 + mini(main.chapter, 8) * 4 / 7
 	is_mid = boss and (not enemy_id in FINALS or enemy_id == "seohwi")
 	e_hp = enemy["hp"]
 	ally = {}   # 동료는 전투에 끼어들지 않는다 (대화로만 함께한다)
