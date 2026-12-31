@@ -175,7 +175,7 @@ func _ready() -> void:
 	bgr.modulate = Color(0.32, 0.27, 0.28)
 	bgr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bgr)
-	var fx: Control = main.make_fx(str(data.get("bg", "")), "map")   # 꽃잎·눈 날리기: 어두운 배경 위, 길 아래
+	var fx: Control = main.make_fx(str(preload("res://scripts/bg_fx.gd").MAP_FX.get(str(data.get("id", "")), "")))   # 꽃잎·눈 날리기: 어두운 배경 위, 길 아래
 	if fx:
 		fx.modulate = Color(0.72, 0.68, 0.7)
 		add_child(fx)

@@ -19,14 +19,25 @@ const FX := {
 	"mill_moon": {"petals": 44, "wind": 0.13, "moon": [680, 313, 235], "lamps": [[115, 715, 150], [118, 913, 95], [302, 897, 95], [515, 897, 95], [713, 897, 95], [942, 908, 95], [773, 1007, 75], [861, 647, 120], [405, 808, 45]],
 		"water": [407, 798, 689, 923], "stars": [[683, 58], [455, 321], [882, 3], [479, 266], [421, 239], [278, 353], [913, 84], [896, 100], [738, 29], [328, 332], [856, 122], [646, 148], [582, 132], [938, 166], [876, 18], [824, 12], [798, 70], [796, 157], [724, 148], [550, 152], [540, 178], [522, 230], [514, 204], [373, 273], [936, 106], [826, 133], [785, 46], [779, 115], [763, 116], [760, 131], [717, 89], [609, 201], [578, 230], [390, 357], [940, 153], [934, 1], [926, 141], [873, 108], [866, 42], [824, 60], [816, 88], [802, 5], [788, 93], [776, 51], [667, 130]],
 		"meteor": [860, 60, -330, 190]},
-	# ── 가끔: 여기 적힌 곳에만 나온다. 나머지 맵과 이야기는 일부러 비워 둔다 (어디나 날리면 어수선하다)
-	#    gust [부는 초, 쉬는 초] / only "talk" 이야기에서만, "map" 맵에서만
-	"spring_path": {"petals": 24, "tint": PINK, "big": 1.7, "gust": [8, 22], "only": "talk"},
-	"holland_autumn": {"leaves": 12, "elm": true, "gust": [8, 20], "only": "talk"},
+	# ── 가끔: gust [부는 초, 쉬는 초]. 이야기에서는 아래 배경에, 맵에서는 MAP_FX에 적힌 맵에만 나온다
+	"spring_path": {"petals": 24, "tint": PINK, "big": 1.7, "gust": [8, 22]},
+	"donhwamun": {"petals": 18, "tint": PINK, "big": 1.7, "gust": [7, 24]}, "podocheong": {"petals": 16, "tint": WHITE, "big": 1.7, "gust": [7, 24]},
+	"holland_tulip_town": {"petals": 16, "tint": WHITE, "big": 1.6, "gust": [7, 24]},
+	"jangteo_autumn": {"leaves": 12, "gust": [8, 18]}, "holland_autumn": {"leaves": 12, "elm": true, "gust": [8, 20]},
+	"holland_night": {"leaves": 9, "elm": true, "dim": Color(0.5, 0.48, 0.62), "gust": [8, 20]},
 	"holland_winter": {"snow": 80, "gust": [16, 12]}, "holland_winter_road": {"snow": 80, "gust": [16, 12]},
 	"holland_spring_hill": {"fluff": 12, "gust": [8, 18]}, "mountain_spring": {"fluff": 10, "gust": [7, 20]},
-	"mountain": {"bfly": 2}, "palace_road": {"swallow": 2}, "river_road": {"swallow": 2},
+	"mountain": {"bfly": 2}, "jiri_foothill": {"bfly": 2}, "bukchon_alley": {"bfly": 1}, "holland_summer_hill": {"bfly": 2},
+	"palace_road": {"swallow": 2}, "river_road": {"swallow": 2}, "palace_yard": {"swallow": 2},
 	"jiri_night": {"firefly": 12}, "jeongryeo": {"dragonfly": 2}, "holland_coast": {"geese": 7}, "gunsan_port": {"gull": 2},
+}
+## 효과가 나오는 맵: 전체의 3분의 1쯤만 골라 둔다 (맵 id → FX 이름). 여기 없는 맵은 일부러 비워 둔 것
+const MAP_FX := {
+	"s1_0": "jiri_foothill", "s3_3": "jiri_night", "s4_h": "jiri_foothill", "s4_2": "gunsan_port",
+	"s5_g": "palace_road", "s5_n": "spring_path", "s5_t": "bukchon_alley", "s6_2": "spring_path", "v_ferry": "river_road",
+	"s7_c": "holland_coast", "s7_s": "holland_night", "s7_2": "holland_autumn", "s7_3": "holland_winter_road", "s7_v": "holland_summer_hill",
+	"s9_f": "holland_spring_hill", "s9_h": "holland_tulip_town", "s9_g": "spring_path", "s9_k": "palace_road", "s9_d": "mountain_spring",
+	"s10_isle": "gunsan_port", "s9_j": "jeongryeo", "s9_1": "jangteo_autumn",
 }
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
@@ -52,12 +63,9 @@ var glow: GradientTexture2D
 static var keep := {}   # 배경별로 날리던 자리를 기억: 대사가 넘어가 창이 새로 떠도 꽃잎이 튀지 않고 이어진다
 
 var fx_name := ""
-## 이 배경이 이 자리(talk 이야기 / map 맵 / battle 전투)에서 날리는지. 전투는 눈 말고는 비워 둔다
+## 이 배경의 이야기(talk)·전투(battle)에서 날리는지. 전투는 눈 말고는 비워 둔다
 static func shows(name: String, where := "talk") -> bool:
-	if not FX.has(name):
-		return false
-	var c: Dictionary = FX[name]
-	return c.has("snow") if where == "battle" else c.get("only", where) == where
+	return FX.has(name) and (where != "battle" or FX[name].has("snow"))
 
 func setup(name: String, where := "talk") -> void:
 	fx_name = name
