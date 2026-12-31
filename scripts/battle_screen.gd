@@ -54,6 +54,13 @@ var banner: Label
 
 func _ready() -> void:
 	enemy = GameData.ENEMIES[enemy_id].duplicate(true)
+	# 장소에 맞게 적만 바꾼 맵("like"): 원래 나오던 적과 똑같은 세기로 맞춘다
+	if enemy_id in ["sanjeok", "mapo_thug"] and main.board != null and is_instance_valid(main.board) and "stage_cfg" in main.board and main.board.stage_cfg.has("like"):
+		var like: Dictionary = GameData.ENEMIES[main.board.stage_cfg["like"]]
+		var lk: float = float(like["heavy"]["v"]) / float(enemy["heavy"]["v"])
+		enemy["hp"] = like["hp"]
+		for mv in enemy["moves"] + [enemy["heavy"]]:
+			mv["v"] = int(round(mv["v"] * lk))
 	# 난이도: 전체적으로 더 단단하고 아프게 + 장이 오를수록 잡졸은 더 강해진다
 	var boss: bool = enemy.get("boss", false)
 	var hk: float = 1.3 if boss else 1.4
@@ -136,7 +143,11 @@ func _ready() -> void:
 	ground_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ground_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	ground_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(ground_bg)
+	ground_clip = Control.new()   # 내 상태창 뒤까지만 보이게 자른다 (그림 끝선이 상소 줄에 비치지 않게)
+	ground_clip.clip_contents = true
+	ground_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ground_clip)
+	ground_clip.add_child(ground_bg)
 	var fx: Control = main.make_fx(bgname, "battle")   # 꽃잎·눈 날리기: 배경 위, 적 뒤
 	if fx:
 		add_child(fx)
@@ -346,12 +357,19 @@ func _start() -> void:
 	_begin_my_turn(bonus)
 
 var ground_bg: TextureRect
+var ground_clip: Control
 var foot_shadow: TextureRect
+## 배경마다 적이 딛고 설 땅의 높이(그림 위에서부터). 되도록 낮은 값으로 두어 풍경이 많이 보이게 한다 — 여기 없으면 GROUND_AT
+const GROUND := {"alley": 0.74, "alley_dark": 0.74, "bukchon_alley": 0.70, "canary_island": 0.80, "castle": 0.78, "castle_workshop": 0.76, "corridor": 0.78, "corridor_fog": 0.78,
+	"deck": 0.76, "den": 0.84, "den2_night": 0.84, "ferry": 0.70, "gunsan_port": 0.68, "holland_autumn": 0.90, "holland_night": 0.90, "holland_spring_hill": 0.76, "holland_summer_hill": 0.76,
+	"holland_winter_road": 0.82, "island": 0.74, "jiri_foothill": 0.82, "jiri_night": 0.82, "jumak_street": 0.66, "mapo_market": 0.74, "mapo_river_night": 0.76, "mungyeong_pass": 0.68,
+	"namsan_night": 0.68, "palace_night": 0.84, "palace_road": 0.70, "podocheong": 0.68, "port": 0.72, "river_road": 0.74, "salt_warehouse": 0.82, "vault": 0.84, "village_outside": 0.68,
+	"yakbang": 0.86, "yakbang_calm": 0.82, "yanjing": 0.72}
 ## 앞쪽에 좌판·상자가 있는 그림: [땅 높이, 확대, 가로 맞춤(0 왼쪽 ~ 1 오른쪽)] — 적이 물건을 밟고 서지 않게 비켜 놓는다
-const GROUND_FIX := {"jangteo": [0.93, 1.4, 1.0], "jangteo_autumn": [0.93, 1.4, 1.0], "mapo_warehouse": [0.9, 1.35, 0.0]}
+const GROUND_FIX := {"jangteo": [0.90, 1.3, 1.0], "jangteo_autumn": [0.90, 1.3, 1.0], "mapo_warehouse": [0.88, 1.3, 0.0]}
 const FOOT_GAP := {"rat": 0.116}   # 그림 아래쪽에 빈 자리가 있는 적: 그만큼 내려 세운다
 var ground_name := ""
-const GROUND_AT := 0.9   # 배경 그림에서 적이 딛는 땅의 높이 (위에서부터)
+const GROUND_AT := 0.8
 var enemy_full := Vector2.ZERO   # 적 그림 원래 크기 (줄일 때 기준)
 
 func _layout() -> void:
@@ -380,8 +398,9 @@ func _layout() -> void:
 	foot_shadow.position = Vector2((size.x - foot_shadow.size.x) / 2.0, bottom - 33.0)
 	if ground_bg.texture:
 		var gs: Vector2 = ground_bg.texture.get_size()
-		var gf: Array = GROUND_FIX.get(ground_name, [GROUND_AT, 1.0, 0.5])
-		var gk: float = maxf(size.x / gs.x * float(gf[1]), bottom / (gs.y * float(gf[0])))   # 가로를 꽉 채우고, 위쪽이 비지 않게
+		var gf: Array = GROUND_FIX.get(ground_name, [GROUND.get(ground_name, GROUND_AT), 1.0, 0.5])
+		var gk: float = maxf(size.x / gs.x * float(gf[1]), (bottom - 150.0) / (gs.y * float(gf[0])))   # 가로를 꽉 채우고, 위쪽이 비지 않게
+		ground_clip.size = Vector2(size.x, ptop + ph * 0.5)
 		ground_bg.size = gs * gk
 		ground_bg.position = Vector2((size.x - ground_bg.size.x) * float(gf[2]), bottom - ground_bg.size.y * float(gf[0]))
 	if banner:   # 차례·싸움 시작·승리 글씨: "다음 수" 이름표와 내 상태창 사이 그림의 한가운데
