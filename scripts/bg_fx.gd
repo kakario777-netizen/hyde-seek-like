@@ -8,7 +8,7 @@ const FX := {
 	"dogyeol_valley": {"petals": 52, "tint": Color(1.0, 0.62, 0.84, 0.95), "big": 2.0},
 	"spring_path": {"petals": 34, "tint": PINK, "big": 1.7}, "grave": {"petals": 36, "tint": WHITE, "big": 1.8},
 	"donhwamun": {"petals": 26, "tint": PINK, "big": 1.7}, "podocheong": {"petals": 20, "tint": WHITE, "big": 1.7},
-	"jangteo_autumn": {"leaves": 12}, "holland_autumn": {"leaves": 12}, "holland_night": {"leaves": 9, "dim": Color(0.5, 0.48, 0.62)}, "holland_tulip_town": {"petals": 18, "tint": WHITE, "big": 1.6}, "stream_day": {"leaves": 16}, "new_home": {"leaves": 14}, "sungnyemun": {"petals": 20, "tint": PINK, "big": 1.6}, "holland_port": {"petals": 20, "tint": WHITE, "big": 1.6},
+	"jangteo_autumn": {"leaves": 12}, "holland_autumn": {"leaves": 14, "elm": true}, "holland_night": {"leaves": 10, "elm": true, "dim": Color(0.5, 0.48, 0.62)}, "holland_tulip_town": {"petals": 18, "tint": WHITE, "big": 1.6}, "stream_day": {"leaves": 16}, "new_home": {"leaves": 14}, "sungnyemun": {"petals": 20, "tint": PINK, "big": 1.6}, "holland_port": {"petals": 20, "tint": WHITE, "big": 1.6},
 	"island_grave": {"petals": 13, "tint": Color(0.88, 0.2, 0.22, 0.95), "big": 2.0},
 	"dutch_grave": {"petals": 24, "tint": Color(0.93, 0.72, 0.98, 0.92), "big": 1.3},
 	"holland_winter": {"snow": 95}, "holland_winter_road": {"snow": 95}, "flash_carried": {"snow": 70, "tint": Color(1.0, 0.97, 0.9)},
@@ -23,6 +23,7 @@ const FX := {
 }
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
+const LEAF_ELM := preload("res://assets/ui/leaf_elm.png")   # 화란 운하 옆 느릅나무 잎
 const LEAF_COLORS := [Color(1, 1, 1), Color(1, 0.86, 0.8), Color(0.92, 0.78, 0.76), Color(1, 1.1, 0.9)]
 const IMG := Vector2(941, 1672)
 var cfg: Dictionary = {}
@@ -161,13 +162,13 @@ func _draw() -> void:
 	for q in leaves:
 		var flip: float = cos(t * 1.7 * q["w"] + q["p"])
 		var sq: float = signf(flip) * maxf(0.22, absf(flip)) if flip != 0.0 else 0.22
-		var ls: float = q["s"] * size.x / 1080.0 * 1.35
+		var ls: float = q["s"] * size.x / 1080.0 * (1.05 if cfg.get("elm", false) else 1.35)
 		draw_set_transform(Vector2(q["x"] * size.x, q["y"] * size.y), 0.9 * sin(t * q["w"] + q["p"]) + q["p"], Vector2(sq, 1.0) * ls)
 		var lc: Color = q["c"]
 		for fc in cfg.get("faces", []):   # 얼굴 위에서는 흐려져 가리지 않게
 			var dist: float = (Vector2(q["x"] * size.x, q["y"] * size.y) - o).distance_to(Vector2(fc[0], fc[1]) * k) / k
 			lc.a = minf(lc.a, clampf((dist - fc[2]) / 50.0, 0.0, 1.0))
-		draw_texture_rect(LEAF, Rect2(-1, -1, 2, 2), false, lc.darkened(0.14) if flip < 0.0 else lc)
+		draw_texture_rect(LEAF_ELM if cfg.get("elm", false) else LEAF, Rect2(-1, -1, 2, 2), false, lc.darkened(0.14) if flip < 0.0 else lc)
 	draw_set_transform(Vector2.ZERO)
 	var sc2: Color = cfg.get("tint", Color(1, 1, 1))
 	for q in snow:
