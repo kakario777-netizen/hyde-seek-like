@@ -2,7 +2,7 @@
  "id": "s7_3",
  "name": "겨울 항구 가는 길",
  "tile": "stone",
- "bg": "holland_winter",
+ "bg": "holland_winter_road",
  "turns": 18,
  "tiles": [
   {
