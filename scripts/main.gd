@@ -620,15 +620,21 @@ var voyage_done: Callable
 ## 쉼터 칸: 조선 땅에서는 주막(주모), 그 밖에서는 장소에 맞게
 func rest_event(bg := "") -> Dictionary:
 	var ev: Dictionary = GameData.REST.duplicate()
-	if bg in ["deck", "deck_night", "sea", "port", "holland_port"]:
+	if bg in ["deck", "deck_night", "sea", "holland_port"]:
 		ev["title"] = "선실"; ev.erase("pic")
 		ev["text"] = "선실 해먹에 몸을 누이고 한숨 푹 잤다.\n뱃사람이 끓여 준 수프에 기운이 돈다.\n\n(체력 회복 +20)"
-	elif chapter == 7 or bg in ["yanjing"]:
+	elif bg in ["island", "canary_island"]:   # 바타비아·카나리아 섬마을
+		ev["title"] = "섬마을 오두막"; ev.erase("pic")
+		ev["text"] = "마을 사람이 오두막 그늘을 내주어 잠시 쉬어 갔다.\n따끈한 죽 한 그릇에 기운이 돈다.\n\n(체력 회복 +20)"
+	elif bg == "palace_night":   # 몰래 들어간 밤의 궁궐
+		ev["title"] = "숨 고르기"; ev.erase("pic")
+		ev["text"] = "빈 전각 툇마루 밑에 몸을 숨기고 잠시 숨을 골랐다.\n\n(체력 회복 +20)"
+	elif (chapter == 7 and bg != "river_road") or bg in ["yanjing", "port"]:
 		ev["title"] = "객잔"; ev.erase("pic")
-		ev["text"] = "길가 객잔에서 하룻밤 묵어 갔다.\n낯선 땅의 따뜻한 국수에 기운이 돈다.\n\n(체력 회복 +20)"
+		ev["text"] = "길가 객잔에 들러 잠시 쉬어 갔다.\n낯선 땅의 따뜻한 국수에 기운이 돈다.\n\n(체력 회복 +20)"
 	elif chapter == 8 or bg in ["holland", "holland_night", "holland_autumn", "holland_coast", "holland_winter", "holland_winter_road", "holland_spring_hill", "holland_summer_hill", "mill_moon", "holland_port", "holland_tulip_town", "dutch_mill_hut"]:   # 화란 땅 (마지막 장 첫 맵들 포함)
 		ev["title"] = "여관"; ev.erase("pic")
-		ev["text"] = "풍차 옆 작은 여관에서 하룻밤 묵어 갔다.\n따끈한 빵과 수프에 기운이 돈다.\n\n(체력 회복 +20)"
+		ev["text"] = "풍차 옆 작은 여관에 들러 잠시 쉬어 갔다.\n따끈한 빵과 수프에 기운이 돈다.\n\n(체력 회복 +20)"
 	elif bg in ["castle", "vault", "corridor", "corridor_fog", "castle_workshop", "cheonsugak"]:
 		ev["title"] = "숨 고르기"; ev.erase("pic")
 		ev["text"] = "빈 곳간 구석에 몸을 숨기고 잠시 숨을 골랐다.\n\n(체력 회복 +20)"

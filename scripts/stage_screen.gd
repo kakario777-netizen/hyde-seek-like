@@ -1839,17 +1839,17 @@ func _resolve() -> void:
 			if _on_deck():
 				main.popup(GameData.SEA_ITEM, "챙긴다", func(): _after_land(false), "약상자")
 			else:
-				main.popup("길섶에서 약초 주머니를 주웠다!\n곧 약병 하나로 달여 냈다.\n\n(약병 +1)", "챙긴다", func(): _after_land(false), "약초")
+				main.popup(("구석에서" if stage_cfg.has("place") else "길가에서" if _in_town() or _abroad() else "길섶에서") + " 약초 주머니를 주웠다!\n곧 약병 하나로 달여 냈다.\n\n(약병 +1)", "챙긴다", func(): _after_land(false), "약초")
 			return
 		"buff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][0] if stage_cfg.has("place") else GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.BUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][0] if stage_cfg.has("place") else GameData.SEA_BUFFS if _on_deck() else (GameData.HOLLAND_BUFFS if _in_holland() else GameData.ABROAD_BUFFS if _abroad() else GameData.BUFFS)))); return
 		"debuff":
-			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][1] if stage_cfg.has("place") else GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.DEBUFFS)))); return
+			_clear(pos); _apply_event(_deck_ev(_pick_ev(GameData.PLACE_EV[stage_cfg["place"]][1] if stage_cfg.has("place") else GameData.SEA_DEBUFFS if _on_deck() else (GameData.HOLLAND_DEBUFFS if _in_holland() else GameData.ABROAD_DEBUFFS if _abroad() else GameData.DEBUFFS)))); return
 		"trap":
 			comp_say("trap")
 			_clear(pos)
-			var tp: Array = GameData.PLACE_EV[stage_cfg["place"]][2] if stage_cfg.has("place") else GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.TRAPS)
-			_apply_event(_deck_ev(_pick_ev(tp) if stage_cfg.has("place") else main.pick_event(tp))); return
+			var tp: Array = GameData.PLACE_EV[stage_cfg["place"]][2] if stage_cfg.has("place") else GameData.SEA_TRAPS if _on_deck() else (GameData.HOLLAND_TRAPS if _in_holland() else GameData.ABROAD_TRAPS if _abroad() else GameData.TRAPS)
+			_apply_event(_deck_ev(_pick_ev(tp))); return
 		"rest":
 			_clear(pos); _apply_event(main.rest_event(data.get("bg", ""))); return
 		"shop":
@@ -1932,8 +1932,8 @@ func _in_hanyang() -> bool:
 	return b in ["alley", "stream", "stream_clear", "namsan_night", "palace_night"]
 
 const SUNRA_TALKS := [
-	{"who": "순라꾼", "pic": "sunra", "text": "밤이 깊었소. 곧 인경이 울리오.\n그 전에 볼일 마치고 어서 들어가시오.", "coin": 1},
-	{"who": "순라꾼", "pic": "sunra", "text": "요즘 밤마다 골목에 수상한 그림자가 돈다오.\n혼자 다니지 말고 조심하시오.", "good": "charm"},
+	{"who": "순라꾼", "pic": "sunra", "text": "밤이 깊었소. 곧 인경이 울리오.\n그 전에 볼일 마치고 어서 들어가시오.\n…발치에 엽전이 떨어졌구려. 챙겨 가시오.", "coin": 1},
+	{"who": "순라꾼", "pic": "sunra", "text": "요즘 밤마다 골목에 수상한 그림자가 돈다오.\n혼자 다니지 말고, 이 호신 부적이라도 지니고 가시오.", "good": "charm"},
 	{"who": "순라꾼", "pic": "sunra", "text": "순찰 돌다 길에서 주운 약초 주머니요.\n약 다루는 사람한테 주는 게 낫겠소.", "gift": "약초 주머니", "herb": 2},
 ]
 
@@ -1954,12 +1954,34 @@ func _gate_art() -> String:
 		return pier
 	return "res://assets/ui/tiles/deco_gate.png"
 
+## 사건이 이 맵에 어울리는지: "at"이 wild면 산길·들길에만, city면 도성·장터·마을에만, day가 붙으면 낮에만
+const TOWN_BGS := ["alley", "alley_dark", "stream", "stream_clear", "jangteo", "jangteo_autumn", "jumak_street", "palace_road", "bukchon_alley",
+	"mapo_market", "mapo_river_night", "gunsan_port", "holland", "holland_autumn", "holland_night", "holland_tulip_town", "holland_port"]
+func _here_bg() -> String:
+	return str(stage_cfg.get("bg", data.get("bg", "")))
+
+func _in_town() -> bool:
+	return _here_bg() in TOWN_BGS
+
+## 뱃길에 내리는 다른 나라 땅 (등주·광주·바타비아·카나리아)
+func _abroad() -> bool:
+	return _here_bg() in ["yanjing", "port", "island", "canary_island"]
+
+func _ev_fits(e: Dictionary) -> bool:
+	var at: String = e.get("at", "")
+	if at.contains("day") and (_here_bg().contains("night") or _here_bg() == "alley_dark"):
+		return false
+	if at.begins_with("wild"):
+		return not _in_town()
+	return not at.begins_with("city") or _in_town()
+
 func _pick_ev(pool: Array) -> Dictionary:
 	pool = pool.filter(func(e): return not e.has("sail"))   # 순풍(칸 더 가기)은 큰 바다 지도에서만
 	if main.chapter == 8 and str(stage_cfg.get("map", "")) != "s7_v":   # 화란에 닿은 늦가을부터 첫 겨울까지: 꽃과 벌이 나오는 사건은 뺀다
 		pool = pool.filter(func(e): return not e.get("title", "") in ["좋은 약초", "벌떼"])
 	if stage_cfg.has("place"):   # 실내·잠입 맵: 그곳 전용 칸이라 그대로 고른다
 		return pool.pick_random()
+	pool = pool.filter(_ev_fits)
 	if not stage_cfg.has("me_name"):
 		return main.pick_event(pool)
 	var ok: Array = pool.filter(func(ev): return not ev.has("pic") and not str(ev["text"]).contains("의원님") and not ev.has("battle"))
@@ -1981,7 +2003,7 @@ const PODO_TALKS := [
 	{"who": "지게꾼", "pic": "jigekkun", "text": "푸른 눈 포졸 나리라니, 세상 참 좋아졌구먼!\n산에서 캐 온 약초 한 줌 들고 가시오.", "gift": "약초 한 줌", "herb": 2},
 	{"who": "엿장수", "pic": "yeotjangsu", "text": "어라, 어릴 때 우리 엿판 기웃대던 그 녀석이 포졸이 됐네?\n…포졸 된 기념이다. 받아 둬.", "coin": 2},
 	{"who": "약재 상인", "pic": "yakjae", "text": "허 의원님 제자 아가씨가 기다리겠소.\n순찰 끝나면 이 감초 좀 전해 주시오.", "gift": "감초", "herb": 2},
-	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님 포졸 옷 진짜 잘 어울려요!\n다들 형님 보러 나왔어요!", "coin": 3},
+	{"who": "밤톨", "pic": "bamtol_happy", "text": "형님 포졸 옷 진짜 잘 어울려요!\n다들 형님 보러 나왔어요!\n이건 다 같이 모은 돈이에요. 국밥 사 드세요!", "coin": 3},
 ]
 
 ## 빨간 칸(감시꾼 눈길)에서 들켰을 때 주고받는 이야기 — 감시꾼마다 번갈아 다른 대화 ("E" = 들킨 그 적의 이름·그림)
