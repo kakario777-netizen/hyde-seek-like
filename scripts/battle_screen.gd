@@ -100,6 +100,9 @@ func _ready() -> void:
 		enemy["hp"] = int(round(enemy["hp"] * weak[0]))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
 			mv["v"] = int(round(mv["v"] * weak[1]))
+	# 싸움 보상 엽전: 두 배 + 뒤로 갈수록 조금 더 (보상 없는 싸움은 그대로 0)
+	if int(enemy["coin"]) > 0:
+		enemy["coin"] = int(enemy["coin"]) * 2 + mini(main.chapter, 8) / 2
 	is_mid = boss and (not enemy_id in FINALS or enemy_id == "seohwi")
 	e_hp = enemy["hp"]
 	ally = {}   # 동료는 전투에 끼어들지 않는다 (대화로만 함께한다)

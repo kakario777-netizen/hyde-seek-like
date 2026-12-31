@@ -2473,7 +2473,7 @@ func _save_path(slot: String) -> String:
 	return "user://save_%s.json" % slot
 
 func snapshot() -> Dictionary:
-	var d := {"ver": 2, "s9m": true, "gift5": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
+	var d := {"ver": 2, "s9m": true, "gift5": true, "coin50": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
 		"coins": coins, "potions": potions, "potions_small": potions_small, "herbs": herbs, "deck": deck, "chapter": chapter, "flags": flags,
 		"next_energy": next_energy, "next_guard": next_guard, "goods": goods,
 		"time": Time.get_datetime_string_from_system(false, true), "play_sec": play_sec, "stats": stats}
@@ -2534,6 +2534,9 @@ func load_game(slot: String) -> void:
 		_toast.call_deferred("약병 5개를 받았습니다!", 2.4, "potion")
 	herbs = mini(int(d.get("herbs", 0)), HERB_MAX)
 	chapter = int(d.get("chapter", 1)); flags = d.get("flags", {})
+	if chapter >= 7 and not d.has("coin50"):   # 싸움 보상을 늘리기 전에 화란 길까지 온 판: 불러올 때 한 번만 엽전 50푼
+		coins += 50
+		_toast.call_deferred("엽전 50푼을 받았습니다!", 2.4, "coin")
 	track_stats = true
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장
 		flags["hp_plus10"] = true; max_hp += 10; hp += 10
