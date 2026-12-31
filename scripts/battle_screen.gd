@@ -101,8 +101,8 @@ func _ready() -> void:
 		for mv in enemy["moves"] + [enemy["heavy"]]:
 			if mv["t"] == "atk":
 				mv["v"] = int(round(mv["v"] * sqrt(tune)))
-	# 7장 졸개는 6장보다 갑자기 단단해져 8장보다도 셌다 → 6장과 8장 사이로 낮춘다
-	if not boss and main.chapter == 7:
+	# 7장 청나라 군졸·약재상 패거리는 6장보다 갑자기 단단해져 8장보다도 셌다 → 6장과 8장 사이로 낮춘다
+	if main.chapter == 7 and enemy_id in ["qing_soldier", "merchant_gang"]:
 		enemy["hp"] = int(round(enemy["hp"] * 0.75))
 		for mv in enemy["moves"] + [enemy["heavy"]]:
 			mv["v"] = int(round(mv["v"] * 0.86))
