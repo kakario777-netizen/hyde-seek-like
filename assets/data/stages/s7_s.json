@@ -2,7 +2,7 @@
  "id": "s7_s",
  "name": "학교 가는 밤길",
  "tile": "brick",
- "bg": "holland",
+ "bg": "holland_night",
  "turns": 24,
  "tiles": [
   {

@@ -2709,7 +2709,7 @@ const CH9_INTRO := [
 	{"who": "윤도결", "pose": "jongsagwan_blush", "text": "…하. 결국 그 푸른 눈이군.\n축하한다. 진심이다. …조금, 아니 아주 많이 아까울 뿐이다."},
 	{"who": "서휘", "pose": "seohwi", "text": "고맙소, 종사관 나리. 그대가 지켜 준 덕에 이 사람이 여기 있지."},
 	{"bg": "wedding", "who": "", "text": "그해 가을, 허 의원의 옛 약방 마당에서 혼례가 열렸다.\n다래는 하루 종일 울다 웃다 했고, 윤도결은 맨 앞자리에서 끝까지 박수를 쳤다."},
-	{"bg": "jangteo", "who": "", "text": "혼례 이튿날 아침. 서휘가 {name}의 손을 잡았다."},
+	{"bg": "jangteo_autumn", "who": "", "text": "혼례 이튿날 아침. 서휘가 {name}의 손을 잡았다."},
 	{"who": "서휘", "pose": "seohwi", "text": "우리가 처음 만난 길을, 다시 걸어 보자.\n그때는 서로 주먹을 겨눴지만, 이번엔 나란히."},
 	{"who": "", "text": "【목표】\n서휘와 함께 추억이 깃든 한양 길을 걸어\n남산 아래 새 보금자리까지 가라."},
 ]
@@ -3716,10 +3716,10 @@ const C10_WED := [
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "…울지 말라고 했지. 오늘은 웃어라, 밤톨아."},
 	{"if": "wed_dogyeol", "who": "밤톨", "pose": "bamtol_happy", "text": "꼬마 의원, 축하해!\n종사관 나리, 꼬마 의원 밥 좀 잘 챙겨 주세요! 맨날 남만 챙긴단 말이에요."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "…알고 있다.\n이제부터는 내가 챙기마."},
-	{"ifnot": "wed_dogyeol", "bg": "jangteo", "who": "", "text": "혼례 이튿날 아침. 서휘가 {name}의 손을 잡았다."},
+	{"ifnot": "wed_dogyeol", "bg": "jangteo_autumn", "who": "", "text": "혼례 이튿날 아침. 서휘가 {name}의 손을 잡았다."},
 	{"ifnot": "wed_dogyeol", "who": "서휘", "pose": "seohwi", "text": "우리가 처음 만난 길을, 다시 걸어 보자.\n그때는 서로 주먹을 겨눴지만, 이번엔 나란히."},
 	{"ifnot": "wed_dogyeol", "who": "", "text": "【목표】\n서휘와 함께 추억이 깃든 한양 길을 걸어\n남산 아래 새 보금자리까지 가라."},
-	{"if": "wed_dogyeol", "bg": "jangteo", "who": "", "text": "혼례 이튿날 아침. 윤도결이 {name}의 손을 잡았다."},
+	{"if": "wed_dogyeol", "bg": "jangteo_autumn", "who": "", "text": "혼례 이튿날 아침. 윤도결이 {name}의 손을 잡았다."},
 	{"if": "wed_dogyeol", "who": "윤도결", "pose": "jongsagwan_smile", "text": "오늘은 순찰도 없으니, 같이 좀 걷자.\n운종가에서 수표교까지. 늘 급히 뛰기만 했던 길이다."},
 	{"if": "wed_dogyeol", "who": "", "text": "【목표】\n윤도결과 함께 추억이 깃든 한양 길을 걸어\n남산 아래 새 보금자리까지 가라."},
 ]

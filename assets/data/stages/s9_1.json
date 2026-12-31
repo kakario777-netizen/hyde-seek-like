@@ -2,7 +2,7 @@
  "id": "s9_1",
  "name": "운종가에서 청계천까지",
  "tile": "stone",
- "bg": "jangteo",
+ "bg": "jangteo_autumn",
  "turns": 21,
  "tiles": [
   {

@@ -2,7 +2,7 @@
  "id": "s10_ferry",
  "name": "마포 나루 청 상선",
  "tile": "wood",
- "bg": "ferry",
+ "bg": "mapo_market",
  "turns": 20,
  "tiles": [
   {

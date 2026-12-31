@@ -2,7 +2,7 @@
  "id": "s5_3",
  "name": "내의원 약재 창고로",
  "tile": "stone",
- "bg": "jangteo",
+ "bg": "alley_dark",
  "turns": 21,
  "tiles": [
   {

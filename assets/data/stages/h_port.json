@@ -2,7 +2,7 @@
  "id": "h_port",
  "name": "화란 항구, 떠나는 날",
  "tile": "stone",
- "bg": "holland_port",
+ "bg": "holland_tulip_town",
  "turns": 16,
  "tiles": [
   {

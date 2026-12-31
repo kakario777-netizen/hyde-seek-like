@@ -2,7 +2,7 @@
  "id": "v_ferry",
  "name": "압록강 나루",
  "tile": "dirt",
- "bg": "ferry",
+ "bg": "jiri_foothill",
  "turns": 18,
  "tiles": [
   {
