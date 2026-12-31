@@ -37,15 +37,15 @@ const FX := {
 	"window_snow": {"win": [[752, 247, 905, 506]]}, "seohwi_note": {"win": [[456, 268, 733, 430], [812, 268, 905, 460]]},
 	"none": {},
 }
-## 효과가 나오는 맵: 전체의 절반쯤 골라 둔다 (맵 id → FX 이름). 여기 없는 맵은 일부러 비워 둔 것
+## 효과가 나오는 맵 (맵 id → FX 이름). 맵에는 눈·낙엽·꽃잎·꽃씨처럼 흩날리는 것만 넣고, 새·나비·잠자리·반딧불은 대화 장면에서만 나온다
 const MAP_FX := {
-	"s1_0": "butterfly", "s1_1": "swallow", "s2_3": "firefly", "s3_h": "seed", "s3_1": "firefly", "s3_3": "firefly",
-	"s4_h": "dragonfly", "s4_2": "gull", "s5_0": "dragonfly", "s5_g": "swallow", "s5_2": "petal", "s5_n": "petal", "s5_t": "swallow",
-	"s6_f": "swallow", "s6_2": "petal", "s6_p": "seed", "v_ferry": "swallow",
-	"s7_c": "geese", "s7_1": "elm", "s7_s": "holland_night", "s7_2": "geese", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "butterfly",
-	"s9_f": "seed", "s9_h": "holland_tulip_town", "h_port": "gull", "s9_g": "petal", "s9_k": "swallow", "s9_b": "petal_night", "s9_d": "seed",
-	"s10_isle": "gull", "s9_j": "dragonfly", "s9_1": "jangteo_autumn",
+	"s3_h": "seed", "s5_0": "jangteo_autumn", "s5_2": "petal", "s5_n": "petal",
+	"s6_f": "seed", "s6_2": "petal", "s6_p": "seed",
+	"s7_1": "elm", "s7_s": "holland_night", "s7_2": "elm", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "holland_summer_hill",
+	"s9_f": "seed", "s9_h": "holland_tulip_town", "h_port": "holland_tulip_town", "s9_g": "petal", "s9_k": "petal", "s9_b": "petal_night", "s9_d": "seed",
+	"s9_1": "jangteo_autumn",
 }
+const LIVING := ["bfly", "firefly", "dragonfly", "swallow", "gull", "geese"]   # 살아 움직이는 것: 대화할 때만
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
 const LEAF_ELM := preload("res://assets/ui/leaf_elm.png")   # 화란 운하 옆 느릅나무 잎
@@ -73,7 +73,11 @@ static var keep := {}   # 배경별로 날리던 자리를 기억: 대사가 넘
 var fx_name := ""
 ## 이 배경의 이야기(talk)·전투(battle)에서 날리는지. 전투는 눈 말고는 비워 둔다
 static func shows(name: String, where := "talk") -> bool:
-	return FX.has(name) and not FX[name].is_empty() and (where != "battle" or FX[name].has("snow"))
+	if not FX.has(name) or FX[name].is_empty():
+		return false
+	if where == "battle":
+		return FX[name].has("snow")
+	return where != "map" or not LIVING.any(func(k): return FX[name].has(k))
 
 func setup(name: String, where := "talk") -> void:
 	fx_name = name

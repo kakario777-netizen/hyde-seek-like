@@ -149,6 +149,8 @@ func _ready() -> void:
 	add_child(ground_clip)
 	ground_clip.add_child(ground_bg)
 	var fx: Control = main.make_fx(bgname, "battle")   # 꽃잎·눈 날리기: 배경 위, 적 뒤
+	if fx == null and main.board != null and is_instance_valid(main.board) and "data" in main.board:   # 눈 오는 맵이면 싸움 중에도 눈이 내린다
+		fx = main.make_fx(str(preload("res://scripts/bg_fx.gd").MAP_FX.get(str(main.board.data.get("id", "")), "")), "battle")
 	if fx:
 		add_child(fx)
 	if main.raining:
