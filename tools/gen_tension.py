@@ -60,4 +60,8 @@ def rev(x):
     o=np.zeros(len(x)); n=int(1.7*SR); ir=rng.normal(0,1,n)*np.exp(-np.arange(n)/SR*3.6); ir=lp(ir,2600); ir/=np.sqrt((ir**2).sum()); m=len(x)+n; return np.fft.irfft(np.fft.rfft(x,m)*np.fft.rfft(ir,m),m)[:len(x)]
 W=np.stack([T[:,c]+.22*rev(T[:,c]) for c in(0,1)],1); O=W[:N].copy(); O[:tail]+=W[N:N+tail]
 O=np.stack([O[:,c]-.55*lp(O[:,c],95) for c in(0,1)],1); O=np.tanh(O/np.percentile(np.abs(O),99.6)*.85); O=O/np.abs(O).max()*.89
+# 폰 스피커에서도 들리게: 아주 낮은 소리는 덜고 중간 소리(180~900Hz)를 올린 뒤 고르게 키운다
+def master(x):
+    n=len(x); X=np.fft.rfft(x); f=np.fft.rfftfreq(n,1/SR)+1e-6; g=1+1.5*np.exp(-(np.log2(f/400)/1.15)**2); g*=1-.5*np.exp(-(f/75)**2); g/=(1+(f/5200)**4)**.5; return np.fft.irfft(X*g,n)
+O=np.stack([master(O[:,c]) for c in(0,1)],1); k=int(.12*SR); e=np.abs(O).max(1); e=np.convolve(np.r_[e[-k:],e,e[:k]],np.ones(k)/k,'same')[k:-k]; O=O*((e/np.percentile(e,75)+.15)**-.35)[:,None]; O=np.tanh(O/np.percentile(np.abs(O),99)*.95); O=O/np.abs(O).max()*.86
 w=wave.open('/tmp/gd/au/t.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((O*32767).astype(np.int16).tobytes()); w.close(); print(L)
