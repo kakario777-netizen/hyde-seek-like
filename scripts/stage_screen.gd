@@ -1899,6 +1899,7 @@ func _spot_talk(eid: String, g: int) -> Array:
 			{"who": "{name}", "pic": "hero_sad", "text": "……"},
 			{"who": e["name"], "pic": e["sprite"], "text": "…이게 사람을 무시하나!"}]
 	var key: String = eid + "_deck" if _on_deck() and SPOT_REPLY.has(eid + "_deck") else eid
+	key = stage_cfg.get("spot", key)   # 이 맵에서만 쓰는 대화
 	var sp: Array = SPOT_REPLY.get(key, [])
 	if sp.is_empty():
 		return []
@@ -2081,6 +2082,15 @@ const SPOT_REPLY := {
 			{"who": "{alias}", "pic": "hero_disguise_surprised", "text": "(그림자를 못 봤어…!)"},
 			{"who": "E", "pic": "", "text": "아무도 모르게 끝내 주마."},
 			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(대비마마를 살려야 해. 여기서 질 순 없어!)"}]],
+	"mapo_thug_bye": [   # 6장: 떠나는 서휘를 나루까지 배웅하는 길
+		[{"who": "E", "pic": "", "text": "어이, 못 보던 얼굴이네.\n누구 허락받고 이 나루를 지나가?"},
+			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "나루는 누구나 지나다니는 길이잖아요."},
+			{"who": "E", "pic": "", "text": "흐흐, 여긴 우리 마포왈패 땅이야.\n자릿세 내놔!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "(배가 떠나기 전에 닿아야 해!)"}],
+		[{"who": "E", "pic": "", "text": "저 보따리, 값나가는 게 들었나 본데?"},
+			{"who": "서휘", "pic": "seohwi", "text": "…내 짐이다. 건드리지 마라."},
+			{"who": "E", "pic": "", "text": "좋은 말로 할 때 이리 넘겨!"},
+			{"who": "{alias}", "pic": "hero_disguise_angry", "text": "못 줘요!\n밤톨이가 아침에 싸 준 거란 말이에요!"}]],
 	"mapo_thug": [
 		[{"who": "E", "pic": "", "text": "어이, 못 보던 얼굴이네.\n누구 허락받고 이 나루를 지나가?"},
 			{"who": "{alias}", "pic": "hero_disguise_sad", "text": "나루는 누구나 지나다니는 길이잖아요."},
@@ -2191,6 +2201,7 @@ const BLOCK_LINES := {
 	"walpae": "왈패가 길을 턱 막아섰다!\n\"어이, 가진 거 다 내놓고 가라.\"",
 	"rival": "흑룡파 왈패들이 몰려왔다!\n\"청안파 꼬마 의원이 너냐?\"",
 	"sanjeok": "산적이 뛰쳐나왔다!\n\"가진 것 다 내놓고 가라!\"",
+	"mapo_thug": "마포왈패가 길을 턱 막아섰다!\n\"어이, 나루를 지나려면 자릿세를 내야지!\"",
 	"mob": "청심보명단에 중독된 사내가 달려든다!\n\"약… 약을 내놔…!\"",
 	"haejeok": "칼을 찬 뱃사람 무리가 길을 막았다!\n\"이방인, 가진 걸 내놔라!\"\n(사내들이 손바닥을 내밀며 봇짐을 가리켰다.)",
 	"bada_dojeok": "갈고리를 든 바다 도적이 갯바위 뒤에서 튀어나왔다!\n\"뭍에서 온 손님이군. 짐은 여기 두고 가라!\"",
@@ -2219,6 +2230,8 @@ func _apply_event(ev: Dictionary) -> void:
 	var text: String = ev["text"].replace("남은 날", "남은 시각").replace("하루를 더 허비했다", "시간을 허비했다").replace("이틀을 잃었다", "시간을 잃었다")
 	if ev.has("battle"):
 		var eid: String = ev["battle"]
+		if eid == "walpae":   # 종로 왈패는 종로 근처에서만: 마포는 마포왈패, 군산은 흑룡파
+			eid = "mapo_thug" if _here_bg().begins_with("mapo") else "rival" if _here_bg() == "gunsan_port" else eid
 		main.popup(text, "맞서 싸운다", func():
 			main.start_battle(eid, func(): _end_turn()), ev["title"], GameData.ENEMIES[eid]["sprite"])
 	else:
