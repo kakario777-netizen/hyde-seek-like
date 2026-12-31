@@ -126,6 +126,14 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.anchor_right = 1.0; bg.anchor_bottom = 1.0
 	add_child(bg)
+	# 적이 서는 그림: 같은 그림을 위로 올려, 그림의 땅(아래쪽 10% 자리)이 적 발밑에 오게 한다 (자리는 _layout에서)
+	ground_name = bgname
+	ground_bg = TextureRect.new()
+	ground_bg.texture = bg.texture
+	ground_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ground_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	ground_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ground_bg)
 	var fx: Control = main.make_fx(bgname, "battle")   # 꽃잎·눈 날리기: 배경 위, 적 뒤
 	if fx:
 		add_child(fx)
@@ -140,7 +148,22 @@ func _ready() -> void:
 
 	var et: Texture2D = main.illust(enemy["sprite"])
 	enemy_sprite = main.tex_rect(et if et else main.icon(enemy_id), Vector2(560, 700) if et else Vector2(360, 360))
+	if et:   # 그림 틀을 그림 비율에 꼭 맞춘다: 발밑에 빈 자리가 남아 떠 보이지 않게
+		var es: Vector2 = et.get_size()
+		enemy_sprite.custom_minimum_size = es * minf(560.0 / es.x, 700.0 / es.y)
+		enemy_sprite.size = enemy_sprite.custom_minimum_size
 	enemy_sprite.pivot_offset = enemy_sprite.size * Vector2(0.5, 1.0)
+	foot_shadow = TextureRect.new()   # 발밑 그림자
+	var sg := Gradient.new()
+	sg.colors = PackedColorArray([Color(0, 0, 0, 0.62), Color(0, 0, 0, 0.4), Color(0, 0, 0, 0)])
+	sg.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	var sgt := GradientTexture2D.new()
+	sgt.gradient = sg; sgt.fill = GradientTexture2D.FILL_RADIAL
+	sgt.fill_from = Vector2(0.5, 0.5); sgt.fill_to = Vector2(1.0, 0.5)
+	foot_shadow.texture = sgt
+	foot_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	foot_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(foot_shadow)
 	add_child(enemy_sprite)
 	main.tag_placeholder(enemy_sprite, enemy["sprite"])
 
@@ -319,6 +342,13 @@ func _start() -> void:
 	main.next_energy = 0
 	_begin_my_turn(bonus)
 
+var ground_bg: TextureRect
+var foot_shadow: TextureRect
+## 앞쪽에 좌판·상자가 있는 그림: [땅 높이, 확대, 가로 맞춤(0 왼쪽 ~ 1 오른쪽)] — 적이 물건을 밟고 서지 않게 비켜 놓는다
+const GROUND_FIX := {"jangteo": [0.93, 1.4, 1.0], "jangteo_autumn": [0.93, 1.4, 1.0], "mapo_warehouse": [0.9, 1.35, 0.0]}
+const FOOT_GAP := {"rat": 0.116}   # 그림 아래쪽에 빈 자리가 있는 적: 그만큼 내려 세운다
+var ground_name := ""
+const GROUND_AT := 0.9   # 배경 그림에서 적이 딛는 땅의 높이 (위에서부터)
 var enemy_full := Vector2.ZERO   # 적 그림 원래 크기 (줄일 때 기준)
 
 func _layout() -> void:
@@ -334,15 +364,23 @@ func _layout() -> void:
 	if ip_panel:
 		ip_panel.position.y = tbot + 8
 	# 적 그림: 발끝이 내 정보 패널 바로 위에 닿게
-	var bottom: float = ptop - 6
+	var bottom: float = ptop - 22   # 발밑 그림자가 보일 만큼 띄운다
 	var room: float = max(220.0, bottom - (tbot + 8 + (ip_panel.size.y if ip_panel else 70) + 8))
 	var k: float = min(1.0, room / max(1.0, enemy_full.y))
 	var sz := enemy_full * k * float(BATTLE_SCALE.get(enemy_id, 1.0))
 	enemy_sprite.custom_minimum_size = sz
 	enemy_sprite.size = sz
 	enemy_sprite.pivot_offset = sz * Vector2(0.5, 1.0)
-	enemy_base = Vector2((size.x - sz.x) / 2.0, bottom - sz.y).floor()
+	enemy_base = Vector2((size.x - sz.x) / 2.0, bottom - sz.y * (1.0 - float(FOOT_GAP.get(enemy_id, 0.0)))).floor()
 	enemy_sprite.position = enemy_base
+	foot_shadow.size = Vector2(sz.x * 0.86, 46.0)
+	foot_shadow.position = Vector2((size.x - foot_shadow.size.x) / 2.0, bottom - 33.0)
+	if ground_bg.texture:
+		var gs: Vector2 = ground_bg.texture.get_size()
+		var gf: Array = GROUND_FIX.get(ground_name, [GROUND_AT, 1.0, 0.5])
+		var gk: float = maxf(size.x / gs.x * float(gf[1]), bottom / (gs.y * float(gf[0])))   # 가로를 꽉 채우고, 위쪽이 비지 않게
+		ground_bg.size = gs * gk
+		ground_bg.position = Vector2((size.x - ground_bg.size.x) * float(gf[2]), bottom - ground_bg.size.y * float(gf[0]))
 	if banner:   # 차례·싸움 시작·승리 글씨: "다음 수" 이름표와 내 상태창 사이 그림의 한가운데
 		banner.offset_top = tbot + 8 + (ip_panel.size.y if ip_panel else 70.0)
 		banner.offset_bottom = ptop - size.y
@@ -751,6 +789,7 @@ func _win() -> void:
 		gain += " · 약병 +1"
 	var tw := create_tween()
 	tw.tween_property(enemy_sprite, "modulate:a", 0.0, 0.7)
+	create_tween().tween_property(foot_shadow, "modulate:a", 0.0, 0.7)
 	await tw.finished
 	await _show_banner("승리!")
 	if opts.get("no_reward", false):
