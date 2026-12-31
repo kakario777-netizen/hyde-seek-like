@@ -1162,7 +1162,10 @@ func apply_line_effects(line: Dictionary) -> void:
 	if line.has("maxhp"): max_hp += int(line["maxhp"])
 	if line.has("heal"): hp = min(max_hp, hp + int(line["heal"]))
 	if line.has("good"): goods[line["good"]] = goods_count(line["good"]) + 1
-	if line.has("flag"): flags[line["flag"]] = true
+	if line.has("flag"):
+		flags[line["flag"]] = true
+		if line["flag"] == "pin" and board != null and is_instance_valid(board) and "token_pic" in board and board.token_pic != null and grown():   # 맵에서 걷던 주인공도 바로 뒤꽂이를 꽂는다
+			board.token_pic.texture = chibi_only("hero_adult")
 	if line.has("good") or line.has("coin") or line.has("potion") or line.has("herb") or line.has("maxhp"):
 		sfx("good")
 
@@ -1361,6 +1364,8 @@ func _ret0(name: String) -> String:
 
 func chibi_only(name: String) -> Texture2D:
 	name = _ret(name)
+	if wears_pin() and CHIBI_OF.get(name, name) == "hero_adult":
+		name = "hero_adult_pin"
 	var p := "res://assets/chibi/%s.png" % CHIBI_OF.get(name, name)
 	if not ResourceLoader.exists(p) and name.begins_with("hero_dutch"):
 		p = "res://assets/chibi/hero_dutch.png" if ResourceLoader.exists("res://assets/chibi/hero_dutch.png") else "res://assets/chibi/hero_disguise.png"
@@ -1368,6 +1373,8 @@ func chibi_only(name: String) -> Texture2D:
 
 func chibi(name: String) -> Texture2D:
 	name = _ret(name)
+	if wears_pin() and CHIBI_OF.get(name, name) == "hero_adult":
+		name = "hero_adult_pin"
 	var p := "res://assets/chibi/%s.png" % CHIBI_OF.get(name, name)
 	if ResourceLoader.exists(p):
 		return load(p)
@@ -1535,6 +1542,10 @@ const COURT_CHAPTERS := [5]
 func in_court() -> bool:
 	return chapter in COURT_CHAPTERS and (flags.has("court") or stage_idx >= 3)   # 5장: 의녀 시험(2번 맵)에 붙은 뒤부터
 
+## 윤도결이 사 준 매화 뒤꽂이를 꽂고 다니는가 (서휘와 혼인을 약속한 뒤로는 뺀다)
+func wears_pin() -> bool:
+	return flags.has("pin") and not flags.has("wed_seohwi")
+
 func illust(name: String) -> Texture2D:
 	name = _ret(name)
 	if name.begins_with("hero_girl"):   # 5장이라도 의녀복 대신 소녀 평상복 그림 그대로 (예: 허 의원 임종·빈소)
@@ -1546,7 +1557,7 @@ func illust(name: String) -> Texture2D:
 		elif ResourceLoader.exists("res://assets/chars/hero_court.png"):
 			name = "hero_court"
 	# 마포 장터에서 윤도결에게 매화 뒤꽂이를 받은 뒤로는 뒤꽂이를 꽂은 그림
-	if flags.has("pin") and name.begins_with("hero_adult") and not name.ends_with("_pin") and ResourceLoader.exists("res://assets/chars/%s_pin.png" % name):
+	if wears_pin() and name.begins_with("hero_adult") and not name.ends_with("_pin") and ResourceLoader.exists("res://assets/chars/%s_pin.png" % name):
 		name += "_pin"
 	var p := "res://assets/chars/%s.png" % name
 	if not ResourceLoader.exists(p) and CHAR_FALLBACK.has(name):
