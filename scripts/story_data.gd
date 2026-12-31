@@ -70,17 +70,12 @@ const CHAPTERS := {
 				"after_battle": {"battle": "shadow", "pre": "CH5_GOAL", "post": "CH5_REUNION"}},
 			{"map": "s5_t", "hero_chibi": "hero", "talks_block": true, "goal": "허 의원과 함께 북촌 골목을 돌며\n왕진을 다녀와라.", "foes": {"walpae": "walpae", "pojol": "walpae"}, "name": "허 의원과 왕진", "ally": "heo", "after": "C5_LESSON_END",
 				"talks": [
-					{"who": "주막 주모", "pic": "jumo_worried", "text": "어이구, 허 의원님! 마침 잘 오셨어요.", "coin": 6, "more": [
-						{"who": "허 의원", "pic": "heo", "text": "안색이 안 좋구먼. 어디가 불편한가?"},
-						{"who": "주막 주모", "pic": "jumo_worried", "text": "요새 자꾸 머리가 핑 돌아요.\n일어서기만 하면 눈앞이 캄캄하고요."},
-						{"who": "{name}", "pic": "hero_girl", "text": "언제부터 그러셨어요?\n끼니는 제때 드세요?"},
-						{"who": "주막 주모", "pic": "jumo_worried", "text": "끼니야… 손님 상 차리다 보면\n남은 누룽지나 긁어 먹고 말지요."},
-						{"who": "허 의원", "pic": "heo", "text": "{name|아}, 주모 손톱을 봐라. 하얗게 질렸지?\n맥보다 손이 먼저 말해 줄 때가 있다."},
-						{"who": "{name}", "pic": "hero_girl", "text": "피가 모자라신 거예요. 당귀 넣은 약 지어 드릴게요.\n대신 끼니는 꼭 챙겨 드셔야 해요."},
-						{"who": "주막 주모", "pic": "jumo", "text": "네, 꼭 챙겨 먹을게요.\n자, 여기 약값이에요."},
-						{"who": "허 의원", "pic": "heo", "text": "됐네. 끼니 거르지 않는 게 약값일세."},
-						{"who": "주막 주모", "pic": "jumo", "text": "아이고, 매번 그러시면 제가 못 살아요!\n얼마 안 되지만, 오늘은 꼭 받으셔야 해요."},
-						{"who": "{name}", "pic": "hero_girl", "text": "그럼 이걸로 다른 분들 약재 살게요.\n고맙습니다!"}]},
+					{"who": "주막 주모", "pic": "jumo_worried", "text": "어이구, 허 의원님!\n요새 자꾸 머리가 핑 돌아요.", "coin": 6, "more": [
+						{"who": "허 의원", "pic": "heo", "text": "{name|아}, 주모 손톱을 봐라.\n하얗게 질렸지?"},
+						{"who": "{name}", "pic": "hero_girl", "text": "피가 모자라신 거예요.\n끼니는 제때 드세요?"},
+						{"who": "주막 주모", "pic": "jumo_worried", "text": "손님 상 차리다 보면\n누룽지나 긁어 먹고 말지요."},
+						{"who": "{name}", "pic": "hero_girl", "text": "당귀 넣은 약 지어 드릴게요.\n끼니도 꼭 챙기세요!"},
+						{"who": "주막 주모", "pic": "jumo", "text": "그럴게요.\n오늘은 약값 꼭 받으세요!"}]},
 					{"who": "엿장수", "pic": "yeotjangsu_worried", "text": "아니, 의녀님에 허 의원님까지!\n실은 요새 팔이 저려서 엿가위질도 못 하겠소.", "coin": 6, "more": [
 						{"who": "{name}", "pic": "hero_girl", "text": "하루에 엿을 얼마나 늘이세요?"},
 						{"who": "엿장수", "pic": "yeotjangsu_worried", "text": "새벽부터 해 질 때까지요.\n쉬면 굶으니, 쉴 수가 있나."},
