@@ -749,7 +749,7 @@ const C4_PREP := [
 ]
 
 const CH4_GOAL := [
-	{"who": "", "bg": "cheonsugak", "text": "백운의 성 4층, 천수각.\n금칠한 기둥 사이로 화엄골 골짜기가 발아래 펼쳐졌다."},
+	{"who": "", "bg": "cheonsugak", "text": "백운의 성 4층, 천수각.\n붉은 기둥 사이로 화엄골 골짜기가 발아래 펼쳐졌다."},
 	{"who": "백운", "pic": "baegun_boss", "text": "기어이 여기까지 왔구나. 서휘, 그리고… 허가 놈의 계집아이."},
 	{"who": "다래", "pic": "friend_surprised", "text": "할아버지! 괜찮으세요?\n다친 데는 없으세요?"},
 	{"who": "백운", "pic": "baegun_boss", "text": "오냐, 다래야. 너까지 왔느냐.\n기왕 왔으니 잘 보아 두거라. 이 할아비가 무엇을 이루었는지."},
@@ -3219,7 +3219,7 @@ const SEA_TALKS := [
 ]
 ## 등주 → 광주 뱃길: 얀은 아직 앓아누워 있어 만나기 전이다
 const SEA_TALKS_EARLY := [
-	{"who": "선장", "pic": "dutch_captain", "text": "애송이 의원, 솜씨 좀 보자고.\n(선장이 앓는 선원들 쪽을 턱짓하더니, 약병 하나를 건넸다.)", "potion": 1},
+	{"who": "선장", "pic": "dutch_captain", "text": "애송이 의원, 솜씨 좀 보자고.\n(선장이 앓는 선원들 쪽을 턱짓하더니, 동전 몇 닢을 쥐여 주었다.)", "coin": 3},
 ]
 const SEA_TALKS_HOME := [
 	{"who": "얀", "pic": "redhair_sailor", "text": "갈매기가 또 제 모자를 물어 갔는데, 동전이 나왔어요!\n이건 의원님 몫이에요.", "coin": 2},
