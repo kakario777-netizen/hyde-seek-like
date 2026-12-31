@@ -1956,6 +1956,8 @@ func _gate_art() -> String:
 
 func _pick_ev(pool: Array) -> Dictionary:
 	pool = pool.filter(func(e): return not e.has("sail"))   # 순풍(칸 더 가기)은 큰 바다 지도에서만
+	if main.chapter == 8 and str(stage_cfg.get("map", "")) != "s7_v":   # 화란에 닿은 늦가을부터 첫 겨울까지: 꽃과 벌이 나오는 사건은 뺀다
+		pool = pool.filter(func(e): return not e.get("title", "") in ["좋은 약초", "벌떼"])
 	if stage_cfg.has("place"):   # 실내·잠입 맵: 그곳 전용 칸이라 그대로 고른다
 		return pool.pick_random()
 	if not stage_cfg.has("me_name"):

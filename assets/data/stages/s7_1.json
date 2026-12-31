@@ -2,7 +2,7 @@
  "id": "s7_1",
  "name": "역병 도는 마을",
  "tile": "brick",
- "bg": "holland",
+ "bg": "holland_autumn",
  "turns": 24,
  "tiles": [
   {
