@@ -196,6 +196,7 @@ func _set_bg(name: String) -> void:
 	if t:
 		bg.texture = t
 		bg.modulate = Color.WHITE
+		_fit_ground(false)
 		main.shrink_overlay(self, name, bg)
 	else:
 		main.shrink_overlay(self, "", bg)
@@ -418,12 +419,26 @@ func _show_chapter_card(t: String) -> void:
 	tw.tween_interval(0.4)
 	tw.tween_callback(func(): card_lock = false)
 
+## 인물이 서 있을 때만 배경을 살짝 키워 땅을 발밑까지 올린다 (인물이 없으면 풍경 그대로)
+func _fit_ground(smooth: bool) -> void:
+	var k: float = main.GROUND_ZOOM_STORY.get(cur_bg, 1.0) if last_pose != "" and not _is_ill(cur_bg) else 1.0
+	var now: float = 2.0 - bg.anchor_top - bg.anchor_bottom if bg.anchor_top <= 0.0 else 1.0
+	if zoom_tw:
+		zoom_tw.kill()
+	if smooth and not is_equal_approx(now, k):
+		zoom_tw = create_tween()
+		zoom_tw.tween_method(main.set_zoom.bind(bg), now, k, 0.45).set_trans(Tween.TRANS_SINE)
+	else:
+		main.set_zoom(k, bg)
+
+var zoom_tw: Tween
 func _show_pose(pose: String) -> void:
 	if _is_ill(cur_bg):
 		pose = ""
 	if pose == last_pose:
 		return
 	last_pose = pose
+	_fit_ground(true)
 	if pose == "shadow":
 		main.sfx("gong", -4.0)
 	var t: Texture2D = main.illust(pose) if pose != "" else null
@@ -439,6 +454,7 @@ func _show_pose(pose: String) -> void:
 	var old := portrait.get_node_or_null("PlaceholderTag")
 	if old:
 		old.queue_free()
+	preload("res://scripts/foot_shadow.gd").attach(portrait)
 	main.tag_placeholder(portrait, pose)
 	portrait.modulate.a = 0.0
 	create_tween().tween_property(portrait, "modulate:a", 1.0, 0.25)

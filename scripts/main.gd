@@ -1594,6 +1594,16 @@ func align_cover(name: String, under: TextureRect) -> void:
 
 const BG_SHRINK := {}
 
+## 땅이 화면 아래쪽에서야 시작하는 배경: 살짝 키워 땅을 인물 발밑까지 올린다
+const GROUND_ZOOM := {"castle": 1.16, "holland": 1.1, "holland_autumn": 1.1, "holland_first_snow": 1.1, "holland_night": 1.1}
+const GROUND_ZOOM_STORY := {"castle": 1.36, "holland": 1.15, "holland_autumn": 1.15, "holland_first_snow": 1.15, "holland_night": 1.15}   # 이야기 화면은 대화창이 더 높다
+func ground_zoom(b: TextureRect, name: String) -> void:
+	set_zoom(GROUND_ZOOM.get(name, 1.0), b)
+func set_zoom(k: float, b: TextureRect) -> void:
+	b.anchor_left = (1.0 - k) / 2.0; b.anchor_right = 1.0 + (k - 1.0) / 2.0
+	b.anchor_top = 1.0 - k; b.anchor_bottom = 1.0
+	b.offset_left = 0; b.offset_right = 0; b.offset_top = 0; b.offset_bottom = 0
+
 func shrink_overlay(parent: Control, name: String, under: TextureRect) -> void:
 	var old := parent.get_node_or_null("ShrinkPic")
 	if old:
@@ -1769,6 +1779,7 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		b.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		b.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		ground_zoom(b, bg if pic != "" else "")
 		layer.add_child(b)
 	# 아이템·편지·회상 같은 한 장면 그림 위에서는 인물 전신을 띄우지 않는다 (그림을 가리지 않게)
 	var scene_ill: bool = bg.begins_with("item_") or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter", "seohwi_note", "seohwi_note_spring", "captain_letter"]
@@ -1798,6 +1809,8 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		fig.add_child(r)
+		if bt:
+			preload("res://scripts/foot_shadow.gd").attach(r)
 		fig.modulate.a = 0.0
 		layer.add_child(fig)
 		tag_placeholder(r, pic)

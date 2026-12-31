@@ -178,17 +178,8 @@ func _ready() -> void:
 		enemy_sprite.custom_minimum_size = es * minf(560.0 / es.x, 700.0 / es.y)
 		enemy_sprite.size = enemy_sprite.custom_minimum_size
 	enemy_sprite.pivot_offset = enemy_sprite.size * Vector2(0.5, 1.0)
-	foot_shadow = TextureRect.new()   # 발밑 그림자
-	var sg := Gradient.new()
-	sg.colors = PackedColorArray([Color(0, 0, 0, 0.62), Color(0, 0, 0, 0.4), Color(0, 0, 0, 0)])
-	sg.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	var sgt := GradientTexture2D.new()
-	sgt.gradient = sg; sgt.fill = GradientTexture2D.FILL_RADIAL
-	sgt.fill_from = Vector2(0.5, 0.5); sgt.fill_to = Vector2(1.0, 0.5)
-	foot_shadow.texture = sgt
-	foot_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	foot_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(foot_shadow)
+	if et:
+		FOOT.attach(enemy_sprite)   # 발밑 그림자: 그림에서 발 자리를 찾아 붙인다
 	add_child(enemy_sprite)
 	main.tag_placeholder(enemy_sprite, enemy["sprite"])
 
@@ -369,7 +360,7 @@ func _start() -> void:
 
 var ground_bg: TextureRect
 var ground_clip: Control
-var foot_shadow: TextureRect
+const FOOT := preload("res://scripts/foot_shadow.gd")
 ## 배경마다 적이 딛고 설 땅의 높이(그림 위에서부터). 되도록 낮은 값으로 두어 풍경이 많이 보이게 한다 — 여기 없으면 GROUND_AT
 const GROUND := {"alley": 0.74, "alley_dark": 0.74, "bukchon_alley": 0.70, "canary_island": 0.80, "castle": 0.82, "castle_workshop": 0.76, "cheonsugak": 0.92, "corridor": 0.78, "corridor_fog": 0.78,
 	"deck": 0.76, "den": 0.84, "den2_night": 0.84, "ferry": 0.70, "gunsan_port": 0.68, "holland_autumn": 0.90, "holland_night": 0.90, "holland_spring_hill": 0.76, "holland_summer_hill": 0.76,
@@ -378,7 +369,6 @@ const GROUND := {"alley": 0.74, "alley_dark": 0.74, "bukchon_alley": 0.70, "cana
 	"yakbang": 0.86, "yakbang_calm": 0.82, "yanjing": 0.72}
 ## 앞쪽에 좌판·상자가 있는 그림: [땅 높이, 확대, 가로 맞춤(0 왼쪽 ~ 1 오른쪽)] — 적이 물건을 밟고 서지 않게 비켜 놓는다
 const GROUND_FIX := {"jangteo": [0.90, 1.3, 1.0], "jangteo_autumn": [0.90, 1.3, 1.0], "mapo_warehouse": [0.88, 1.3, 0.0]}
-const FOOT_GAP := {"rat": 0.116}   # 그림 아래쪽에 빈 자리가 있는 적: 그만큼 내려 세운다
 var ground_name := ""
 const GROUND_AT := 0.8
 var enemy_full := Vector2.ZERO   # 적 그림 원래 크기 (줄일 때 기준)
@@ -396,17 +386,15 @@ func _layout() -> void:
 	if ip_panel:
 		ip_panel.position.y = tbot + 8
 	# 적 그림: 발끝이 내 정보 패널 바로 위에 닿게
-	var bottom: float = ptop - 22   # 발밑 그림자가 보일 만큼 띄운다
+	var bottom: float = ptop - 14   # 발밑 그림자가 보일 만큼 띄운다
 	var room: float = max(220.0, bottom - (tbot + 8 + (ip_panel.size.y if ip_panel else 70) + 8))
 	var k: float = min(1.0, room / max(1.0, enemy_full.y))
 	var sz := enemy_full * k * float(BATTLE_SCALE.get(enemy_id, 1.0))
 	enemy_sprite.custom_minimum_size = sz
 	enemy_sprite.size = sz
 	enemy_sprite.pivot_offset = sz * Vector2(0.5, 1.0)
-	enemy_base = Vector2((size.x - sz.x) / 2.0, bottom - sz.y * (1.0 - float(FOOT_GAP.get(enemy_id, 0.0)))).floor()
+	enemy_base = Vector2((size.x - sz.x) / 2.0, bottom - sz.y * (1.0 - (FOOT.gap(enemy_sprite.texture) if enemy_sprite.texture else 0.0))).floor()
 	enemy_sprite.position = enemy_base
-	foot_shadow.size = Vector2(sz.x * 0.86, 46.0)
-	foot_shadow.position = Vector2((size.x - foot_shadow.size.x) / 2.0, bottom - 33.0)
 	if ground_bg.texture:
 		var gs: Vector2 = ground_bg.texture.get_size()
 		var gf: Array = GROUND_FIX.get(ground_name, [GROUND.get(ground_name, GROUND_AT), 1.0, 0.5])
@@ -822,7 +810,6 @@ func _win() -> void:
 		gain += " · 약병 +1"
 	var tw := create_tween()
 	tw.tween_property(enemy_sprite, "modulate:a", 0.0, 0.7)
-	create_tween().tween_property(foot_shadow, "modulate:a", 0.0, 0.7)
 	await tw.finished
 	await _show_banner("승리!")
 	if opts.get("no_reward", false):
