@@ -126,7 +126,7 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.anchor_right = 1.0; bg.anchor_bottom = 1.0
 	add_child(bg)
-	var fx: Control = main.make_fx(bgname)   # 꽃잎·눈 날리기: 배경 위, 적 뒤
+	var fx: Control = main.make_fx(bgname, "battle")   # 꽃잎·눈 날리기: 배경 위, 적 뒤
 	if fx:
 		add_child(fx)
 	if main.raining:

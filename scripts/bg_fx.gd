@@ -19,27 +19,25 @@ const FX := {
 	"mill_moon": {"petals": 44, "wind": 0.13, "moon": [680, 313, 235], "lamps": [[115, 715, 150], [118, 913, 95], [302, 897, 95], [515, 897, 95], [713, 897, 95], [942, 908, 95], [773, 1007, 75], [861, 647, 120], [405, 808, 45]],
 		"water": [407, 798, 689, 923], "stars": [[683, 58], [455, 321], [882, 3], [479, 266], [421, 239], [278, 353], [913, 84], [896, 100], [738, 29], [328, 332], [856, 122], [646, 148], [582, 132], [938, 166], [876, 18], [824, 12], [798, 70], [796, 157], [724, 148], [550, 152], [540, 178], [522, 230], [514, 204], [373, 273], [936, 106], [826, 133], [785, 46], [779, 115], [763, 116], [760, 131], [717, 89], [609, 201], [578, 230], [390, 357], [940, 153], [934, 1], [926, 141], [873, 108], [866, 42], [824, 60], [816, 88], [802, 5], [788, 93], [776, 51], [667, 130]],
 		"meteor": [860, 60, -330, 190]},
-	# ── 평소: gust [부는 초, 쉬는 초]. 바람이 한 번 지나가고 한동안 잠잠하다
-	"spring_path": {"petals": 24, "tint": PINK, "big": 1.7, "gust": [8, 22], "bfly": 1},
-	"donhwamun": {"petals": 18, "tint": PINK, "big": 1.7, "gust": [7, 24]}, "podocheong": {"petals": 16, "tint": WHITE, "big": 1.7, "gust": [7, 24]},
-	"holland_tulip_town": {"petals": 16, "tint": WHITE, "big": 1.6, "gust": [7, 24], "bfly": 1},
-	"jangteo_autumn": {"leaves": 12, "gust": [8, 18]}, "holland_autumn": {"leaves": 12, "elm": true, "gust": [8, 20]},
-	"holland_night": {"leaves": 9, "elm": true, "dim": Color(0.5, 0.48, 0.62), "gust": [8, 20]},
+	# ── 가끔: 여기 적힌 곳에만 나온다. 나머지 맵과 이야기는 일부러 비워 둔다 (어디나 날리면 어수선하다)
+	#    gust [부는 초, 쉬는 초] / only "talk" 이야기에서만, "map" 맵에서만
+	"spring_path": {"petals": 24, "tint": PINK, "big": 1.7, "gust": [8, 22], "only": "talk"},
+	"holland_autumn": {"leaves": 12, "elm": true, "gust": [8, 20], "only": "talk"},
 	"holland_winter": {"snow": 80, "gust": [16, 12]}, "holland_winter_road": {"snow": 80, "gust": [16, 12]},
-	"holland_spring_hill": {"fluff": 16, "gust": [8, 14], "bfly": 2}, "dutch_father_house": {"fluff": 12, "gust": [8, 16]},
-	"holland_summer_hill": {"bfly": 3}, "mountain_spring": {"fluff": 12, "gust": [7, 18], "bfly": 2},
-	"river_road": {"fluff": 12, "gust": [7, 18], "swallow": 2},
-	"mountain": {"bfly": 3}, "jiri_foothill": {"bfly": 2}, "bukchon_alley": {"bfly": 2},
-	"palace_road": {"swallow": 2}, "palace_yard": {"swallow": 2}, "donhwamun_summer": {"swallow": 2},
-	"jiri_night": {"firefly": 14}, "namsan_night": {"firefly": 12},
-	"jeongryeo": {"dragonfly": 3}, "holland_coast": {"geese": 7}, "gunsan_port": {"gull": 3},
+	"holland_spring_hill": {"fluff": 12, "gust": [8, 18]}, "mountain_spring": {"fluff": 10, "gust": [7, 20]},
+	"mountain": {"bfly": 2}, "palace_road": {"swallow": 2}, "river_road": {"swallow": 2},
+	"jiri_night": {"firefly": 12}, "jeongryeo": {"dragonfly": 2}, "holland_coast": {"geese": 7}, "gunsan_port": {"gull": 2},
 }
 const PETAL := [Vector2(-1.0, 0.0), Vector2(-0.55, -0.42), Vector2(0.1, -0.62), Vector2(0.7, -0.5), Vector2(1.0, -0.2), Vector2(0.78, 0.0), Vector2(1.0, 0.2), Vector2(0.7, 0.5), Vector2(0.1, 0.62), Vector2(-0.55, 0.42)]
 const LEAF := preload("res://assets/ui/leaf_maple.png")
 const LEAF_ELM := preload("res://assets/ui/leaf_elm.png")   # 화란 운하 옆 느릅나무 잎
-const FLY_WING := preload("res://assets/ui/fly_wing.png")
+const FLY_BUTTER := [preload("res://assets/ui/fly_butter_w.png"), preload("res://assets/ui/fly_butter_y.png")]
 const FLY_DRAGON := preload("res://assets/ui/fly_dragon.png")
-const FLY_SWALLOW := preload("res://assets/ui/fly_swallow.png")
+const FLY_SEED := preload("res://assets/ui/fly_seed.png")
+const FLY_SWALLOW := [preload("res://assets/ui/fly_swallow0.png"), preload("res://assets/ui/fly_swallow1.png"), preload("res://assets/ui/fly_swallow2.png")]
+const FLY_GOOSE := [preload("res://assets/ui/fly_goose0.png"), preload("res://assets/ui/fly_goose1.png"), preload("res://assets/ui/fly_goose2.png")]
+const FLY_GULL := [preload("res://assets/ui/fly_gull0.png"), preload("res://assets/ui/fly_gull1.png")]
+const BEAT := [0, 1, 2, 1]   # 날갯짓: 위 → 옆 → 아래 → 옆
 const LEAF_COLORS := [Color(1, 1, 1), Color(1, 0.86, 0.8), Color(0.92, 0.78, 0.76), Color(1, 1.1, 0.9)]
 const IMG := Vector2(941, 1672)
 var cfg: Dictionary = {}
@@ -54,9 +52,16 @@ var glow: GradientTexture2D
 static var keep := {}   # 배경별로 날리던 자리를 기억: 대사가 넘어가 창이 새로 떠도 꽃잎이 튀지 않고 이어진다
 
 var fx_name := ""
-func setup(name: String) -> void:
+## 이 배경이 이 자리(talk 이야기 / map 맵 / battle 전투)에서 날리는지. 전투는 눈 말고는 비워 둔다
+static func shows(name: String, where := "talk") -> bool:
+	if not FX.has(name):
+		return false
+	var c: Dictionary = FX[name]
+	return c.has("snow") if where == "battle" else c.get("only", where) == where
+
+func setup(name: String, where := "talk") -> void:
 	fx_name = name
-	cfg = FX.get(name, {})
+	cfg = FX[name] if shows(name, where) else {}
 	visible = not cfg.is_empty()
 	set_process(visible)
 	petals = []; sparks = []; leaves = []; snow = []; fluff = []; flies = []
@@ -175,63 +180,67 @@ func _fly_draw() -> void:
 			continue
 		var p := Vector2(q["at"].x + 0.05 * sin(t * 0.23 * q["w"] + q["p"]), q["at"].y + 0.03 * sin(t * 0.31 * q["w"] + q["p"] * 2.0)) * size
 		var r: float = q["s"] * u * 1.5
-		draw_texture_rect(glow, Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(0.72, 1.25, 0.55, b))
-		draw_texture_rect(glow, Rect2(p - Vector2(r, r) * 0.32, Vector2(r, r) * 0.64), false, Color(1.6, 1.9, 1.2, b))
+		draw_texture_rect(glow, Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(0.72, 1.2, 0.55, b * 0.75))
+		draw_texture_rect(glow, Rect2(p - Vector2(r, r) * 0.32, Vector2(r, r) * 0.64), false, Color(1.6, 1.85, 1.2, b * 0.9))
 	for i in int(cfg.get("bfly", 0)):   # 나비: 팔랑팔랑 화면을 가로지르고 한참 뒤 다시 온다
-		var per: float = 26.0 + i * 9.0
-		var c: float = fmod(t + 23.0 - i * 6.0, per) / 13.0
+		var per: float = 34.0 + i * 11.0
+		var c: float = fmod(t + per - 5.0 - i * 9.0, per) / 14.0
 		if c > 1.0:
 			continue
 		var dir: float = 1.0 if i % 2 == 0 else -1.0
 		var x: float = lerpf(-0.06, 1.06, c) if dir > 0.0 else lerpf(1.06, -0.06, c)
-		var base: float = [0.36, 0.72, 0.52][i % 3]
-		var y: float = base + 0.05 * sin(c * 11.0 + i) + 0.016 * sin(t * 5.3 + i * 2.0)
-		var flap: float = 0.22 + 0.78 * absf(sin(t * 9.0 + i))
-		var col: Color = [Color(1.0, 0.97, 0.88), Color(1.0, 0.86, 0.36), Color(0.97, 0.97, 1.0)][i % 3]
-		var s: float = 25.0 * u
-		var rot: float = dir * 0.5 + 0.2 * sin(t * 1.7 + i)
-		for w in [-1.0, 1.0]:
-			draw_set_transform(Vector2(x, y) * size, rot, Vector2(w * flap, 1.0) * s)
-			draw_texture_rect(FLY_WING, Rect2(0, -0.58, 1, 1), false, col)
-		draw_set_transform(Vector2(x, y) * size, rot, Vector2(s, s))
-		draw_line(Vector2(0, -0.22), Vector2(0, 0.3), Color(0.28, 0.23, 0.2), 0.09, true)
-	draw_set_transform(Vector2.ZERO)
+		var y: float = (0.36 if i % 2 == 0 else 0.7) + 0.05 * sin(c * 11.0 + i) + 0.012 * sin(t * 5.3 + i * 2.0)
+		var open: float = 0.24 + 0.76 * absf(sin(t * 7.0 + i))
+		var tx: Texture2D = FLY_BUTTER[i % 2]
+		var z: float = 0.8 * u
+		var rot: float = dir * 0.75 + 0.18 * sin(t * 1.7 + i)
+		var h: float = tx.get_height()
+		for w in [-1.0, 1.0]:   # 양 날개를 따로 접었다 폈다 한다
+			draw_set_transform_matrix(Transform2D(rot, Vector2(w * open, 1.0) * z, 0.0, Vector2(x, y) * size))   # 몸을 축으로 접히게
+			if w > 0.0:
+				draw_texture_rect_region(tx, Rect2(2, -h / 2.0, 46, h), Rect2(50, 0, 46, h))
+			else:
+				draw_texture_rect_region(tx, Rect2(2, -h / 2.0, 46, h), Rect2(50, 0, 46, h), Color(0.93, 0.93, 0.93))
+		draw_set_transform(Vector2(x, y) * size, rot, Vector2(z, z))
+		draw_texture_rect_region(tx, Rect2(-4, -h / 2.0 + 18, 8, h - 32), Rect2(44, 18, 8, h - 32))
 	for i in int(cfg.get("dragonfly", 0)):   # 고추잠자리: 맴돌다 휙 자리를 옮긴다
-		var n: float = floorf((t + i * 1.7) / 3.4)
-		var f: float = smoothstep(0.0, 0.22, fmod(t + i * 1.7, 3.4) / 3.4)
-		var a := Vector2(0.1 + 0.8 * fposmod(sin((n + i * 7.0) * 12.99) * 437.5, 1.0), 0.24 + 0.3 * fposmod(sin((n + i * 7.0) * 78.2) * 437.5, 1.0))
-		var b := Vector2(0.1 + 0.8 * fposmod(sin((n + 1.0 + i * 7.0) * 12.99) * 437.5, 1.0), 0.24 + 0.3 * fposmod(sin((n + 1.0 + i * 7.0) * 78.2) * 437.5, 1.0))
+		var n: float = floorf((t + i * 2.1) / 4.2)
+		var f: float = smoothstep(0.0, 0.2, fmod(t + i * 2.1, 4.2) / 4.2)
+		var a := Vector2(0.12 + 0.76 * fposmod(sin((n + i * 7.0) * 12.99) * 437.5, 1.0), 0.2 + 0.24 * fposmod(sin((n + i * 7.0) * 78.2) * 437.5, 1.0))
+		var b := Vector2(0.12 + 0.76 * fposmod(sin((n + 1.0 + i * 7.0) * 12.99) * 437.5, 1.0), 0.2 + 0.24 * fposmod(sin((n + 1.0 + i * 7.0) * 78.2) * 437.5, 1.0))
 		var p := (a.lerp(b, f) + Vector2(0, 0.004 * sin(t * 3.0 + i))) * size
-		var s: float = 30.0 * u
-		draw_set_transform(p, ((b - a) * size).angle(), Vector2(s, s * (0.88 + 0.12 * sin(t * 40.0 + i))))
-		draw_texture_rect(FLY_DRAGON, Rect2(-1, -1, 2, 2), false)
-	draw_set_transform(Vector2.ZERO)
+		var side: float = 1.0 if b.x >= a.x else -1.0   # 가는 쪽을 보고, 고개는 조금만 기울인다
+		var tilt: float = clampf(((b - a) * size * Vector2(side, 1.0)).angle(), -0.5, 0.5)
+		draw_set_transform_matrix(Transform2D(side * (0.35 + tilt), Vector2(side, 0.94 + 0.06 * sin(t * 38.0 + i)) * 0.88 * u, 0.0, p))
+		draw_texture(FLY_DRAGON, -FLY_DRAGON.get_size() / 2.0)
 	if cfg.has("geese"):   # 기러기 떼: 멀리 하늘을 ㅅ자로 건너간다
-		var c: float = fmod(t + 34.0, 38.0) / 19.0
+		var c: float = fmod(t + 45.0, 52.0) / 24.0
 		if c < 1.0:
-			var h := Vector2(lerpf(1.1, -0.35, c), 0.25 - 0.04 * c) * size
+			var h := Vector2(lerpf(1.05, -0.45, c), 0.25 - 0.04 * c) * size
 			for i in int(cfg["geese"]):
 				var row: int = (i + 1) / 2
-				_bird(h + Vector2(row * 40.0, row * (15.0 if i % 2 == 0 else -12.0)) * u, 15.0 * u, 0.55 * sin(t * 5.0 - row * 0.7), Color(0.2, 0.2, 0.24, 0.85))
-	for i in int(cfg.get("gull", 0)):   # 갈매기: 바람을 타고 느리게 맴돈다
-		var c: float = t * 0.16 + i * 2.1
-		_bird(Vector2(0.5 + 0.46 * sin(c), 0.25 + 0.03 * i + 0.03 * sin(c * 2.3)) * size, (20.0 + 4.0 * i) * u, 0.12 + 0.3 * maxf(0.0, sin(t * 0.7 + i * 2.0)) * sin(t * 6.0), Color(0.97, 0.97, 0.98, 0.95))
-	for i in int(cfg.get("swallow", 0)):   # 제비: 빠르게 휘어 날고 한참 쉰다
-		var c: float = fmod(t + 14.0 - i * 1.1, 17.0 + i * 0.0) / 3.4
+				var g: Texture2D = FLY_GOOSE[BEAT[int(t * 6.5 + i * 1.3) % 4]]
+				draw_set_transform(h + Vector2(row * 62.0, row * (21.0 if i % 2 == 0 else -17.0) + 3.0 * sin(t * 1.3 + i)) * u, 0.0, Vector2.ONE * (0.5 - row * 0.02) * u)
+				draw_texture(g, Vector2(-4, -68), Color(0.88, 0.89, 0.95))
+	for i in int(cfg.get("gull", 0)):   # 갈매기: 바람을 타고 미끄러지다 가끔 날개를 친다
+		var per: float = 30.0 + i * 13.0
+		var c: float = fmod(t + per - 4.0 - i * 12.0, per) / 15.0
 		if c > 1.0:
 			continue
-		var p := Vector2(lerpf(-0.08, 1.08, c), 0.36 + 0.03 * i - 0.17 * sin(c * PI * 0.9) + 0.05 * c) * size
-		var nx := Vector2(1.16, (-0.17 * PI * 0.9 * cos(c * PI * 0.9) + 0.05)) * size
-		var beat: float = 0.62 + 0.38 * sin(t * 15.0 + i) if fmod(t + i * 0.6, 1.5) < 0.9 else 0.95   # 몇 번 파닥이고 미끄러진다
-		draw_set_transform(p, nx.angle(), Vector2(1.0, beat) * 27.0 * u)
-		draw_texture_rect(FLY_SWALLOW, Rect2(-1, -1, 2, 2), false)
+		var flap: bool = fmod(t + i, 4.0) < 1.3
+		var g: Texture2D = FLY_GULL[int(t * 5.0) % 2 if flap else 1]
+		draw_set_transform(Vector2(lerpf(-0.12, 1.12, c), 0.24 + 0.05 * i + 0.025 * sin(c * 9.0 + i)) * size, 0.1 * cos(c * 9.0 + i), Vector2.ONE * (0.8 - 0.16 * i) * u)
+		draw_texture(g, Vector2(-70, -80))
+	for i in int(cfg.get("swallow", 0)):   # 제비: 빠르게 휘어 날고 한참 쉰다
+		var c: float = fmod(t + 27.0 - i * 1.2, 31.0) / 3.8
+		if c > 1.0:
+			continue
+		var p := Vector2(lerpf(-0.12, 1.12, c), 0.36 + 0.035 * i - 0.17 * sin(c * PI * 0.9) + 0.05 * c) * size
+		var nx := Vector2(1.24, (-0.17 * PI * 0.9 * cos(c * PI * 0.9) + 0.05)) * size
+		var g: Texture2D = FLY_SWALLOW[BEAT[int(t * 13.0 + i * 2.0) % 4] if fmod(t + i * 0.6, 1.5) < 0.95 else 1]   # 몇 번 파닥이고 미끄러진다
+		draw_set_transform(p, clampf(nx.angle() * 0.8, -0.5, 0.5), Vector2.ONE * (0.84 - 0.1 * i) * u)
+		draw_texture(g, Vector2(-86, -80))
 	draw_set_transform(Vector2.ZERO)
-
-func _bird(p: Vector2, s: float, flap: float, col: Color) -> void:
-	for w in [-1.0, 1.0]:
-		var el := p + Vector2(w * s * 0.55, -s * (0.28 + flap * 0.5))
-		draw_polyline(PackedVector2Array([p, p + Vector2(w * s * 0.28, -s * (0.2 + flap * 0.3)), el, p + Vector2(w * s * 1.15, -s * (0.05 + flap))]), col, s * 0.17, true)
-	draw_circle(p, s * 0.13, col)
 
 func _draw() -> void:
 	if cfg.is_empty():
@@ -297,9 +306,6 @@ func _draw() -> void:
 	for q in fluff:
 		var fp := Vector2(q["x"] * size.x, q["y"] * size.y)
 		var fr: float = q["s"] * size.x / 1080.0 * 1.3
-		var ang: float = 0.5 * sin(t * q["w"] + q["p"])
-		var stem := Vector2(0, fr * 1.5).rotated(ang)
-		draw_line(fp, fp + stem, Color(1, 1, 0.95, 0.75), 1.4, true)
-		for j in 7:   # 부채꼴로 펼친 갓털
-			draw_line(fp, fp + Vector2(0, -fr).rotated(ang + (j - 3) * 0.36), Color(1, 1, 1, 0.8), 1.2, true)
-		draw_circle(fp + stem, fr * 0.13, Color(0.55, 0.42, 0.28, 0.9))
+		draw_set_transform(fp, 0.35 * sin(t * q["w"] + q["p"]) + 0.25, Vector2.ONE * fr / 25.0)
+		draw_texture(FLY_SEED, Vector2(-39, -34))
+	draw_set_transform(Vector2.ZERO)

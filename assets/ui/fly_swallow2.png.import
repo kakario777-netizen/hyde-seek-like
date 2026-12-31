@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m1awf62p8kwa"
-path="res://.godot/imported/fly_wing.png-450d552f198dcee968fa5f0550ab94bf.ctex"
+uid="uid://cib4yn46pk08l"
+path="res://.godot/imported/fly_swallow2.png-ba682851cab8b3f2bf19eb6cec543ddd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/fly_wing.png"
-dest_files=["res://.godot/imported/fly_wing.png-450d552f198dcee968fa5f0550ab94bf.ctex"]
+source_file="res://assets/ui/fly_swallow2.png"
+dest_files=["res://.godot/imported/fly_swallow2.png-ba682851cab8b3f2bf19eb6cec543ddd.ctex"]
 
 [params]
 

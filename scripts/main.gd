@@ -26,14 +26,14 @@ var raining := false      # 지금 대화·장면에 비가 내리는가 (대사
 var stage_rain := false   # 지금 맵이 비 오는 맵인가
 
 ## 배경 그림에 맞는 날리기 효과(꽃잎·단풍·눈·꽃씨). 없는 배경이거나 비가 오면 null
-func make_fx(bg: String) -> Control:
+func make_fx(bg: String, where := "talk") -> Control:
 	var FX: Script = load("res://scripts/bg_fx.gd")
-	if raining or not FX.FX.has(bg):
+	if raining or not FX.shows(bg, where):
 		return null
 	var f: Control = FX.new()
 	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	f.setup(bg)
+	f.setup(bg, where)
 	return f
 
 func make_rain() -> Control:

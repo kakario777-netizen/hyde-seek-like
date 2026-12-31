@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqd8oam27khcs"
-path="res://.godot/imported/fly_swallow.png-24bd58d3489503e7eaab81873440bd6b.ctex"
+uid="uid://d2jqs27giarha"
+path="res://.godot/imported/fly_seed.png-f1564cec97030620fe98f7a8639e45c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/fly_swallow.png"
-dest_files=["res://.godot/imported/fly_swallow.png-24bd58d3489503e7eaab81873440bd6b.ctex"]
+source_file="res://assets/ui/fly_seed.png"
+dest_files=["res://.godot/imported/fly_seed.png-f1564cec97030620fe98f7a8639e45c8.ctex"]
 
 [params]
 
