@@ -1167,7 +1167,7 @@ func apply_line_effects(line: Dictionary) -> void:
 		flags["story_guard"] = int(flags.get("story_guard", 0)) + int(line["guard"])
 	if line.has("maxhp"): max_hp += int(line["maxhp"])
 	if line.has("heal"): hp = min(max_hp, hp + int(line["heal"]))
-	if line.has("good"): goods[line["good"]] = goods_count(line["good"]) + 1
+	if line.has("good"): goods[line["good"]] = goods_count(line["good"]) + int(line.get("n_good", 1))
 	if line.has("flag"):
 		flags[line["flag"]] = true
 		if line["flag"] == "pin" and board != null and is_instance_valid(board) and "token_pic" in board and board.token_pic != null and grown():   # 맵에서 걷던 주인공도 바로 뒤꽂이를 꽂는다
@@ -2473,7 +2473,7 @@ func _save_path(slot: String) -> String:
 	return "user://save_%s.json" % slot
 
 func snapshot() -> Dictionary:
-	var d := {"ver": 2, "s9m": true, "gift5": true, "coin50": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
+	var d := {"ver": 2, "s9m": true, "gift5": true, "coin50": true, "s6f": true, "phase": phase, "stage_idx": stage_idx, "hero_name": hero_name, "alias_name": alias_name, "max_hp": max_hp, "hp": hp,
 		"coins": coins, "potions": potions, "potions_small": potions_small, "herbs": herbs, "deck": deck, "chapter": chapter, "flags": flags,
 		"next_energy": next_energy, "next_guard": next_guard, "goods": goods,
 		"time": Time.get_datetime_string_from_system(false, true), "play_sec": play_sec, "stats": stats}
@@ -2541,6 +2541,8 @@ func load_game(slot: String) -> void:
 	if not flags.has("hp_plus10"):   # 체력 +10 조정 전 저장
 		flags["hp_plus10"] = true; max_hp += 10; hp += 10
 	stage_idx = int(d.get("stage_idx", 0))
+	if chapter == 6 and stage_idx >= 1 and not d.has("s6f"):   # 서휘 배웅 맵(s6_f)이 끼기 전 저장: 뒤 맵 자리를 한 칸 밀어 맞춤
+		stage_idx += 1
 	if chapter == 9 and stage_idx >= 10 and not d.has("s9m"):   # 장터 맵(s9_m)이 끼기 전 저장: 뒤 맵 자리를 한 칸 밀어 맞춤
 		stage_idx += 1
 	next_energy = int(d.get("next_energy", 0)); next_guard = int(d.get("next_guard", 0))

@@ -41,7 +41,7 @@ const FX := {
 const MAP_FX := {
 	"s1_0": "butterfly", "s1_1": "swallow", "s2_3": "firefly", "s3_h": "seed", "s3_1": "firefly", "s3_3": "firefly",
 	"s4_h": "dragonfly", "s4_2": "gull", "s5_0": "dragonfly", "s5_g": "swallow", "s5_2": "petal", "s5_n": "petal", "s5_t": "swallow",
-	"s6_2": "petal", "s6_p": "seed", "v_ferry": "swallow",
+	"s6_f": "swallow", "s6_2": "petal", "s6_p": "seed", "v_ferry": "swallow",
 	"s7_c": "geese", "s7_1": "elm", "s7_s": "holland_night", "s7_2": "geese", "s7_m": "first_snow", "s7_3": "holland_winter_road", "s7_v": "butterfly",
 	"s9_f": "seed", "s9_h": "holland_tulip_town", "h_port": "gull", "s9_g": "petal", "s9_k": "swallow", "s9_b": "petal_night", "s9_d": "seed",
 	"s10_isle": "gull", "s9_j": "dragonfly", "s9_1": "jangteo_autumn",
