@@ -3,6 +3,8 @@ extends Control
 ## 인물 그림(TextureRect)의 자식으로 붙여 그림 뒤에 그린다 → 새 인물 그림을 넣어도 따로 맞출 것이 없다
 ## 네발짐승: 발 하나하나가 아니라 몸 아래 전체에 깐다 [가운데 x, 바닥 y, 너비]
 const BEAST := {"rat": [[0.53, 0.79, 0.5]]}
+## 다리를 앞뒤로 크게 벌린 그림: 뒷발이 이만큼(그림 높이 비율) 위에 있어도 발로 본다
+const WIDE := {"seohwi_battle": 0.14, "haejeok_young": 0.14}
 static var cache := {}
 static var blob: GradientTexture2D
 var spots: Array = []
@@ -45,7 +47,7 @@ static func find(t: Texture2D) -> Array:
 				if im.get_pixel(x, y).a > 0.5:
 					low[x] = y; bottom = maxi(bottom, y)
 					break
-		var near: int = int(h * 0.075)   # 가장 낮은 발에서 이만큼 위까지는 뒤쪽 발로 본다
+		var near: int = int(h * float(WIDE.get(key.get_file().get_basename(), 0.075)))   # 가장 낮은 발에서 이만큼 위까지는 뒤쪽 발로 본다
 		var a := -1
 		for x in w + 1:
 			var on: bool = x < w and low[x] >= 0 and low[x] >= bottom - near

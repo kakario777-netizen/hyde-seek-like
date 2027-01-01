@@ -419,19 +419,18 @@ func _show_chapter_card(t: String) -> void:
 	tw.tween_interval(0.4)
 	tw.tween_callback(func(): card_lock = false)
 
-## 인물이 서 있을 때만 배경을 살짝 키워 땅을 발밑까지 올린다 (인물이 없으면 풍경 그대로)
+## 인물이 서 있을 때만 배경을 살짝 올려 두 발이 땅 위에 오게 한다 (인물이 없으면 풍경 그대로)
 func _fit_ground(smooth: bool) -> void:
-	var k: float = main.GROUND_ZOOM_STORY.get(cur_bg, 1.0) if last_pose != "" and not _is_ill(cur_bg) else 1.0
-	var now: float = 2.0 - bg.anchor_top - bg.anchor_bottom if bg.anchor_top <= 0.0 else 1.0
-	if zoom_tw:
-		zoom_tw.kill()
-	if smooth and not is_equal_approx(now, k):
-		zoom_tw = create_tween()
-		zoom_tw.tween_method(main.set_zoom.bind(bg), now, k, 0.45).set_trans(Tween.TRANS_SINE)
+	var up: float = main.ground_lift(cur_bg, size.y - BOX_H - 8.0) if last_pose != "" and not _is_ill(cur_bg) else 0.0
+	if lift_tw:
+		lift_tw.kill()
+	if smooth and not is_equal_approx(-bg.offset_top, up):
+		lift_tw = create_tween()
+		lift_tw.tween_method(main.set_lift.bind(bg), -bg.offset_top, up, 0.45).set_trans(Tween.TRANS_SINE)
 	else:
-		main.set_zoom(k, bg)
+		main.set_lift(up, bg)
 
-var zoom_tw: Tween
+var lift_tw: Tween
 func _show_pose(pose: String) -> void:
 	if _is_ill(cur_bg):
 		pose = ""

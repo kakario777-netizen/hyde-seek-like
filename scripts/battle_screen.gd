@@ -362,13 +362,13 @@ var ground_bg: TextureRect
 var ground_clip: Control
 const FOOT := preload("res://scripts/foot_shadow.gd")
 ## 배경마다 적이 딛고 설 땅의 높이(그림 위에서부터). 되도록 낮은 값으로 두어 풍경이 많이 보이게 한다 — 여기 없으면 GROUND_AT
-const GROUND := {"alley": 0.74, "alley_dark": 0.74, "bukchon_alley": 0.70, "canary_island": 0.80, "castle": 0.82, "castle_workshop": 0.76, "cheonsugak": 0.92, "corridor": 0.78, "corridor_fog": 0.78,
-	"deck": 0.76, "den": 0.84, "den2_night": 0.84, "ferry": 0.70, "gunsan_port": 0.68, "holland_autumn": 0.90, "holland_night": 0.90, "holland_spring_hill": 0.76, "holland_summer_hill": 0.76,
+const GROUND := {"alley": 0.74, "alley_dark": 0.74, "bukchon_alley": 0.70, "canary_island": 0.80, "castle": 0.89, "castle_workshop": 0.76, "cheonsugak": 0.92, "corridor": 0.78, "corridor_fog": 0.78,
+	"deck": 0.76, "den": 0.88, "den2_night": 0.84, "ferry": 0.70, "gunsan_port": 0.68, "holland_autumn": 0.90, "holland_night": 0.90, "holland_spring_hill": 0.76, "holland_summer_hill": 0.76,
 	"holland_winter_road": 0.82, "island": 0.74, "jiri_foothill": 0.82, "jiri_night": 0.82, "jumak_street": 0.66, "mapo_market": 0.74, "mapo_river_night": 0.76, "mungyeong_pass": 0.68,
 	"namsan_night": 0.68, "palace_night": 0.84, "palace_road": 0.70, "podocheong": 0.68, "port": 0.72, "river_road": 0.74, "salt_warehouse": 0.82, "vault": 0.84, "village_outside": 0.68,
 	"yakbang": 0.86, "yakbang_calm": 0.82, "yanjing": 0.72}
 ## 앞쪽에 좌판·상자가 있는 그림: [땅 높이, 확대, 가로 맞춤(0 왼쪽 ~ 1 오른쪽)] — 적이 물건을 밟고 서지 않게 비켜 놓는다
-const GROUND_FIX := {"jangteo": [0.90, 1.3, 1.0], "jangteo_autumn": [0.90, 1.3, 1.0], "mapo_warehouse": [0.88, 1.3, 0.0]}
+const GROUND_FIX := {"jangteo": [0.90, 1.3, 1.0], "jangteo_autumn": [0.90, 1.3, 1.0], "mapo_warehouse": [0.88, 1.3, 0.0], "vault": [0.90, 1.25, 0.0]}
 var ground_name := ""
 const GROUND_AT := 0.8
 var enemy_full := Vector2.ZERO   # 적 그림 원래 크기 (줄일 때 기준)
