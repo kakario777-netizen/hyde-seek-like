@@ -1594,45 +1594,22 @@ func align_cover(name: String, under: TextureRect) -> void:
 
 const BG_SHRINK := {}
 
-## 인물이 디딜 땅이 시작되는 높이 (그림 위 0 ~ 아래 1). 여기 적힌 배경은 두 발이 모두 땅 위에 오도록 배경을 위로 올린다
-const GROUND_TOP := {"castle": 0.772, "holland": 0.745, "holland_autumn": 0.745, "holland_first_snow": 0.745, "holland_night": 0.745,
-	"jangteo": 0.725, "jangteo_autumn": 0.725, "mapo_warehouse": 0.86, "vault": 0.775, "den": 0.80, "den2": 0.80, "den2_night": 0.80,
-	"dogyeol_valley": 0.73, "canary_island": 0.73, "stream": 0.715, "stream_clear": 0.715, "stream_flood": 0.745, "stream_day": 0.725, "holland_tulip_town": 0.76}
-const FOOT_ROOM := 115.0   # 앞발 끝에서 이만큼 위부터 땅이어야 뒤쪽 발도 땅을 딛는다
-## feet_y에 발끝이 오는 인물을 위해 배경을 얼마나 올릴지
-func ground_lift(name: String, feet_y: float) -> float:
-	var t: Texture2D = backdrop(name) if GROUND_TOP.has(name) else null
-	if t == null:
-		return 0.0
+## 땅이 화면 아래쪽에서야 시작하는 배경: [키우는 배율, 가로 자리(0 왼쪽 ~ 1 오른쪽)]. 아래를 맞춘 채 조금 키워 땅을 발밑까지 올린다
+## 같은 배경이면 해설이든 누가 말하든 언제나 이 자리에 고정된다 (장면 도중에 움직이지 않는다)
+const BG_FIT := {"holland": [1.25, 0.5], "holland_autumn": [1.25, 0.5], "holland_first_snow": [1.25, 0.5], "holland_night": [1.25, 0.5],
+	"jangteo": [1.2, 1.0], "jangteo_autumn": [1.2, 1.0], "mapo_warehouse": [1.25, 0.6], "vault": [1.25, 0.3], "den": [1.25, 0.5], "den2": [1.25, 0.3], "den2_night": [1.25, 0.3],
+	"dogyeol_valley": [1.2, 0.5], "canary_island": [1.2, 0.5], "stream": [1.15, 0.5], "stream_clear": [1.15, 0.5], "stream_flood": [1.25, 0.5], "stream_day": [1.15, 0.5], "holland_tulip_town": [1.25, 0.5]}
+func fit_bg(name: String, b: TextureRect) -> void:
+	var f: Array = BG_FIT.get(name, [1.0, 0.5])
 	var v: Vector2 = get_viewport().get_visible_rect().size
-	var sc: float = maxf(v.x / t.get_width(), v.y / t.get_height())
-	var y: float = v.y / 2.0 + (float(GROUND_TOP[name]) - 0.5) * t.get_height() * sc
-	return clampf(y - (feet_y - FOOT_ROOM), 0.0, 340.0)
-func set_lift(up: float, b: TextureRect) -> void:
-	# 왼쪽 앞에 좌판이 있는 장터: 화면 밖으로 잘려 있던 오른쪽만큼 옆으로 비켜, 좌판을 밟지 않게 한다
-	var dx := 0.0
-	if up > 0.0 and b.texture and b.texture.resource_path.get_file().begins_with("jangteo"):
-		var v: Vector2 = get_viewport().get_visible_rect().size
-		dx = maxf(0.0, (v.y * b.texture.get_width() / b.texture.get_height() - v.x) / 2.0)
-	# 이때 칸 너비가 그림 비율과 똑같아져, 늘어나지 않는다
-	b.stretch_mode = TextureRect.STRETCH_SCALE if dx > 0.0 else TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	var go: float = clampf(up / 80.0, 0.0, 1.0)   # 올라가는 만큼 함께 옆으로
-	b.offset_left = -dx * (1.0 + go); b.offset_right = dx * (1.0 - go)
-	b.offset_top = -up; b.offset_bottom = -up
-	# 올린 만큼 비는 맨 아래(대화창 뒤)는 같은 땅을 뒤집어 이어 붙인다
-	var tail: TextureRect = b.get_node_or_null("GroundTail")
-	if tail == null and up > 0.0:
-		tail = TextureRect.new()
-		tail.name = "GroundTail"
-		tail.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; tail.stretch_mode = b.stretch_mode
-		tail.flip_v = true
-		tail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tail.anchor_right = 1.0; tail.anchor_top = 1.0; tail.anchor_bottom = 2.0
-		b.add_child(tail)
-	if tail:
-		tail.stretch_mode = b.stretch_mode
-		tail.visible = up > 0.0
-		tail.texture = b.texture
+	b.offset_left = 0.0; b.offset_right = 0.0; b.offset_top = 0.0; b.offset_bottom = 0.0
+	if b.texture == null or f[0] == 1.0:
+		return
+	# 그림 전체가 들어가는 칸을 만들어(비율 그대로) 화면을 덮게 놓는다
+	var ts: Vector2 = b.texture.get_size()
+	var s: Vector2 = ts * maxf(v.x / ts.x, v.y / ts.y) * float(f[0])
+	b.offset_left = -(s.x - v.x) * float(f[1]); b.offset_right = (s.x - v.x) * (1.0 - float(f[1]))
+	b.offset_top = -(s.y - v.y)
 
 func shrink_overlay(parent: Control, name: String, under: TextureRect) -> void:
 	var old := parent.get_node_or_null("ShrinkPic")
@@ -1803,15 +1780,14 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 	layer.layer = 10
 	add_child(layer)
 	var bt: Texture2D = backdrop(bg) if bg != "" else null
-	var bg_pic: TextureRect = null
 	if bt:
 		var b := TextureRect.new()
-		bg_pic = b
 		b.texture = bt
 		b.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		b.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		layer.add_child(b)
+		fit_bg(bg, b)
 	# 아이템·편지·회상 같은 한 장면 그림 위에서는 인물 전신을 띄우지 않는다 (그림을 가리지 않게)
 	var scene_ill: bool = bg.begins_with("item_") or bg in ["wedding", "family", "wedding_dogyeol", "family_dogyeol", "flash_plague", "flash_carried", "flash_seohwi_parents", "flash_dogyeol", "heo_letter", "seohwi_note", "seohwi_note_spring", "captain_letter"]
 	# 한 장면 그림은 어둡게 덮지 않는다 (이야기 화면과 같은 밝기로)
@@ -1885,8 +1861,6 @@ func _overlay(title: String, bg := "", pic := "", bottom := false) -> Array:
 				fig.anchor_top = 0.0; fig.anchor_bottom = 0.0
 				fig.offset_bottom = bottom_y
 				fig.offset_top = bottom_y - 1040.0 * fsc   # 이야기 화면과 똑같은 크기로
-				if is_instance_valid(bg_pic):
-					set_lift(ground_lift(bg, bottom_y), bg_pic)
 		panel.item_rect_changed.connect(fit)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 18)

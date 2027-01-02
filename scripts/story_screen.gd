@@ -196,7 +196,7 @@ func _set_bg(name: String) -> void:
 	if t:
 		bg.texture = t
 		bg.modulate = Color.WHITE
-		_fit_ground(false)
+		main.fit_bg(name, bg)   # 같은 배경이면 누가 말하든 해설이든 그 자리 그대로
 		main.shrink_overlay(self, name, bg)
 	else:
 		main.shrink_overlay(self, "", bg)
@@ -419,25 +419,12 @@ func _show_chapter_card(t: String) -> void:
 	tw.tween_interval(0.4)
 	tw.tween_callback(func(): card_lock = false)
 
-## 인물이 서 있을 때만 배경을 살짝 올려 두 발이 땅 위에 오게 한다 (인물이 없으면 풍경 그대로)
-func _fit_ground(smooth: bool) -> void:
-	var up: float = main.ground_lift(cur_bg, size.y - BOX_H - 8.0) if last_pose != "" and not _is_ill(cur_bg) else 0.0
-	if lift_tw:
-		lift_tw.kill()
-	if smooth and not is_equal_approx(-bg.offset_top, up):
-		lift_tw = create_tween()
-		lift_tw.tween_method(main.set_lift.bind(bg), -bg.offset_top, up, 0.45).set_trans(Tween.TRANS_SINE)
-	else:
-		main.set_lift(up, bg)
-
-var lift_tw: Tween
 func _show_pose(pose: String) -> void:
 	if _is_ill(cur_bg):
 		pose = ""
 	if pose == last_pose:
 		return
 	last_pose = pose
-	_fit_ground(true)
 	if pose == "shadow":
 		main.sfx("gong", -4.0)
 	var t: Texture2D = main.illust(pose) if pose != "" else null
